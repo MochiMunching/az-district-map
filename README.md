@@ -1,0 +1,62 @@
+# Arizona District Map
+
+Interactive map of Arizona's 30 legislative and 9 congressional districts, with:
+
+- full-resolution IRC boundaries
+- legislators and members-elect
+- demographics and competitiveness
+- cities, counties, tribal lands and highways
+- an economy layer: top property taxpayers, employers and major facilities
+
+## Why host it on GitHub Pages
+
+The **Street basemap** toggle loads OpenStreetMap tiles. The Claude artifact viewer blocks outside images, so the toggle can't work there. On GitHub Pages it works with no changes.
+
+## Publish on GitHub Pages
+
+1. Create a new **public** repository on GitHub, e.g. `az-district-map`. Leave "Add a README" unchecked.
+2. Push this folder. From a terminal in this folder:
+
+   ```bash
+   git init
+   git add -A
+   git commit -m "Arizona district map"
+   git branch -M main
+   git remote add origin https://github.com/MochiMunching/az-district-map.git
+   git push -u origin main
+   ```
+
+   If you don't want to use the command line, you can drag the folder's contents into the new repo's **Add file → Upload files** page instead. Include the `data` folder.
+3. In the repo go to **Settings → Pages**. Under **Source** choose **Deploy from a branch**, set the branch to `main` and the folder to `/ (root)`, then **Save**.
+4. After a minute or two the site is live at `https://mochimunching.github.io/az-district-map/`.
+
+Turn on **Street basemap** in the layer row to see the streets. District fills turn more see-through so the streets show through.
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `index.html` | The map page (Leaflet CSS inlined) |
+| `leaflet.js` | Leaflet 1.9.4, bundled locally |
+| `data/ld.json`, `data/cd.json` | Legislative / congressional districts with all district data |
+| `data/counties.json`, `cities.json`, `tribal.json`, `roads.json` | Context layers |
+| `data/econ.json` | Economy layer: taxpayer/employer lists and facilities, with sources |
+| `data/meta.json` | Data dates |
+| `scripts/build.py` | Rebuilds the district and context layers from the IRC KMZ files and the legislature-directory repo data |
+| `scripts/econ.py` | Rebuilds `econ.json`. Edit the lists when new ACFRs come out |
+| `.nojekyll` | Tells GitHub Pages to serve files as-is |
+
+## Updating the data
+
+- **Legislators / members-elect:** run `scripts/build.py` against a fresh copy of the `az-legislature-directory` repo's `data/` folder. Paths are set at the top of the script.
+- **Economy:** edit the lists in `scripts/econ.py`, run it, and commit the new `data/econ.json`.
+
+## Data sources
+
+- **Boundaries, population, demographics and competitiveness:** Arizona Independent Redistricting Commission, Approved Official Maps (2022).
+- **Legislators:** azleg.gov roster.
+- **Cities:** AZ State Land Dept incorporated boundaries (2017).
+- **Tribal lands:** AZ State Land Dept land ownership (2015).
+- **Counties and highways:** Natural Earth.
+- **Economy:** county and city Annual Comprehensive Financial Reports, FY2023–FY2025. Each list links to its report.
+- **Street basemap:** © OpenStreetMap contributors.
