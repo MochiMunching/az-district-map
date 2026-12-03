@@ -366,11 +366,8 @@ function infoCard(lv, d, at) {
     ${p.el.gov26 ? `<div class="ic-l">Governor 2026 in this district</div>${resultBar(p, "gov26", 18)}` : ""}
     ${cities ? `<div class="ic-l">Cities</div><div class="ic-t">${cities}</div>` : ""}
     <button class="ic-b" data-full>Full district profile →</button></div>`;
-  // open without panning, then flip the card below the click if there's no room above, then pan it into view
-  const pop = L.popup({ maxWidth: 300, minWidth: 260, className: "icpop", autoPan: false, autoPanPaddingTopLeft: [20, 30], autoPanPaddingBottomRight: [20, 20] }).setLatLng(at || p.lbl).setContent(html).openOn(map);
-  const el = pop.getElement(), box = map.getContainer().getBoundingClientRect(), r = el.getBoundingClientRect();
-  if (r.top < box.top + 10) { el.classList.add("flip"); pop.options.offset = L.point(0, r.height + 44); pop.update(); }
-  pop.options.autoPan = true; pop._adjustPan();
+  // card opens above the click; the map pans so the whole card is in view
+  L.popup({ maxWidth: 300, minWidth: 260, className: "icpop", autoPanPaddingTopLeft: [20, 30], autoPanPaddingBottomRight: [20, 20] }).setLatLng(at || p.lbl).setContent(html).openOn(map);
 }
 map.on("popupclose", () => document.body.classList.remove("pop"));
 map.on("popupopen", e => { document.body.classList.add("pop"); const b = e.popup.getElement().querySelector("[data-full]"); if (b) b.onclick = () => { map.closePopup(); setPanel(true); const P = $("panel"); P.scrollTop = 0; if (innerWidth <= 860) P.scrollIntoView({ behavior: "smooth" }); else { P.animate([{ background: "var(--soft)" }, { background: "transparent" }], 700); } }; });
