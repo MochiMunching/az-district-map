@@ -74,6 +74,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--soft)}
 .fpin{width:14px;height:14px;background:#b5541f;border:2px solid #fff;box-shadow:0 0 0 1px #b5541f,0 1px 4px #0005;transform:rotate(45deg);cursor:pointer}
 .ev{margin:6px 0 10px}.ev summary{cursor:pointer;font-weight:600;padding:6px 0;min-height:24px}.ev table{margin-top:4px;table-layout:fixed}.ev th,.ev td{padding:5px 3px;font-size:13px}.ev th:nth-child(1),.ev td:nth-child(1){width:26px}.ev th:nth-child(3),.ev td:nth-child(3){width:72px}.ev th:nth-child(4),.ev td:nth-child(4){width:52px}.ev td:first-child{white-space:normal}.ev .src{font-size:12px;color:var(--mut);margin-top:4px}.ev .src a{color:var(--acc2)}
 .fac{padding:7px 0;border-bottom:1px solid var(--line)}.fac b{font-weight:600}.fac div{font-size:13px;color:var(--mut)}
+.slbl{font:600 11px "Public Sans",sans-serif;color:var(--mut,#6b7480);letter-spacing:.04em;text-align:center;white-space:nowrap;pointer-events:none;text-shadow:0 0 3px var(--halo),0 0 3px var(--halo)}
 .clbl{font:500 11.5px "Public Sans",sans-serif;color:#3a2a20;text-shadow:0 0 3px #fff,0 0 3px #fff;white-space:nowrap;pointer-events:none}
 .leaflet-container{font-family:"Public Sans",sans-serif;background:var(--sea)}
 .leaflet-bar a,.leaflet-bar a:hover{background:var(--bg);color:var(--ink);border-bottom-color:var(--line)}.leaflet-bar{border-color:var(--line)!important}
@@ -88,8 +89,8 @@ main{transition:grid-template-columns .25s ease}main.collapsed{grid-template-col
 details.alld>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0;min-height:24px;color:var(--ink)}
 @media(max-width:860px){main.collapsed{grid-template-rows:62vh 0}}
 @media(prefers-reduced-motion:reduce){main{transition:none}}
-.leaflet-tooltip{font-size:13px}body.pop .leaflet-tooltip{display:none}@media(max-width:600px){body.pop .leaflet-control-zoom,body.pop #legend{opacity:0;pointer-events:none}}
-.icpop .leaflet-popup-content-wrapper{border-radius:10px;background:var(--bg);color:var(--ink)}.icpop .leaflet-popup-tip{background:var(--bg)}.icpop .leaflet-popup-content{margin:14px 16px;font-size:13.5px;line-height:1.45}
+.leaflet-tooltip{font-size:13px}body.pop .leaflet-tooltip{display:none}body.pop #legend{opacity:0;pointer-events:none}@media(max-width:600px){body.pop .leaflet-control-zoom,body.pop #legend{opacity:0;pointer-events:none}}
+.icpop .leaflet-popup-content-wrapper{border-radius:10px;background:var(--bg);color:var(--ink)}.icpop .leaflet-popup-tip{background:var(--bg)}.icpop.flip .leaflet-popup-tip-container{top:-20px;transform:rotate(180deg)}.icpop .leaflet-popup-content{margin:14px 16px;font-size:13.5px;line-height:1.45}
 .ic-h{font-size:17px;font-weight:700;line-height:1.15}.ic-sub{color:var(--mut);font-size:12.5px;margin:2px 0 8px}
 .ic-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:4px}.ic-k b{display:block;font-size:15px;font-variant-numeric:tabular-nums}.ic-k span{font-size:11.5px;color:var(--mut)}
 .ic-l{font-size:11.5px;font-weight:700;color:var(--mut);margin:9px 0 3px}.ic-m{display:flex;align-items:center;padding:2px 0}.ic-m span:last-child{margin-left:auto;color:var(--mut);font-size:12px}
@@ -104,7 +105,7 @@ details.alld>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0
     <button class="pbtn" id="themeBtn" aria-label="Switch colour theme"></button>
     <div class="seg" role="group" aria-label="District level"><button id="bLD" aria-pressed="true">Legislative</button><button id="bCD" aria-pressed="false">Congressional</button></div>
     <select id="mode" aria-label="Colour districts by">
-      <option value="district">Colour: district</option><option value="comp">Competitiveness index</option><option value="dev">Population deviation</option>
+      <option value="district">Colour: district</option><option value="gov26">Governor 2026 result</option><option value="pres24">President 2024 result</option><option value="comp">IRC competitiveness index (2016–20)</option><option value="dev">Population deviation</option>
       <option value="density">People per sq mi</option><option value="latino">Latino share</option><option value="native">Native American share</option><option value="white">Non-Hispanic white share</option>
     </select>
     <div class="sbox"><input id="q" type="search" placeholder="Search city, legislator or district" autocomplete="off" aria-label="Search"><div id="hits" role="listbox"></div></div>
@@ -137,12 +138,12 @@ const S = { level: "ld", mode: "district", sel: null, sort: ["district", 1], dat
 const NAME = { ld: "Legislative District", cd: "Congressional District" };
 const SHORT = { ld: "LD", cd: "CD" };
 
-const map = L.map("map", { preferCanvas: true, minZoom: 5, maxZoom: 15, maxBoundsViscosity: 1, attributionControl: true, zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 140, wheelDebounceTime: 25, zoomAnimationThreshold: 8, inertiaDeceleration: 2500 }).setView([34.2, -111.7], 7);
+const map = L.map("map", { preferCanvas: true, minZoom: 3, maxZoom: 15, maxBoundsViscosity: 1, attributionControl: true, zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 140, wheelDebounceTime: 25, zoomAnimationThreshold: 8, inertiaDeceleration: 2500 }).setView([34.2, -111.7], 7);
 map.attributionControl.setPrefix(false).addAttribution("Boundaries: AZ IRC 2022 · Cities: AZ State Land Dept · Roads: Natural Earth");
 // ---------- theme (light / dark) and side panel ----------
 const root = document.documentElement;
 const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-const TC = () => isDark() ? { line: "#c9d3dc", road: "#8b949c", border: "#0b1015", fill: .78, dim: .45 } : { line: "#13202b", road: "#5f6368", border: "#6f7a84", fill: .6, dim: .4 };
+const TC = () => isDark() ? { line: "#c9d3dc", road: "#8b949c", border: "#0b1015", fill: .78, dim: .45, land: "#1f2830", landLine: "#4a5560" } : { line: "#13202b", road: "#5f6368", border: "#6f7a84", fill: .6, dim: .4, land: "#f6f4ef", landLine: "#a9b0b7" };
 const store = (k, v) => { try { v === undefined ? 0 : localStorage.setItem(k, v); return localStorage.getItem(k); } catch (e) { return null; } };
 const ICON_MOON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13.5 9.5A5.5 5.5 0 1 1 6.5 2.5a4.5 4.5 0 0 0 7 7z"/></svg>';
 const ICON_SUN = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3"/></svg>';
@@ -150,7 +151,7 @@ function applyTheme(t) {
   if (t) root.dataset.theme = t;
   const dark = isDark();
   $("themeBtn").innerHTML = dark ? ICON_SUN + "Light theme" : ICON_MOON + "Dark theme";
-  if (S.layers.ld) { for (const k of ["counties", "ldo", "cdo", "cities", "roads"]) S.layers[k].setStyle(S.layers[k].options.style); restyle(); }
+  if (S.layers.ld) { for (const k of ["states", "counties", "ldo", "cdo", "cities", "roads"]) S.layers[k].setStyle(S.layers[k].options.style); restyle(); }
 }
 $("themeBtn").onclick = () => { const t = isDark() ? "light" : "dark"; store("azmap-theme", t); applyTheme(t); };
 applyTheme(store("azmap-theme"));
@@ -161,22 +162,19 @@ function setPanel(open) {
   setTimeout(() => { map.invalidateSize(); if (S.layers.ld) { lockView(); labelVis(); } }, 280);
 }
 $("showPanel").onclick = () => setPanel(true);
-// keep the view on Arizona: no zooming out past the whole state, no panning far away from it
+// allow zooming out to the whole United States; open on Arizona
+const US = L.latLngBounds([[18, -170], [72, -60]]); // lower 48 plus Alaska and Hawaii, with some margin
 function lockView(fit) {
-  const az = S.layers.ld.getBounds();
-  map.setMaxBounds(az.pad(0.12));
-  const zMin = Math.floor(map.getBoundsZoom(az, false, L.point(20, 20)) * 4) / 4;
-  map.setMinZoom(zMin);
-  if (fit) map.fitBounds(az, { padding: [10, 10], animate: false });
-  else if (map.getZoom() < zMin) map.setZoom(zMin, { animate: false });
-  map.panInsideBounds(map.options.maxBounds, { animate: false });
+  map.setMaxBounds(US);
+  map.setMinZoom(3);
+  if (fit) map.fitBounds(S.layers.ld.getBounds(), { padding: [10, 10], animate: false });
 }
 if (store("azmap-panel") === "closed") document.querySelector("main").classList.add("collapsed");
 
 const pane = (n, z) => { map.createPane(n).style.zIndex = z; return L.canvas({ pane: n, padding: 0.4 }); };
-const R = { dist: pane("dist", 400), trib: pane("trib", 410), city: pane("city", 420), cnty: pane("cnty", 430), oth: pane("oth", 440), road: pane("road", 450), hi: pane("hi", 460) };
+const R = { us: pane("us", 390), dist: pane("dist", 400), trib: pane("trib", 410), city: pane("city", 420), cnty: pane("cnty", 430), oth: pane("oth", 440), road: pane("road", 450), hi: pane("hi", 460) };
 // only the district canvas takes clicks; decorative canvases above it let clicks through
-for (const n of ["trib", "city", "cnty", "oth", "road", "hi"]) map.getPane(n).style.pointerEvents = "none";
+for (const n of ["us", "trib", "city", "cnty", "oth", "road", "hi"]) map.getPane(n).style.pointerEvents = "none";
 map.createPane("lbl").style.zIndex = 620; map.getPane("lbl").style.pointerEvents = "none";
 map.createPane("facp").style.zIndex = 640; map.createPane("mcp").style.zIndex = 630; map.getPane("mcp").style.pointerEvents = "none";
 let tiles = null; window.azMap = map; window.azR = R;
@@ -220,6 +218,8 @@ const div = (t, lo, hi) => t < .5 ? lerp(lo, "#f7f7f7", t * 2) : lerp("#f7f7f7",
 const clamp = x => Math.max(0, Math.min(1, x));
 const MODES = {
   district: { label: "District", color: p => PAL[p.c % PAL.length] },
+  gov26: { label: "Governor 2026: two-party vote share (Hobbs D vs. Biggs R)", color: p => div(clamp((tp(p, "gov26") - 30) / 40), "#e58a80", "#7fa9d6"), ramp: ["#e58a80", "#f7f7f7", "#7fa9d6"], ends: ["R 70%", "50/50", "D 70%"], val: p => twoParty(p, "gov26"), key: p => tp(p, "gov26") },
+  pres24: { label: "President 2024: two-party vote share (Harris D vs. Trump R)", color: p => div(clamp((tp(p, "pres24") - 30) / 40), "#e58a80", "#7fa9d6"), ramp: ["#e58a80", "#f7f7f7", "#7fa9d6"], ends: ["R 70%", "50/50", "D 70%"], val: p => twoParty(p, "pres24"), key: p => tp(p, "pres24") },
   comp: { label: "IRC competitiveness index (Dem share of two-party vote, 2016–2020 statewide races)", color: p => div(clamp((p.comp_d - 30) / 40), "#e58a80", "#7fa9d6"), ramp: ["#e58a80", "#f7f7f7", "#7fa9d6"], ends: ["30% D", "50%", "70% D"], val: p => pct(p.comp_d) + " D", key: "comp_d" },
   dev: { label: "Deviation from ideal district population", color: p => div(clamp(p.dev_p / 9 + .5), "#a99bd0", "#efb47a"), ramp: ["#a99bd0", "#f7f7f7", "#efb47a"], ends: ["−4.5%", "0", "+4.5%"], val: p => (p.dev_p > 0 ? "+" : "") + p.dev_p.toFixed(2) + "%", key: "dev_p" },
   density: { label: "Residents per square mile (log scale)", color: p => seq(clamp(Math.log10(p.pop / p.sqmi) / 4)), ramp: [seq(0), seq(.5), seq(1)], ends: ["1", "100", "10,000"], val: p => fmt(Math.round(p.pop / p.sqmi)), key: p => p.pop / p.sqmi },
@@ -236,10 +236,10 @@ async function load(name) {
 }
 (async () => {
   try {
-    const names = ["ld", "cd", "counties", "roads", "meta", "cities", "tribal", "econ"]; let done = 0;
+    const names = ["ld", "cd", "counties", "roads", "meta", "states", "cities", "tribal", "econ", "elections"]; let done = 0;
     const res = await Promise.all(names.map(n => load(n).then(d => { $("status").textContent = `Loading map data… ${++done} of ${names.length}`; return d; })));
     names.forEach((n, i) => S.data[n] = res[i]);
-    for (const lv of ["ld", "cd"]) S.data[lv].features.forEach(f => f.properties.i = JSON.parse(f.properties.info));
+    for (const lv of ["ld", "cd"]) S.data[lv].features.forEach(f => { f.properties.i = JSON.parse(f.properties.info); f.properties.el = (S.data.elections[lv] || {})[f.properties.district] || {}; });
     $("status").remove(); build(); route();
   } catch (e) { $("status").textContent = "Couldn't load the map data (" + e.message + ")."; }
 })();
@@ -253,6 +253,10 @@ function build() {
     S.layers[lv + "l"] = L.layerGroup(D[lv].features.map(f => { const p = f.properties;
       const m = L.marker(p.lbl, { pane: "lbl", interactive: false, icon: L.divIcon({ className: "dlbl", html: SHORT[lv] + " " + p.district, iconSize: [60, 16], iconAnchor: [30, 8] }) }); m.sqmi = lv === "cd" ? 1e9 : p.sqmi; return m; }));
   }
+  // the rest of the country, for context when zoomed out
+  S.layers.states = L.geoJSON(D.states, { renderer: R.us, smoothFactor: 1, interactive: false, style: () => ({ color: TC().landLine, weight: 1, fillColor: TC().land, fillOpacity: tiles ? 0 : 1 }) });
+  S.layers.stateLbl = L.layerGroup(D.states.features.filter(f => f.properties.abbr !== "AZ").map(f =>
+    L.marker(f.properties.lbl, { pane: "lbl", interactive: false, icon: L.divIcon({ className: "slbl", html: f.properties.abbr, iconSize: [30, 14], iconAnchor: [15, 7] }) })));
   S.layers.counties = L.geoJSON(D.counties, { renderer: R.cnty, smoothFactor: 1.5, interactive: false, style: () => ({ color: TC().line, weight: 1.3, opacity: .75, fill: false }) });
   S.layers.countyLbl = L.layerGroup(D.counties.features.map(f => { const c = L.geoJSON(f).getBounds().getCenter();
     return L.marker(c, { pane: "lbl", interactive: false, icon: L.divIcon({ className: "clbl", html: esc(f.properties.name) + " Co.", iconSize: [110, 14], iconAnchor: [55, 7] }) }); }));
@@ -273,16 +277,20 @@ function build() {
   map.on("zoomend moveend", labelVis);
   buildSearch(); setLevel("ld", true);
   lockView(true);
+  const home = L.control({ position: "topleft" });
+  home.onAdd = () => { const d = L.DomUtil.create("div", "leaflet-bar"); d.innerHTML = '<a href="#" title="Zoom to Arizona" role="button" style="font:700 11px Public Sans,sans-serif;width:30px;line-height:30px">AZ</a>';
+    L.DomEvent.disableClickPropagation(d); d.firstChild.onclick = e => { e.preventDefault(); map.flyToBounds(S.layers.ld.getBounds(), { padding: [10, 10], duration: 0.8 }); }; return d; };
+  home.addTo(map);
   addEventListener("resize", () => lockView());
 }
 
 const on = l => document.querySelector(`#layers input[data-l=${l}]`).checked;
 function applyLayers() {
-  const want = { [S.level]: 1, counties: on("counties"), cities: on("cities"), tribal: on("tribal"), roads: on("roads") };
+  const want = { states: 1, stateLbl: on("labels"), [S.level]: 1, counties: on("counties"), cities: on("cities"), tribal: on("tribal"), roads: on("roads") };
   map.getPane("road").style.opacity = map.getZoom() >= 11 ? 0 : 1;
   want[(S.level === "ld" ? "cd" : "ld") + "o"] = on("other");
   want[S.level + "l"] = on("labels"); want.countyLbl = on("labels") && on("counties"); want.major = on("major"); want.fac = on("fac");
-  for (const k of ["ld", "cd", "ldo", "cdo", "ldl", "cdl", "counties", "countyLbl", "cities", "major", "tribal", "roads", "fac"])
+  for (const k of ["states", "stateLbl", "ld", "cd", "ldo", "cdo", "ldl", "cdl", "counties", "countyLbl", "cities", "major", "tribal", "roads", "fac"])
     want[k] ? S.layers[k].addTo(map) : S.layers[k].remove();
   S.layers[S.level].bringToBack(); // districts stay beneath cities and tribal lands on the shared canvas
   if (on("tiles") && !tiles) {
@@ -290,13 +298,14 @@ function applyLayers() {
     let failed = 0; tiles.on("tileerror", () => { if (++failed === 4) { tiles.remove(); tiles = null; const i = document.querySelector("#layers input[data-l=tiles]"); i.checked = false; i.parentElement.lastChild.textContent = "Street basemap (unavailable in this viewer)"; } });
   } else if (!on("tiles") && tiles) { tiles.remove(); tiles = null; }
   S.layers.ld.setStyle(f => distStyle(f.properties)); S.layers.cd.setStyle(f => distStyle(f.properties));
+  S.layers.states.setStyle(S.layers.states.options.style);
   labelVis();
 }
 function labelVis() {
-  const z = map.getZoom(), minArea = z < 6.5 ? 3000 : z < 7.5 ? 700 : z < 8.5 ? 120 : z < 9.5 ? 30 : 0;
+  const z = map.getZoom(), far = z < 5.5, minArea = far ? Infinity : z < 6.5 ? 3000 : z < 7.5 ? 700 : z < 8.5 ? 120 : z < 9.5 ? 30 : 0;
   S.layers[S.level + "l"].eachLayer(m => m.setOpacity(m.sqmi >= minArea ? 1 : 0));
   // labels try the right side of the dot, then the left; they avoid each other and the district labels (cities over 40k may sit over district labels)
-  const placed = [], minCity = z < 6.5 ? 40000 : z < 7.5 ? 15000 : z < 8.5 ? 5000 : 0, hit = (b, list) => list.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]);
+  const placed = [], minCity = far ? Infinity : z < 6.5 ? 40000 : z < 7.5 ? 15000 : z < 8.5 ? 5000 : 0, hit = (b, list) => list.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]);
   const dl = []; if (on("labels")) S.layers[S.level + "l"].eachLayer(m => { if (m.options.opacity) { const p = map.latLngToContainerPoint(m.getLatLng()); dl.push([p.x - 24, p.y - 9, p.x + 24, p.y + 9]); } });
   if (map.hasLayer(S.layers.major)) S.layers.major.eachLayer(m => { const pt = map.latLngToContainerPoint(m.getLatLng()), h = m.h / 2;
     const R = [pt.x - 6, pt.y - h, pt.x + m.w, pt.y + h], Lb = [pt.x - m.w, pt.y - h, pt.x + 6, pt.y + h];
@@ -305,7 +314,9 @@ function labelVis() {
     if (b) placed.push(b); m.setOpacity(b ? 1 : 0);
     const el = m.getElement()?.firstElementChild; if (el) el.classList.toggle("left", b === Lb); });
   S.layers.countyLbl.eachLayer(m => m.setOpacity(z >= 7.5 && z < 10 ? 1 : 0));
-  map.getPane("road").style.opacity = z >= 11 ? 0 : z >= 10 ? .45 : 1; // statewide-scale highways drift at street zoom
+  map.getPane("road").style.opacity = far || z >= 11 ? 0 : z >= 10 ? .45 : 1;
+  const fp = map.getPane("facp").style; fp.opacity = far ? 0 : 1; fp.pointerEvents = far ? "none" : "";
+  S.layers.stateLbl.eachLayer(m => m.setOpacity(z < 6.25 ? 1 : 0)); // statewide-scale highways drift at street zoom
 }
 function distStyle(p) {
   const sel = S.sel && S.sel[0] === S.level && S.sel[1] === p.district;
@@ -352,10 +363,14 @@ function infoCard(lv, d, at) {
     <div class="ic-k"><div><b>${fmt(p.pop)}</b><span>residents</span></div><div><b>${fmt(p.sqmi)}</b><span>sq mi</span></div><div><b>${pct(p.latino, 0)}</b><span>Latino</span></div></div>
     ${mem ? `<div class="ic-l">Current legislators</div>${mem}` : ""}
     ${econCard(lv, d, i)}
-    <div class="ic-l">Competitiveness index</div><div class="two" style="height:18px"><div style="background:var(--d);width:${p.comp_d}%">D ${pct(p.comp_d, 0)}</div><div style="background:var(--r);flex:1;justify-content:flex-end">R ${pct(p.comp_r, 0)}</div></div>
+    ${p.el.gov26 ? `<div class="ic-l">Governor 2026 in this district</div>${resultBar(p, "gov26", 18)}` : ""}
     ${cities ? `<div class="ic-l">Cities</div><div class="ic-t">${cities}</div>` : ""}
     <button class="ic-b" data-full>Full district profile →</button></div>`;
-  L.popup({ maxWidth: 300, minWidth: 260, className: "icpop", autoPanPadding: [20, 20] }).setLatLng(at || p.lbl).setContent(html).openOn(map);
+  // open without panning, then flip the card below the click if there's no room above, then pan it into view
+  const pop = L.popup({ maxWidth: 300, minWidth: 260, className: "icpop", autoPan: false, autoPanPaddingTopLeft: [20, 30], autoPanPaddingBottomRight: [20, 20] }).setLatLng(at || p.lbl).setContent(html).openOn(map);
+  const el = pop.getElement(), box = map.getContainer().getBoundingClientRect(), r = el.getBoundingClientRect();
+  if (r.top < box.top + 10) { el.classList.add("flip"); pop.options.offset = L.point(0, r.height + 44); pop.update(); }
+  pop.options.autoPan = true; pop._adjustPan();
 }
 map.on("popupclose", () => document.body.classList.remove("pop"));
 map.on("popupopen", e => { document.body.classList.add("pop"); const b = e.popup.getElement().querySelector("[data-full]"); if (b) b.onclick = () => { map.closePopup(); setPanel(true); const P = $("panel"); P.scrollTop = 0; if (innerWidth <= 860) P.scrollIntoView({ behavior: "smooth" }); else { P.animate([{ background: "var(--soft)" }, { background: "transparent" }], 700); } }; });
@@ -388,8 +403,9 @@ function panel() {
   h += `<h3>Demographics · share of population</h3>` + [["Latino", p.latino], ["NH white", p.white], ["Black", p.black], ["Asian / PI", p.asian], ["Native American", p.native]].map(([k, v]) => bar(k, v)).join("")
     + `<h3>Citizen voting-age population · ${fmt(p.cvap)}</h3>` + [["Latino", p.cvap_latino], ["NH white", p.cvap_white], ["Black", p.cvap_black], ["Asian / PI", p.cvap_asian], ["Native American", p.cvap_native]].map(([k, v]) => bar(k, v)).join("")
     + `<div class="note" style="margin-top:4px">Voting-age population (18+): ${fmt(p.vap)}.</div>`;
-  h += `<h3>IRC competitiveness index</h3><div class="two"><div style="background:var(--d);width:${p.comp_d}%">D ${pct(p.comp_d)}</div><div style="background:var(--r);flex:1;justify-content:flex-end">R ${pct(p.comp_r)}</div></div>
-    <table style="margin-top:8px"><thead><tr><th>Statewide race</th><th>Dem share in district</th></tr></thead><tbody style="cursor:default">${[["President 2020", p.pres20], ["U.S. Senate 2020", p.sen20], ["U.S. Senate 2018", p.sen18], ["Governor 2018", p.gov18], ["President 2016", p.pres16]].map(([k, v]) => `<tr><td>${k}</td><td>${pct(v, 2)}</td></tr>`).join("")}</tbody></table>`;
+  h += recentPanel(lv, d, p);
+  h += `<details class="ev"><summary>IRC competitiveness index (2016–2020 races, used in redistricting)</summary>` + `<h3>IRC competitiveness index</h3><div class="two"><div style="background:var(--d);width:${p.comp_d}%">D ${pct(p.comp_d)}</div><div style="background:var(--r);flex:1;justify-content:flex-end">R ${pct(p.comp_r)}</div></div>
+    <table style="margin-top:8px"><thead><tr><th>Statewide race</th><th>Dem share in district</th></tr></thead><tbody style="cursor:default">${[["President 2020", p.pres20], ["U.S. Senate 2020", p.sen20], ["U.S. Senate 2018", p.sen18], ["Governor 2018", p.gov18], ["President 2016", p.pres16]].map(([k, v]) => `<tr><td>${k}</td><td>${pct(v, 2)}</td></tr>`).join("")}</tbody></table>` + `</details>`;
   h += econPanel(lv, d, i);
   h += `<h3>Cities and towns</h3>` + (i.cities.length ? `<ul class="l">${i.cities.map(c => `<li><button class="lnk" data-city="${esc(c.name)}">${esc(c.name)}</button><span>${c.share >= .995 ? "entirely" : Math.round(c.share * 100) + "% of city area"} · ${fmt(c.pop)}</span></li>`).join("")}</ul>` : `<p class="meta">No incorporated places.</p>`);
   h += `<h3>Counties · share of district area</h3><ul class="l">${i.counties.map(c => `<li><span>${esc(c.name)}</span><span>${Math.round(c.share * 100)}%</span></li>`).join("")}</ul>`;
@@ -438,6 +454,27 @@ function econPanel(lv, d, i) {
   }
   return h;
 }
+// ---------- recent election results ----------
+const RACES = () => S.data.elections.meta.races;
+const tp = (p, k) => { const v = p.el && p.el[k]; return v && v[0] + v[1] ? 100 * v[0] / (v[0] + v[1]) : 50; };
+const share = (n, t) => t ? (100 * n / t).toFixed(1) + "%" : "–";
+function twoParty(p, k) { const v = p.el && p.el[k]; if (!v) return "–"; const d = tp(p, k); return d >= 50 ? "D " + d.toFixed(1) + "%" : "R " + (100 - d).toFixed(1) + "%"; }
+function resultBar(p, k, h = 22) {
+  const r = RACES().find(x => x.k === k), v = p.el[k]; if (!v) return "";
+  const dS = 100 * v[0] / v[2], rS = 100 * v[1] / v[2];
+  return `<div class="two" style="height:${h}px"><div style="background:var(--d);width:${dS}%">${esc(r.d)} ${dS.toFixed(0)}%</div><div style="flex:1;background:var(--soft)"></div><div style="background:var(--r);width:${rS}%;justify-content:flex-end">${esc(r.r)} ${rS.toFixed(0)}%</div></div>`;
+}
+function recentPanel(lv, d, p) {
+  const rows = RACES().filter(r => p.el[r.k]).map(r => { const v = p.el[r.k];
+    return `<tr><td style="white-space:normal">${esc(r.label)}</td><td>${esc(r.d)} (D) ${share(v[0], v[2])}</td><td>${esc(r.r)} (R) ${share(v[1], v[2])}</td></tr>`; }).join("");
+  let h = `<h3>Recent election results in this district</h3>${resultBar(p, "gov26")}
+    <div class="scroll"><table style="margin-top:8px"><thead><tr><th>Statewide race</th><th>Democrat</th><th>Republican</th></tr></thead><tbody style="cursor:default">${rows}</tbody></table></div>`;
+  const own = p.el.own26;
+  if (own) { const tot = own[own.length - 1].total, c = own.slice(0, -1);
+    h += `<div style="font-weight:600;font-size:14px;margin-top:12px">${lv === "cd" ? "U.S. House" : "State Senate"} race, 2026</div><ul class="l">${c.map(x => `<li><span>${esc(x.n)}${x.p ? ` <span class="tag">${esc(x.p)}</span>` : ""}</span><span>${fmt(x.v)} · ${share(x.v, tot)}</span></li>`).join("")}</ul>`; }
+  return h + `<p class="note" style="margin:6px 0 0">Shares are of all votes cast for that office in the district, from certified county canvass results added up by precinct. Minor-party and write-in votes make up the rest.</p>`;
+}
+
 const bar = (k, v) => `<div class="bar"><span>${k}</span><span class="t"><i style="width:${Math.min(100, v)}%"></i></span><em>${pct(v)}</em></div>`;
 function overview() {
   const lv = S.level, F = S.data[lv].features.map(f => f.properties), m = MODES[S.mode];
@@ -450,7 +487,7 @@ function overview() {
 }
 function sources() {
   const M = S.data.meta;
-  return `<p class="note">Boundaries, population, demographics and competitiveness: Arizona Independent Redistricting Commission, Approved Official Maps (2022), lightly simplified (~12 m) from about 138,000 boundary points. Legislators: azleg.gov roster retrieved ${esc(M.legislators.retrieved)}. Cities: AZ State Land Dept incorporated boundaries with 2017 population estimates. Tribal lands: AZ State Land Dept 2015 land ownership. Counties and highways: Natural Earth (statewide scale; highways fade out at street zoom, and county lines are approximate there). City and county shares are by area, not population. Economy: principal property taxpayers and employers from county and city Annual Comprehensive Financial Reports (FY2023–FY2025, linked in each list); facility locations from published coordinates.</p>`;
+  return `<p class="note">Boundaries, population, demographics and competitiveness: Arizona Independent Redistricting Commission, Approved Official Maps (2022), lightly simplified (~12 m) from about 138,000 boundary points. Legislators: azleg.gov roster retrieved ${esc(M.legislators.retrieved)}. Cities: AZ State Land Dept incorporated boundaries with 2017 population estimates. Tribal lands: AZ State Land Dept 2015 land ownership. Counties and highways: Natural Earth (statewide scale; highways fade out at street zoom, and county lines are approximate there). City and county shares are by area, not population. Recent elections: OpenElections precinct results from the counties' official canvasses (2022, 2024 and 2026 general elections), totaled by district; about 0.1% of 2024 votes came from precincts with no district listed and are left out. Economy: principal property taxpayers and employers from county and city Annual Comprehensive Financial Reports (FY2023–FY2025, linked in each list); facility locations from published coordinates.</p>`;
 }
 
 // ---------- search ----------
