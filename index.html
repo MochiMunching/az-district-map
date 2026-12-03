@@ -35,7 +35,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .layers label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:28px}
 .layers input{width:16px;height:16px;accent-color:var(--acc)}
 .sw{width:14px;height:10px;border-radius:2px;display:inline-block}
-main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 400px;min-height:0}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:minmax(0,1fr);min-height:0}
 #map{background:var(--sea);min-height:0}
 aside{border-left:1px solid var(--line);overflow:auto;padding:16px 18px 28px}
 @media(max-width:860px){main{grid-template-columns:1fr;grid-template-rows:62vh auto}aside{border-left:0;border-top:1px solid var(--line);overflow:visible}body{display:block}.ctl{margin-left:0}.sbox input{width:100%}.sbox{flex:1 1 200px}}
@@ -178,6 +178,8 @@ for (const n of ["us", "trib", "city", "cnty", "oth", "road", "hi"]) map.getPane
 map.createPane("lbl").style.zIndex = 620; map.getPane("lbl").style.pointerEvents = "none";
 map.createPane("facp").style.zIndex = 640; map.createPane("mcp").style.zIndex = 630; map.getPane("mcp").style.pointerEvents = "none";
 let tiles = null; window.azMap = map; window.azR = R;
+// the map measures itself once at load, before the header finishes laying out; re-measure whenever its box changes
+new ResizeObserver(() => map.invalidateSize({ pan: false })).observe(document.getElementById("map"));
 
 // ---------- dynamic wheel zoom: everything stays on screen and is redrawn live while zooming ----------
 map.scrollWheelZoom.disable();
@@ -366,8 +368,33 @@ function infoCard(lv, d, at) {
     ${p.el.gov26 ? `<div class="ic-l">Governor 2026 in this district</div>${resultBar(p, "gov26", 18)}` : ""}
     ${cities ? `<div class="ic-l">Cities</div><div class="ic-t">${cities}</div>` : ""}
     <button class="ic-b" data-full>Full district profile →</button></div>`;
-  // card opens above the click; the map pans so the whole card is in view
-  L.popup({ maxWidth: 300, minWidth: 260, className: "icpop", autoPanPaddingTopLeft: [20, 30], autoPanPaddingBottomRight: [20, 20] }).setLatLng(at || p.lbl).setContent(html).openOn(map);
+  // card opens above the click; only on a very short screen does it scroll inside instead of growing past the edge,
+  // then the map zooms out/pans so the card and the district both fit on screen
+  const ms = map.getSize();
+  const pop = L.popup({ maxWidth: 300, minWidth: 260, maxHeight: Math.max(160, ms.y - 70), className: "icpop", autoPan: false })
+    .setLatLng(at || p.lbl).setContent(html).openOn(map);
+  fitCard(pop, L.geoJSON(feat(lv, d)).getBounds());
+}
+function fitCard(pop, bounds) {
+  const el = pop.getElement(); if (!el) return;
+  const ms = map.getSize(), h = el.offsetHeight + 22; // card plus its pointer
+  const box = { t: h + 12, b: ms.y - 16, l: 24, r: ms.x - 24 }; // the area left below the card
+  if (box.b - box.t < 140) { pop.options.autoPan = true; pop.options.autoPanPaddingTopLeft = L.point(20, 12); pop.options.autoPanPaddingBottomRight = L.point(20, 12); pop._adjustPan(); return; } // short screen: no room for the district too
+  // zoom: out far enough that the district fits below the card, but never in further than now,
+  // and never so far out that Arizona shrinks past about half its full-state size
+  const azZ = map.getBoundsZoom(S.layers.ld.getBounds(), false, L.point(20, 20));
+  const fitZ = map.getBoundsZoom(bounds, false, L.point(ms.x - (box.r - box.l), ms.y - (box.b - box.t)));
+  const z = Math.max(Math.min(map.getZoom(), fitZ), azZ - 1);
+  // place the district in the middle of that area, then nudge so the click point keeps the whole card on screen
+  const nw = map.project(bounds.getNorthWest(), z), se = map.project(bounds.getSouthEast(), z), at = map.project(pop.getLatLng(), z);
+  let cx = (nw.x + se.x) / 2, cy = (nw.y + se.y) / 2;           // district centre, in pixels at zoom z
+  let sx = (box.l + box.r) / 2, sy = (box.t + box.b) / 2;       // where it should land on screen
+  let atY = at.y - cy + sy, atX = at.x - cx + sx;               // where the click point would land
+  if (atY < box.t) sy += box.t - atY; if (atY > box.b) sy -= atY - box.b;
+  if (atX < 170) sx += 170 - atX; if (atX > ms.x - 170) sx -= atX - (ms.x - 170); // half the card's width plus margin
+  const center = map.unproject(L.point(cx - sx + ms.x / 2, cy - sy + ms.y / 2), z);
+  if (Math.abs(z - map.getZoom()) < 0.01 && map.latLngToContainerPoint(center).distanceTo(L.point(ms.x / 2, ms.y / 2)) < 4) return;
+  map.flyTo(center, z, { duration: 0.6 });
 }
 map.on("popupclose", () => document.body.classList.remove("pop"));
 map.on("popupopen", e => { document.body.classList.add("pop"); const b = e.popup.getElement().querySelector("[data-full]"); if (b) b.onclick = () => { map.closePopup(); setPanel(true); const P = $("panel"); P.scrollTop = 0; if (innerWidth <= 860) P.scrollIntoView({ behavior: "smooth" }); else { P.animate([{ background: "var(--soft)" }, { background: "transparent" }], 700); } }; });
