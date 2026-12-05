@@ -31,8 +31,13 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 #hits{position:absolute;top:100%;right:0;left:0;z-index:1200;background:var(--bg);border:1px solid var(--line);border-radius:8px;margin-top:4px;max-height:320px;overflow:auto;box-shadow:0 8px 24px #0002;display:none}
 #hits button{all:unset;display:block;width:100%;box-sizing:border-box;padding:9px 12px;cursor:pointer;font-size:14px}
 #hits button:hover,#hits button.on{background:var(--soft)}#hits small{color:var(--mut);margin-left:6px}
-.layers{display:flex;flex-wrap:wrap;gap:4px 14px;padding:7px 16px;border-bottom:1px solid var(--line);font-size:13.5px;background:var(--soft)}
-.layers label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:28px}
+.lyr{position:relative}
+#layersBtn svg{width:16px;height:16px}#layersBtn .chev{width:12px;height:12px;transition:transform .15s}#layersBtn[aria-expanded=true] .chev{transform:rotate(180deg)}
+#layersBtn .cnt{font-size:12px;font-weight:600;color:var(--mut);background:var(--soft);border-radius:10px;padding:1px 7px}
+.layers{position:absolute;top:calc(100% + 6px);left:0;z-index:1200;display:flex;flex-direction:column;gap:2px;min-width:230px;padding:8px 12px 10px;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.layers[hidden]{display:none}
+.layers .lh{font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;padding:2px 0 4px}
+.layers label{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:32px;border-radius:6px;padding:0 4px;margin:0 -4px}.layers label:hover{background:var(--soft)}.layers .sw{flex:none}
 .layers input{width:16px;height:16px;accent-color:var(--acc)}
 .sw{width:14px;height:10px;border-radius:2px;display:inline-block}
 main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:minmax(0,1fr);min-height:0}
@@ -103,15 +108,8 @@ details.alld>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0
   <h1>Arizona district map<small>Full-resolution IRC boundaries · 30 legislative, 9 congressional districts</small></h1>
   <div class="ctl">
     <button class="pbtn" id="themeBtn" aria-label="Switch colour theme"></button>
-    <div class="seg" role="group" aria-label="District level"><button id="bLD" aria-pressed="true">Legislative</button><button id="bCD" aria-pressed="false">Congressional</button><button id="bCO" aria-pressed="false">County</button></div>
-    <select id="mode" aria-label="Colour districts by">
-      <option value="district">Colour: district</option><option value="gov26">Governor 2026 result</option><option value="pres24">President 2024 result</option><option value="comp">IRC competitiveness index (2016–20)</option><option value="dev">Population deviation</option>
-      <option value="density">People per sq mi</option><option value="latino">Latino share</option><option value="native">Native American share</option><option value="white">Non-Hispanic white share</option>
-    </select>
-    <div class="sbox"><input id="q" type="search" placeholder="Search city, county, legislator or district" autocomplete="off" aria-label="Search"><div id="hits" role="listbox"></div></div>
-  </div>
-</header>
-<div class="layers" id="layers">
+    <div class="lyr"><button class="pbtn" id="layersBtn" aria-haspopup="true" aria-expanded="false" aria-controls="layers"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 2 1.5 5.5 8 9l6.5-3.5L8 2Z"/><path d="m1.5 8.5 6.5 3.5 6.5-3.5"/><path d="m1.5 11.5 6.5 3.5 6.5-3.5" opacity=".5"/></svg>Map layers<span class="cnt" id="layersCnt"></span><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 6 4 4 4-4"/></svg></button>
+      <div class="layers" id="layers" role="group" aria-label="Map layers" hidden><div class="lh">Show on map</div>
   <label id="coLines"><input type="checkbox" data-l="counties"><span class="sw" style="border:2px solid var(--lbl)"></span>County lines</label>
   <label><input type="checkbox" data-l="cities"><span class="sw" style="background:color-mix(in srgb,var(--lbl) 20%,transparent);border:1px solid var(--lbl)"></span>Cities &amp; towns</label>
   <label><input type="checkbox" data-l="tribal"><span class="sw" style="background:#7a5c9955;border:1px dashed #7a5c99"></span>Tribal lands</label>
@@ -120,7 +118,15 @@ details.alld>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0
   <label><input type="checkbox" data-l="other"><span class="sw" style="height:3px;background:var(--lbl);border-top:1px dashed var(--halo)"></span><span id="otherName">Congressional lines</span></label>
   <label><input type="checkbox" data-l="labels" checked>Labels</label>
   <label><input type="checkbox" data-l="tiles">Street basemap</label>
-</div>
+</div></div>
+    <div class="seg" role="group" aria-label="District level"><button id="bLD" aria-pressed="true">Legislative</button><button id="bCD" aria-pressed="false">Congressional</button><button id="bCO" aria-pressed="false">County</button></div>
+    <select id="mode" aria-label="Colour districts by">
+      <option value="district">Colour: district</option><option value="gov26">Governor 2026 result</option><option value="pres24">President 2024 result</option><option value="comp">IRC competitiveness index (2016–20)</option><option value="dev">Population deviation</option>
+      <option value="density">People per sq mi</option><option value="latino">Latino share</option><option value="native">Native American share</option><option value="white">Non-Hispanic white share</option>
+    </select>
+    <div class="sbox"><input id="q" type="search" placeholder="Search city, county, legislator or district" autocomplete="off" aria-label="Search"><div id="hits" role="listbox"></div></div>
+  </div>
+</header>
 <main>
   <div class="mapwrap"><div id="map"></div><div id="legend"></div><div id="status">Loading map data…</div><button class="pbtn" id="showPanel" aria-label="Show side panel"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 5 8l5 5"/></svg>Show panel</button></div>
   <aside id="panel"></aside>
@@ -281,6 +287,10 @@ function build() {
   const cl = document.querySelector("#layers input[data-l=counties]"); cl.checked = store("azmap-colines") === "on";
   cl.addEventListener("change", () => store("azmap-colines", cl.checked ? "on" : "off"));
   document.querySelectorAll("#layers input").forEach(i => i.addEventListener("change", applyLayers));
+  const lb = $("layersBtn"), lp = $("layers"), openL = o => { lp.hidden = !o; lb.setAttribute("aria-expanded", o); };
+  lb.onclick = e => { e.stopPropagation(); openL(lp.hidden); };
+  document.addEventListener("click", e => { if (!lp.hidden && !e.target.closest(".lyr")) openL(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !lp.hidden) { openL(false); lb.focus(); } });
   $("bLD").onclick = () => setLevel("ld"); $("bCD").onclick = () => setLevel("cd"); $("bCO").onclick = () => setLevel("co");
   $("mode").onchange = e => { S.mode = e.target.value; restyle(); panel(); };
   map.on("zoomend moveend", labelVis);
@@ -294,6 +304,7 @@ function build() {
 }
 
 const on = l => document.querySelector(`#layers input[data-l=${l}]`).checked;
+function layerCount() { $("layersCnt").textContent = [...document.querySelectorAll("#layers label")].filter(l => l.style.display !== "none" && l.querySelector("input").checked).length + " on"; }
 function applyLayers() {
   const co = S.level === "co"; // the county level draws its own county shapes, so the reference county lines step aside
   const want = { states: 1, stateLbl: on("labels"), [S.level]: 1, counties: on("counties") && !co, cities: on("cities"), tribal: on("tribal") };
@@ -308,6 +319,7 @@ function applyLayers() {
   } else if (!on("tiles") && tiles) { tiles.remove(); tiles = null; }
   for (const lv of LEVELS) S.layers[lv].setStyle(f => distStyle(f.properties));
   S.layers.states.setStyle(S.layers.states.options.style);
+  layerCount();
   labelVis();
 }
 function labelVis() {
@@ -345,6 +357,7 @@ function setLevel(lv, quiet) {
   for (const o of $("mode").options) o.disabled = lv === "co" && !CO_MODES.includes(o.value);
   if (lv === "co" && !CO_MODES.includes(S.mode)) { S.mode = "district"; $("mode").value = "district"; }
   if (S.sel && S.sel[0] !== lv) { S.sel = null; S.hi.clearLayers(); }
+  if (!quiet) map.closePopup(); // a card from the other level would be stale
   applyLayers(); legend(); if (!quiet) setHash(); panel();
 }
 const feat = (lv, d) => S.data[lv].features.find(f => f.properties.district === d);
