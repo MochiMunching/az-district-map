@@ -1,11 +1,12 @@
 # Arizona District Map
 
-Interactive map of Arizona's 30 legislative and 9 congressional districts, with:
+Interactive map of Arizona's 30 legislative districts, 9 congressional districts and 15 counties, with:
 
 - full-resolution IRC boundaries
 - legislators and members-elect
 - demographics and competitiveness
-- cities, counties, tribal lands and highways
+- recent election results (2022, 2024 and 2026) by district and county
+- cities, counties, tribal lands and US state outlines
 - an economy layer: top property taxpayers, employers and major facilities
 
 ## Why host it on GitHub Pages
@@ -39,11 +40,16 @@ Turn on **Street basemap** in the layer row to see the streets. District fills t
 | `index.html` | The map page (Leaflet CSS inlined) |
 | `leaflet.js` | Leaflet 1.9.4, bundled locally |
 | `data/ld.json`, `data/cd.json` | Legislative / congressional districts with all district data |
-| `data/counties.json`, `cities.json`, `tribal.json`, `roads.json` | Context layers |
+| `data/co.json` | Counties as a clickable level: population, overlapping districts, cities, tribal lands |
+| `data/counties.json`, `cities.json`, `tribal.json`, `states.json` | Context layers |
+| `data/elections.json` | Election results by district and county |
 | `data/econ.json` | Economy layer: taxpayer/employer lists and facilities, with sources |
 | `data/meta.json` | Data dates |
 | `scripts/build.py` | Rebuilds the district and context layers from the IRC KMZ files and the legislature-directory repo data |
 | `scripts/econ.py` | Rebuilds `econ.json`. Edit the lists when new ACFRs come out |
+| `scripts/elections.py` | Rebuilds `elections.json` from OpenElections precinct results |
+| `scripts/county.py` | Rebuilds `co.json` (run after `build.py`) |
+| `scripts/states.py` | Rebuilds `states.json` |
 | `.nojekyll` | Tells GitHub Pages to serve files as-is |
 
 ## Updating the data
@@ -57,6 +63,8 @@ Turn on **Street basemap** in the layer row to see the streets. District fills t
 - **Legislators:** azleg.gov roster.
 - **Cities:** AZ State Land Dept incorporated boundaries (2017).
 - **Tribal lands:** AZ State Land Dept land ownership (2015).
-- **Counties and highways:** Natural Earth.
+- **Counties and state outlines:** Natural Earth.
+- **County population:** 2020 Census.
+- **Election results:** OpenElections precinct results from the counties' official canvasses.
 - **Economy:** county and city Annual Comprehensive Financial Reports, FY2023–FY2025. Each list links to its report.
 - **Street basemap:** © OpenStreetMap contributors.

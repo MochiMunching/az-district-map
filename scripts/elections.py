@@ -1,4 +1,4 @@
-"""Recent election results by Arizona legislative (LD) and congressional (CD) district.
+"""Recent election results by Arizona legislative (LD) and congressional (CD) district, and by county.
 
 Source: OpenElections precinct results (github.com/openelections/openelections-data-az), built from the
 counties' official canvasses.  Each precinct is assigned to its LD and CD from the district on its own
@@ -57,7 +57,7 @@ RACES = [
  ("sen22", 2022, "U.S. Senate", r"kelly", r"masters", "U.S. Senate 2022", "Kelly", "Masters"),
 ]
 
-res = {"ld": defaultdict(dict), "cd": defaultdict(dict)}
+res = {"ld": defaultdict(dict), "cd": defaultdict(dict), "co": defaultdict(dict)}
 state = {}
 unassigned = {}
 data = {y: load(y) for y in (2022, 2024, 2026)}
@@ -67,16 +67,17 @@ for key, y, office, dpat, rpat, label, dn_, rn_ in RACES:
     x = data[y][data[y].office == office].copy()
     x["side"] = x["cand"].str.lower().map(lambda c: "d" if re.search(dpat, c) else ("r" if re.search(rpat, c) else "o"))
     tot = {"d": 0, "r": 0, "o": 0}; miss = 0
-    acc = {"ld": defaultdict(lambda: {"d": 0, "r": 0, "o": 0}), "cd": defaultdict(lambda: {"d": 0, "r": 0, "o": 0})}
+    acc = {lv: defaultdict(lambda: {"d": 0, "r": 0, "o": 0}) for lv in ("ld", "cd", "co")}
     for (c, p, side), v in x.groupby(["county", "precinct", "side"])["votes"].sum().items():
         tot[side] += v
+        acc["co"][c][side] += v                      # every precinct belongs to its county
         pd_ = pdist[y].get((c, p), {})
         for lv in ("ld", "cd"):
             if lv in pd_: acc[lv][pd_[lv]][side] += v
             elif lv == "ld": miss += v
     state[key] = {**tot, "label": label}
     unassigned[key] = miss
-    for lv in ("ld", "cd"):
+    for lv in ("ld", "cd", "co"):
         for dn, t in acc[lv].items():
             res[lv][dn][key] = [t["d"], t["r"], t["d"] + t["r"] + t["o"]]
 
@@ -93,7 +94,8 @@ meta = {"races": [{"k": k, "label": l, "d": dn, "r": rn} for k, _y, _o, _dp, _rp
         "source": "OpenElections precinct results built from county official canvasses (2022, 2024, 2026 general elections), summed to districts by precinct",
         "url": "https://github.com/openelections/openelections-data-az",
         "statewide": state}
-(OUT / "elections.json").write_text(json.dumps({"meta": meta, "ld": res["ld"], "cd": res["cd"]}, separators=(",", ":"), default=int))
+(OUT / "elections.json").write_text(json.dumps({"meta": meta, "ld": res["ld"], "cd": res["cd"], "co": res["co"]}, separators=(",", ":"), default=int))
 for k, v in state.items():
     print(f"{v['label']:24s} D {v['d']:>10,}  R {v['r']:>10,}  other {v['o']:>8,}   not placed in an LD: {unassigned[k]:,}")
-print("LDs:", len(res["ld"]), "CDs:", len(res["cd"]))
+print("LDs:", len(res["ld"]), "CDs:", len(res["cd"]), "counties:", sorted(res["co"]))
+for k in state: assert sum(res["co"][c][k][0] for c in res["co"]) == state[k]["d"] and sum(res["co"][c][k][1] for c in res["co"]) == state[k]["r"], k

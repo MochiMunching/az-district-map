@@ -103,12 +103,12 @@ details.alld>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0
   <h1>Arizona district map<small>Full-resolution IRC boundaries · 30 legislative, 9 congressional districts</small></h1>
   <div class="ctl">
     <button class="pbtn" id="themeBtn" aria-label="Switch colour theme"></button>
-    <div class="seg" role="group" aria-label="District level"><button id="bLD" aria-pressed="true">Legislative</button><button id="bCD" aria-pressed="false">Congressional</button></div>
+    <div class="seg" role="group" aria-label="District level"><button id="bLD" aria-pressed="true">Legislative</button><button id="bCD" aria-pressed="false">Congressional</button><button id="bCO" aria-pressed="false">County</button></div>
     <select id="mode" aria-label="Colour districts by">
       <option value="district">Colour: district</option><option value="gov26">Governor 2026 result</option><option value="pres24">President 2024 result</option><option value="comp">IRC competitiveness index (2016–20)</option><option value="dev">Population deviation</option>
       <option value="density">People per sq mi</option><option value="latino">Latino share</option><option value="native">Native American share</option><option value="white">Non-Hispanic white share</option>
     </select>
-    <div class="sbox"><input id="q" type="search" placeholder="Search city, legislator or district" autocomplete="off" aria-label="Search"><div id="hits" role="listbox"></div></div>
+    <div class="sbox"><input id="q" type="search" placeholder="Search city, county, legislator or district" autocomplete="off" aria-label="Search"><div id="hits" role="listbox"></div></div>
   </div>
 </header>
 <div class="layers" id="layers">
@@ -134,8 +134,13 @@ const fmt = n => Number(n).toLocaleString("en-US");
 const pct = (n, d = 1) => Number(n).toFixed(d) + "%";
 const PAL = ["#a9c2dc","#f8c79a","#bcdcd9","#f0abac","#f6e4a4","#d8bdd0","#ffd0d5","#cdbaaf"];
 const S = { level: "ld", mode: "district", sel: null, sort: ["district", 1], data: {}, layers: {} };
-const NAME = { ld: "Legislative District", cd: "Congressional District" };
-const SHORT = { ld: "LD", cd: "CD" };
+const NAME = { ld: "Legislative District", cd: "Congressional District", co: "County" };
+const SHORT = { ld: "LD", cd: "CD", co: "" };
+const LEVELS = ["ld", "cd", "co"];
+const dname = (lv, p) => lv === "co" ? p.name + " County" : NAME[lv] + " " + p.district;   // "Pima County" / "Legislative District 6"
+const sname = (lv, p) => lv === "co" ? p.name : SHORT[lv] + " " + p.district;              // "Pima" / "LD 6"
+const unit = lv => lv === "co" ? "county" : "district";
+const CO_MODES = ["district", "gov26", "pres24", "density"];                                // colour modes with county data
 
 const map = L.map("map", { preferCanvas: true, minZoom: 3, maxZoom: 15, maxBoundsViscosity: 1, attributionControl: true, zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 140, wheelDebounceTime: 25, zoomAnimationThreshold: 8, inertiaDeceleration: 2500 }).setView([34.2, -111.7], 7);
 map.attributionControl.setPrefix(false).addAttribution("Boundaries: AZ IRC 2022 · Cities: AZ State Land Dept · States &amp; counties: Natural Earth");
@@ -237,22 +242,24 @@ async function load(name) {
 }
 (async () => {
   try {
-    const names = ["ld", "cd", "counties", "meta", "states", "cities", "tribal", "econ", "elections"]; let done = 0;
+    const names = ["ld", "cd", "co", "counties", "meta", "states", "cities", "tribal", "econ", "elections"]; let done = 0;
     const res = await Promise.all(names.map(n => load(n).then(d => { $("status").textContent = `Loading map data… ${++done} of ${names.length}`; return d; })));
     names.forEach((n, i) => S.data[n] = res[i]);
-    for (const lv of ["ld", "cd"]) S.data[lv].features.forEach(f => { f.properties.i = JSON.parse(f.properties.info); f.properties.el = (S.data.elections[lv] || {})[f.properties.district] || {}; });
+    for (const lv of LEVELS) S.data[lv].features.forEach(f => { f.properties.i = JSON.parse(f.properties.info); f.properties.el = (S.data.elections[lv] || {})[lv === "co" ? f.properties.name : f.properties.district] || {}; });
+    // which county each major facility sits in
+    for (const f of S.data.econ.facilities) f.co = S.data.co.features.find(c => { const g = c.geometry; return (g.type === "Polygon" ? [g.coordinates] : g.coordinates).some(p => inPoly(f.lon, f.lat, p)); })?.properties.district;
     $("status").remove(); build(); route();
   } catch (e) { $("status").textContent = "Couldn't load the map data (" + e.message + ")."; }
 })();
 
 function build() {
   const D = S.data;
-  for (const lv of ["ld", "cd"]) {
+  for (const lv of LEVELS) {
     S.layers[lv] = L.geoJSON(D[lv], { renderer: R.dist, smoothFactor: 1.5, style: f => distStyle(f.properties),
       onEachFeature: (f, l) => { l.on("click", e => { select(lv, f.properties.district, false); infoCard(lv, f.properties.district, e.latlng); }); l.bindTooltip(() => tip(lv, f.properties), { sticky: true }); } });
     S.layers[lv + "o"] = L.geoJSON(D[lv], { renderer: R.oth, interactive: false, style: () => ({ color: TC().line, weight: 2.2, dashArray: "6 4", fill: false }) });
     S.layers[lv + "l"] = L.layerGroup(D[lv].features.map(f => { const p = f.properties;
-      const m = L.marker(p.lbl, { pane: "lbl", interactive: false, icon: L.divIcon({ className: "dlbl", html: SHORT[lv] + " " + p.district, iconSize: [60, 16], iconAnchor: [30, 8] }) }); m.sqmi = lv === "cd" ? 1e9 : p.sqmi; return m; }));
+      const m = L.marker(p.lbl, { pane: "lbl", interactive: false, icon: L.divIcon({ className: "dlbl", html: esc(sname(lv, p)), iconSize: [90, 16], iconAnchor: [45, 8] }) }); m.sqmi = lv === "ld" ? p.sqmi : 1e9; return m; }));
   }
   // the rest of the country, for context when zoomed out
   S.layers.states = L.geoJSON(D.states, { renderer: R.us, smoothFactor: 1, interactive: false, style: () => ({ color: TC().landLine, weight: 1, fillColor: TC().land, fillOpacity: tiles ? 0 : 1 }) });
@@ -272,7 +279,7 @@ function build() {
     .bindPopup(`<b>${esc(f.n)}</b><br>${esc(f.k)} · ${esc(f.o)}<br>${esc(f.fact)}<br><span style="color:var(--mut)">LD ${esc(f.ld)} · CD ${esc(f.cd)}</span>`)));
   S.hi = L.geoJSON(null, { renderer: R.hi, interactive: false, style: { color: "#b5541f", weight: 4, fill: false } }).addTo(map);
   document.querySelectorAll("#layers input").forEach(i => i.addEventListener("change", applyLayers));
-  $("bLD").onclick = () => setLevel("ld"); $("bCD").onclick = () => setLevel("cd");
+  $("bLD").onclick = () => setLevel("ld"); $("bCD").onclick = () => setLevel("cd"); $("bCO").onclick = () => setLevel("co");
   $("mode").onchange = e => { S.mode = e.target.value; restyle(); panel(); };
   map.on("zoomend moveend", labelVis);
   buildSearch(); setLevel("ld", true);
@@ -286,17 +293,18 @@ function build() {
 
 const on = l => document.querySelector(`#layers input[data-l=${l}]`).checked;
 function applyLayers() {
-  const want = { states: 1, stateLbl: on("labels"), [S.level]: 1, counties: on("counties"), cities: on("cities"), tribal: on("tribal") };
+  const co = S.level === "co"; // the county level draws its own county shapes, so the reference county lines step aside
+  const want = { states: 1, stateLbl: on("labels"), [S.level]: 1, counties: on("counties") && !co, cities: on("cities"), tribal: on("tribal") };
   want[(S.level === "ld" ? "cd" : "ld") + "o"] = on("other");
-  want[S.level + "l"] = on("labels"); want.countyLbl = on("labels") && on("counties"); want.major = on("major"); want.fac = on("fac");
-  for (const k of ["states", "stateLbl", "ld", "cd", "ldo", "cdo", "ldl", "cdl", "counties", "countyLbl", "cities", "major", "tribal", "fac"])
+  want[S.level + "l"] = on("labels"); want.countyLbl = on("labels") && on("counties") && !co; want.major = on("major"); want.fac = on("fac");
+  for (const k of ["states", "stateLbl", "ld", "cd", "co", "ldo", "cdo", "coo", "ldl", "cdl", "col", "counties", "countyLbl", "cities", "major", "tribal", "fac"])
     want[k] ? S.layers[k].addTo(map) : S.layers[k].remove();
   S.layers[S.level].bringToBack(); // districts stay beneath cities and tribal lands on the shared canvas
   if (on("tiles") && !tiles) {
     tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" }).addTo(map);
     let failed = 0; tiles.on("tileerror", () => { if (++failed === 4) { tiles.remove(); tiles = null; const i = document.querySelector("#layers input[data-l=tiles]"); i.checked = false; i.parentElement.lastChild.textContent = "Street basemap (unavailable in this viewer)"; } });
   } else if (!on("tiles") && tiles) { tiles.remove(); tiles = null; }
-  S.layers.ld.setStyle(f => distStyle(f.properties)); S.layers.cd.setStyle(f => distStyle(f.properties));
+  for (const lv of LEVELS) S.layers[lv].setStyle(f => distStyle(f.properties));
   S.layers.states.setStyle(S.layers.states.options.style);
   labelVis();
 }
@@ -305,7 +313,7 @@ function labelVis() {
   S.layers[S.level + "l"].eachLayer(m => m.setOpacity(m.sqmi >= minArea ? 1 : 0));
   // labels try the right side of the dot, then the left; they avoid each other and the district labels (cities over 40k may sit over district labels)
   const placed = [], minCity = far ? Infinity : z < 6.5 ? 40000 : z < 7.5 ? 15000 : z < 8.5 ? 5000 : 0, hit = (b, list) => list.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]);
-  const dl = []; if (on("labels")) S.layers[S.level + "l"].eachLayer(m => { if (m.options.opacity) { const p = map.latLngToContainerPoint(m.getLatLng()); dl.push([p.x - 24, p.y - 9, p.x + 24, p.y + 9]); } });
+  const dl = []; if (on("labels")) S.layers[S.level + "l"].eachLayer(m => { if (m.options.opacity) { const p = map.latLngToContainerPoint(m.getLatLng()), w = Math.max(24, m.options.icon.options.html.length * 3.6 + 4); dl.push([p.x - w, p.y - 9, p.x + w, p.y + 9]); } });
   if (map.hasLayer(S.layers.major)) S.layers.major.eachLayer(m => { const pt = map.latLngToContainerPoint(m.getLatLng()), h = m.h / 2;
     const R = [pt.x - 6, pt.y - h, pt.x + m.w, pt.y + h], Lb = [pt.x - m.w, pt.y - h, pt.x + 6, pt.y + h];
     const free = b => !hit(b, placed) && (m.pop >= 40000 || !hit(b, dl));
@@ -321,15 +329,18 @@ function distStyle(p) {
   return { color: TC().border, weight: 1, opacity: .8, fillColor: MODES[S.mode].color(p), fillOpacity: tiles ? .3 : (S.sel && !sel ? TC().dim : TC().fill) };
 }
 function restyle() { S.layers[S.level].setStyle(f => distStyle(f.properties)); legend(); }
-function tip(lv, p) { const m = MODES[S.mode]; return `<b>${SHORT[lv]} ${p.district}</b> · ${fmt(p.pop)} people` + (m.val ? `<br>${esc(m.val(p))}` : ""); }
+function tip(lv, p) { const m = MODES[S.mode]; return `<b>${esc(sname(lv, p))}</b> · ${fmt(p.pop)} people` + (m.val ? `<br>${esc(m.val(p))}` : ""); }
 function legend() {
   const m = MODES[S.mode];
   $("legend").innerHTML = m.ramp ? `<b>${esc(m.label)}</b><div class="ramp" style="background:linear-gradient(90deg,${m.ramp.join(",")})"></div><div class="ends">${m.ends.map(e => `<span>${esc(e)}</span>`).join("")}</div>`
-    : `<b>${NAME[S.level]}s</b><div class="ends" style="margin-top:4px">Click a district for its profile</div>`;
+    : `<b>${S.level === "co" ? "Counties" : NAME[S.level] + "s"}</b><div class="ends" style="margin-top:4px">Click a ${unit(S.level)} for its profile</div>`;
 }
 function setLevel(lv, quiet) {
-  S.level = lv; $("bLD").setAttribute("aria-pressed", lv === "ld"); $("bCD").setAttribute("aria-pressed", lv === "cd");
+  S.level = lv; $("bLD").setAttribute("aria-pressed", lv === "ld"); $("bCD").setAttribute("aria-pressed", lv === "cd"); $("bCO").setAttribute("aria-pressed", lv === "co");
   $("otherName").textContent = lv === "ld" ? "Congressional lines" : "Legislative lines";
+  // counties have no IRC index, deviation or race data: those colour modes are switched off at the county level
+  for (const o of $("mode").options) o.disabled = lv === "co" && !CO_MODES.includes(o.value);
+  if (lv === "co" && !CO_MODES.includes(S.mode)) { S.mode = "district"; $("mode").value = "district"; }
   if (S.sel && S.sel[0] !== lv) { S.sel = null; S.hi.clearLayers(); }
   applyLayers(); legend(); if (!quiet) setHash(); panel();
 }
@@ -355,15 +366,16 @@ function clickThrough(e) { const d = districtAt(e.latlng); if (d) { select(S.lev
 function infoCard(lv, d, at) {
   const p = feat(lv, d).properties, i = p.i, ord = m => (m.chamber === "S" ? 0 : 1);
   const mem = lv === "ld" ? [...i.members].sort((a, b) => ord(a) - ord(b)).map(m => `<div class="ic-m"><span class="pty p${esc(m.party)}">${esc(m.party)}</span>${esc(m.name)}<span>${m.chamber === "S" ? "Senator" : "Rep."}</span></div>`).join("") : "";
-  const cities = i.cities.slice(0, 4).map(c => esc(c.name)).join(", ") + (i.cities.length > 4 ? ` +${i.cities.length - 4} more` : "");
-  const html = `<div class="ic"><div class="ic-h">${NAME[lv]} ${d}</div>
-    <div class="ic-sub">${esc(i.counties.map(c => c.name).join(", "))} ${i.counties.length > 1 ? "counties" : "County"}</div>
-    <div class="ic-k"><div><b>${fmt(p.pop)}</b><span>residents</span></div><div><b>${fmt(p.sqmi)}</b><span>sq mi</span></div><div><b>${pct(p.latino, 0)}</b><span>Latino</span></div></div>
+  const co = lv === "co", cs = co ? [...i.cities].sort((a, b) => b.pop - a.pop) : i.cities;
+  const cities = cs.slice(0, 4).map(c => esc(c.name)).join(", ") + (cs.length > 4 ? ` +${cs.length - 4} more` : "");
+  const html = `<div class="ic"><div class="ic-h">${esc(dname(lv, p))}</div>
+    <div class="ic-sub">${co ? `County seat: ${esc(i.seat)} · ${i.ld.length} legislative, ${i.cd.length} congressional ${i.cd.length > 1 ? "districts" : "district"}` : `${esc(i.counties.map(c => c.name).join(", "))} ${i.counties.length > 1 ? "counties" : "County"}`}</div>
+    <div class="ic-k"><div><b>${fmt(p.pop)}</b><span>residents</span></div><div><b>${fmt(p.sqmi)}</b><span>sq mi</span></div>${co ? `<div><b>${fmt(Math.round(p.pop / p.sqmi))}</b><span>per sq mi</span></div>` : `<div><b>${pct(p.latino, 0)}</b><span>Latino</span></div>`}</div>
     ${mem ? `<div class="ic-l">Current legislators</div>${mem}` : ""}
     ${econCard(lv, d, i)}
-    ${p.el.gov26 ? `<div class="ic-l">Governor 2026 in this district</div>${resultBar(p, "gov26", 18)}` : ""}
+    ${p.el.gov26 ? `<div class="ic-l">Governor 2026 in this ${unit(lv)}</div>${resultBar(p, "gov26", 18)}` : ""}
     ${cities ? `<div class="ic-l">Cities</div><div class="ic-t">${cities}</div>` : ""}
-    <button class="ic-b" data-full>Full district profile →</button></div>`;
+    <button class="ic-b" data-full>Full ${unit(lv)} profile →</button></div>`;
   // card opens above the click; only on a very short screen does it scroll inside instead of growing past the edge,
   // then the map zooms out/pans so the card and the district both fit on screen
   const ms = map.getSize();
@@ -396,9 +408,9 @@ function fitCard(pop, bounds) {
 map.on("popupclose", () => document.body.classList.remove("pop"));
 map.on("popupopen", e => { document.body.classList.add("pop"); const b = e.popup.getElement().querySelector("[data-full]"); if (b) b.onclick = () => { map.closePopup(); setPanel(true); const P = $("panel"); P.scrollTop = 0; if (innerWidth <= 860) P.scrollIntoView({ behavior: "smooth" }); else { P.animate([{ background: "var(--soft)" }, { background: "transparent" }], 700); } }; });
 function clearSel() { S.sel = null; S.hi.clearLayers(); restyle(); setHash(); panel(); }
-function setHash() { const h = S.sel ? `${S.sel[0]}-${S.sel[1]}` : S.level === "cd" ? "cd" : ""; if (location.hash.slice(1) !== h) history.replaceState(null, "", h ? "#" + h : location.pathname); }
+function setHash() { const h = S.sel ? `${S.sel[0]}-${S.sel[1]}` : S.level !== "ld" ? S.level : ""; if (location.hash.slice(1) !== h) history.replaceState(null, "", h ? "#" + h : location.pathname); }
 function route() {
-  const m = location.hash.match(/^#(ld|cd)(?:-(\d+))?$/); if (!m) return;
+  const m = location.hash.match(/^#(ld|cd|co)(?:-(\d+))?$/); if (!m) return;
   if (m[2] && feat(m[1], +m[2])) select(m[1], +m[2], true); else setLevel(m[1]);
 }
 addEventListener("hashchange", route);
@@ -409,10 +421,10 @@ function panel() {
   if (!S.sel) { P.innerHTML = hideBtn() + overview(); P.querySelector("details.alld").ontoggle = e => S.allOpen = e.target.open; $("hidePanel").onclick = () => setPanel(false); P.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => { const k = th.dataset.k; S.sort = [k, S.sort[0] === k ? -S.sort[1] : (k === "district" ? 1 : -1)]; panel(); });
     P.querySelectorAll("tbody tr").forEach(tr => tr.onclick = () => select(S.level, +tr.dataset.d, true)); return; }
   const [lv, d] = S.sel, p = feat(lv, d).properties, i = p.i;
-  const ideal = Math.round(p.pop - p.dev);
-  let h = `<button class="back" id="back">← All ${NAME[lv].toLowerCase()}s</button><h2>${NAME[lv]} ${d}</h2>
-  <div class="meta" style="color:var(--mut);font-size:14px">${esc(i.counties.map(c => c.name).join(", "))} ${i.counties.length > 1 ? "counties" : "County"}</div>
-  <div class="kpi"><div><b>${fmt(p.pop)}</b><span>residents (2020 Census)</span></div><div><b>${p.dev > 0 ? "+" : ""}${fmt(p.dev)}</b><span>vs. ideal ${fmt(ideal)} (${p.dev_p > 0 ? "+" : ""}${p.dev_p.toFixed(2)}%)</span></div>
+  const co = lv === "co", ideal = Math.round(p.pop - p.dev), azPop = S.data.co.features.reduce((t, f) => t + f.properties.pop, 0);
+  let h = `<button class="back" id="back">← All ${co ? "counties" : NAME[lv].toLowerCase() + "s"}</button><h2>${esc(dname(lv, p))}</h2>
+  <div class="meta" style="color:var(--mut);font-size:14px">${co ? `County seat: ${esc(i.seat)}` : `${esc(i.counties.map(c => c.name).join(", "))} ${i.counties.length > 1 ? "counties" : "County"}`}</div>
+  <div class="kpi"><div><b>${fmt(p.pop)}</b><span>residents (2020 Census)</span></div>${co ? `<div><b>${pct(100 * p.pop / azPop)}</b><span>of Arizona's population</span></div>` : `<div><b>${p.dev > 0 ? "+" : ""}${fmt(p.dev)}</b><span>vs. ideal ${fmt(ideal)} (${p.dev_p > 0 ? "+" : ""}${p.dev_p.toFixed(2)}%)</span></div>`}
   <div><b>${fmt(p.sqmi)}</b><span>square miles</span></div><div><b>${fmt(Math.round(p.pop / p.sqmi))}</b><span>people per sq mi</span></div></div>`;
   if (lv === "ld") {
     const order = m => (m.chamber === "S" ? 0 : 1);
@@ -421,18 +433,20 @@ function panel() {
     h += `<h3>Members-elect · 58th Legislature (Jan 2027)</h3>` + [...i.elect].sort((a, b) => order(a) - order(b)).map(m => `<div class="m"><span class="pty p${esc(m.party)}">${esc(m.party)}</span><b>${esc(m.name)}</b> <span class="tag">${m.chamber === "S" ? "Senate" : "House"}</span><span class="tag">${esc(m.status)}</span></div>`).join("")
       + `<div class="note" style="margin-top:6px">${esc(S.data.meta.members_elect.status)}</div>`;
   }
-  h += `<h3>Demographics · share of population</h3>` + [["Latino", p.latino], ["NH white", p.white], ["Black", p.black], ["Asian / PI", p.asian], ["Native American", p.native]].map(([k, v]) => bar(k, v)).join("")
+  if (!co) h += `<h3>Demographics · share of population</h3>` + [["Latino", p.latino], ["NH white", p.white], ["Black", p.black], ["Asian / PI", p.asian], ["Native American", p.native]].map(([k, v]) => bar(k, v)).join("")
     + `<h3>Citizen voting-age population · ${fmt(p.cvap)}</h3>` + [["Latino", p.cvap_latino], ["NH white", p.cvap_white], ["Black", p.cvap_black], ["Asian / PI", p.cvap_asian], ["Native American", p.cvap_native]].map(([k, v]) => bar(k, v)).join("")
     + `<div class="note" style="margin-top:4px">Voting-age population (18+): ${fmt(p.vap)}.</div>`;
   h += recentPanel(lv, d, p);
-  h += `<details class="ev"><summary>IRC competitiveness index (2016–2020 races, used in redistricting)</summary>` + `<h3>IRC competitiveness index</h3><div class="two"><div style="background:var(--d);width:${p.comp_d}%">D ${pct(p.comp_d)}</div><div style="background:var(--r);flex:1;justify-content:flex-end">R ${pct(p.comp_r)}</div></div>
+  if (!co) h += `<details class="ev"><summary>IRC competitiveness index (2016–2020 races, used in redistricting)</summary>` + `<h3>IRC competitiveness index</h3><div class="two"><div style="background:var(--d);width:${p.comp_d}%">D ${pct(p.comp_d)}</div><div style="background:var(--r);flex:1;justify-content:flex-end">R ${pct(p.comp_r)}</div></div>
     <table style="margin-top:8px"><thead><tr><th>Statewide race</th><th>Dem share in district</th></tr></thead><tbody style="cursor:default">${[["President 2020", p.pres20], ["U.S. Senate 2020", p.sen20], ["U.S. Senate 2018", p.sen18], ["Governor 2018", p.gov18], ["President 2016", p.pres16]].map(([k, v]) => `<tr><td>${k}</td><td>${pct(v, 2)}</td></tr>`).join("")}</tbody></table>` + `</details>`;
   h += econPanel(lv, d, i);
-  h += `<h3>Cities and towns</h3>` + (i.cities.length ? `<ul class="l">${i.cities.map(c => `<li><button class="lnk" data-city="${esc(c.name)}">${esc(c.name)}</button><span>${c.share >= .995 ? "entirely" : Math.round(c.share * 100) + "% of city area"} · ${fmt(c.pop)}</span></li>`).join("")}</ul>` : `<p class="meta">No incorporated places.</p>`);
-  h += `<h3>Counties · share of district area</h3><ul class="l">${i.counties.map(c => `<li><span>${esc(c.name)}</span><span>${Math.round(c.share * 100)}%</span></li>`).join("")}</ul>`;
+  h += `<h3>Cities and towns</h3>` + (i.cities.length ? `<ul class="l">${(co ? [...i.cities].sort((a, b) => b.pop - a.pop) : i.cities).map(c => `<li><button class="lnk" data-city="${esc(c.name)}">${esc(c.name)}</button><span>${c.share >= .995 ? "entirely" : Math.round(c.share * 100) + "% of city area"} · ${fmt(c.pop)}</span></li>`).join("")}</ul>` : `<p class="meta">No incorporated places.</p>`);
+  const coNum = n => S.data.co.features.find(f => f.properties.name === n)?.properties.district;
+  if (!co) h += `<h3>Counties · share of district area</h3><ul class="l">${i.counties.map(c => `<li><button class="lnk" data-go="co-${coNum(c.name)}">${esc(c.name)}</button><span>${Math.round(c.share * 100)}%</span></li>`).join("")}</ul>`;
   if (i.tribal.length) h += `<h3>Tribal lands</h3><ul class="l">${i.tribal.map(t => `<li><span>${esc(t.name)}</span><span>${fmt(t.sqmi)} sq mi</span></li>`).join("")}</ul>`;
-  const olv = lv === "ld" ? "cd" : "ld";
-  h += `<h3>Overlapping ${NAME[olv].toLowerCase()}s · share of area</h3><ul class="l">${i.overlap.map(o => `<li><button class="lnk" data-go="${olv}-${o.district}">${SHORT[olv]} ${o.district}</button><span>${Math.round(o.share * 100)}%</span></li>`).join("")}</ul>`;
+  if (co) for (const olv of ["ld", "cd"]) h += `<h3>${NAME[olv]}s in this county · share of each district inside it</h3><ul class="l">${i[olv].map(o => `<li><button class="lnk" data-go="${olv}-${o.district}">${SHORT[olv]} ${o.district}</button><span>${o.share >= .995 ? "entirely" : Math.round(o.share * 100) + "%"}</span></li>`).join("")}</ul>`;
+  else { const olv = lv === "ld" ? "cd" : "ld";
+    h += `<h3>Overlapping ${NAME[olv].toLowerCase()}s · share of area</h3><ul class="l">${i.overlap.map(o => `<li><button class="lnk" data-go="${olv}-${o.district}">${SHORT[olv]} ${o.district}</button><span>${Math.round(o.share * 100)}%</span></li>`).join("")}</ul>`; }
   h += sources();
   P.innerHTML = hideBtn() + h; P.scrollTop = 0;
   $("back").onclick = clearSel; $("hidePanel").onclick = () => setPanel(false);
@@ -444,8 +458,8 @@ const money = v => v == null ? "–" : v >= 1e9 ? "$" + (v / 1e9).toFixed(2) + "
 const facIn = (lv, d) => S.data.econ.facilities.filter(f => f[lv] === d);
 function econCard(lv, d, i) {
   const E = S.data.econ, fac = facIn(lv, d);
-  const city = i.cities.filter(c => E.cities[c.name] && E.cities[c.name].tax && c.share >= .2)[0];
   const cty = i.counties.find(c => E.counties[c.name] && E.counties[c.name].tax);
+  const city = lv === "co" && cty ? null : i.cities.filter(c => E.cities[c.name] && E.cities[c.name].tax && c.share >= .2)[0];
   const src = city ? { label: `Top ${esc(city.name)} taxpayers`, rows: E.cities[city.name].tax.rows } : cty ? { label: `Top ${esc(cty.name)} County taxpayers`, rows: E.counties[cty.name].tax.rows } : null;
   if (!fac.length && !src) return "";
   return `<div class="ic-l">Economy</div>` + (fac.length ? `<div class="ic-t"><b>Major sites here:</b> ${fac.map(f => esc(f.n)).join(", ")}</div>` : "")
@@ -459,20 +473,21 @@ function econList(L, kind) {
 }
 function econPanel(lv, d, i) {
   const E = S.data.econ, fac = facIn(lv, d);
-  let h = `<h3>Economy · largest taxpayers and employers</h3><p class="note" style="margin:0 0 8px">Arizona keeps each company's tax payments confidential, so these lists rank <b>assessed property value</b>, the public base for property tax, along with headcount. County and city lists cover the whole county or city, not only this district.</p>`;
-  if (fac.length) h += `<div style="font-weight:600;font-size:14px;margin-top:6px">Major facilities in this district</div>` + fac.map(f => `<div class="fac"><b>${esc(f.n)}</b> · ${esc(f.k)}<div>${esc(f.o)}. ${esc(f.fact)}</div></div>`).join("");
+  let h = `<h3>Economy · largest taxpayers and employers</h3><p class="note" style="margin:0 0 8px">Arizona keeps each company's tax payments confidential, so these lists rank <b>assessed property value</b>, the public base for property tax, along with headcount. ${lv === "co" ? "City lists cover the whole city." : "County and city lists cover the whole county or city, not only this district."}</p>`;
+  if (fac.length) h += `<div style="font-weight:600;font-size:14px;margin-top:6px">Major facilities in this ${unit(lv)}</div>` + fac.map(f => `<div class="fac"><b>${esc(f.n)}</b> · ${esc(f.k)}<div>${esc(f.o)}. ${esc(f.fact)}</div></div>`).join("");
   const cityRows = i.cities.filter(c => E.cities[c.name]);
+  const counties = () => { let k = ""; for (const c of i.counties) {
+    const C = E.counties[c.name]; if (!C) continue;
+    k += `<div style="font-weight:600;font-size:14px;margin-top:12px">${esc(c.name)} County${lv === "co" ? "" : ` <span class="tag">${Math.round(c.share * 100)}% of district area</span>`}</div>`
+      + (C.tax ? econList(C.tax, "tax") : "") + (C.emp ? econList(C.emp, "emp") : "")
+      + (C.note ? `<p class="note" style="margin:4px 0 6px">${esc(C.note)}${C.url && !C.tax && !C.emp ? ` <a href="${esc(C.url)}" target="_blank" rel="noopener" style="color:var(--acc2)">${esc(C.src)}</a>` : ""}</p>` : ""); } return k; };
+  if (lv === "co") h += counties();   // the county's own list leads at the county level
   for (const c of cityRows) {
     const C = E.cities[c.name];
-    h += `<div style="font-weight:600;font-size:14px;margin-top:12px">City of ${esc(c.name)} <span class="tag">${c.share >= .995 ? "entirely in district" : Math.round(c.share * 100) + "% of city area in district"}</span></div>`
+    h += `<div style="font-weight:600;font-size:14px;margin-top:12px">City of ${esc(c.name)} <span class="tag">${c.share >= .995 ? "entirely in " + unit(lv) : Math.round(c.share * 100) + "% of city area in " + unit(lv)}</span></div>`
       + (C.tax ? econList(C.tax, "tax") : "") + (C.emp ? econList(C.emp, "emp") : "");
   }
-  for (const c of i.counties) {
-    const C = E.counties[c.name]; if (!C) continue;
-    h += `<div style="font-weight:600;font-size:14px;margin-top:12px">${esc(c.name)} County <span class="tag">${Math.round(c.share * 100)}% of district area</span></div>`
-      + (C.tax ? econList(C.tax, "tax") : "") + (C.emp ? econList(C.emp, "emp") : "")
-      + (C.note ? `<p class="note" style="margin:4px 0 6px">${esc(C.note)}${C.url && !C.tax && !C.emp ? ` <a href="${esc(C.url)}" target="_blank" rel="noopener" style="color:var(--acc2)">${esc(C.src)}</a>` : ""}</p>` : "");
-  }
+  if (lv !== "co") h += counties();
   return h;
 }
 // ---------- recent election results ----------
@@ -488,12 +503,12 @@ function resultBar(p, k, h = 22) {
 function recentPanel(lv, d, p) {
   const rows = RACES().filter(r => p.el[r.k]).map(r => { const v = p.el[r.k];
     return `<tr><td style="white-space:normal">${esc(r.label)}</td><td>${esc(r.d)} (D) ${share(v[0], v[2])}</td><td>${esc(r.r)} (R) ${share(v[1], v[2])}</td></tr>`; }).join("");
-  let h = `<h3>Recent election results in this district</h3>${resultBar(p, "gov26")}
+  let h = `<h3>Recent election results in this ${unit(lv)}</h3>${resultBar(p, "gov26")}
     <div class="scroll"><table style="margin-top:8px"><thead><tr><th>Statewide race</th><th>Democrat</th><th>Republican</th></tr></thead><tbody style="cursor:default">${rows}</tbody></table></div>`;
   const own = p.el.own26;
   if (own) { const tot = own[own.length - 1].total, c = own.slice(0, -1);
     h += `<div style="font-weight:600;font-size:14px;margin-top:12px">${lv === "cd" ? "U.S. House" : "State Senate"} race, 2026</div><ul class="l">${c.map(x => `<li><span>${esc(x.n)}${x.p ? ` <span class="tag">${esc(x.p)}</span>` : ""}</span><span>${fmt(x.v)} · ${share(x.v, tot)}</span></li>`).join("")}</ul>`; }
-  return h + `<p class="note" style="margin:6px 0 0">Shares are of all votes cast for that office in the district, from certified county canvass results added up by precinct. Minor-party and write-in votes make up the rest.</p>`;
+  return h + `<p class="note" style="margin:6px 0 0">Shares are of all votes cast for that office in the ${unit(lv)}, from certified county canvass results added up by precinct. Minor-party and write-in votes make up the rest.</p>`;
 }
 
 const bar = (k, v) => `<div class="bar"><span>${k}</span><span class="t"><i style="width:${Math.min(100, v)}%"></i></span><em>${pct(v)}</em></div>`;
@@ -502,20 +517,21 @@ function overview() {
   const [k, dir] = S.sort, val = p => k === "metric" ? keyOf(p) : p[k];
   F.sort((a, b) => (val(a) - val(b)) * dir);
   const pop = F.reduce((s, p) => s + p.pop, 0);
-  return `<h2>${NAME[lv]}s</h2><p style="margin:4px 0 0;color:var(--mut)">${F.length} districts · ideal population ${fmt(Math.round(pop / F.length))} · ${fmt(pop)} Arizonans. Click a district on the map or a row below.</p>
-  <details class="alld"${S.allOpen ? " open" : ""}><summary>All ${F.length} ${NAME[lv].toLowerCase()}s (table)</summary><div class="scroll"><table><thead><tr><th data-k="district">District</th><th data-k="pop">Population</th><th data-k="sqmi">Sq mi</th>${m.val ? `<th data-k="metric">${esc(m.label.split(" (")[0].replace("IRC ", ""))}</th>` : ""}</tr></thead>
-  <tbody>${F.map(p => `<tr data-d="${p.district}"><td><span class="dot" style="background:${m.color(p)}"></span>${SHORT[lv]} ${p.district}</td><td>${fmt(p.pop)}</td><td>${fmt(p.sqmi)}</td>${m.val ? `<td>${esc(m.val(p))}</td>` : ""}</tr>`).join("")}</tbody></table></div></details>` + sources();
+  const co = lv === "co", plural = co ? "counties" : NAME[lv].toLowerCase() + "s";
+  return `<h2>${co ? "Counties" : NAME[lv] + "s"}</h2><p style="margin:4px 0 0;color:var(--mut)">${co ? `${F.length} counties` : `${F.length} districts · ideal population ${fmt(Math.round(pop / F.length))}`} · ${fmt(pop)} Arizonans. Click a ${unit(lv)} on the map or a row below.</p>
+  <details class="alld"${S.allOpen ? " open" : ""}><summary>All ${F.length} ${plural} (table)</summary><div class="scroll"><table><thead><tr><th data-k="district">${co ? "County" : "District"}</th><th data-k="pop">Population</th><th data-k="sqmi">Sq mi</th>${m.val ? `<th data-k="metric">${esc(m.label.split(" (")[0].replace("IRC ", ""))}</th>` : ""}</tr></thead>
+  <tbody>${F.map(p => `<tr data-d="${p.district}"><td><span class="dot" style="background:${m.color(p)}"></span>${esc(sname(lv, p))}</td><td>${fmt(p.pop)}</td><td>${fmt(p.sqmi)}</td>${m.val ? `<td>${esc(m.val(p))}</td>` : ""}</tr>`).join("")}</tbody></table></div></details>` + sources();
 }
 function sources() {
   const M = S.data.meta;
-  return `<p class="note">Boundaries, population, demographics and competitiveness: Arizona Independent Redistricting Commission, Approved Official Maps (2022), lightly simplified (~12 m) from about 138,000 boundary points. Legislators: azleg.gov roster retrieved ${esc(M.legislators.retrieved)}. Cities: AZ State Land Dept incorporated boundaries with 2017 population estimates. Tribal lands: AZ State Land Dept 2015 land ownership. Counties and state outlines: Natural Earth (statewide scale; county lines are approximate at street zoom). City and county shares are by area, not population. Recent elections: OpenElections precinct results from the counties' official canvasses (2022, 2024 and 2026 general elections), totaled by district; about 0.1% of 2024 votes came from precincts with no district listed and are left out. Economy: principal property taxpayers and employers from county and city Annual Comprehensive Financial Reports (FY2023–FY2025, linked in each list); facility locations from published coordinates.</p>`;
+  return `<p class="note">Boundaries, population, demographics and competitiveness: Arizona Independent Redistricting Commission, Approved Official Maps (2022), lightly simplified (~12 m) from about 138,000 boundary points. Legislators: azleg.gov roster retrieved ${esc(M.legislators.retrieved)}. Cities: AZ State Land Dept incorporated boundaries with 2017 population estimates. Tribal lands: AZ State Land Dept 2015 land ownership. Counties and state outlines: Natural Earth (statewide scale; county lines are approximate at street zoom). County populations: 2020 Census.  City and county shares are by area, not population. Recent elections: OpenElections precinct results from the counties' official canvasses (2022, 2024 and 2026 general elections), totaled by district and county; about 0.1% of 2024 votes came from precincts with no district listed and are left out. Economy: principal property taxpayers and employers from county and city Annual Comprehensive Financial Reports (FY2023–FY2025, linked in each list); facility locations from published coordinates.</p>`;
 }
 
 // ---------- search ----------
 let IDX = [];
 function buildSearch() {
   const D = S.data;
-  for (const lv of ["ld", "cd"]) D[lv].features.forEach(f => IDX.push({ t: `${NAME[lv]} ${f.properties.district}`, s: `${SHORT[lv]} ${f.properties.district} ${lv === "ld" ? "legislative" : "congressional"}`, sub: fmt(f.properties.pop) + " people", go: () => { select(lv, f.properties.district, true); setTimeout(() => infoCard(lv, f.properties.district), 850); } }));
+  for (const lv of LEVELS) D[lv].features.forEach(f => IDX.push({ t: dname(lv, f.properties), s: lv === "co" ? f.properties.name + " county" : `${SHORT[lv]} ${f.properties.district} ${lv === "ld" ? "legislative" : "congressional"}`, sub: fmt(f.properties.pop) + " people", go: () => { select(lv, f.properties.district, true); setTimeout(() => infoCard(lv, f.properties.district), 850); } }));
   D.ld.features.forEach(f => f.properties.i.members.forEach(m => IDX.push({ t: m.name, s: m.name, sub: `${m.chamber === "S" ? "Senator" : "Rep."} · LD ${f.properties.district}`, go: () => select("ld", f.properties.district, true) })));
   const seen = new Set();
   for (const [cn, C] of Object.entries(D.econ.cities)) for (const L of [C.tax, C.emp]) if (L) L.rows.forEach(r => { const k = r.n + "|" + cn; if (seen.has(k)) return; seen.add(k);
@@ -536,7 +552,7 @@ function showCity(name) {
   const cb = document.querySelector("#layers input[data-l=cities]"); if (!cb.checked) { cb.checked = true; applyLayers(); }
   const g = L.geoJSON(f); map.flyToBounds(g.getBounds(), { padding: [40, 40], maxZoom: 12, duration: 0.8 });
   const ds = S.data[S.level].features.filter(d => d.properties.i.cities.some(c => c.name === name)).map(d => ({ d: d.properties.district, s: d.properties.i.cities.find(c => c.name === name).share })).sort((a, b) => b.s - a.s);
-  L.popup().setLatLng(f.properties.lbl).setContent(`<b>${esc(name)}</b> · ${fmt(f.properties.pop)} residents<br>${ds.map(x => `${SHORT[S.level]} ${x.d}: ${Math.round(x.s * 100)}% of area`).join("<br>")}`).openOn(map);
+  L.popup().setLatLng(f.properties.lbl).setContent(`<b>${esc(name)}</b> · ${fmt(f.properties.pop)} residents<br>${ds.map(x => `${esc(sname(S.level, feat(S.level, x.d).properties))}: ${Math.round(x.s * 100)}% of area`).join("<br>")}`).openOn(map);
 }
 }
 </script>
