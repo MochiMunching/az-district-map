@@ -112,7 +112,7 @@ details.alld>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0
   </div>
 </header>
 <div class="layers" id="layers">
-  <label><input type="checkbox" data-l="counties" checked><span class="sw" style="border:2px solid var(--lbl)"></span>Counties</label>
+  <label id="coLines"><input type="checkbox" data-l="counties"><span class="sw" style="border:2px solid var(--lbl)"></span>County lines</label>
   <label><input type="checkbox" data-l="cities"><span class="sw" style="background:color-mix(in srgb,var(--lbl) 20%,transparent);border:1px solid var(--lbl)"></span>Cities &amp; towns</label>
   <label><input type="checkbox" data-l="tribal"><span class="sw" style="background:#7a5c9955;border:1px dashed #7a5c99"></span>Tribal lands</label>
   <label><input type="checkbox" data-l="major" checked><span class="sw" style="width:9px;height:9px;border-radius:50%;background:var(--lbl);border:2px solid var(--halo);box-shadow:0 0 0 1px var(--lbl)"></span>Major cities</label>
@@ -278,6 +278,8 @@ function build() {
   S.layers.fac = L.layerGroup(D.econ.facilities.map(f => L.marker([f.lat, f.lon], { pane: "facp", icon: L.divIcon({ className: "", html: `<div class="fpin" title="${esc(f.n)}"></div>`, iconSize: [16, 16], iconAnchor: [8, 8] }) })
     .bindPopup(`<b>${esc(f.n)}</b><br>${esc(f.k)} · ${esc(f.o)}<br>${esc(f.fact)}<br><span style="color:var(--mut)">LD ${esc(f.ld)} · CD ${esc(f.cd)}</span>`)));
   S.hi = L.geoJSON(null, { renderer: R.hi, interactive: false, style: { color: "#b5541f", weight: 4, fill: false } }).addTo(map);
+  const cl = document.querySelector("#layers input[data-l=counties]"); cl.checked = store("azmap-colines") === "on";
+  cl.addEventListener("change", () => store("azmap-colines", cl.checked ? "on" : "off"));
   document.querySelectorAll("#layers input").forEach(i => i.addEventListener("change", applyLayers));
   $("bLD").onclick = () => setLevel("ld"); $("bCD").onclick = () => setLevel("cd"); $("bCO").onclick = () => setLevel("co");
   $("mode").onchange = e => { S.mode = e.target.value; restyle(); panel(); };
@@ -338,6 +340,7 @@ function legend() {
 function setLevel(lv, quiet) {
   S.level = lv; $("bLD").setAttribute("aria-pressed", lv === "ld"); $("bCD").setAttribute("aria-pressed", lv === "cd"); $("bCO").setAttribute("aria-pressed", lv === "co");
   $("otherName").textContent = lv === "ld" ? "Congressional lines" : "Legislative lines";
+  $("coLines").style.display = lv === "co" ? "none" : "";
   // counties have no IRC index, deviation or race data: those colour modes are switched off at the county level
   for (const o of $("mode").options) o.disabled = lv === "co" && !CO_MODES.includes(o.value);
   if (lv === "co" && !CO_MODES.includes(S.mode)) { S.mode = "district"; $("mode").value = "district"; }
