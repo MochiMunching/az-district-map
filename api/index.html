@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arizona District Map API</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1419);--ink:light-dark(#13202b,#e6ebef);--mut:light-dark(#5b6670,#9aa6b0);--line:light-dark(#dde3e8,#2a333c);--soft:light-dark(#f4f6f8,#18212a);--acc:light-dark(#b5541f,#f0a070)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px}h2{font-size:20px;margin:36px 0 10px}h3{font-size:16px;margin:22px 0 6px}
+p{margin:8px 0}a{color:var(--acc)}.lead{color:var(--mut);font-size:17px;margin:0 0 18px}
+code{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow:auto}pre code{background:none;padding:0}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600;font-size:13px}
+td code{white-space:nowrap}.note{color:var(--mut);font-size:14px}.pill{display:inline-block;font-size:12px;font-weight:600;color:var(--mut);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:0 8px;margin-left:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>Arizona District Map API</h1>
+<p class="lead">Read-only JSON for Arizona's 30 legislative districts, 9 congressional districts and 15 counties. It covers population, demographics, legislators, election results, economy and boundaries. This is the same data behind the <a href="../">Arizona District Map</a>.</p>
+
+<p>Every endpoint is a plain JSON file served over HTTPS. There's no key, no sign-up and no rate limit. Use <code>GET</code> from a browser, a script or another website. Cross-origin requests are allowed.</p>
+<p><b>Base URL:</b> <code>https://mochimunching.github.io/az-district-map/api/v1</code></p>
+
+<h2>Quick start</h2>
+<h3>Browser or Node (JavaScript)</h3>
+<pre><code>const BASE = "https://mochimunching.github.io/az-district-map/api/v1";
+const ld = await (await fetch(`${BASE}/legislative/6.json`)).json();
+console.log(ld.name, ld.population_2020, ld.legislators.map(m =&gt; m.name));</code></pre>
+<h3>Python</h3>
+<pre><code>import requests
+BASE = "https://mochimunching.github.io/az-district-map/api/v1"
+county = requests.get(f"{BASE}/counties/pima.json").json()
+print(county["name"], county["population_2020"], county["elections"]["gov26"])</code></pre>
+<h3>Command line</h3>
+<pre><code>curl https://mochimunching.github.io/az-district-map/api/v1/legislators.json</code></pre>
+
+<h2>Endpoints</h2>
+<table>
+<thead><tr><th>Path</th><th>Returns</th></tr></thead>
+<tbody>
+<tr><td><code>/index.json</code></td><td>List of every endpoint, data dates and sources.</td></tr>
+<tr><td><code>/legislative/index.json</code></td><td>All 30 legislative districts: population, area, legislators, 2026 governor result.</td></tr>
+<tr><td><code>/legislative/{1-30}.json</code></td><td>One legislative district in full (fields below).</td></tr>
+<tr><td><code>/congressional/index.json</code></td><td>All 9 congressional districts.</td></tr>
+<tr><td><code>/congressional/{1-9}.json</code></td><td>One congressional district in full.</td></tr>
+<tr><td><code>/counties/index.json</code></td><td>All 15 counties, with their slugs.</td></tr>
+<tr><td><code>/counties/{slug}.json</code></td><td>One county in full. Slugs: <code>apache</code> <code>cochise</code> <code>coconino</code> <code>gila</code> <code>graham</code> <code>greenlee</code> <code>la-paz</code> <code>maricopa</code> <code>mohave</code> <code>navajo</code> <code>pima</code> <code>pinal</code> <code>santa-cruz</code> <code>yavapai</code> <code>yuma</code></td></tr>
+<tr><td><code>/legislators.json</code></td><td>Every current state legislator, with district, chamber, party, contact details and committees.</td></tr>
+<tr><td><code>/cities.json</code></td><td>Every incorporated city and town, with the districts and county it falls in.</td></tr>
+<tr><td><code>/elections.json</code></td><td>Statewide totals plus results by legislative district, congressional district and county.</td></tr>
+<tr><td><code>/economy.json</code></td><td>Top property taxpayers and employers for each county and city that publishes them, plus major facilities.</td></tr>
+<tr><td><code>/geo/legislative.json</code><br><code>/geo/congressional.json</code><br><code>/geo/counties.json</code></td><td>Boundaries as GeoJSON, ready for Leaflet, Mapbox, QGIS or ArcGIS. Each feature links to its record.</td></tr>
+</tbody>
+</table>
+
+<h2>What's in a record</h2>
+<h3>Legislative or congressional district</h3>
+<table><tbody>
+<tr><td><code>population_2020</code>, <code>ideal_population</code>, <code>deviation</code>, <code>deviation_pct</code></td><td>2020 Census population, and how far it is from an equal split.</td></tr>
+<tr><td><code>voting_age_population</code>, <code>citizen_voting_age_population</code></td><td>Population 18 and over, and citizens 18 and over.</td></tr>
+<tr><td><code>area_sq_mi</code>, <code>people_per_sq_mi</code></td><td>Size and density.</td></tr>
+<tr><td><code>demographics_pct</code>, <code>cvap_demographics_pct</code></td><td>Latino, non-Hispanic white, Black, Asian and Native American shares of the population and of citizen voting-age population.</td></tr>
+<tr><td><code>irc_competitiveness</code></td><td>The redistricting commission's index, built from 2016–2020 statewide races.</td></tr>
+<tr><td><code>legislators</code>, <code>members_elect_2027</code> <span class="pill">legislative only</span></td><td>Current senator and representatives, and the members-elect for January 2027.</td></tr>
+<tr><td><code>counties</code>, <code>cities</code>, <code>tribal_lands</code></td><td>What the district covers, with area shares.</td></tr>
+<tr><td><code>overlapping_…_districts</code></td><td>Districts of the other kind that overlap it, with area shares.</td></tr>
+<tr><td><code>elections</code></td><td>Seven statewide races (Governor, Attorney General and Secretary of State 2026; President and U.S. Senate 2024; Governor and U.S. Senate 2022), with votes and percentages. <code>own_race_2026</code> is the district's own 2026 race: State Senate for legislative districts, U.S. House for congressional districts.</td></tr>
+<tr><td><code>economy</code></td><td>Major facilities in the district, plus taxpayer and employer lists for its counties and cities.</td></tr>
+</tbody></table>
+<h3>County</h3>
+<p>The same layout, with <code>county_seat</code>, <code>legislative_districts</code> and <code>congressional_districts</code> (each with the share of that district inside the county). Counties have no demographic breakdown or competitiveness index.</p>
+
+<h3>Example: one election result</h3>
+<pre><code>"gov26": {
+  "race": "Governor 2026",
+  "total_votes": 79938,
+  "democrat":   { "name": "Hobbs", "votes": 57339, "pct": 71.73 },
+  "republican": { "name": "Biggs", "votes": 20208, "pct": 25.28 },
+  "other_votes": 2391
+}</code></pre>
+
+<h2>Good to know</h2>
+<ul>
+<li><b>Read-only.</b> The API serves files, so it can't take queries like "which district is this address in?" The boundary files can answer that in your own code, or ask the maintainer about a hosted version.</li>
+<li><b>Shares are by area, not population.</b> For example, "Phoenix: 18.5% in LD 11" means 18.5% of Phoenix's land area.</li>
+<li><b>Election totals:</b> county results add up exactly to the statewide totals. District results can come out slightly short (about 0.1% in 2024), because a few precincts in the official canvass don't list a district.</li>
+<li><b>Freshness:</b> <code>index.json</code> shows when the data was generated and when the legislator roster was retrieved. Paths under <code>/v1</code> won't be renamed. Breaking changes would get a new version path.</li>
+</ul>
+
+<h2>Sources</h2>
+<p class="note">Boundaries, population, demographics and competitiveness: Arizona Independent Redistricting Commission, Approved Official Maps (2022). County population: 2020 Census. Legislators: azleg.gov. Elections: OpenElections precinct results built from the counties' official canvasses. Economy: county and city Annual Comprehensive Financial Reports (FY2023–FY2025); each list links to its report. Cities and tribal lands: AZ State Land Dept. County boundaries: Natural Earth.</p>
+</main>
+</body>
+</html>

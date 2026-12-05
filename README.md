@@ -9,6 +9,13 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - cities, counties, tribal lands and US state outlines
 - an economy layer: top property taxpayers, employers and major facilities
 
+## Data API
+
+All of the map's data is also published as a free, read-only JSON API at
+`https://mochimunching.github.io/az-district-map/api/v1/`. See the docs page at
+[`/api/`](https://mochimunching.github.io/az-district-map/api/) for every endpoint and examples.
+After updating any data file, run `python3 scripts/api.py` to regenerate the API, then commit `api/`.
+
 ## Why host it on GitHub Pages
 
 The **Street basemap** toggle loads OpenStreetMap tiles. The Claude artifact viewer blocks outside images, so the toggle can't work there. On GitHub Pages it works with no changes.
@@ -50,6 +57,8 @@ Turn on **Street basemap** in the layer row to see the streets. District fills t
 | `scripts/elections.py` | Rebuilds `elections.json` from OpenElections precinct results |
 | `scripts/county.py` | Rebuilds `co.json` (run after `build.py`) |
 | `scripts/states.py` | Rebuilds `states.json` |
+| `scripts/api.py` | Regenerates the JSON API in `api/v1/` from the files in `data/` |
+| `api/` | The JSON API and its docs page |
 | `.nojekyll` | Tells GitHub Pages to serve files as-is |
 
 ## Updating the data

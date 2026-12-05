@@ -1,0 +1,182 @@
+"""Static JSON API for the Arizona District Map.
+
+Reads the map's own data files (out/data/*.json) and writes plain, documented JSON endpoints to out/api/v1/.
+GitHub Pages serves them as files (with CORS open to any site), so anyone can fetch them from code:
+
+    https://mochimunching.github.io/az-district-map/api/v1/index.json
+
+Run after build.py, county.py, elections.py and econ.py:  python3 scripts/api.py
+"""
+import json, re, shutil, datetime
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parent.parent / "data"
+if not DATA.exists(): DATA = Path("/home/claude/build/out/data")          # build-machine layout
+OUT = DATA.parent / "api" / "v1"
+BASE = "https://mochimunching.github.io/az-district-map/api/v1"
+
+load = lambda n: json.loads((DATA / f"{n}.json").read_text())
+slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+ld, cd, co, cities, tribal = load("ld"), load("cd"), load("co"), load("cities"), load("tribal")
+el, econ, meta = load("elections"), load("econ"), load("meta")
+RACES = el["meta"]["races"]
+CO_SLUG = {f["properties"]["name"]: slug(f["properties"]["name"]) for f in co["features"]}
+LEVEL = {"ld": ("legislative", "Legislative District"), "cd": ("congressional", "Congressional District"), "co": ("counties", "County")}
+
+def write(path, obj):
+    p = OUT / path; p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")))
+
+def ref(lv, key):
+    """A small pointer to another record, with its API URL."""
+    if lv == "co": return {"county": key, "url": f"{BASE}/counties/{CO_SLUG[key]}.json"}
+    return {"district": key, "url": f"{BASE}/{LEVEL[lv][0]}/{key}.json"}
+
+def elections(rec):
+    out = {}
+    for r in RACES:
+        v = rec.get(r["k"])
+        if not v: continue
+        d, rp, tot = v
+        out[r["k"]] = {"race": r["label"], "total_votes": tot,
+                       "democrat": {"name": r["d"], "votes": d, "pct": round(100 * d / tot, 2)},
+                       "republican": {"name": r["r"], "votes": rp, "pct": round(100 * rp / tot, 2)},
+                       "other_votes": tot - d - rp}
+    if rec.get("own26"):
+        tot = rec["own26"][-1]["total"]
+        out["own_race_2026"] = {"total_votes": tot, "candidates": [{"name": c["n"], "party": c["p"] or None, "votes": c["v"], "pct": round(100 * c["v"] / tot, 2)} for c in rec["own26"][:-1]]}
+    return out
+
+def econ_for(counties, city_rows, facilities):
+    lists = lambda C: {k: {"label": C[k]["label"], "source": C[k]["src"], "source_url": C[k]["url"],
+                           "rows": [{"rank": r["r"], "name": r["n"], "value": r["v"], "pct": r["p"]} for r in C[k]["rows"]]}
+                       for k in ("tax", "emp") if C.get(k)}
+    rename = lambda d: {("top_property_taxpayers" if k == "tax" else "top_employers"): v for k, v in d.items()}
+    return {"facilities": [{"name": f["n"], "operator": f["o"], "kind": f["k"], "lat": f["lat"], "lon": f["lon"], "note": f["fact"]} for f in facilities],
+            "counties": {c: rename(lists(econ["counties"][c])) for c in counties if econ["counties"].get(c) and lists(econ["counties"][c])},
+            "cities": {c: rename(lists(econ["cities"][c])) for c in city_rows if econ["cities"].get(c)}}
+
+# which county each facility sits in (from the county records' own geometry is overkill: use LD/CD + county shares)
+def fac_in(lv, key):
+    if lv == "co":
+        names = {c for c in [key]}
+        return [f for f in econ["facilities"] if f.get("county") in names]
+    return [f for f in econ["facilities"] if f[lv] == key]
+
+# tag facilities with their county using a point-in-polygon test on the county shapes
+def inside(x, y, ring):
+    c = False; j = len(ring) - 1
+    for i in range(len(ring)):
+        xi, yi = ring[i]; xj, yj = ring[j]
+        if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi) + xi: c = not c
+        j = i
+    return c
+for f in econ["facilities"]:
+    for c in co["features"]:
+        g = c["geometry"]; polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
+        if any(inside(f["lon"], f["lat"], p[0]) for p in polys): f["county"] = c["properties"]["name"]
+
+DEMO = ["latino", "white", "black", "asian", "native"]
+CVAP = ["cvap_latino", "cvap_white", "cvap_black", "cvap_asian", "cvap_native"]
+
+def district_record(lv, f):
+    p = f["properties"]; i = json.loads(p["info"]); d = p["district"]
+    olv = "cd" if lv == "ld" else "ld"
+    rec = {"id": f"{lv}-{d}", "level": LEVEL[lv][0], "district": d, "name": f"{LEVEL[lv][1]} {d}",
+           "population_2020": p["pop"], "ideal_population": p["pop"] - p["dev"], "deviation": p["dev"], "deviation_pct": p["dev_p"],
+           "voting_age_population": p["vap"], "citizen_voting_age_population": p["cvap"],
+           "area_sq_mi": p["sqmi"], "people_per_sq_mi": round(p["pop"] / p["sqmi"], 1),
+           "demographics_pct": {k: p[k] for k in DEMO}, "cvap_demographics_pct": {k.replace("cvap_", ""): p[k] for k in CVAP},
+           "irc_competitiveness": {"dem_pct": p["comp_d"], "rep_pct": p["comp_r"],
+                                   "races_dem_pct": {"president_2020": p["pres20"], "senate_2020": p["sen20"], "governor_2018": p["gov18"], "senate_2018": p["sen18"], "president_2016": p["pres16"]}},
+           "label_point": {"lat": p["lbl"][0], "lon": p["lbl"][1]}}
+    if lv == "ld":
+        rec["legislators"] = [{"name": m["name"], "chamber": "Senate" if m["chamber"] == "S" else "House", "party": m["party"], "leadership_title": m["leadership_title"],
+                               "email": m["email"], "phone": m["phone"], "profile_url": m["profile_url"], "committees": m["committees"]} for m in i["members"]]
+        rec["members_elect_2027"] = [{"name": m["name"], "chamber": "Senate" if m["chamber"] == "S" else "House", "party": m["party"], "status": m["status"]} for m in i["elect"]]
+    rec["counties"] = [{**ref("co", c["name"]), "share_of_district_area": c["share"]} for c in i["counties"]]
+    rec["cities"] = [{"name": c["name"], "population": c["pop"], "share_of_city_area_in_district": c["share"]} for c in i["cities"]]
+    rec["tribal_lands"] = [{"name": t["name"], "area_sq_mi": t["sqmi"]} for t in i["tribal"]]
+    rec["overlapping_" + LEVEL[olv][0] + "_districts"] = [{**ref(olv, o["district"]), "share_of_area": o["share"]} for o in i["overlap"]]
+    rec["elections"] = elections(el[lv].get(str(d), {}))
+    rec["economy"] = econ_for([c["name"] for c in i["counties"]], [c["name"] for c in i["cities"]], fac_in(lv, d))
+    return rec, i
+
+def county_record(f):
+    p = f["properties"]; i = json.loads(p["info"]); n = p["name"]
+    rec = {"id": "co-" + CO_SLUG[n], "level": "counties", "county": n, "name": f"{n} County", "slug": CO_SLUG[n], "county_seat": i["seat"],
+           "population_2020": p["pop"], "area_sq_mi": p["sqmi"], "people_per_sq_mi": round(p["pop"] / p["sqmi"], 1),
+           "label_point": {"lat": p["lbl"][0], "lon": p["lbl"][1]},
+           "legislative_districts": [{**ref("ld", o["district"]), "share_of_district_inside_county": o["share"]} for o in i["ld"]],
+           "congressional_districts": [{**ref("cd", o["district"]), "share_of_district_inside_county": o["share"]} for o in i["cd"]],
+           "cities": [{"name": c["name"], "population": c["pop"], "share_of_city_area_in_county": c["share"]} for c in sorted(i["cities"], key=lambda c: -c["pop"])],
+           "tribal_lands": [{"name": t["name"], "area_sq_mi": t["sqmi"]} for t in i["tribal"]],
+           "elections": elections(el["co"].get(n, {})),
+           "economy": econ_for([n], [c["name"] for c in i["cities"]], fac_in("co", n))}
+    return rec
+
+if OUT.exists(): shutil.rmtree(OUT)
+summary = lambda r, extra: {k: r[k] for k in ("id", "name", "population_2020", "area_sq_mi")} | extra | {"url": f"{BASE}/{r['level']}/{r.get('slug', r.get('district'))}.json"}
+gov = lambda r: ({"governor_2026": {"democrat_pct": r["elections"]["gov26"]["democrat"]["pct"], "republican_pct": r["elections"]["gov26"]["republican"]["pct"]}} if "gov26" in r["elections"] else {})
+
+legislators = []; city_index = {}
+for lv, fc in (("ld", ld), ("cd", cd)):
+    rows = []
+    for f in sorted(fc["features"], key=lambda f: f["properties"]["district"]):
+        rec, i = district_record(lv, f)
+        write(f"{LEVEL[lv][0]}/{rec['district']}.json", rec)
+        rows.append(summary(rec, {"district": rec["district"]} | gov(rec) | ({"legislators": [m["name"] for m in rec["legislators"]]} if lv == "ld" else {})))
+        if lv == "ld":
+            legislators += [{**m, "district": rec["district"], "district_url": f"{BASE}/legislative/{rec['district']}.json"} for m in rec["legislators"]]
+        for c in i["cities"]:
+            city_index.setdefault(c["name"], {"name": c["name"], "population": c["pop"], "legislative": [], "congressional": [], "counties": []})[LEVEL[lv][0]].append({"district": rec["district"], "share_of_city_area": c["share"]})
+    write(f"{LEVEL[lv][0]}/index.json", {"level": LEVEL[lv][0], "count": len(rows), "districts": rows})
+
+rows = []
+for f in sorted(co["features"], key=lambda f: f["properties"]["name"]):
+    rec = county_record(f)
+    write(f"counties/{rec['slug']}.json", rec)
+    rows.append(summary(rec, {"county": rec["county"], "slug": rec["slug"], "county_seat": rec["county_seat"]} | gov(rec)))
+    for c in json.loads(f["properties"]["info"])["cities"]:
+        city_index.setdefault(c["name"], {"name": c["name"], "population": c["pop"], "legislative": [], "congressional": [], "counties": []})["counties"].append({"county": rec["county"], "share_of_city_area": c["share"]})
+write("counties/index.json", {"level": "counties", "count": len(rows), "counties": rows})
+
+write("legislators.json", {"session": meta["legislators"]["session"], "retrieved": meta["legislators"]["retrieved"], "count": len(legislators),
+                           "legislators": sorted(legislators, key=lambda m: (m["district"], m["chamber"] != "Senate", m["name"]))})
+write("cities.json", {"count": len(city_index), "note": "Shares are of each city's area, by district and county.",
+                      "cities": sorted(city_index.values(), key=lambda c: -c["population"])})
+write("elections.json", {"source": el["meta"]["source"], "source_url": el["meta"]["url"],
+                         "races": [{"key": r["k"], "race": r["label"], "democrat": r["d"], "republican": r["r"]} for r in RACES],
+                         "statewide": {k: {"race": v["label"], "democrat_votes": v["d"], "republican_votes": v["r"], "other_votes": v["o"]} for k, v in el["meta"]["statewide"].items()},
+                         "by_legislative_district": {d: elections(v) for d, v in sorted(el["ld"].items(), key=lambda x: int(x[0]))},
+                         "by_congressional_district": {d: elections(v) for d, v in sorted(el["cd"].items(), key=lambda x: int(x[0]))},
+                         "by_county": {c: elections(v) for c, v in sorted(el["co"].items())}})
+write("economy.json", {"note": "Arizona keeps each company's tax payments confidential, so taxpayer lists rank assessed property value. Each list links to its source report.",
+                       **econ_for(sorted(econ["counties"]), sorted(econ["cities"]), econ["facilities"])})
+
+# boundaries as GeoJSON with clean properties
+def geo(fc, props):
+    return {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": props(f["properties"]), "geometry": f["geometry"]} for f in fc["features"]]}
+write("geo/legislative.json", geo(ld, lambda p: {"district": p["district"], "name": f"Legislative District {p['district']}", "population_2020": p["pop"], "url": f"{BASE}/legislative/{p['district']}.json"}))
+write("geo/congressional.json", geo(cd, lambda p: {"district": p["district"], "name": f"Congressional District {p['district']}", "population_2020": p["pop"], "url": f"{BASE}/congressional/{p['district']}.json"}))
+write("geo/counties.json", geo(co, lambda p: {"county": p["name"], "name": p["name"] + " County", "population_2020": p["pop"], "url": f"{BASE}/counties/{CO_SLUG[p['name']]}.json"}))
+
+write("index.json", {
+    "name": "Arizona District Map API", "version": "v1", "generated": datetime.date.today().isoformat(),
+    "docs": "https://mochimunching.github.io/az-district-map/api/",
+    "about": "Read-only JSON for Arizona's 30 legislative districts, 9 congressional districts and 15 counties: population, demographics, legislators, election results, economy and boundaries. Every endpoint is a static file; fetch it with GET from any site or script.",
+    "endpoints": {
+        "legislative_districts": f"{BASE}/legislative/index.json", "legislative_district": f"{BASE}/legislative/{{1-30}}.json",
+        "congressional_districts": f"{BASE}/congressional/index.json", "congressional_district": f"{BASE}/congressional/{{1-9}}.json",
+        "counties": f"{BASE}/counties/index.json", "county": f"{BASE}/counties/{{slug}}.json",
+        "legislators": f"{BASE}/legislators.json", "cities": f"{BASE}/cities.json", "elections": f"{BASE}/elections.json", "economy": f"{BASE}/economy.json",
+        "boundaries_legislative": f"{BASE}/geo/legislative.json", "boundaries_congressional": f"{BASE}/geo/congressional.json", "boundaries_counties": f"{BASE}/geo/counties.json"},
+    "county_slugs": sorted(CO_SLUG.values()),
+    "data_dates": {"legislators_retrieved": meta["legislators"]["retrieved"], "members_elect_status": meta["members_elect"]["status"]},
+    "sources": {"boundaries_population_demographics": "Arizona Independent Redistricting Commission, Approved Official Maps (2022)",
+                "county_population": "2020 Census", "legislators": "azleg.gov", "elections": el["meta"]["source"],
+                "economy": "County and city Annual Comprehensive Financial Reports (FY2023-FY2025)", "cities": "AZ State Land Dept (2017)",
+                "tribal_lands": "AZ State Land Dept (2015)", "county_boundaries": "Natural Earth"}})
+
+files = sorted(OUT.rglob("*.json"))
+print(len(files), "files,", round(sum(f.stat().st_size for f in files) / 1024), "KB")
