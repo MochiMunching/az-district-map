@@ -117,7 +117,6 @@ details.alld>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0
   <label><input type="checkbox" data-l="tribal"><span class="sw" style="background:#7a5c9955;border:1px dashed #7a5c99"></span>Tribal lands</label>
   <label><input type="checkbox" data-l="major" checked><span class="sw" style="width:9px;height:9px;border-radius:50%;background:var(--lbl);border:2px solid var(--halo);box-shadow:0 0 0 1px var(--lbl)"></span>Major cities</label>
   <label><input type="checkbox" data-l="fac" checked><span class="sw" style="width:11px;height:11px;background:#b5541f;transform:rotate(45deg);border:2px solid #fff;box-shadow:0 0 0 1px #b5541f"></span>Major facilities</label>
-  <label><input type="checkbox" data-l="roads" checked><span class="sw" style="height:3px;background:#6b6f73"></span>Highways</label>
   <label><input type="checkbox" data-l="other"><span class="sw" style="height:3px;background:var(--lbl);border-top:1px dashed var(--halo)"></span><span id="otherName">Congressional lines</span></label>
   <label><input type="checkbox" data-l="labels" checked>Labels</label>
   <label><input type="checkbox" data-l="tiles">Street basemap</label>
@@ -139,7 +138,7 @@ const NAME = { ld: "Legislative District", cd: "Congressional District" };
 const SHORT = { ld: "LD", cd: "CD" };
 
 const map = L.map("map", { preferCanvas: true, minZoom: 3, maxZoom: 15, maxBoundsViscosity: 1, attributionControl: true, zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 140, wheelDebounceTime: 25, zoomAnimationThreshold: 8, inertiaDeceleration: 2500 }).setView([34.2, -111.7], 7);
-map.attributionControl.setPrefix(false).addAttribution("Boundaries: AZ IRC 2022 · Cities: AZ State Land Dept · Roads: Natural Earth");
+map.attributionControl.setPrefix(false).addAttribution("Boundaries: AZ IRC 2022 · Cities: AZ State Land Dept · States &amp; counties: Natural Earth");
 // ---------- theme (light / dark) and side panel ----------
 const root = document.documentElement;
 const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
@@ -151,7 +150,7 @@ function applyTheme(t) {
   if (t) root.dataset.theme = t;
   const dark = isDark();
   $("themeBtn").innerHTML = dark ? ICON_SUN + "Light theme" : ICON_MOON + "Dark theme";
-  if (S.layers.ld) { for (const k of ["states", "counties", "ldo", "cdo", "cities", "roads"]) S.layers[k].setStyle(S.layers[k].options.style); restyle(); }
+  if (S.layers.ld) { for (const k of ["states", "counties", "ldo", "cdo", "cities"]) S.layers[k].setStyle(S.layers[k].options.style); restyle(); }
 }
 $("themeBtn").onclick = () => { const t = isDark() ? "light" : "dark"; store("azmap-theme", t); applyTheme(t); };
 applyTheme(store("azmap-theme"));
@@ -238,7 +237,7 @@ async function load(name) {
 }
 (async () => {
   try {
-    const names = ["ld", "cd", "counties", "roads", "meta", "states", "cities", "tribal", "econ", "elections"]; let done = 0;
+    const names = ["ld", "cd", "counties", "meta", "states", "cities", "tribal", "econ", "elections"]; let done = 0;
     const res = await Promise.all(names.map(n => load(n).then(d => { $("status").textContent = `Loading map data… ${++done} of ${names.length}`; return d; })));
     names.forEach((n, i) => S.data[n] = res[i]);
     for (const lv of ["ld", "cd"]) S.data[lv].features.forEach(f => { f.properties.i = JSON.parse(f.properties.info); f.properties.el = (S.data.elections[lv] || {})[f.properties.district] || {}; });
@@ -269,7 +268,6 @@ function build() {
     m.pop = p.pop; m.w = p.name.length * (big ? 8.2 : 7.2) + 16; m.h = big ? 18 : 16; return m; }));
   S.layers.tribal = L.geoJSON(D.tribal, { renderer: R.dist, smoothFactor: 1.5, style: { color: "#7a5c99", weight: 1.2, dashArray: "4 3", fillColor: "#7a5c99", fillOpacity: .22 },
     onEachFeature: (f, l) => l.on("click", e => clickThrough(e)).bindTooltip(`<b>${esc(f.properties.name)}</b><br>${fmt(f.properties.sqmi)} sq mi in Arizona`, { sticky: true }) });
-  S.layers.roads = L.geoJSON(D.roads, { renderer: R.road, interactive: false, style: f => ({ color: TC().road, weight: f.properties.major ? 2.4 : 1.2, opacity: .85 }) });
   S.layers.fac = L.layerGroup(D.econ.facilities.map(f => L.marker([f.lat, f.lon], { pane: "facp", icon: L.divIcon({ className: "", html: `<div class="fpin" title="${esc(f.n)}"></div>`, iconSize: [16, 16], iconAnchor: [8, 8] }) })
     .bindPopup(`<b>${esc(f.n)}</b><br>${esc(f.k)} · ${esc(f.o)}<br>${esc(f.fact)}<br><span style="color:var(--mut)">LD ${esc(f.ld)} · CD ${esc(f.cd)}</span>`)));
   S.hi = L.geoJSON(null, { renderer: R.hi, interactive: false, style: { color: "#b5541f", weight: 4, fill: false } }).addTo(map);
@@ -288,11 +286,10 @@ function build() {
 
 const on = l => document.querySelector(`#layers input[data-l=${l}]`).checked;
 function applyLayers() {
-  const want = { states: 1, stateLbl: on("labels"), [S.level]: 1, counties: on("counties"), cities: on("cities"), tribal: on("tribal"), roads: on("roads") };
-  map.getPane("road").style.opacity = map.getZoom() >= 11 ? 0 : 1;
+  const want = { states: 1, stateLbl: on("labels"), [S.level]: 1, counties: on("counties"), cities: on("cities"), tribal: on("tribal") };
   want[(S.level === "ld" ? "cd" : "ld") + "o"] = on("other");
   want[S.level + "l"] = on("labels"); want.countyLbl = on("labels") && on("counties"); want.major = on("major"); want.fac = on("fac");
-  for (const k of ["states", "stateLbl", "ld", "cd", "ldo", "cdo", "ldl", "cdl", "counties", "countyLbl", "cities", "major", "tribal", "roads", "fac"])
+  for (const k of ["states", "stateLbl", "ld", "cd", "ldo", "cdo", "ldl", "cdl", "counties", "countyLbl", "cities", "major", "tribal", "fac"])
     want[k] ? S.layers[k].addTo(map) : S.layers[k].remove();
   S.layers[S.level].bringToBack(); // districts stay beneath cities and tribal lands on the shared canvas
   if (on("tiles") && !tiles) {
@@ -316,9 +313,8 @@ function labelVis() {
     if (b) placed.push(b); m.setOpacity(b ? 1 : 0);
     const el = m.getElement()?.firstElementChild; if (el) el.classList.toggle("left", b === Lb); });
   S.layers.countyLbl.eachLayer(m => m.setOpacity(z >= 7.5 && z < 10 ? 1 : 0));
-  map.getPane("road").style.opacity = far || z >= 11 ? 0 : z >= 10 ? .45 : 1;
   const fp = map.getPane("facp").style; fp.opacity = far ? 0 : 1; fp.pointerEvents = far ? "none" : "";
-  S.layers.stateLbl.eachLayer(m => m.setOpacity(z < 6.25 ? 1 : 0)); // statewide-scale highways drift at street zoom
+  S.layers.stateLbl.eachLayer(m => m.setOpacity(z < 6.25 ? 1 : 0));
 }
 function distStyle(p) {
   const sel = S.sel && S.sel[0] === S.level && S.sel[1] === p.district;
@@ -512,7 +508,7 @@ function overview() {
 }
 function sources() {
   const M = S.data.meta;
-  return `<p class="note">Boundaries, population, demographics and competitiveness: Arizona Independent Redistricting Commission, Approved Official Maps (2022), lightly simplified (~12 m) from about 138,000 boundary points. Legislators: azleg.gov roster retrieved ${esc(M.legislators.retrieved)}. Cities: AZ State Land Dept incorporated boundaries with 2017 population estimates. Tribal lands: AZ State Land Dept 2015 land ownership. Counties and highways: Natural Earth (statewide scale; highways fade out at street zoom, and county lines are approximate there). City and county shares are by area, not population. Recent elections: OpenElections precinct results from the counties' official canvasses (2022, 2024 and 2026 general elections), totaled by district; about 0.1% of 2024 votes came from precincts with no district listed and are left out. Economy: principal property taxpayers and employers from county and city Annual Comprehensive Financial Reports (FY2023–FY2025, linked in each list); facility locations from published coordinates.</p>`;
+  return `<p class="note">Boundaries, population, demographics and competitiveness: Arizona Independent Redistricting Commission, Approved Official Maps (2022), lightly simplified (~12 m) from about 138,000 boundary points. Legislators: azleg.gov roster retrieved ${esc(M.legislators.retrieved)}. Cities: AZ State Land Dept incorporated boundaries with 2017 population estimates. Tribal lands: AZ State Land Dept 2015 land ownership. Counties and state outlines: Natural Earth (statewide scale; county lines are approximate at street zoom). City and county shares are by area, not population. Recent elections: OpenElections precinct results from the counties' official canvasses (2022, 2024 and 2026 general elections), totaled by district; about 0.1% of 2024 votes came from precincts with no district listed and are left out. Economy: principal property taxpayers and employers from county and city Annual Comprehensive Financial Reports (FY2023–FY2025, linked in each list); facility locations from published coordinates.</p>`;
 }
 
 // ---------- search ----------
