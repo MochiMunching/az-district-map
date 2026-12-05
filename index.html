@@ -380,11 +380,12 @@ function fitCard(pop, bounds) {
   const ms = map.getSize(), h = el.offsetHeight + 22; // card plus its pointer
   const box = { t: h + 12, b: ms.y - 16, l: 24, r: ms.x - 24 }; // the area left below the card
   if (box.b - box.t < 140) { pop.options.autoPan = true; pop.options.autoPanPaddingTopLeft = L.point(20, 12); pop.options.autoPanPaddingBottomRight = L.point(20, 12); pop._adjustPan(); return; } // short screen: no room for the district too
-  // zoom: out far enough that the district fits below the card, but never in further than now,
-  // and never so far out that Arizona shrinks past about half its full-state size
-  const azZ = map.getBoundsZoom(S.layers.ld.getBounds(), false, L.point(20, 20));
+  // small districts: zoom out (at most half a step) so the whole district fits below the card, centred in that area.
+  // large districts would need a big zoom-out and a jump away from the click, so keep the zoom and just slide the
+  // map the least amount that shows the whole card above the spot that was clicked
   const fitZ = map.getBoundsZoom(bounds, false, L.point(ms.x - (box.r - box.l), ms.y - (box.b - box.t)));
-  const z = Math.max(Math.min(map.getZoom(), fitZ), azZ - 1);
+  if (fitZ < map.getZoom() - 0.5) { pop.options.autoPan = true; pop.options.autoPanPaddingTopLeft = L.point(24, 12); pop.options.autoPanPaddingBottomRight = L.point(24, 16); pop._adjustPan(); return; }
+  const z = Math.min(map.getZoom(), fitZ);
   // place the district in the middle of that area, then nudge so the click point keeps the whole card on screen
   const nw = map.project(bounds.getNorthWest(), z), se = map.project(bounds.getSouthEast(), z), at = map.project(pop.getLatLng(), z);
   let cx = (nw.x + se.x) / 2, cy = (nw.y + se.y) / 2;           // district centre, in pixels at zoom z
