@@ -20,6 +20,8 @@ slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 ld, cd, co, cities, tribal = load("ld"), load("cd"), load("co"), load("cities"), load("tribal")
 el, econ, meta = load("elections"), load("econ"), load("meta")
 hear = load("hearings") if (DATA / "hearings.json").exists() else {"hearings": [], "by_ld": {}}
+cinfo = load("city_info")["cities"] if (DATA / "city_info.json").exists() else {}
+council = load("council_meetings")["cities"] if (DATA / "council_meetings.json").exists() else {}
 lgov = load("localgov") if (DATA / "localgov.json").exists() else {"cities": {}, "counties": {}}
 TODAY = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=7)).date().isoformat()   # Arizona time
 RACES = el["meta"]["races"]
@@ -160,7 +162,14 @@ write("counties/index.json", {"level": "counties", "count": len(rows), "counties
 
 write("legislators.json", {"session": meta["legislators"]["session"], "retrieved": meta["legislators"]["retrieved"], "count": len(legislators),
                            "legislators": sorted(legislators, key=lambda m: (m["district"], m["chamber"] != "Senate", m["name"]))})
-write("cities.json", {"count": len(city_index), "note": "Shares are of each city's area, by district and county.",
+for c in city_index.values():
+    n, ci, cm = c["name"], cinfo.get(c["name"], {}), council.get(c["name"])
+    c["area_sq_mi"] = ci.get("sqmi")
+    c["website"] = (lgov["cities"].get(n) or {}).get("website")
+    c["meetings_calendar"] = (cm or {}).get("calendar") or ci.get("calendar")
+    c["upcoming_meetings"] = [m for m in (cm or {}).get("meetings", []) if m["date"] >= TODAY] if cm else None
+write("cities.json", {"count": len(city_index), "note": "Shares are of each city's area, by district and county. "
+                      "upcoming_meetings is filled for cities whose meetings are on Legistar, otherwise null.",
                       "cities": sorted(city_index.values(), key=lambda c: -c["population"])})
 write("elections.json", {"source": el["meta"]["source"], "source_url": el["meta"]["url"],
                          "races": [{"key": r["k"], "race": r["label"], "democrat": r["d"], "republican": r["r"]} for r in RACES],

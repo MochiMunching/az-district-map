@@ -61,7 +61,7 @@ h3{font-size:13px;font-weight:700;margin:20px 0 6px;color:var(--mut)}
 .two div{display:flex;align-items:center;padding:0 8px;white-space:nowrap}
 ul.l{list-style:none;padding:0;margin:0}ul.l li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}
 ul.l li span:last-child{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
-.lnk{all:unset;cursor:pointer;color:var(--acc2);font-weight:600}
+.lnk{all:unset;cursor:pointer;color:var(--acc2);font-weight:600}.mut{color:var(--mut);font-weight:400}
 .hr{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.hr .hd{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.hr .hd span{color:var(--mut)}.hr a{color:var(--acc2)}.hr.hx b{text-decoration:line-through;color:var(--mut)}
 ul.lg li{align-items:flex-start}ul.lg li>span:first-child{min-width:0}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
@@ -76,7 +76,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--soft)}
 .mapwrap{position:relative;min-height:0;display:grid}
 :root{--lbl:light-dark(#13202b,#eef2f5);--halo:light-dark(#fff,#0b1015)}
 .dlbl{font:700 13px "Public Sans",sans-serif;color:var(--lbl);text-shadow:0 0 3px var(--halo),0 0 3px var(--halo),0 0 2px var(--halo);white-space:nowrap;text-align:center;pointer-events:none}
-.mc{display:flex;align-items:center;gap:5px;font:600 12.5px "Public Sans",sans-serif;color:var(--lbl);white-space:nowrap;text-shadow:0 0 3px var(--halo),0 0 3px var(--halo),0 0 2px var(--halo);pointer-events:none}
+.mc{display:flex;align-items:center;gap:5px;font:600 12.5px "Public Sans",sans-serif;color:var(--lbl);white-space:nowrap;text-shadow:0 0 3px var(--halo),0 0 3px var(--halo),0 0 2px var(--halo);pointer-events:auto;cursor:pointer}.mc:hover{text-decoration:underline}
 .mc i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--lbl);box-shadow:0 0 0 2px var(--halo)}.mc.big{font-size:14px;font-weight:700}.mc.left{flex-direction:row-reverse;transform:translateX(calc(-100% + 9px))}.mc.big.left{transform:translateX(calc(-100% + 11px))}.mc.big i{width:10px;height:10px}
 .fpin{width:14px;height:14px;background:#b5541f;border:2px solid #fff;box-shadow:0 0 0 1px #b5541f,0 1px 4px #0005;transform:rotate(45deg);cursor:pointer}
 .ev{margin:6px 0 10px}.ev summary{cursor:pointer;font-weight:600;padding:6px 0;min-height:24px}.ev table{margin-top:4px;table-layout:fixed}.ev th,.ev td{padding:5px 3px;font-size:13px}.ev th:nth-child(1),.ev td:nth-child(1){width:26px}.ev th:nth-child(3),.ev td:nth-child(3){width:72px}.ev th:nth-child(4),.ev td:nth-child(4){width:52px}.ev td:first-child{white-space:normal}.ev .src{font-size:12px;color:var(--mut);margin-top:4px}.ev .src a{color:var(--acc2)}
@@ -250,12 +250,13 @@ async function load(name) {
 }
 (async () => {
   try {
-    const names = ["ld", "cd", "co", "counties", "meta", "states", "cities", "tribal", "econ", "elections", "hearings", "localgov"]; let done = 0;
+    const names = ["ld", "cd", "co", "counties", "meta", "states", "cities", "tribal", "econ", "elections", "hearings", "localgov", "city_info", "council_meetings"]; let done = 0;
     const res = await Promise.all(names.map(n => load(n).then(d => { $("status").textContent = `Loading map data… ${++done} of ${names.length}`; return d; })));
     names.forEach((n, i) => S.data[n] = res[i]);
     for (const lv of LEVELS) S.data[lv].features.forEach(f => { f.properties.i = JSON.parse(f.properties.info); f.properties.el = (S.data.elections[lv] || {})[lv === "co" ? f.properties.name : f.properties.district] || {}; });
     // which county each major facility sits in
     for (const f of S.data.econ.facilities) f.co = S.data.co.features.find(c => { const g = c.geometry; return (g.type === "Polygon" ? [g.coordinates] : g.coordinates).some(p => inPoly(f.lon, f.lat, p)); })?.properties.district;
+    buildCityIndex();
     $("status").remove(); build(); route();
   } catch (e) { $("status").textContent = "Couldn't load the map data (" + e.message + ")."; }
 })();
@@ -277,10 +278,10 @@ function build() {
   S.layers.countyLbl = L.layerGroup(D.counties.features.map(f => { const c = L.geoJSON(f).getBounds().getCenter();
     return L.marker(c, { pane: "lbl", interactive: false, icon: L.divIcon({ className: "clbl", html: esc(f.properties.name) + " Co.", iconSize: [110, 14], iconAnchor: [55, 7] }) }); }));
   S.layers.cities = L.geoJSON(D.cities, { renderer: R.dist, smoothFactor: 1.5, style: () => ({ color: TC().line, weight: .8, fillColor: TC().line, fillOpacity: .14 }),
-    onEachFeature: (f, l) => l.on("click", e => clickThrough(e)).bindTooltip(`<b>${esc(f.properties.name)}</b><br>${fmt(f.properties.pop)} residents (2017 est.)`, { sticky: true }) });
+    onEachFeature: (f, l) => l.on("click", e => openCity(f.properties.name, false, e.latlng)).bindTooltip(`<b>${esc(f.properties.name)}</b><br>${fmt(f.properties.pop)} residents (2017 est.) · click for profile`, { sticky: true }) });
   S.layers.major = L.layerGroup([...D.cities.features].sort((a, b) => b.properties.pop - a.properties.pop).map(f => { const p = f.properties, big = p.pop >= 200000;
-    const m = L.marker(p.lbl, { pane: "mcp", interactive: false, icon: L.divIcon({ className: "", html: `<div class="mc${big ? " big" : ""}"><i></i>${esc(p.name)}</div>`, iconSize: [0, 0], iconAnchor: [big ? 5 : 4, big ? 9 : 8] }) });
-    m.pop = p.pop; m.w = p.name.length * (big ? 8.2 : 7.2) + 16; m.h = big ? 18 : 16; return m; }));
+    const m = L.marker(p.lbl, { pane: "mcp", interactive: true, keyboard: false, icon: L.divIcon({ className: "", html: `<div class="mc${big ? " big" : ""}"><i></i>${esc(p.name)}</div>`, iconSize: [0, 0], iconAnchor: [big ? 5 : 4, big ? 9 : 8] }) });
+    m.on("click", e => { L.DomEvent.stopPropagation(e); openCity(p.name, true); }); m.pop = p.pop; m.w = p.name.length * (big ? 8.2 : 7.2) + 16; m.h = big ? 18 : 16; return m; }));
   S.layers.tribal = L.geoJSON(D.tribal, { renderer: R.dist, smoothFactor: 1.5, style: { color: "#7a5c99", weight: 1.2, dashArray: "4 3", fillColor: "#7a5c99", fillOpacity: .22 },
     onEachFeature: (f, l) => l.on("click", e => clickThrough(e)).bindTooltip(`<b>${esc(f.properties.name)}</b><br>${fmt(f.properties.sqmi)} sq mi in Arizona`, { sticky: true }) });
   S.layers.fac = L.layerGroup(D.econ.facilities.map(f => L.marker([f.lat, f.lon], { pane: "facp", icon: L.divIcon({ className: "", html: `<div class="fpin" title="${esc(f.n)}"></div>`, iconSize: [16, 16], iconAnchor: [8, 8] }) })
@@ -335,7 +336,7 @@ function labelVis() {
     const free = b => !hit(b, placed) && (m.pop >= 40000 || !hit(b, dl));
     const b = m.pop < minCity ? null : free(R) ? R : free(Lb) ? Lb : null;
     if (b) placed.push(b); m.setOpacity(b ? 1 : 0);
-    const el = m.getElement()?.firstElementChild; if (el) el.classList.toggle("left", b === Lb); });
+    const el = m.getElement()?.firstElementChild; if (el) { el.classList.toggle("left", b === Lb); el.style.pointerEvents = b ? "" : "none"; } });
   S.layers.countyLbl.eachLayer(m => m.setOpacity(z >= 7.5 && z < 10 ? 1 : 0));
   const fp = map.getPane("facp").style; fp.opacity = far ? 0 : 1; fp.pointerEvents = far ? "none" : "";
   S.layers.stateLbl.eachLayer(m => m.setOpacity(z < 6.25 ? 1 : 0));
@@ -364,6 +365,7 @@ function setLevel(lv, quiet) {
 }
 const feat = (lv, d) => S.data[lv].features.find(f => f.properties.district === d);
 function select(lv, d, zoom) {
+  S.city = null;
   if (lv !== S.level) { S.level = lv; setLevel(lv, true); }
   S.sel = [lv, d]; const f = feat(lv, d);
   S.hi.clearLayers().addData(f); restyle();
@@ -426,9 +428,11 @@ function fitCard(pop, bounds) {
 }
 map.on("popupclose", () => document.body.classList.remove("pop"));
 map.on("popupopen", e => { document.body.classList.add("pop"); const b = e.popup.getElement().querySelector("[data-full]"); if (b) b.onclick = () => { map.closePopup(); setPanel(true); const P = $("panel"); P.scrollTop = 0; if (innerWidth <= 860) P.scrollIntoView({ behavior: "smooth" }); else { P.animate([{ background: "var(--soft)" }, { background: "transparent" }], 700); } }; });
-function clearSel() { S.sel = null; S.hi.clearLayers(); restyle(); setHash(); panel(); }
-function setHash() { const h = S.sel ? `${S.sel[0]}-${S.sel[1]}` : S.level !== "ld" ? S.level : ""; if (location.hash.slice(1) !== h) history.replaceState(null, "", h ? "#" + h : location.pathname); }
+function clearSel() { S.city = null; S.sel = null; S.hi.clearLayers(); restyle(); setHash(); panel(); }
+function setHash() { const h = S.city ? "city-" + citySlug(S.city) : S.sel ? `${S.sel[0]}-${S.sel[1]}` : S.level !== "ld" ? S.level : ""; if (location.hash.slice(1) !== h) history.replaceState(null, "", h ? "#" + h : location.pathname); }
 function route() {
+  const c = location.hash.match(/^#city-([a-z0-9-]+)$/);
+  if (c) { const f = S.data.cities.features.find(x => citySlug(x.properties.name) === c[1]); if (f && S.city !== f.properties.name) openCity(f.properties.name, true); return; }
   const m = location.hash.match(/^#(ld|cd|co)(?:-(\d+))?$/); if (!m) return;
   if (m[2] && feat(m[1], +m[2])) select(m[1], +m[2], true); else setLevel(m[1]);
 }
@@ -436,6 +440,7 @@ addEventListener("hashchange", route);
 
 // ---------- panel ----------
 function panel() {
+  if (S.city) return cityPanel(S.city);
   const P = $("panel");
   if (!S.sel) { P.innerHTML = hideBtn() + overview(); P.querySelector("details.alld").ontoggle = e => S.allOpen = e.target.open; $("hidePanel").onclick = () => setPanel(false); P.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => { const k = th.dataset.k; S.sort = [k, S.sort[0] === k ? -S.sort[1] : (k === "district" ? 1 : -1)]; panel(); });
     P.querySelectorAll("tbody tr").forEach(tr => tr.onclick = () => select(S.level, +tr.dataset.d, true)); return; }
@@ -484,12 +489,12 @@ function nextHearingLine(d) {
   const t = AZDAY(), h = districtHearings(d).filter(x => x.date >= t && !x.cancelled)[0];
   return h ? `<div class="ic-l">Next Capitol hearing</div><div class="ic-t">${esc(hDate(h.date))} · ${esc(cname(h))}</div>` : "";
 }
-function hearingRow(h, d) {
-  const who = h.members.filter(m => m.district === d).map(m => `${esc(m.name.replace(/\s*["\u201c][^"\u201d]*["\u201d]\s*/, " "))}${m.role ? ` (${m.role})` : ""}`).join(", ");
+function hearingRow(h, d, label = "From this district: ") {
+  const ds = [].concat(d), who = h.members.filter(m => ds.includes(m.district)).map(m => `${ds.length > 1 ? "LD " + m.district + " " : ""}${esc(m.name.replace(/\s*["\u201c][^"\u201d]*["\u201d]\s*/, " "))}${m.role ? ` (${m.role})` : ""}`).join(", ");
   const links = [h.agenda_url && `<a href="${esc(h.agenda_url)}" target="_blank" rel="noopener">Agenda</a>`, h.livestream && !h.cancelled && `<a href="${esc(h.livestream)}" target="_blank" rel="noopener">Watch live</a>`].filter(Boolean).join(" · ");
   return `<div class="hr${h.cancelled ? " hx" : ""}"><div class="hd"><b>${esc(hDate(h.date))}</b> <span>${esc(h.cancelled ? "Cancelled" : h.time)}</span>${h.revised ? `<span class="tag">Revised</span>` : ""}</div>
     <div><b>${esc(cname(h))}</b>${h.room ? ` · ${esc(h.room)}` : ""}</div>
-    <div class="meta">${who ? "From this district: " + who : ""}${h.bills.length ? `${who ? " · " : ""}${h.bills.length} bill${h.bills.length > 1 ? "s" : ""} on the agenda` : ""}</div>
+    <div class="meta">${who ? label + who : ""}${h.bills.length ? `${who ? " · " : ""}${h.bills.length} bill${h.bills.length > 1 ? "s" : ""} on the agenda` : ""}</div>
     ${links ? `<div class="meta">${links}</div>` : ""}</div>`;
 }
 function hearingsPanel(d) {
@@ -604,12 +609,81 @@ function buildSearch() {
   hits.addEventListener("mousedown", e => { const b = e.target.closest("button"); if (b) { e.preventDefault(); pick(+b.dataset.j); } });
   q.addEventListener("blur", () => setTimeout(() => { cur = []; draw(); }, 150));
 }
-function showCity(name) {
-  const f = S.data.cities.features.find(c => c.properties.name === name); if (!f) return;
-  const cb = document.querySelector("#layers input[data-l=cities]"); if (!cb.checked) { cb.checked = true; applyLayers(); }
-  const g = L.geoJSON(f); map.flyToBounds(g.getBounds(), { padding: [40, 40], maxZoom: 12, duration: 0.8 });
-  const ds = S.data[S.level].features.filter(d => d.properties.i.cities.some(c => c.name === name)).map(d => ({ d: d.properties.district, s: d.properties.i.cities.find(c => c.name === name).share })).sort((a, b) => b.s - a.s);
-  L.popup().setLatLng(f.properties.lbl).setContent(`<b>${esc(name)}</b> · ${fmt(f.properties.pop)} residents<br>${ds.map(x => `${esc(sname(S.level, feat(S.level, x.d).properties))}: ${Math.round(x.s * 100)}% of area`).join("<br>")}`).openOn(map);
+function showCity(name) { openCity(name, true); }
+
+// ---------- cities and towns ----------
+const citySlug = n => n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+function buildCityIndex() {
+  S.cityIdx = {};
+  for (const f of S.data.cities.features) S.cityIdx[f.properties.name] = { ld: [], cd: [], co: [] };
+  for (const lv of LEVELS) for (const f of S.data[lv].features) for (const c of f.properties.i.cities)
+    if (S.cityIdx[c.name]) S.cityIdx[c.name][lv].push({ d: f.properties.district, name: f.properties.name, share: c.share });
+  for (const k in S.cityIdx) for (const lv of LEVELS) S.cityIdx[k][lv].sort((a, b) => b.share - a.share);
+}
+function cityData(name) {
+  const f = S.data.cities.features.find(c => c.properties.name === name); if (!f) return null;
+  const info = (S.data.city_info.cities || {})[name] || {};
+  return { f, p: f.properties, info, web: ((S.data.localgov.cities || {})[name] || {}).website,
+    cm: (S.data.council_meetings.cities || {})[name], idx: S.cityIdx[name], sqmi: info.sqmi };
+}
+const pctArea = s => s >= .995 ? "all" : s < .01 ? "<1%" : Math.round(s * 100) + "%";
+function cityHearings(c) {
+  const t = AZDAY(), seen = new Set(), out = [];
+  for (const x of c.idx.ld) for (const h of districtHearings(x.d)) if (h.date >= t && !seen.has(h.agenda_url)) { seen.add(h.agenda_url); out.push(h); }
+  return out.sort((a, b) => a.date.localeCompare(b.date));
+}
+function cityMeetings(c) { const t = AZDAY(); return c.cm ? c.cm.meetings.filter(m => m.date >= t) : []; }
+function openCity(name, zoom, at) {
+  const c = cityData(name); if (!c) return;
+  S.sel = null; S.city = name;
+  S.hi.clearLayers().addData(c.f); restyle(); setHash(); panel();
+  const D = c.idx, p = c.p, lds = D.ld.map(x => `LD ${x.d}${D.ld.length > 1 ? ` <span class="mut">(${pctArea(x.share)})</span>` : ""}`).join(", ");
+  const nh = cityHearings(c).filter(h => !h.cancelled)[0], nm = cityMeetings(c).filter(m => !m.cancelled)[0];
+  const html = `<div class="ic"><div class="ic-h">${esc(name)}</div>
+    <div class="ic-sub">${p.inc ? `Incorporated ${p.inc} · ` : ""}${esc(D.co.map(x => x.name).join(", "))} ${D.co.length > 1 ? "counties" : "County"}</div>
+    <div class="ic-k"><div><b>${fmt(p.pop)}</b><span>residents (2017)</span></div><div><b>${c.sqmi ? fmt(Math.round(c.sqmi)) : "–"}</b><span>sq mi</span></div><div><b>${c.sqmi ? fmt(Math.round(p.pop / c.sqmi)) : "–"}</b><span>per sq mi</span></div></div>
+    <div class="ic-l">Legislative districts</div><div class="ic-t">${lds || "–"}</div>
+    <div class="ic-l">Congressional districts</div><div class="ic-t">${D.cd.map(x => `CD ${x.d}`).join(", ") || "–"}</div>
+    ${nh ? `<div class="ic-l">Next Capitol hearing</div><div class="ic-t">${esc(hDate(nh.date))} · ${esc(cname(nh))}</div>` : ""}
+    ${nm ? `<div class="ic-l">Next city meeting</div><div class="ic-t">${esc(hDate(nm.date))} · ${esc(nm.body)}</div>` : ""}
+    <button class="ic-b" data-full>Full city profile →</button></div>`;
+  const ms = map.getSize(), bounds = L.geoJSON(c.f).getBounds();
+  if (zoom) { const z = Math.min(12, map.getBoundsZoom(bounds, false, L.point(60, 60))); if (z > map.getZoom() + 0.25) map.setView(bounds.getCenter(), z, { animate: false }); }
+  const pop = L.popup({ maxWidth: 300, minWidth: 260, maxHeight: Math.max(160, ms.y - 70), className: "icpop", autoPan: false }).setLatLng(at || p.lbl).setContent(html).openOn(map);
+  fitCard(pop, bounds);
+}
+function meetingRow(m) {
+  const links = [m.agenda_url && `<a href="${esc(m.agenda_url)}" target="_blank" rel="noopener">Agenda</a>`, m.details_url && `<a href="${esc(m.details_url)}" target="_blank" rel="noopener">Details</a>`, m.video_url && `<a href="${esc(m.video_url)}" target="_blank" rel="noopener">Video</a>`].filter(Boolean).join(" · ");
+  return `<div class="hr${m.cancelled ? " hx" : ""}"><div class="hd"><b>${esc(hDate(m.date))}</b> <span>${esc(m.cancelled ? "Cancelled" : m.time || "")}</span></div><div><b>${esc(m.body)}</b>${m.location ? ` · ${esc(m.location)}` : ""}</div>${links ? `<div class="meta">${links}</div>` : ""}</div>`;
+}
+function cityPanel(name) {
+  const c = cityData(name), P = $("panel"); if (!c) return;
+  const D = c.idx, p = c.p, back = S.level === "co" ? "counties" : NAME[S.level].toLowerCase() + "s";
+  const find = u => `https://www.google.com/search?q=${encodeURIComponent("site:" + u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "") + " council meeting agendas")}`;
+  let h = `<button class="back" id="back">← All ${back}</button><h2>${esc(name)}</h2>
+  <div class="meta" style="color:var(--mut);font-size:14px">${p.inc ? `Incorporated ${p.inc} · ` : ""}${D.co.map(x => `<button class="lnk" data-go="co-${x.d}">${esc(x.name)} County</button>`).join(", ")}${c.web ? ` · <a href="${esc(c.web)}" target="_blank" rel="noopener" style="color:var(--acc2)">Official website</a>` : ""}</div>
+  <div class="kpi"><div><b>${fmt(p.pop)}</b><span>residents (2017 estimate)</span></div><div><b>${c.sqmi ? fmt(Math.round(c.sqmi)) : "–"}</b><span>square miles</span></div>
+  <div><b>${c.sqmi ? fmt(Math.round(p.pop / c.sqmi)) : "–"}</b><span>people per sq mi</span></div><div><b>${D.ld.length} · ${D.cd.length}</b><span>legislative · congressional districts</span></div></div>`;
+  h += `<h3>Districts · share of the city's area</h3><ul class="l">${D.ld.map(x => `<li><button class="lnk" data-go="ld-${x.d}">Legislative District ${x.d}</button><span>${pctArea(x.share)}</span></li>`).join("")}${D.cd.map(x => `<li><button class="lnk" data-go="cd-${x.d}">Congressional District ${x.d}</button><span>${pctArea(x.share)}</span></li>`).join("")}</ul>`;
+  const order = m => (m.chamber === "S" ? 0 : 1);
+  h += `<h3>State legislators · ${esc(S.data.meta.legislators.session)}</h3>` + D.ld.map(x => { const i = feat("ld", x.d).properties.i;
+    return `<div class="meta" style="margin:10px 0 2px;font-weight:600">LD ${x.d}</div>` + [...i.members].sort((a, b) => order(a) - order(b)).map(m => `<div class="m"><span class="pty p${esc(m.party)}">${esc(m.party)}</span><b>${esc(m.name)}</b> <span class="meta">${m.chamber === "S" ? "Senator" : "Representative"}</span>
+      <div class="meta">${esc(m.email)} · ${esc(m.phone)} · <a href="${esc(m.profile_url)}" target="_blank" rel="noopener">azleg.gov profile</a></div></div>`).join(""); }).join("");
+  const H = cityHearings(c), lds = D.ld.map(x => x.d);
+  h += `<h3>Capitol hearings</h3>` + (H.length ? H.map(x => hearingRow(x, lds, `${name} legislators: `)).join("")
+      : `<p class="meta" style="margin:4px 0">No committee hearings are scheduled for ${esc(name)}'s legislators right now.${AZDAY() < "2027-01-11" ? " The 58th Legislature convenes January 11, 2027; agendas are usually posted a few days before each hearing." : ""}</p>`)
+    + `<p class="note" style="margin:6px 0 10px">Hearings of committees that ${esc(name)}'s state senators or representatives sit on, from azleg.gov agendas${S.data.hearings.checked ? "" : " (not checked yet)"}.</p>`;
+  const M = cityMeetings(c), cal = (c.cm && c.cm.calendar) || c.info.calendar;
+  h += `<h3>City council and board meetings</h3>`;
+  if (c.cm) h += (M.length ? M.slice(0, 12).map(meetingRow).join("") : `<p class="meta" style="margin:4px 0">No upcoming meetings are posted yet.</p>`) + `<p class="note" style="margin:6px 0 10px">From ${esc(name)}'s Legistar calendar, checked twice a day. <a href="${esc(cal)}" target="_blank" rel="noopener" style="color:var(--acc2)">Full calendar</a></p>`;
+  else h += `<p class="meta" style="margin:4px 0">${esc(name)} posts its meeting notices and agendas on its own website${cal || c.web ? "" : ", but no official website was found"}.</p>`
+    + (cal || c.web ? `<p style="margin:4px 0 10px"><a href="${esc(cal || find(c.web))}" target="_blank" rel="noopener" style="color:var(--acc2);font-weight:600">${cal ? "Council meetings and agendas" : `Find meeting agendas on ${esc(name)}'s website`}</a></p>` : "");
+  const E = S.data.econ.cities[name];
+  if (E && (E.tax || E.emp)) h += `<h3>Economy · largest taxpayers and employers</h3>` + (E.tax ? econList(E.tax, "tax") : "") + (E.emp ? econList(E.emp, "emp") : "");
+  h += `<p class="note">Population: AZ State Land Dept 2017 estimates. Area from the city's incorporated boundary; district shares are by area. City meetings come from the Legistar Web API for cities that use it.</p>`;
+  P.innerHTML = hideBtn() + h; P.scrollTop = 0;
+  $("back").onclick = () => { map.closePopup(); clearSel(); }; $("hidePanel").onclick = () => setPanel(false);
+  P.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { const [l, n] = b.dataset.go.split("-"); map.closePopup(); select(l, +n, true); });
 }
 }
 </script>

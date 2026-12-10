@@ -1,0 +1,288 @@
+{
+ "note": "Areas from AZ State Land Dept incorporated boundaries. Meeting links confirmed on each city's website; 'legistar' marks cities whose meetings are read automatically from the public Legistar API.",
+ "cities": {
+  "Apache Junction": {
+   "sqmi": 35.1
+  },
+  "Avondale": {
+   "sqmi": 45.2
+  },
+  "Benson": {
+   "sqmi": 41.2
+  },
+  "Bisbee": {
+   "sqmi": 5.0
+  },
+  "Buckeye": {
+   "sqmi": 392.4
+  },
+  "Bullhead City": {
+   "sqmi": 59.5
+  },
+  "Camp Verde": {
+   "sqmi": 42.3
+  },
+  "Carefree": {
+   "sqmi": 8.8
+  },
+  "Casa Grande": {
+   "sqmi": 110.6
+  },
+  "Cave Creek": {
+   "sqmi": 37.7
+  },
+  "Chandler": {
+   "sqmi": 65.0,
+   "calendar": "https://www.chandleraz.gov/government/departments/city-clerks-office/city-council-meetings"
+  },
+  "Chino Valley": {
+   "sqmi": 62.5
+  },
+  "Clarkdale": {
+   "sqmi": 10.3
+  },
+  "Clifton": {
+   "sqmi": 14.9
+  },
+  "Colorado City": {
+   "sqmi": 8.8
+  },
+  "Coolidge": {
+   "sqmi": 73.8
+  },
+  "Cottonwood": {
+   "sqmi": 16.8
+  },
+  "Dewey Humboldt": {
+   "sqmi": 18.7
+  },
+  "Douglas": {
+   "sqmi": 9.9
+  },
+  "Duncan": {
+   "sqmi": 2.7
+  },
+  "Eagar": {
+   "sqmi": 11.4
+  },
+  "El Mirage": {
+   "sqmi": 9.9
+  },
+  "Eloy": {
+   "sqmi": 113.4
+  },
+  "Flagstaff": {
+   "sqmi": 66.1
+  },
+  "Florence": {
+   "sqmi": 68.8
+  },
+  "Fountain Hills": {
+   "sqmi": 20.3
+  },
+  "Fredonia": {
+   "sqmi": 8.9
+  },
+  "Gila Bend": {
+   "sqmi": 64.3
+  },
+  "Gilbert": {
+   "sqmi": 68.2
+  },
+  "Glendale": {
+   "sqmi": 61.7,
+   "calendar": "https://www.glendaleaz.gov/Your-Government/City-Council/Council-Calendar"
+  },
+  "Globe": {
+   "sqmi": 18.1
+  },
+  "Goodyear": {
+   "sqmi": 191.3,
+   "calendar": "https://public.destinyhosted.com/agenda_publish.cfm?id=46639"
+  },
+  "Guadalupe": {
+   "sqmi": 0.8
+  },
+  "Hayden": {
+   "sqmi": 1.3
+  },
+  "Holbrook": {
+   "sqmi": 16.8
+  },
+  "Huachuca City": {
+   "sqmi": 2.7
+  },
+  "Jerome": {
+   "sqmi": 0.8
+  },
+  "Kearny": {
+   "sqmi": 2.7
+  },
+  "Kingman": {
+   "sqmi": 37.8
+  },
+  "Lake Havasu City": {
+   "sqmi": 46.4
+  },
+  "Litchfield Park": {
+   "sqmi": 3.3
+  },
+  "Mammoth": {
+   "sqmi": 26.3
+  },
+  "Marana": {
+   "sqmi": 121.8
+  },
+  "Maricopa": {
+   "sqmi": 43.4
+  },
+  "Mesa": {
+   "sqmi": 138.6,
+   "legistar": "mesa",
+   "calendar": "https://mesa.legistar.com/Calendar.aspx"
+  },
+  "Miami": {
+   "sqmi": 0.9
+  },
+  "Nogales": {
+   "sqmi": 20.4
+  },
+  "Oro Valley": {
+   "sqmi": 35.1
+  },
+  "Page": {
+   "sqmi": 38.4
+  },
+  "Paradise Valley": {
+   "sqmi": 15.4
+  },
+  "Parker": {
+   "sqmi": 22.2
+  },
+  "Patagonia": {
+   "sqmi": 1.2
+  },
+  "Payson": {
+   "sqmi": 20.3
+  },
+  "Peoria": {
+   "sqmi": 179.2
+  },
+  "Phoenix": {
+   "sqmi": 518.9,
+   "legistar": "phoenix",
+   "calendar": "https://phoenix.legistar.com/Calendar.aspx"
+  },
+  "Pima": {
+   "sqmi": 7.4
+  },
+  "Pinetop-Lakeside": {
+   "sqmi": 11.1
+  },
+  "Prescott": {
+   "sqmi": 45.2
+  },
+  "Prescott Valley": {
+   "sqmi": 40.5
+  },
+  "Quartzsite": {
+   "sqmi": 127.1
+  },
+  "Queen Creek": {
+   "sqmi": 30.1
+  },
+  "Safford": {
+   "sqmi": 9.6
+  },
+  "Sahuarita": {
+   "sqmi": 31.1
+  },
+  "San Luis": {
+   "sqmi": 33.6
+  },
+  "Scottsdale": {
+   "sqmi": 184.5,
+   "calendar": "https://www.scottsdaleaz.gov/council/meeting-information/agendas-minutes"
+  },
+  "Sedona": {
+   "sqmi": 18.4
+  },
+  "Show Low": {
+   "sqmi": 64.8
+  },
+  "Sierra Vista": {
+   "sqmi": 152.6
+  },
+  "Snowflake": {
+   "sqmi": 32.8
+  },
+  "Somerton": {
+   "sqmi": 7.3
+  },
+  "South Tucson": {
+   "sqmi": 1.0
+  },
+  "Springerville": {
+   "sqmi": 11.8
+  },
+  "St Johns": {
+   "sqmi": 27.1
+  },
+  "Star Valley": {
+   "sqmi": 22.3
+  },
+  "Superior": {
+   "sqmi": 2.0
+  },
+  "Surprise": {
+   "sqmi": 108.1
+  },
+  "Taylor": {
+   "sqmi": 33.8
+  },
+  "Tempe": {
+   "sqmi": 40.1,
+   "calendar": "https://www.tempe.gov/government/city-clerk-s-office/boards-and-commissions/calendar-of-all-board-committee-and-commission-meetings"
+  },
+  "Thatcher": {
+   "sqmi": 6.8
+  },
+  "Tolleson": {
+   "sqmi": 5.4
+  },
+  "Tombstone": {
+   "sqmi": 9.1
+  },
+  "Tucson": {
+   "sqmi": 238.2,
+   "calendar": "https://www.tucsonaz.gov/clerks/mayorcouncil"
+  },
+  "Tusayan": {
+   "sqmi": 16.8
+  },
+  "Wellton": {
+   "sqmi": 28.9
+  },
+  "Wickenburg": {
+   "sqmi": 26.1
+  },
+  "Willcox": {
+   "sqmi": 6.3
+  },
+  "Williams": {
+   "sqmi": 44.1
+  },
+  "Winkelman": {
+   "sqmi": 0.7
+  },
+  "Winslow": {
+   "sqmi": 12.9
+  },
+  "Youngtown": {
+   "sqmi": 1.5
+  },
+  "Yuma": {
+   "sqmi": 120.5
+  }
+ }
+}
