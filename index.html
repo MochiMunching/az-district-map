@@ -121,7 +121,7 @@ details.alld>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0
 </div></div>
     <div class="seg" role="group" aria-label="District level"><button id="bLD" aria-pressed="true">Legislative</button><button id="bCD" aria-pressed="false">Congressional</button><button id="bCO" aria-pressed="false">County</button></div>
     <select id="mode" aria-label="Colour districts by">
-      <option value="district">Colour: district</option><option value="gov26">Governor 2026 result</option><option value="pres24">President 2024 result</option><option value="comp">IRC competitiveness index (2016–20)</option><option value="dev">Population deviation</option>
+      <option value="district">Colour: district</option><option value="gov26">Governor 2026 result</option><option value="pres24">President 2024 result</option><option value="gov22">Governor 2022 result</option><option value="dev">Population deviation</option>
       <option value="density">People per sq mi</option><option value="latino">Latino share</option><option value="native">Native American share</option><option value="white">Non-Hispanic white share</option>
     </select>
     <div class="sbox"><input id="q" type="search" placeholder="Search city, county, legislator or district" autocomplete="off" aria-label="Search"><div id="hits" role="listbox"></div></div>
@@ -146,7 +146,7 @@ const LEVELS = ["ld", "cd", "co"];
 const dname = (lv, p) => lv === "co" ? p.name + " County" : NAME[lv] + " " + p.district;   // "Pima County" / "Legislative District 6"
 const sname = (lv, p) => lv === "co" ? p.name : SHORT[lv] + " " + p.district;              // "Pima" / "LD 6"
 const unit = lv => lv === "co" ? "county" : "district";
-const CO_MODES = ["district", "gov26", "pres24", "density"];                                // colour modes with county data
+const CO_MODES = ["district", "gov26", "pres24", "gov22", "density"];                                // colour modes with county data
 
 const map = L.map("map", { preferCanvas: true, minZoom: 3, maxZoom: 15, maxBoundsViscosity: 1, attributionControl: true, zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 140, wheelDebounceTime: 25, zoomAnimationThreshold: 8, inertiaDeceleration: 2500 }).setView([34.2, -111.7], 7);
 map.attributionControl.setPrefix(false).addAttribution("Boundaries: AZ IRC 2022 · Cities: AZ State Land Dept · States &amp; counties: Natural Earth");
@@ -232,7 +232,7 @@ const MODES = {
   district: { label: "District", color: p => PAL[p.c % PAL.length] },
   gov26: { label: "Governor 2026: two-party vote share (Hobbs D vs. Biggs R)", color: p => div(clamp((tp(p, "gov26") - 30) / 40), "#e58a80", "#7fa9d6"), ramp: ["#e58a80", "#f7f7f7", "#7fa9d6"], ends: ["R 70%", "50/50", "D 70%"], val: p => twoParty(p, "gov26"), key: p => tp(p, "gov26") },
   pres24: { label: "President 2024: two-party vote share (Harris D vs. Trump R)", color: p => div(clamp((tp(p, "pres24") - 30) / 40), "#e58a80", "#7fa9d6"), ramp: ["#e58a80", "#f7f7f7", "#7fa9d6"], ends: ["R 70%", "50/50", "D 70%"], val: p => twoParty(p, "pres24"), key: p => tp(p, "pres24") },
-  comp: { label: "IRC competitiveness index (Dem share of two-party vote, 2016–2020 statewide races)", color: p => div(clamp((p.comp_d - 30) / 40), "#e58a80", "#7fa9d6"), ramp: ["#e58a80", "#f7f7f7", "#7fa9d6"], ends: ["30% D", "50%", "70% D"], val: p => pct(p.comp_d) + " D", key: "comp_d" },
+  gov22: { label: "Governor 2022: two-party vote share (Hobbs D vs. Lake R)", color: p => div(clamp((tp(p, "gov22") - 30) / 40), "#e58a80", "#7fa9d6"), ramp: ["#e58a80", "#f7f7f7", "#7fa9d6"], ends: ["R 70%", "50/50", "D 70%"], val: p => twoParty(p, "gov22"), key: p => tp(p, "gov22") },
   dev: { label: "Deviation from ideal district population", color: p => div(clamp(p.dev_p / 9 + .5), "#a99bd0", "#efb47a"), ramp: ["#a99bd0", "#f7f7f7", "#efb47a"], ends: ["−4.5%", "0", "+4.5%"], val: p => (p.dev_p > 0 ? "+" : "") + p.dev_p.toFixed(2) + "%", key: "dev_p" },
   density: { label: "Residents per square mile (log scale)", color: p => seq(clamp(Math.log10(p.pop / p.sqmi) / 4)), ramp: [seq(0), seq(.5), seq(1)], ends: ["1", "100", "10,000"], val: p => fmt(Math.round(p.pop / p.sqmi)), key: p => p.pop / p.sqmi },
   latino: { label: "Latino share of population (2020 Census)", color: p => seq(clamp(p.latino / 80)), ramp: [seq(0), seq(.5), seq(1)], ends: ["0%", "40%", "80%"], val: p => pct(p.latino), key: "latino" },
@@ -453,8 +453,6 @@ function panel() {
     + `<h3>Citizen voting-age population · ${fmt(p.cvap)}</h3>` + [["Latino", p.cvap_latino], ["NH white", p.cvap_white], ["Black", p.cvap_black], ["Asian / PI", p.cvap_asian], ["Native American", p.cvap_native]].map(([k, v]) => bar(k, v)).join("")
     + `<div class="note" style="margin-top:4px">Voting-age population (18+): ${fmt(p.vap)}.</div>`;
   h += recentPanel(lv, d, p);
-  if (!co) h += `<details class="ev"><summary>IRC competitiveness index (2016–2020 races, used in redistricting)</summary>` + `<h3>IRC competitiveness index</h3><div class="two"><div style="background:var(--d);width:${p.comp_d}%">D ${pct(p.comp_d)}</div><div style="background:var(--r);flex:1;justify-content:flex-end">R ${pct(p.comp_r)}</div></div>
-    <table style="margin-top:8px"><thead><tr><th>Statewide race</th><th>Dem share in district</th></tr></thead><tbody style="cursor:default">${[["President 2020", p.pres20], ["U.S. Senate 2020", p.sen20], ["U.S. Senate 2018", p.sen18], ["Governor 2018", p.gov18], ["President 2016", p.pres16]].map(([k, v]) => `<tr><td>${k}</td><td>${pct(v, 2)}</td></tr>`).join("")}</tbody></table>` + `</details>`;
   h += econPanel(lv, d, i);
   h += `<h3>Cities and towns</h3>` + (i.cities.length ? `<ul class="l">${(co ? [...i.cities].sort((a, b) => b.pop - a.pop) : i.cities).map(c => `<li><button class="lnk" data-city="${esc(c.name)}">${esc(c.name)}</button><span>${c.share >= .995 ? "entirely" : Math.round(c.share * 100) + "% of city area"} · ${fmt(c.pop)}</span></li>`).join("")}</ul>` : `<p class="meta">No incorporated places.</p>`);
   const coNum = n => S.data.co.features.find(f => f.properties.name === n)?.properties.district;
@@ -530,17 +528,17 @@ function recentPanel(lv, d, p) {
 const bar = (k, v) => `<div class="bar"><span>${k}</span><span class="t"><i style="width:${Math.min(100, v)}%"></i></span><em>${pct(v)}</em></div>`;
 function overview() {
   const lv = S.level, F = S.data[lv].features.map(f => f.properties), m = MODES[S.mode];
-  const [k, dir] = S.sort, val = p => k === "metric" ? keyOf(p) : p[k];
+  const [k, dir] = S.sort, val = p => k === "metric" ? keyOf(p) : k === "gov26" || k === "pres24" ? tp(p, k) : p[k];
   F.sort((a, b) => (val(a) - val(b)) * dir);
   const pop = F.reduce((s, p) => s + p.pop, 0);
   const co = lv === "co", plural = co ? "counties" : NAME[lv].toLowerCase() + "s";
   return `<h2>${co ? "Counties" : NAME[lv] + "s"}</h2><p style="margin:4px 0 0;color:var(--mut)">${co ? `${F.length} counties` : `${F.length} districts · ideal population ${fmt(Math.round(pop / F.length))}`} · ${fmt(pop)} Arizonans. Click a ${unit(lv)} on the map or a row below.</p>
-  <details class="alld"${S.allOpen ? " open" : ""}><summary>All ${F.length} ${plural} (table)</summary><div class="scroll"><table><thead><tr><th data-k="district">${co ? "County" : "District"}</th><th data-k="pop">Population</th><th data-k="sqmi">Sq mi</th>${m.val ? `<th data-k="metric">${esc(m.label.split(" (")[0].replace("IRC ", ""))}</th>` : ""}</tr></thead>
-  <tbody>${F.map(p => `<tr data-d="${p.district}"><td><span class="dot" style="background:${m.color(p)}"></span>${esc(sname(lv, p))}</td><td>${fmt(p.pop)}</td><td>${fmt(p.sqmi)}</td>${m.val ? `<td>${esc(m.val(p))}</td>` : ""}</tr>`).join("")}</tbody></table></div></details>` + sources();
+  <details class="alld"${S.allOpen ? " open" : ""}><summary>All ${F.length} ${plural} (table)</summary><div class="scroll"><table><thead><tr><th data-k="district">${co ? "County" : "District"}</th><th data-k="pop">Population</th><th data-k="sqmi">Sq mi</th>${["gov26", "pres24"].map(r => `<th data-k="${r}">${r === "gov26" ? "Gov 2026" : "Pres 2024"}</th>`).join("")}${m.val && !["gov26", "pres24"].includes(S.mode) ? `<th data-k="metric">${esc(m.label.split(" (")[0].split(":")[0])}</th>` : ""}</tr></thead>
+  <tbody>${F.map(p => `<tr data-d="${p.district}"><td><span class="dot" style="background:${m.color(p)}"></span>${esc(sname(lv, p))}</td><td>${fmt(p.pop)}</td><td>${fmt(p.sqmi)}</td><td>${twoParty(p, "gov26")}</td><td>${twoParty(p, "pres24")}</td>${m.val && !["gov26", "pres24"].includes(S.mode) ? `<td>${esc(m.val(p))}</td>` : ""}</tr>`).join("")}</tbody></table></div></details>` + sources();
 }
 function sources() {
   const M = S.data.meta;
-  return `<p class="note">Boundaries, population, demographics and competitiveness: Arizona Independent Redistricting Commission, Approved Official Maps (2022), lightly simplified (~12 m) from about 138,000 boundary points. Legislators: azleg.gov roster retrieved ${esc(M.legislators.retrieved)}. Cities: AZ State Land Dept incorporated boundaries with 2017 population estimates. Tribal lands: AZ State Land Dept 2015 land ownership. Counties and state outlines: Natural Earth (statewide scale; county lines are approximate at street zoom). County populations: 2020 Census.  City and county shares are by area, not population. Recent elections: OpenElections precinct results from the counties' official canvasses (2022, 2024 and 2026 general elections), totaled by district and county; about 0.1% of 2024 votes came from precincts with no district listed and are left out. Economy: principal property taxpayers and employers from county and city Annual Comprehensive Financial Reports (FY2023–FY2025, linked in each list); facility locations from published coordinates. All of this data is also available as a free <a href="api/" target="_blank" rel="noopener" style="color:var(--acc2)">JSON API</a>.</p>`;
+  return `<p class="note">Boundaries, population and demographics: Arizona Independent Redistricting Commission, Approved Official Maps (2022), lightly simplified (~12 m) from about 138,000 boundary points. Legislators: azleg.gov roster retrieved ${esc(M.legislators.retrieved)}. Cities: AZ State Land Dept incorporated boundaries with 2017 population estimates. Tribal lands: AZ State Land Dept 2015 land ownership. Counties and state outlines: Natural Earth (statewide scale; county lines are approximate at street zoom). County populations: 2020 Census.  City and county shares are by area, not population. Recent elections: OpenElections precinct results from the counties' official canvasses (2022, 2024 and 2026 general elections), totaled by district and county; about 0.1% of 2024 votes came from precincts with no district listed and are left out. Economy: principal property taxpayers and employers from county and city Annual Comprehensive Financial Reports (FY2023–FY2025, linked in each list); facility locations from published coordinates. All of this data is also available as a free <a href="api/" target="_blank" rel="noopener" style="color:var(--acc2)">JSON API</a>.</p>`;
 }
 
 // ---------- search ----------
