@@ -192,6 +192,11 @@ write("elections.json", {"source": el["meta"]["source"], "source_url": el["meta"
 write("hearings.json", {"source": hear.get("source"), "checked": hear.get("checked"), "note": hear.get("note"),
                         "upcoming": [hearing(h) for h in hear["hearings"] if h["date"] >= TODAY],
                         "past_two_weeks": [hearing(h) for h in hear["hearings"] if h["date"] < TODAY]})
+if (DATA / "city_trends.json").exists():
+    tr = load("city_trends")
+    write("city_trends.json", {"updated": tr.get("updated"), "sources": tr.get("sources"),
+                               "note": "Each series is a list of [period, value], oldest first. Periods are years (population, income) or YYYY-MM (jobs, unemployment).",
+                               "cities": tr.get("cities", {})})
 write("local_government.json", {"note": lgov.get("note"), "source": lgov.get("source"),
                                 "counties": [{"county": k, **v} for k, v in sorted(lgov["counties"].items())],
                                 "cities": [{"name": k, **v} for k, v in sorted(lgov["cities"].items())]})
@@ -213,7 +218,7 @@ write("index.json", {
         "legislative_districts": f"{BASE}/legislative/index.json", "legislative_district": f"{BASE}/legislative/{{1-30}}.json",
         "congressional_districts": f"{BASE}/congressional/index.json", "congressional_district": f"{BASE}/congressional/{{1-9}}.json",
         "counties": f"{BASE}/counties/index.json", "county": f"{BASE}/counties/{{slug}}.json",
-        "legislators": f"{BASE}/legislators.json", "capitol_hearings": f"{BASE}/hearings.json", "local_government": f"{BASE}/local_government.json", "cities": f"{BASE}/cities.json", "elections": f"{BASE}/elections.json", "economy": f"{BASE}/economy.json",
+        "legislators": f"{BASE}/legislators.json", "capitol_hearings": f"{BASE}/hearings.json", "city_trends": f"{BASE}/city_trends.json", "local_government": f"{BASE}/local_government.json", "cities": f"{BASE}/cities.json", "elections": f"{BASE}/elections.json", "economy": f"{BASE}/economy.json",
         "boundaries_legislative": f"{BASE}/geo/legislative.json", "boundaries_congressional": f"{BASE}/geo/congressional.json", "boundaries_counties": f"{BASE}/geo/counties.json"},
     "county_slugs": sorted(CO_SLUG.values()),
     "data_dates": {"legislators_retrieved": meta["legislators"]["retrieved"], "members_elect_status": meta["members_elect"]["status"]},

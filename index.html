@@ -61,7 +61,13 @@ h3{font-size:13px;font-weight:700;margin:20px 0 6px;color:var(--mut)}
 .two div{display:flex;align-items:center;padding:0 8px;white-space:nowrap}
 ul.l{list-style:none;padding:0;margin:0}ul.l li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}
 ul.l li span:last-child{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
-.lnk{all:unset;cursor:pointer;color:var(--acc2);font-weight:600}.mut{color:var(--mut);font-weight:400}
+.lnk{all:unset;cursor:pointer;color:var(--acc2);font-weight:600}
+.tctl{display:flex;flex-wrap:wrap;gap:6px 10px;margin:4px 0 8px}.seg2{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tbtn{all:unset;cursor:pointer;font-size:13px;padding:5px 9px;min-height:20px;color:var(--ink)}.tbtn+.tbtn{border-left:1px solid var(--line)}.tbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}.tbtn:disabled{opacity:.4;cursor:not-allowed}.tbtn:focus-visible{outline:2px solid var(--acc2);outline-offset:-2px}
+#tchart{position:relative}.tstat{font-size:14px;margin-bottom:2px}.tstat b{font-size:20px}.tstat span{color:var(--mut)}.tstat em{font-style:normal;color:var(--ink);margin-left:6px;font-weight:600}
+.tsvg{width:100%;height:auto;display:block;overflow:visible}.tsvg .tg{stroke:var(--line);stroke-width:1}.tsvg .ty,.tsvg .tx{font-size:10.5px;fill:var(--mut)}.tsvg .ty{text-anchor:end}
+.tsvg .tl{fill:none;stroke:var(--acc2);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.tsvg .td{fill:var(--acc2);stroke:var(--bg);stroke-width:2}.tsvg .tcross{stroke:var(--mut);stroke-width:1}.tsvg .thov{fill:var(--acc2);stroke:var(--bg);stroke-width:2}.tsvg .thit{cursor:crosshair;outline:none}
+.ttip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-size:12.5px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.12)}.ttip span{color:var(--mut)}.mut{color:var(--mut);font-weight:400}
 .hr{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.hr .hd{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.hr .hd span{color:var(--mut)}.hr a{color:var(--acc2)}.hr.hx b{text-decoration:line-through;color:var(--mut)}
 ul.lg li{align-items:flex-start}ul.lg li>span:first-child{min-width:0}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
@@ -251,7 +257,7 @@ async function load(name) {
 }
 (async () => {
   try {
-    const names = ["ld", "cd", "co", "counties", "meta", "states", "cities", "tribal", "econ", "elections", "hearings", "localgov", "city_info", "council_meetings", "population"]; let done = 0;
+    const names = ["ld", "cd", "co", "counties", "meta", "states", "cities", "tribal", "econ", "elections", "hearings", "localgov", "city_info", "council_meetings", "population", "city_trends"]; let done = 0;
     const res = await Promise.all(names.map(n => load(n).then(d => { $("status").textContent = `Loading map data… ${++done} of ${names.length}`; return d; })));
     names.forEach((n, i) => S.data[n] = res[i]);
     for (const lv of LEVELS) S.data[lv].features.forEach(f => { f.properties.i = JSON.parse(f.properties.info); f.properties.el = (S.data.elections[lv] || {})[lv === "co" ? f.properties.name : f.properties.district] || {}; });
@@ -619,6 +625,78 @@ function buildSearch() {
 }
 function showCity(name) { openCity(name, true); }
 
+// ---------- city trends chart ----------
+const TREND = {
+  population: { label: "Population", unit: "people", note: p => `Census Bureau estimates for July 1 of each year. Figures before 2020 come from the 2010s estimates, so the line can step slightly at 2020.` },
+  jobs: { label: "Jobs", unit: "employed residents", note: () => "Residents with a job (BLS Local Area Unemployment Statistics), monthly, not seasonally adjusted. Published for cities of about 25,000 people or more." },
+  unemployment: { label: "Unemployment", unit: "%", note: () => "Unemployment rate (BLS Local Area Unemployment Statistics), monthly, not seasonally adjusted." },
+  income: { label: "Income", unit: "$", note: () => "Median household income from the Census Bureau's 5-year American Community Survey, shown by the survey's last year; not adjusted for inflation." },
+};
+S.trend = S.trend || { m: "population", span: 5 };
+const tfmt = (k, v) => k === "unemployment" ? v.toFixed(1) + "%" : k === "income" ? "$" + fmt(Math.round(v)) : fmt(Math.round(v));
+const tperiod = p => p.length === 7 ? new Date(p + "-15T12:00:00Z").toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }) : p;
+function trendSlice(series, span) {
+  if (!series || !series.length) return [];
+  const last = series[series.length - 1][0];
+  if (last.length === 7) {               // monthly: go back span years from the latest month
+    const [y, m] = last.split("-").map(Number), from = `${y - span}-${String(m).padStart(2, "0")}`;
+    return series.filter(d => d[0] >= from);
+  }
+  return series.filter(d => +d[0] >= +last - span);
+}
+function trendsBlock(name) {
+  const T = ((S.data.city_trends || {}).cities || {})[name] || {};
+  if (!Object.keys(T).length) return "";
+  if (!T[S.trend.m]) S.trend.m = Object.keys(TREND).find(k => T[k]);
+  const btn = (grp, v, lab, on, dis, tip) => `<button class="tbtn" data-${grp}="${v}" aria-pressed="${on}"${dis ? ` disabled title="${esc(tip)}"` : ""}>${lab}</button>`;
+  const ms = Object.entries(TREND).map(([k, d]) => btn("tm", k, d.label, S.trend.m === k, !T[k], k === "income" ? "Not loaded yet" : "Not published for this city")).join("");
+  const sp = [1, 5, 10].map(n => btn("ts", n, n + " yr", S.trend.span === n, false)).join("");
+  return `<h3>Trends</h3><div class="tctl"><div class="seg2" role="group" aria-label="Measure">${ms}</div><div class="seg2" role="group" aria-label="Time span">${sp}</div></div><div id="tchart"></div>`;
+}
+function drawTrend(name) {
+  const box = $("tchart"); if (!box) return;
+  const k = S.trend.m, T = (S.data.city_trends.cities || {})[name] || {}, d = trendSlice(T[k], S.trend.span);
+  if (d.length < 2) { box.innerHTML = `<p class="meta">Not enough data for this span.</p>`; return; }
+  const a = d[0], b = d[d.length - 1], chg = k === "unemployment" ? `${b[1] - a[1] >= 0 ? "+" : "−"}${Math.abs(b[1] - a[1]).toFixed(1)} pts` : `${b[1] >= a[1] ? "+" : "−"}${Math.abs(100 * (b[1] - a[1]) / a[1]).toFixed(1)}%`;
+  const W = 340, H = 170, L = 52, R = 10, Tp = 10, B = 24;
+  const vs = d.map(x => x[1]); let lo = Math.min(...vs), hi = Math.max(...vs); const pad = (hi - lo) * .12 || Math.abs(hi) * .02 || 1; lo -= pad; hi += pad;
+  if (k === "unemployment") lo = Math.max(0, lo);
+  const X = i => L + (W - L - R) * (d.length === 1 ? .5 : i / (d.length - 1)), Y = v => Tp + (H - Tp - B) * (1 - (v - lo) / (hi - lo));
+  const ticks = [0, .5, 1].map(t => lo + (hi - lo) * t);
+  const xl = [0, Math.floor((d.length - 1) / 2), d.length - 1].filter((v, i, s) => s.indexOf(v) === i);
+  const short = p => p.length === 7 ? tperiod(p).replace(/^(\w{3}) (\d{2})(\d{2})$/, "$1 ’$3") : p;
+  const pts = d.map((x, i) => `${X(i).toFixed(1)},${Y(x[1]).toFixed(1)}`).join(" ");
+  const showDots = d.length <= 16;
+  box.innerHTML = `<div class="tstat"><b>${tfmt(k, b[1])}</b> <span>${esc(tperiod(b[0]))}</span> <em class="${(k === "unemployment" ? b[1] <= a[1] : b[1] >= a[1]) ? "" : ""}">${chg} since ${esc(tperiod(a[0]))}</em></div>
+  <svg class="tsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(TREND[k].label)} in ${esc(name)}, ${esc(tperiod(a[0]))} to ${esc(tperiod(b[0]))}">
+    ${ticks.map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" class="tg"/><text x="${L - 6}" y="${(Y(v) + 4).toFixed(1)}" class="ty">${esc(tfmt(k, v).replace(/,\d{3}$/, m => m))}</text>`).join("")}
+    ${xl.map(i => `<text x="${X(i).toFixed(1)}" y="${H - 6}" class="tx" text-anchor="${i === 0 ? "start" : i === d.length - 1 ? "end" : "middle"}">${esc(short(d[i][0]))}</text>`).join("")}
+    <polyline points="${pts}" class="tl"/>
+    ${showDots ? d.map((x, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(x[1]).toFixed(1)}" r="4" class="td"/>`).join("") : `<circle cx="${X(d.length - 1).toFixed(1)}" cy="${Y(b[1]).toFixed(1)}" r="4" class="td"/>`}
+    <line class="tcross" y1="${Tp}" y2="${H - B}" style="display:none"/><circle class="thov" r="5" style="display:none"/>
+    <rect x="${L}" y="${Tp}" width="${W - L - R}" height="${H - Tp - B}" fill="transparent" class="thit" tabindex="0"/>
+  </svg><div class="ttip" style="display:none"></div>
+  <p class="note" style="margin:4px 0 6px">${esc(TREND[k].note())}</p>
+  <details class="ev"><summary>Data table</summary><table><thead><tr><th>${d[0][0].length === 7 ? "Month" : "Year"}</th><th style="text-align:right">${esc(TREND[k].label)}</th></tr></thead><tbody>${d.slice().reverse().map(x => `<tr><td>${esc(tperiod(x[0]))}</td><td style="text-align:right">${esc(tfmt(k, x[1]))}</td></tr>`).join("")}</tbody></table></details>`;
+  // hover / keyboard crosshair
+  const svg = box.querySelector("svg"), hit = svg.querySelector(".thit"), cross = svg.querySelector(".tcross"), dot = svg.querySelector(".thov"), tip = box.querySelector(".ttip");
+  const show = i => { const x = X(i), y = Y(d[i][1]); cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.style.display = dot.style.display = ""; dot.setAttribute("cx", x); dot.setAttribute("cy", y);
+    tip.replaceChildren(); const v = document.createElement("b"); v.textContent = tfmt(k, d[i][1]); const t = document.createElement("span"); t.textContent = " " + tperiod(d[i][0]); tip.append(v, t);
+    tip.style.display = ""; const sr = svg.getBoundingClientRect(), sc = sr.width / W, br = box.getBoundingClientRect();
+    tip.style.left = Math.min(sr.width - tip.offsetWidth, Math.max(0, x * sc - tip.offsetWidth / 2)) + (sr.left - br.left) + "px"; tip.style.top = (y * sc + sr.top - br.top - 34) + "px"; hit.dataset.i = i; };
+  const hide = () => { cross.style.display = dot.style.display = tip.style.display = "none"; };
+  hit.addEventListener("pointermove", e => { const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width; show(Math.max(0, Math.min(d.length - 1, Math.round((x - L) / (W - L - R) * (d.length - 1))))); });
+  hit.addEventListener("pointerleave", hide); hit.addEventListener("blur", hide);
+  hit.addEventListener("focus", () => show(d.length - 1));
+  hit.addEventListener("keydown", e => { const i = +(hit.dataset.i ?? d.length - 1); if (e.key === "ArrowLeft") { show(Math.max(0, i - 1)); e.preventDefault(); } if (e.key === "ArrowRight") { show(Math.min(d.length - 1, i + 1)); e.preventDefault(); } });
+}
+function wireTrends(name) {
+  const P = $("panel");
+  P.querySelectorAll("[data-tm]").forEach(b => b.onclick = () => { S.trend.m = b.dataset.tm; P.querySelectorAll("[data-tm]").forEach(x => x.setAttribute("aria-pressed", x === b)); drawTrend(name); });
+  P.querySelectorAll("[data-ts]").forEach(b => b.onclick = () => { S.trend.span = +b.dataset.ts; P.querySelectorAll("[data-ts]").forEach(x => x.setAttribute("aria-pressed", x === b)); drawTrend(name); });
+  drawTrend(name);
+}
+
 // ---------- cities and towns ----------
 const estLabel = k => { const v = (S.data.population || {})[k + "_vintage"] || (S.data.population || {}).cities_vintage; return v ? `${v} estimate` : "estimate"; };
 function cityPop(c) {      // newest Census estimate when loaded, otherwise the 2017 figure that came with the boundaries
@@ -654,7 +732,7 @@ function openCity(name, zoom, at) {
   const nh = cityHearings(c).filter(h => !h.cancelled)[0], nm = cityMeetings(c).filter(m => !m.cancelled)[0];
   const html = `<div class="ic"><div class="ic-h">${esc(name)}</div>
     <div class="ic-sub">${p.inc ? `Incorporated ${p.inc} · ` : ""}${esc(D.co.map(x => x.name).join(", "))} ${D.co.length > 1 ? "counties" : "County"}</div>
-    <div class="ic-k"><div><b>${fmt(cp.pop)}</b><span>residents (${esc(cp.label.replace(" estimate", ""))})</span></div><div><b>${cp.growth == null ? (c.sqmi ? fmt(Math.round(c.sqmi)) : "–") : (cp.growth > 0 ? "+" : "") + cp.growth + "%"}</b><span>${cp.growth == null ? "sq mi" : "since 2020"}</span></div><div><b>${c.sqmi ? fmt(Math.round(cp.pop / c.sqmi)) : "–"}</b><span>per sq mi</span></div></div>
+    <div class="ic-k"><div><b>${fmt(cp.pop)}</b><span>residents (${esc(cp.label.replace(" estimate", ""))})</span></div><div><b>${cp.growth == null ? (c.sqmi ? fmt(Math.round(c.sqmi)) : "–") : (cp.growth > 0 ? "+" : "") + cp.growth + "%"}</b><span>${cp.growth == null ? "sq mi" : "since 2020 Census"}</span></div><div><b>${c.sqmi ? fmt(Math.round(cp.pop / c.sqmi)) : "–"}</b><span>per sq mi</span></div></div>
     <div class="ic-l">Legislative districts</div><div class="ic-t">${lds || "–"}</div>
     <div class="ic-l">Congressional districts</div><div class="ic-t">${D.cd.map(x => `CD ${x.d}`).join(", ") || "–"}</div>
     ${nh ? `<div class="ic-l">Next Capitol hearing</div><div class="ic-t">${esc(hDate(nh.date))} · ${esc(cname(nh))}</div>` : ""}
@@ -675,9 +753,10 @@ function cityPanel(name) {
   const find = u => `https://www.google.com/search?q=${encodeURIComponent("site:" + u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "") + " council meeting agendas")}`;
   let h = `<button class="back" id="back">← All ${back}</button><h2>${esc(name)}</h2>
   <div class="meta" style="color:var(--mut);font-size:14px">${p.inc ? `Incorporated ${p.inc} · ` : ""}${D.co.map(x => `<button class="lnk" data-go="co-${x.d}">${esc(x.name)} County</button>`).join(", ")}${c.web ? ` · <a href="${esc(c.web)}" target="_blank" rel="noopener" style="color:var(--acc2)">Official website</a>` : ""}</div>
-  <div class="kpi"><div><b>${fmt(cp.pop)}</b><span>residents (${esc(cp.label)})</span></div>${cp.growth != null ? `<div><b>${cp.growth > 0 ? "+" : ""}${cp.growth}%</b><span>growth since 2020 (${fmt(cp.base)} in 2020)</span></div>` : ""}
+  <div class="kpi"><div><b>${fmt(cp.pop)}</b><span>residents (${esc(cp.label)})</span></div>${cp.growth != null ? `<div><b>${cp.growth > 0 ? "+" : ""}${cp.growth}%</b><span>growth since the 2020 Census (${fmt(cp.base)})</span></div>` : ""}
   <div><b>${c.sqmi ? fmt(Math.round(c.sqmi)) : "–"}</b><span>square miles</span></div><div><b>${c.sqmi ? fmt(Math.round(cp.pop / c.sqmi)) : "–"}</b><span>people per sq mi</span></div>${cp.growth == null ? `<div><b>${D.ld.length} · ${D.cd.length}</b><span>legislative · congressional districts</span></div>` : ""}</div>`;
   h += `<h3>Districts · share of the city's area</h3><ul class="l">${D.ld.map(x => `<li><button class="lnk" data-go="ld-${x.d}">Legislative District ${x.d}</button><span>${pctArea(x.share)}</span></li>`).join("")}${D.cd.map(x => `<li><button class="lnk" data-go="cd-${x.d}">Congressional District ${x.d}</button><span>${pctArea(x.share)}</span></li>`).join("")}</ul>`;
+  h += trendsBlock(name);
   const order = m => (m.chamber === "S" ? 0 : 1);
   h += `<h3>State legislators · ${esc(S.data.meta.legislators.session)}</h3>` + D.ld.map(x => { const i = feat("ld", x.d).properties.i;
     return `<div class="meta" style="margin:10px 0 2px;font-weight:600">LD ${x.d}</div>` + [...i.members].sort((a, b) => order(a) - order(b)).map(m => `<div class="m"><span class="pty p${esc(m.party)}">${esc(m.party)}</span><b>${esc(m.name)}</b> <span class="meta">${m.chamber === "S" ? "Senator" : "Representative"}</span>
@@ -696,6 +775,7 @@ function cityPanel(name) {
   h += `<p class="note">Population: ${cp.growth != null ? `U.S. Census Bureau estimate as of July 1, ${esc(S.data.population.cities_vintage)}` : "AZ State Land Dept 2017 estimate"}. Area from the city's incorporated boundary; district shares are by area. City meetings come from the Legistar Web API for cities that use it.</p>`;
   P.innerHTML = hideBtn() + h; P.scrollTop = 0;
   $("back").onclick = () => { map.closePopup(); clearSel(); }; $("hidePanel").onclick = () => setPanel(false);
+  wireTrends(name);
   P.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { const [l, n] = b.dataset.go.split("-"); map.closePopup(); select(l, +n, true); });
 }
 }

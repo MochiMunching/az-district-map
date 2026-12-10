@@ -11,10 +11,12 @@ Series (each a list of [period, value], oldest first):
   unemployment  Unemployment rate (%), same source and coverage, monthly.
   income      Median household income (dollars, not adjusted for inflation), Census American
               Community Survey 5-year estimates, by the survey's last year. All cities and towns.
+              The Census API needs a free key: set the repository secret CENSUS_API_KEY
+              (sign up at https://api.census.gov/data/key_signup.html). Without it, income is skipped.
 
 Run:  pip install requests && python scripts/city_trends.py
 """
-import csv, io, json, re, sys, time
+import csv, io, json, os, re, sys, time
 from datetime import date
 from pathlib import Path
 import requests
@@ -77,17 +79,20 @@ def population(names):
 
 
 def income(fips):
+    """Needs a free Census API key in the CENSUS_API_KEY environment variable (a GitHub secret)."""
+    key = os.environ.get("CENSUS_API_KEY")
+    if not key:
+        print("income: skipped (no CENSUS_API_KEY; the Census API now requires a free key)")
+        return {}, []
     by_fips = {f: n for n, f in fips.items()}
     out, years = {}, []
     for y in range(TODAY.year - 1, 2012, -1):
         try:
-            r = S.get(ACS.format(y=y), timeout=60)
+            r = S.get(ACS.format(y=y) + "&key=" + key, timeout=60)
             rows = r.json() if r.status_code == 200 else None
-        except (requests.RequestException, ValueError) as e:
+        except (requests.RequestException, ValueError):
             rows = None
-            print(f"  ! ACS {y}: {type(e).__name__} {getattr(r, 'status_code', '')} {getattr(r, 'text', '')[:160]!r}" if 'r' in dir() else f"  ! ACS {y}: {e}")
         if not rows:
-            if 'r' in dir() and getattr(r, "status_code", 200) != 200: print(f"  ! ACS {y}: HTTP {r.status_code} {r.text[:160]!r}")
             continue
         years.append(y)
         hdr = rows[0]; iv, ip = hdr.index("B19013_001E"), hdr.index("place")
@@ -146,6 +151,7 @@ def main():
         c = {}
         if n in pop: c["population"] = pop[n]
         if n in inc: c["income"] = inc[n]
+        elif (prev.get("cities", {}).get(n) or {}).get("income"): c["income"] = prev["cities"][n]["income"]
         j = jobs.get(n) or (prev.get("cities", {}).get(n) or {})
         for k in ("jobs", "unemployment"):
             if j.get(k): c[k] = j[k]
