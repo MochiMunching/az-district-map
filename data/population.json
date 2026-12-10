@@ -1,5 +1,622 @@
 {
- "note": "Not downloaded yet: the Population estimates workflow fills this in.",
- "cities": {},
- "counties": {}
+ "note": "U.S. Census Bureau Population Estimates Program, estimates as of July 1. District populations stay on the 2020 Census, which Arizona's districts were drawn from.",
+ "cities": {
+  "Apache Junction": {
+   "pop": 45672,
+   "base2020": 38508,
+   "growth_pct": 18.6
+  },
+  "Avondale": {
+   "pop": 100983,
+   "base2020": 89316,
+   "growth_pct": 13.1
+  },
+  "Benson": {
+   "pop": 5532,
+   "base2020": 5418,
+   "growth_pct": 2.1
+  },
+  "Bisbee": {
+   "pop": 4860,
+   "base2020": 4924,
+   "growth_pct": -1.3
+  },
+  "Buckeye": {
+   "pop": 125445,
+   "base2020": 91498,
+   "growth_pct": 37.1
+  },
+  "Bullhead City": {
+   "pop": 43987,
+   "base2020": 41346,
+   "growth_pct": 6.4
+  },
+  "Camp Verde": {
+   "pop": 12581,
+   "base2020": 12284,
+   "growth_pct": 2.4
+  },
+  "Carefree": {
+   "pop": 3600,
+   "base2020": 3680,
+   "growth_pct": -2.2
+  },
+  "Casa Grande": {
+   "pop": 69753,
+   "base2020": 53705,
+   "growth_pct": 29.9
+  },
+  "Cave Creek": {
+   "pop": 5160,
+   "base2020": 4893,
+   "growth_pct": 5.5
+  },
+  "Chandler": {
+   "pop": 278748,
+   "base2020": 276091,
+   "growth_pct": 1.0
+  },
+  "Chino Valley": {
+   "pop": 13832,
+   "base2020": 13011,
+   "growth_pct": 6.3
+  },
+  "Clarkdale": {
+   "pop": 4806,
+   "base2020": 4438,
+   "growth_pct": 8.3
+  },
+  "Clifton": {
+   "pop": 3752,
+   "base2020": 3934,
+   "growth_pct": -4.6
+  },
+  "Colorado City": {
+   "pop": 3484,
+   "base2020": 2475,
+   "growth_pct": 40.8
+  },
+  "Coolidge": {
+   "pop": 19959,
+   "base2020": 13246,
+   "growth_pct": 50.7
+  },
+  "Cottonwood": {
+   "pop": 12709,
+   "base2020": 12079,
+   "growth_pct": 5.2
+  },
+  "Dewey Humboldt": {
+   "pop": 4604,
+   "base2020": 4335,
+   "growth_pct": 6.2
+  },
+  "Douglas": {
+   "pop": 16038,
+   "base2020": 16537,
+   "growth_pct": -3.0
+  },
+  "Duncan": {
+   "pop": 672,
+   "base2020": 691,
+   "growth_pct": -2.7
+  },
+  "Eagar": {
+   "pop": 4459,
+   "base2020": 4380,
+   "growth_pct": 1.8
+  },
+  "El Mirage": {
+   "pop": 35820,
+   "base2020": 35798,
+   "growth_pct": 0.1
+  },
+  "Eloy": {
+   "pop": 19967,
+   "base2020": 15624,
+   "growth_pct": 27.8
+  },
+  "Flagstaff": {
+   "pop": 77260,
+   "base2020": 76841,
+   "growth_pct": 0.5
+  },
+  "Florence": {
+   "pop": 25222,
+   "base2020": 27294,
+   "growth_pct": -7.6
+  },
+  "Fountain Hills": {
+   "pop": 23625,
+   "base2020": 23822,
+   "growth_pct": -0.8
+  },
+  "Fredonia": {
+   "pop": 1290,
+   "base2020": 1318,
+   "growth_pct": -2.1
+  },
+  "Gila Bend": {
+   "pop": 1816,
+   "base2020": 1890,
+   "growth_pct": -3.9
+  },
+  "Gilbert": {
+   "pop": 287285,
+   "base2020": 267875,
+   "growth_pct": 7.2
+  },
+  "Glendale": {
+   "pop": 260572,
+   "base2020": 248371,
+   "growth_pct": 4.9
+  },
+  "Globe": {
+   "pop": 7191,
+   "base2020": 7233,
+   "growth_pct": -0.6
+  },
+  "Goodyear": {
+   "pop": 125359,
+   "base2020": 96141,
+   "growth_pct": 30.4
+  },
+  "Guadalupe": {
+   "pop": 5093,
+   "base2020": 5319,
+   "growth_pct": -4.2
+  },
+  "Hayden": {
+   "pop": 510,
+   "base2020": 518,
+   "growth_pct": -1.5
+  },
+  "Holbrook": {
+   "pop": 4866,
+   "base2020": 4850,
+   "growth_pct": 0.3
+  },
+  "Huachuca City": {
+   "pop": 1583,
+   "base2020": 1628,
+   "growth_pct": -2.8
+  },
+  "Jerome": {
+   "pop": 452,
+   "base2020": 466,
+   "growth_pct": -3.0
+  },
+  "Kearny": {
+   "pop": 1849,
+   "base2020": 1735,
+   "growth_pct": 6.6
+  },
+  "Kingman": {
+   "pop": 35829,
+   "base2020": 32695,
+   "growth_pct": 9.6
+  },
+  "Lake Havasu City": {
+   "pop": 59358,
+   "base2020": 57135,
+   "growth_pct": 3.9
+  },
+  "Litchfield Park": {
+   "pop": 6727,
+   "base2020": 6851,
+   "growth_pct": -1.8
+  },
+  "Mammoth": {
+   "pop": 1149,
+   "base2020": 1082,
+   "growth_pct": 6.2
+  },
+  "Marana": {
+   "pop": 65523,
+   "base2020": 51903,
+   "growth_pct": 26.2
+  },
+  "Maricopa": {
+   "pop": 78362,
+   "base2020": 58140,
+   "growth_pct": 34.8
+  },
+  "Mesa": {
+   "pop": 513656,
+   "base2020": 504392,
+   "growth_pct": 1.8
+  },
+  "Miami": {
+   "pop": 1514,
+   "base2020": 1541,
+   "growth_pct": -1.8
+  },
+  "Nogales": {
+   "pop": 19495,
+   "base2020": 19769,
+   "growth_pct": -1.4
+  },
+  "Oro Valley": {
+   "pop": 48085,
+   "base2020": 47064,
+   "growth_pct": 2.2
+  },
+  "Page": {
+   "pop": 7147,
+   "base2020": 7438,
+   "growth_pct": -3.9
+  },
+  "Paradise Valley": {
+   "pop": 12251,
+   "base2020": 12658,
+   "growth_pct": -3.2
+  },
+  "Parker": {
+   "pop": 3394,
+   "base2020": 3413,
+   "growth_pct": -0.6
+  },
+  "Patagonia": {
+   "pop": 771,
+   "base2020": 800,
+   "growth_pct": -3.6
+  },
+  "Payson": {
+   "pop": 16693,
+   "base2020": 16351,
+   "growth_pct": 2.1
+  },
+  "Peoria": {
+   "pop": 200881,
+   "base2020": 190980,
+   "growth_pct": 5.2
+  },
+  "Phoenix": {
+   "pop": 1665481,
+   "base2020": 1608349,
+   "growth_pct": 3.6
+  },
+  "Pima": {
+   "pop": 3181,
+   "base2020": 2844,
+   "growth_pct": 11.8
+  },
+  "Pinetop-Lakeside": {
+   "pop": 4149,
+   "base2020": 4009,
+   "growth_pct": 3.5
+  },
+  "Prescott": {
+   "pop": 48420,
+   "base2020": 45960,
+   "growth_pct": 5.4
+  },
+  "Prescott Valley": {
+   "pop": 52423,
+   "base2020": 46718,
+   "growth_pct": 12.2
+  },
+  "Quartzsite": {
+   "pop": 2388,
+   "base2020": 2413,
+   "growth_pct": -1.0
+  },
+  "Queen Creek": {
+   "pop": 89770,
+   "base2020": 59308,
+   "growth_pct": 51.4
+  },
+  "Safford": {
+   "pop": 10279,
+   "base2020": 10131,
+   "growth_pct": 1.5
+  },
+  "Sahuarita": {
+   "pop": 37694,
+   "base2020": 34095,
+   "growth_pct": 10.6
+  },
+  "San Luis": {
+   "pop": 42030,
+   "base2020": 35464,
+   "growth_pct": 18.5
+  },
+  "Scottsdale": {
+   "pop": 243006,
+   "base2020": 241326,
+   "growth_pct": 0.7
+  },
+  "Sedona": {
+   "pop": 9619,
+   "base2020": 9679,
+   "growth_pct": -0.6
+  },
+  "Show Low": {
+   "pop": 12471,
+   "base2020": 11738,
+   "growth_pct": 6.2
+  },
+  "Sierra Vista": {
+   "pop": 44907,
+   "base2020": 45310,
+   "growth_pct": -0.9
+  },
+  "Snowflake": {
+   "pop": 6902,
+   "base2020": 6105,
+   "growth_pct": 13.1
+  },
+  "Somerton": {
+   "pop": 14934,
+   "base2020": 14204,
+   "growth_pct": 5.1
+  },
+  "South Tucson": {
+   "pop": 4452,
+   "base2020": 4612,
+   "growth_pct": -3.5
+  },
+  "Springerville": {
+   "pop": 1719,
+   "base2020": 1722,
+   "growth_pct": -0.2
+  },
+  "St Johns": {
+   "pop": 3336,
+   "base2020": 3428,
+   "growth_pct": -2.7
+  },
+  "Star Valley": {
+   "pop": 2538,
+   "base2020": 2483,
+   "growth_pct": 2.2
+  },
+  "Superior": {
+   "pop": 2611,
+   "base2020": 2415,
+   "growth_pct": 8.1
+  },
+  "Surprise": {
+   "pop": 175304,
+   "base2020": 143150,
+   "growth_pct": 22.5
+  },
+  "Taylor": {
+   "pop": 4408,
+   "base2020": 3994,
+   "growth_pct": 10.4
+  },
+  "Tempe": {
+   "pop": 190571,
+   "base2020": 184210,
+   "growth_pct": 3.5
+  },
+  "Thatcher": {
+   "pop": 5690,
+   "base2020": 5284,
+   "growth_pct": 7.7
+  },
+  "Tolleson": {
+   "pop": 9224,
+   "base2020": 7215,
+   "growth_pct": 27.8
+  },
+  "Tombstone": {
+   "pop": 1376,
+   "base2020": 1307,
+   "growth_pct": 5.3
+  },
+  "Tucson": {
+   "pop": 548371,
+   "base2020": 542598,
+   "growth_pct": 1.1
+  },
+  "Tusayan": {
+   "pop": 581,
+   "base2020": 602,
+   "growth_pct": -3.5
+  },
+  "Wellton": {
+   "pop": 2671,
+   "base2020": 2369,
+   "growth_pct": 12.7
+  },
+  "Wickenburg": {
+   "pop": 8305,
+   "base2020": 7514,
+   "growth_pct": 10.5
+  },
+  "Willcox": {
+   "pop": 3189,
+   "base2020": 3234,
+   "growth_pct": -1.4
+  },
+  "Williams": {
+   "pop": 3473,
+   "base2020": 3206,
+   "growth_pct": 8.3
+  },
+  "Winkelman": {
+   "pop": 290,
+   "base2020": 295,
+   "growth_pct": -1.7
+  },
+  "Winslow": {
+   "pop": 8464,
+   "base2020": 9001,
+   "growth_pct": -6.0
+  },
+  "Youngtown": {
+   "pop": 7039,
+   "base2020": 7057,
+   "growth_pct": -0.3
+  },
+  "Yuma": {
+   "pop": 105227,
+   "base2020": 97087,
+   "growth_pct": 8.4
+  }
+ },
+ "counties": {
+  "Apache": {
+   "pop": 64445,
+   "base2020": 66045,
+   "latino": 7.4,
+   "white": 20.8,
+   "black": 0.6,
+   "asian": 0.9,
+   "native": 68.5,
+   "growth_pct": -2.4
+  },
+  "Cochise": {
+   "pop": 126332,
+   "base2020": 125440,
+   "latino": 35.4,
+   "white": 54.2,
+   "black": 3.5,
+   "asian": 2.3,
+   "native": 0.7,
+   "growth_pct": 0.7
+  },
+  "Coconino": {
+   "pop": 144368,
+   "base2020": 145111,
+   "latino": 16.7,
+   "white": 51.9,
+   "black": 1.2,
+   "asian": 2.3,
+   "native": 24.3,
+   "growth_pct": -0.5
+  },
+  "Gila": {
+   "pop": 53801,
+   "base2020": 53268,
+   "latino": 18.9,
+   "white": 60.5,
+   "black": 0.6,
+   "asian": 0.9,
+   "native": 16.6,
+   "growth_pct": 1.0
+  },
+  "Graham": {
+   "pop": 40157,
+   "base2020": 38538,
+   "latino": 32.0,
+   "white": 52.3,
+   "black": 1.2,
+   "asian": 0.6,
+   "native": 12.0,
+   "growth_pct": 4.2
+  },
+  "Greenlee": {
+   "pop": 9312,
+   "base2020": 9564,
+   "latino": 47.5,
+   "white": 43.0,
+   "black": 1.7,
+   "asian": 1.3,
+   "native": 3.7,
+   "growth_pct": -2.6
+  },
+  "La Paz": {
+   "pop": 16711,
+   "base2020": 16554,
+   "latino": 27.8,
+   "white": 51.9,
+   "black": 1.0,
+   "asian": 2.3,
+   "native": 13.2,
+   "growth_pct": 0.9
+  },
+  "Maricopa": {
+   "pop": 4689558,
+   "base2020": 4425302,
+   "latino": 32.3,
+   "white": 50.8,
+   "black": 6.1,
+   "asian": 5.6,
+   "native": 1.7,
+   "growth_pct": 6.0
+  },
+  "Mohave": {
+   "pop": 228102,
+   "base2020": 213261,
+   "latino": 18.7,
+   "white": 73.2,
+   "black": 1.3,
+   "asian": 1.6,
+   "native": 1.9,
+   "growth_pct": 7.0
+  },
+  "Navajo": {
+   "pop": 109946,
+   "base2020": 106712,
+   "latino": 11.9,
+   "white": 42.5,
+   "black": 0.7,
+   "asian": 0.8,
+   "native": 41.3,
+   "growth_pct": 3.0
+  },
+  "Pima": {
+   "pop": 1074685,
+   "base2020": 1043431,
+   "latino": 37.3,
+   "white": 49.8,
+   "black": 3.8,
+   "asian": 3.6,
+   "native": 2.3,
+   "growth_pct": 3.0
+  },
+  "Pinal": {
+   "pop": 539380,
+   "base2020": 425993,
+   "latino": 31.6,
+   "white": 53.2,
+   "black": 5.9,
+   "asian": 2.2,
+   "native": 3.4,
+   "growth_pct": 26.6
+  },
+  "Santa Cruz": {
+   "pop": 50020,
+   "base2020": 47669,
+   "latino": 81.8,
+   "white": 15.7,
+   "black": 0.5,
+   "asian": 0.9,
+   "native": 0.3,
+   "growth_pct": 4.9
+  },
+  "Yavapai": {
+   "pop": 252552,
+   "base2020": 236210,
+   "latino": 16.4,
+   "white": 76.6,
+   "black": 0.8,
+   "asian": 1.6,
+   "native": 1.4,
+   "growth_pct": 6.9
+  },
+  "Yuma": {
+   "pop": 224449,
+   "base2020": 205006,
+   "latino": 66.8,
+   "white": 27.3,
+   "black": 1.9,
+   "asian": 1.4,
+   "native": 0.9,
+   "growth_pct": 9.5
+  }
+ },
+ "cities_vintage": 2025,
+ "cities_as_of": "2025-07-01",
+ "cities_source": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025_4.csv",
+ "counties_vintage": 2025,
+ "counties_as_of": "2025-07-01",
+ "counties_source": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/asrh/cc-est2025-alldata-04.csv",
+ "race_note": "County shares: Latino of any race; other groups are non-Hispanic and one race alone (Asian / PI includes Native Hawaiian and Pacific Islander).",
+ "arizona": {
+  "pop": 7623818
+ }
 }
