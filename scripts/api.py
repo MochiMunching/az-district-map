@@ -19,6 +19,9 @@ load = lambda n: json.loads((DATA / f"{n}.json").read_text())
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 ld, cd, co, cities, tribal = load("ld"), load("cd"), load("co"), load("cities"), load("tribal")
 el, econ, meta = load("elections"), load("econ"), load("meta")
+hear = load("hearings") if (DATA / "hearings.json").exists() else {"hearings": [], "by_ld": {}}
+lgov = load("localgov") if (DATA / "localgov.json").exists() else {"cities": {}, "counties": {}}
+TODAY = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=7)).date().isoformat()   # Arizona time
 RACES = el["meta"]["races"]
 CO_SLUG = {f["properties"]["name"]: slug(f["properties"]["name"]) for f in co["features"]}
 LEVEL = {"ld": ("legislative", "Legislative District"), "cd": ("congressional", "Congressional District"), "co": ("counties", "County")}
@@ -76,6 +79,16 @@ for f in econ["facilities"]:
         g = c["geometry"]; polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
         if any(inside(f["lon"], f["lat"], p[0]) for p in polys): f["county"] = c["properties"]["name"]
 
+def hearing(h, d=None):
+    return {"date": h["date"], "time": h["time"], "committee": h["committee"], "chamber": {"S": "Senate", "H": "House", "J": "Joint"}.get(h.get("chamber")),
+            "room": h["room"], "cancelled": h["cancelled"], "revised": h["revised"], "agenda_url": h["agenda_url"], "livestream_url": h.get("livestream"),
+            "bills": h.get("bills", []), "members": [m for m in h["members"] if d is None or m["district"] == d],
+            **({} if d is not None else {"legislative_districts": h.get("districts", [])})}
+
+def local_gov(counties, city_names):
+    return {"counties": [{"county": c, "body": "Board of Supervisors", "website": (lgov["counties"].get(c) or {}).get("website")} for c in counties],
+            "cities": [{"name": c, "website": (lgov["cities"].get(c) or {}).get("website")} for c in city_names]}
+
 DEMO = ["latino", "white", "black", "asian", "native"]
 CVAP = ["cvap_latino", "cvap_white", "cvap_black", "cvap_asian", "cvap_native"]
 
@@ -100,6 +113,9 @@ def district_record(lv, f):
     rec["overlapping_" + LEVEL[olv][0] + "_districts"] = [{**ref(olv, o["district"]), "share_of_area": o["share"]} for o in i["overlap"]]
     rec["elections"] = elections(el[lv].get(str(d), {}))
     rec["economy"] = econ_for([c["name"] for c in i["counties"]], [c["name"] for c in i["cities"]], fac_in(lv, d))
+    if lv == "ld":
+        rec["capitol_hearings"] = [hearing(hear["hearings"][k], d) for k in hear["by_ld"].get(str(d), []) if hear["hearings"][k]["date"] >= TODAY]
+    rec["local_government"] = local_gov([c["name"] for c in i["counties"]], [c["name"] for c in i["cities"]])
     return rec, i
 
 def county_record(f):
@@ -112,6 +128,7 @@ def county_record(f):
            "cities": [{"name": c["name"], "population": c["pop"], "share_of_city_area_in_county": c["share"]} for c in sorted(i["cities"], key=lambda c: -c["pop"])],
            "tribal_lands": [{"name": t["name"], "area_sq_mi": t["sqmi"]} for t in i["tribal"]],
            "elections": elections(el["co"].get(n, {})),
+           "local_government": local_gov([n], [c["name"] for c in sorted(i["cities"], key=lambda c: -c["pop"])]),
            "economy": econ_for([n], [c["name"] for c in i["cities"]], fac_in("co", n))}
     return rec
 
@@ -151,6 +168,12 @@ write("elections.json", {"source": el["meta"]["source"], "source_url": el["meta"
                          "by_legislative_district": {d: elections(v) for d, v in sorted(el["ld"].items(), key=lambda x: int(x[0]))},
                          "by_congressional_district": {d: elections(v) for d, v in sorted(el["cd"].items(), key=lambda x: int(x[0]))},
                          "by_county": {c: elections(v) for c, v in sorted(el["co"].items())}})
+write("hearings.json", {"source": hear.get("source"), "checked": hear.get("checked"), "note": hear.get("note"),
+                        "upcoming": [hearing(h) for h in hear["hearings"] if h["date"] >= TODAY],
+                        "past_two_weeks": [hearing(h) for h in hear["hearings"] if h["date"] < TODAY]})
+write("local_government.json", {"note": lgov.get("note"), "source": lgov.get("source"),
+                                "counties": [{"county": k, **v} for k, v in sorted(lgov["counties"].items())],
+                                "cities": [{"name": k, **v} for k, v in sorted(lgov["cities"].items())]})
 write("economy.json", {"note": "Arizona keeps each company's tax payments confidential, so taxpayer lists rank assessed property value. Each list links to its source report.",
                        **econ_for(sorted(econ["counties"]), sorted(econ["cities"]), econ["facilities"])})
 
@@ -169,13 +192,13 @@ write("index.json", {
         "legislative_districts": f"{BASE}/legislative/index.json", "legislative_district": f"{BASE}/legislative/{{1-30}}.json",
         "congressional_districts": f"{BASE}/congressional/index.json", "congressional_district": f"{BASE}/congressional/{{1-9}}.json",
         "counties": f"{BASE}/counties/index.json", "county": f"{BASE}/counties/{{slug}}.json",
-        "legislators": f"{BASE}/legislators.json", "cities": f"{BASE}/cities.json", "elections": f"{BASE}/elections.json", "economy": f"{BASE}/economy.json",
+        "legislators": f"{BASE}/legislators.json", "capitol_hearings": f"{BASE}/hearings.json", "local_government": f"{BASE}/local_government.json", "cities": f"{BASE}/cities.json", "elections": f"{BASE}/elections.json", "economy": f"{BASE}/economy.json",
         "boundaries_legislative": f"{BASE}/geo/legislative.json", "boundaries_congressional": f"{BASE}/geo/congressional.json", "boundaries_counties": f"{BASE}/geo/counties.json"},
     "county_slugs": sorted(CO_SLUG.values()),
     "data_dates": {"legislators_retrieved": meta["legislators"]["retrieved"], "members_elect_status": meta["members_elect"]["status"]},
     "sources": {"boundaries_population_demographics": "Arizona Independent Redistricting Commission, Approved Official Maps (2022)",
                 "county_population": "2020 Census", "legislators": "azleg.gov", "elections": el["meta"]["source"],
-                "economy": "County and city Annual Comprehensive Financial Reports (FY2023-FY2025)", "cities": "AZ State Land Dept (2017)",
+                "capitol_hearings": "azleg.gov committee agendas, checked twice a day", "local_government_websites": "ASU Library government guides", "economy": "County and city Annual Comprehensive Financial Reports (FY2023-FY2025)", "cities": "AZ State Land Dept (2017)",
                 "tribal_lands": "AZ State Land Dept (2015)", "county_boundaries": "Natural Earth"}})
 
 files = sorted(OUT.rglob("*.json"))
