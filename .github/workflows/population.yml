@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   push:                      # one-time run on the review branch; removed before merging
     branches: [capitol-hearings-local-gov]
-    paths: [".github/workflows/population.yml"]
+    paths: [".github/workflows/population.yml", "scripts/city_trends.py"]
 
 permissions:
   contents: write

@@ -83,9 +83,11 @@ def income(fips):
         try:
             r = S.get(ACS.format(y=y), timeout=60)
             rows = r.json() if r.status_code == 200 else None
-        except (requests.RequestException, ValueError):
+        except (requests.RequestException, ValueError) as e:
             rows = None
+            print(f"  ! ACS {y}: {type(e).__name__} {getattr(r, 'status_code', '')} {getattr(r, 'text', '')[:160]!r}" if 'r' in dir() else f"  ! ACS {y}: {e}")
         if not rows:
+            if 'r' in dir() and getattr(r, "status_code", 200) != 200: print(f"  ! ACS {y}: HTTP {r.status_code} {r.text[:160]!r}")
             continue
         years.append(y)
         hdr = rows[0]; iv, ip = hdr.index("B19013_001E"), hdr.index("place")
