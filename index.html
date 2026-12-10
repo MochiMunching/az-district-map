@@ -62,6 +62,8 @@ h3{font-size:13px;font-weight:700;margin:20px 0 6px;color:var(--mut)}
 ul.l{list-style:none;padding:0;margin:0}ul.l li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}
 ul.l li span:last-child{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
 .lnk{all:unset;cursor:pointer;color:var(--acc2);font-weight:600}
+.hr{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.hr .hd{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.hr .hd span{color:var(--mut)}.hr a{color:var(--acc2)}.hr.hx b{text-decoration:line-through;color:var(--mut)}
+ul.lg li{align-items:flex-start}ul.lg li>span:first-child{min-width:0}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
 th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 th:first-child,td:first-child{text-align:left}th{font-size:12.5px;color:var(--mut);cursor:pointer;user-select:none}
@@ -248,7 +250,7 @@ async function load(name) {
 }
 (async () => {
   try {
-    const names = ["ld", "cd", "co", "counties", "meta", "states", "cities", "tribal", "econ", "elections"]; let done = 0;
+    const names = ["ld", "cd", "co", "counties", "meta", "states", "cities", "tribal", "econ", "elections", "hearings", "localgov"]; let done = 0;
     const res = await Promise.all(names.map(n => load(n).then(d => { $("status").textContent = `Loading map data… ${++done} of ${names.length}`; return d; })));
     names.forEach((n, i) => S.data[n] = res[i]);
     for (const lv of LEVELS) S.data[lv].features.forEach(f => { f.properties.i = JSON.parse(f.properties.info); f.properties.el = (S.data.elections[lv] || {})[lv === "co" ? f.properties.name : f.properties.district] || {}; });
@@ -391,6 +393,7 @@ function infoCard(lv, d, at) {
     ${econCard(lv, d, i)}
     ${p.el.gov26 ? `<div class="ic-l">Governor 2026 in this ${unit(lv)}</div>${resultBar(p, "gov26", 18)}` : ""}
     ${cities ? `<div class="ic-l">Cities</div><div class="ic-t">${cities}</div>` : ""}
+    ${lv === "ld" ? nextHearingLine(d) : ""}
     <button class="ic-b" data-full>Full ${unit(lv)} profile →</button></div>`;
   // card opens above the click; only on a very short screen does it scroll inside instead of growing past the edge,
   // then the map zooms out/pans so the card and the district both fit on screen
@@ -452,6 +455,7 @@ function panel() {
   if (!co) h += `<h3>Demographics · share of population</h3>` + [["Latino", p.latino], ["NH white", p.white], ["Black", p.black], ["Asian / PI", p.asian], ["Native American", p.native]].map(([k, v]) => bar(k, v)).join("")
     + `<h3>Citizen voting-age population · ${fmt(p.cvap)}</h3>` + [["Latino", p.cvap_latino], ["NH white", p.cvap_white], ["Black", p.cvap_black], ["Asian / PI", p.cvap_asian], ["Native American", p.cvap_native]].map(([k, v]) => bar(k, v)).join("")
     + `<div class="note" style="margin-top:4px">Voting-age population (18+): ${fmt(p.vap)}.</div>`;
+  if (lv === "ld") h += hearingsPanel(d);
   h += recentPanel(lv, d, p);
   h += econPanel(lv, d, i);
   h += `<h3>Cities and towns</h3>` + (i.cities.length ? `<ul class="l">${(co ? [...i.cities].sort((a, b) => b.pop - a.pop) : i.cities).map(c => `<li><button class="lnk" data-city="${esc(c.name)}">${esc(c.name)}</button><span>${c.share >= .995 ? "entirely" : Math.round(c.share * 100) + "% of city area"} · ${fmt(c.pop)}</span></li>`).join("")}</ul>` : `<p class="meta">No incorporated places.</p>`);
@@ -461,11 +465,50 @@ function panel() {
   if (co) for (const olv of ["ld", "cd"]) h += `<h3>${NAME[olv]}s in this county · share of each district inside it</h3><ul class="l">${i[olv].map(o => `<li><button class="lnk" data-go="${olv}-${o.district}">${SHORT[olv]} ${o.district}</button><span>${o.share >= .995 ? "entirely" : Math.round(o.share * 100) + "%"}</span></li>`).join("")}</ul>`;
   else { const olv = lv === "ld" ? "cd" : "ld";
     h += `<h3>Overlapping ${NAME[olv].toLowerCase()}s · share of area</h3><ul class="l">${i.overlap.map(o => `<li><button class="lnk" data-go="${olv}-${o.district}">${SHORT[olv]} ${o.district}</button><span>${Math.round(o.share * 100)}%</span></li>`).join("")}</ul>`; }
+  h += localGovPanel(lv, i, p);
   h += sources();
   P.innerHTML = hideBtn() + h; P.scrollTop = 0;
   $("back").onclick = clearSel; $("hidePanel").onclick = () => setPanel(false);
   P.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { const [l, n] = b.dataset.go.split("-"); select(l, +n, true); });
   P.querySelectorAll("[data-city]").forEach(b => b.onclick = () => showCity(b.dataset.city));
+}
+// ---------- Capitol hearings and local government ----------
+const AZDAY = () => new Date(Date.now() - 7 * 36e5).toISOString().slice(0, 10);     // today in Arizona (UTC-7, no DST)
+const hDate = iso => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+const CH = { S: "Senate", H: "House", J: "Joint" };
+const cname = h => (CH[h.chamber] && !/^(joint|senate|house)\b/i.test(h.committee) ? CH[h.chamber] + " " : "") + h.committee;
+function districtHearings(d) {
+  const H = S.data.hearings; return (H.by_ld[d] || []).map(k => H.hearings[k]);
+}
+function nextHearingLine(d) {
+  const t = AZDAY(), h = districtHearings(d).filter(x => x.date >= t && !x.cancelled)[0];
+  return h ? `<div class="ic-l">Next Capitol hearing</div><div class="ic-t">${esc(hDate(h.date))} · ${esc(cname(h))}</div>` : "";
+}
+function hearingRow(h, d) {
+  const who = h.members.filter(m => m.district === d).map(m => `${esc(m.name.replace(/\s*["\u201c][^"\u201d]*["\u201d]\s*/, " "))}${m.role ? ` (${m.role})` : ""}`).join(", ");
+  const links = [h.agenda_url && `<a href="${esc(h.agenda_url)}" target="_blank" rel="noopener">Agenda</a>`, h.livestream && !h.cancelled && `<a href="${esc(h.livestream)}" target="_blank" rel="noopener">Watch live</a>`].filter(Boolean).join(" · ");
+  return `<div class="hr${h.cancelled ? " hx" : ""}"><div class="hd"><b>${esc(hDate(h.date))}</b> <span>${esc(h.cancelled ? "Cancelled" : h.time)}</span>${h.revised ? `<span class="tag">Revised</span>` : ""}</div>
+    <div><b>${esc(cname(h))}</b>${h.room ? ` · ${esc(h.room)}` : ""}</div>
+    <div class="meta">${who ? "From this district: " + who : ""}${h.bills.length ? `${who ? " · " : ""}${h.bills.length} bill${h.bills.length > 1 ? "s" : ""} on the agenda` : ""}</div>
+    ${links ? `<div class="meta">${links}</div>` : ""}</div>`;
+}
+function hearingsPanel(d) {
+  const H = S.data.hearings, t = AZDAY(), all = districtHearings(d);
+  const up = all.filter(x => x.date >= t), past = all.filter(x => x.date < t).reverse();
+  const checked = H.checked ? new Date(H.checked).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Phoenix" }) : null;
+  let h = `<h3>Capitol hearings</h3>`;
+  h += up.length ? up.map(x => hearingRow(x, d)).join("")
+    : `<p class="meta" style="margin:4px 0">No committee hearings are scheduled for this district's legislators right now. ${t < "2027-01-11" ? "The 58th Legislature convenes January 11, 2027; " : ""}agendas are usually posted a few days before each hearing.</p>`;
+  if (past.length) h += `<details class="ev"><summary>Past two weeks (${past.length})</summary>${past.map(x => hearingRow(x, d)).join("")}</details>`;
+  h += `<p class="note" style="margin:6px 0 10px">Hearings of committees this district's senator or representatives sit on, from azleg.gov agendas${checked ? `, checked ${esc(checked)} Arizona time` : " (not checked yet)"}. ${H.errors && H.errors.length ? "The last check couldn't reach azleg.gov, so this list may be out of date. " : ""}Anyone can register for or against a bill on an agenda, or ask to testify, with the Legislature's <a href="https://www.azleg.gov/alispdfs/Using_the_Request_to_Speak_Program.pdf" target="_blank" rel="noopener" style="color:var(--acc2)">Request to Speak</a> system.</p>`;
+  return h;
+}
+function localGovPanel(lv, i, p) {
+  const G = S.data.localgov, find = u => `https://www.google.com/search?q=${encodeURIComponent("site:" + u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "") + " meeting agendas")}`;
+  const row = (name, sub, u) => `<li><span>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener" style="color:var(--acc2);font-weight:600">${esc(name)}</a>` : `<b>${esc(name)}</b>`}<span class="meta" style="display:block">${esc(sub)}</span></span><span>${u ? `<a href="${esc(find(u))}" target="_blank" rel="noopener" style="color:var(--acc2)">Find agendas</a>` : "No website found"}</span></li>`;
+  const cos = (lv === "co" ? [p.name] : i.counties.map(c => c.name)).map(n => row(n + " County", "Board of Supervisors", (G.counties[n] || {}).website));
+  const cs = [...i.cities].sort((a, b) => b.pop * b.share - a.pop * a.share).map(c => row(c.name, "City or town council", (G.cities[c.name] || {}).website));
+  return `<h3>Local government meetings</h3><p class="note" style="margin:0 0 6px">Under Arizona's Open Meeting Law each county, city and town posts its own meeting notices and agendas on its website, at least 24 hours ahead. "Find agendas" searches that website.</p><ul class="l lg">${cos.join("")}${cs.join("")}</ul>`;
 }
 // ---------- economy ----------
 const money = v => v == null ? "–" : v >= 1e9 ? "$" + (v / 1e9).toFixed(2) + "B" : v >= 1e6 ? "$" + (v / 1e6).toFixed(1) + "M" : "$" + fmt(v);
@@ -538,7 +581,7 @@ function overview() {
 }
 function sources() {
   const M = S.data.meta;
-  return `<p class="note">Boundaries, population and demographics: Arizona Independent Redistricting Commission, Approved Official Maps (2022), lightly simplified (~12 m) from about 138,000 boundary points. Legislators: azleg.gov roster retrieved ${esc(M.legislators.retrieved)}. Cities: AZ State Land Dept incorporated boundaries with 2017 population estimates. Tribal lands: AZ State Land Dept 2015 land ownership. Counties and state outlines: Natural Earth (statewide scale; county lines are approximate at street zoom). County populations: 2020 Census.  City and county shares are by area, not population. Recent elections: OpenElections precinct results from the counties' official canvasses (2022, 2024 and 2026 general elections), totaled by district and county; about 0.1% of 2024 votes came from precincts with no district listed and are left out. Economy: principal property taxpayers and employers from county and city Annual Comprehensive Financial Reports (FY2023–FY2025, linked in each list); facility locations from published coordinates. All of this data is also available as a free <a href="api/" target="_blank" rel="noopener" style="color:var(--acc2)">JSON API</a>.</p>`;
+  return `<p class="note">Boundaries, population and demographics: Arizona Independent Redistricting Commission, Approved Official Maps (2022), lightly simplified (~12 m) from about 138,000 boundary points. Legislators: azleg.gov roster retrieved ${esc(M.legislators.retrieved)}. Cities: AZ State Land Dept incorporated boundaries with 2017 population estimates. Tribal lands: AZ State Land Dept 2015 land ownership. Counties and state outlines: Natural Earth (statewide scale; county lines are approximate at street zoom). County populations: 2020 Census.  City and county shares are by area, not population. Recent elections: OpenElections precinct results from the counties' official canvasses (2022, 2024 and 2026 general elections), totaled by district and county; Capitol hearings: azleg.gov committee agendas, checked twice a day; local government websites: ASU Library government guides; about 0.1% of 2024 votes came from precincts with no district listed and are left out. Economy: principal property taxpayers and employers from county and city Annual Comprehensive Financial Reports (FY2023–FY2025, linked in each list); facility locations from published coordinates. All of this data is also available as a free <a href="api/" target="_blank" rel="noopener" style="color:var(--acc2)">JSON API</a>.</p>`;
 }
 
 // ---------- search ----------

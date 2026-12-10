@@ -9,6 +9,15 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - cities, counties, tribal lands and US state outlines
 - an economy layer: top property taxpayers, employers and major facilities
 
+## Capitol hearings and local government
+
+- **Capitol hearings:** `.github/workflows/hearings.yml` runs `scripts/hearings.py` twice a day on GitHub's servers.
+  It reads the committee agendas on azleg.gov, opens each agenda PDF, and ties the hearing to the districts of the
+  legislators listed as members. Results go to `data/hearings.json` and show in each legislative district's panel.
+  Run it by hand from the repo's **Actions** tab → **Capitol hearings** → **Run workflow**.
+- **Local government meetings:** `data/localgov.json` lists the official website of every county, city and town.
+  On Mondays the workflow also runs `scripts/check_links.py` and reports websites that stopped answering in its log.
+
 ## Data API
 
 All of the map's data is also published as a free, read-only JSON API at
@@ -57,6 +66,8 @@ Turn on **Street basemap** in the layer row to see the streets. District fills t
 | `scripts/elections.py` | Rebuilds `elections.json` from OpenElections precinct results |
 | `scripts/county.py` | Rebuilds `co.json` (run after `build.py`) |
 | `scripts/states.py` | Rebuilds `states.json` |
+| `scripts/hearings.py` | Builds `data/hearings.json` from azleg.gov agendas (runs on GitHub) |
+| `scripts/check_links.py` | Reports city and county websites that stopped answering |
 | `scripts/api.py` | Regenerates the JSON API in `api/v1/` from the files in `data/` |
 | `api/` | The JSON API and its docs page |
 | `.nojekyll` | Tells GitHub Pages to serve files as-is |
