@@ -1,13 +1,17 @@
-name: Population estimates
+name: Population and economy
 
 # Downloads the newest Census Bureau population estimates for Arizona cities, towns and counties
-# (data/population.json) and refreshes the JSON API. The Census Bureau publishes a new set each year
+# (data/population.json), city trends for the city charts (data/city_trends.json: population, jobs,
+# unemployment, median household income) and refreshes the JSON API. The Census Bureau publishes a new set each year
 # (counties in March, cities in May, county race and ethnicity in June); this checks on the 1st of
 # each month at 6:41 AM Arizona time and only commits when something changed.
 on:
   schedule:
     - cron: "41 13 1 * *"
   workflow_dispatch:
+  push:                      # one-time run on the review branch; removed before merging
+    branches: [capitol-hearings-local-gov]
+    paths: [".github/workflows/population.yml"]
 
 permissions:
   contents: write
@@ -30,6 +34,10 @@ jobs:
       - name: Download Census estimates
         run: python scripts/population.py
 
+      - name: City trends (population, jobs, unemployment, income)
+        continue-on-error: true
+        run: python scripts/city_trends.py
+
       - name: Refresh the JSON API
         run: python scripts/api.py
 
@@ -37,7 +45,7 @@ jobs:
         run: |
           git config user.name "MochiMunching"
           git config user.email "96800094+MochiMunching@users.noreply.github.com"
-          git add data/population.json api/
+          git add data/population.json data/city_trends.json api/
           git diff --cached --quiet || git commit -m "Update population estimates $(date -u +%F)"
           git pull --rebase --quiet || true
           git push
