@@ -4,7 +4,7 @@ Runs on GitHub's servers three times a day (.github/workflows/news.yml).
 
 Sources
 1. GDELT DOC 2.0 API (https://api.gdeltproject.org/api/v2/doc/doc), a free news search over
-   thousands of outlets; no key. One query per area:
+   thousands of outlets, and Google News search RSS; no keys. One query per area on each:
      legislative district  the district's state senator and representatives by full name, plus "Arizona"
                            (from Jan 11, 2027 the members-elect of the 58th Legislature)
      congressional district  the district's U.S. representative and the 2026 race's top vote-getter
@@ -23,6 +23,10 @@ import requests
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 GDELT = "https://api.gdeltproject.org/api/v2/doc/doc"
+GNEWS = "https://news.google.com/rss/search"
+TIME_BUDGET = 13 * 60                     # stop querying after this many seconds and keep earlier results for the rest
+START = time.monotonic()
+GDELT_OK = [True]                         # turned off for the rest of the run after repeated failures
 DAYS, PER_AREA = 21, 15
 NEW_LEGISLATURE = date(2027, 1, 11)
 FEEDS = {  # Arizona newsrooms with public RSS feeds
@@ -77,21 +81,49 @@ def areas():
     return out
 
 
+def gnews(names, extra):
+    """Google News search RSS: same query, as a second source."""
+    q = "(" + " OR ".join(f'"{n}"' for n in names) + ")" + " " + " ".join(extra) + f" when:{DAYS}d"
+    try:
+        r = S.get(GNEWS, params={"q": q, "hl": "en-US", "gl": "US", "ceid": "US:en"}, timeout=30)
+        root = ET.fromstring(r.content)
+    except Exception as e:
+        print(f"  ! Google News: {type(e).__name__}"); return None
+    out = []
+    for it in root.iter("item"):
+        t = (it.findtext("title") or "").strip(); link = (it.findtext("link") or "").strip()
+        src = (it.findtext("source") or "").strip()
+        if src and t.endswith(" - " + src): t = t[: -len(src) - 3]
+        try: when = email.utils.parsedate_to_datetime(it.findtext("pubDate") or "")
+        except (TypeError, ValueError): continue
+        if t and link and NOW - when <= timedelta(days=DAYS):
+            out.append({"title": t, "url": link, "source": src or "Google News", "date": when.astimezone(timezone.utc).isoformat(timespec="minutes"), "via": "Google News"})
+    return out
+
+
 def gdelt(names, extra):
+    if not GDELT_OK[0]:
+        return None
     q = "(" + " OR ".join(f'"{n}"' for n in names) + ")" if len(names) > 1 else f'"{names[0]}"'
     q += " " + " ".join(extra) + " sourcelang:english"
     params = {"query": q, "mode": "artlist", "maxrecords": "75", "format": "json", "timespan": f"{DAYS}d", "sort": "datedesc"}
-    for attempt in range(3):
+    for attempt in range(2):
         try:
-            r = S.get(GDELT, params=params, timeout=60)
-            if r.status_code == 429 or "limit" in r.text[:200].lower() and not r.text.lstrip().startswith("{"):
-                time.sleep(10 * (attempt + 1)); continue
-            if r.status_code != 200 or not r.text.lstrip().startswith("{"):
-                print(f"  ! GDELT {r.status_code}: {r.text[:120]!r}"); return None
-            return r.json().get("articles", [])
+            r = S.get(GDELT, params=params, timeout=25)
+            if r.status_code == 200 and r.text.lstrip().startswith("{"):
+                GDELT_FAILS[0] = 0
+                return r.json().get("articles", [])
+            print(f"  ! GDELT {r.status_code}: {r.text[:100]!r}")
         except (requests.RequestException, ValueError) as e:
-            print(f"  ! GDELT: {e}"); time.sleep(6)
+            print(f"  ! GDELT: {type(e).__name__}")
+        time.sleep(6)
+    GDELT_FAILS[0] += 1
+    if GDELT_FAILS[0] >= 3:
+        GDELT_OK[0] = False; print("  ! GDELT keeps failing; using the other sources for the rest of this run")
     return None
+
+
+GDELT_FAILS = [0]
 
 
 def gdelt_date(s):
@@ -133,11 +165,18 @@ def main():
     for a in areas():
         lv, key, names, extra = a[:4]; cities = a[4] if len(a) > 4 else []
         got = {}
-        arts = gdelt(names, extra)
+        if time.monotonic() - START > TIME_BUDGET:
+            for x in (prev.get(lv, {}).get(key) or []): got[x["url"]] = x
+            arts = gn = []; errors.append(f"{lv} {key}: out of time, kept earlier results")
+        else:
+            arts = gdelt(names, extra)
+            gn = gnews(names, extra) or []
+            for x in gn: got.setdefault(x["url"], x)
         if arts is None:
-            errors.append(f"{lv} {key}: GDELT unavailable")
-            for x in (prev.get(lv, {}).get(key) or []):           # keep the last good items for this area
-                got[x["url"]] = x
+            if not gn:
+                errors.append(f"{lv} {key}: news search unavailable")
+                for x in (prev.get(lv, {}).get(key) or []):       # keep the last good items for this area
+                    got.setdefault(x["url"], x)
         else:
             for x in arts:
                 d = gdelt_date(x.get("seendate"))
@@ -156,9 +195,9 @@ def main():
             seen.add(t); items.append(x)
         out[lv][key] = items[:PER_AREA]
         print(f"{lv} {key}: {len(items[:PER_AREA])} items")
-        time.sleep(5.5)                                            # GDELT asks for one request every 5 seconds
+        if GDELT_OK[0]: time.sleep(5.5)                            # GDELT asks for one request every 5 seconds
     res = {"checked": NOW.isoformat(timespec="minutes"), "days": DAYS, "errors": errors[:10],
-           "sources": {"search": "GDELT DOC 2.0 API", "feeds": FEEDS},
+           "sources": {"search": ["GDELT DOC 2.0 API", "Google News search RSS"], "feeds": FEEDS},
            "note": "Headlines that mention a district's legislators or U.S. representative, or a county by name (or, in Arizona newsroom feeds, "
                    "one of its cities). Links go to the original articles.", **out}
     (DATA / "news.json").write_text(json.dumps(res, ensure_ascii=False, separators=(",", ":")))
