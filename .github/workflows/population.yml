@@ -9,6 +9,9 @@ on:
   schedule:
     - cron: "41 13 1 * *"
   workflow_dispatch:
+  push:                      # one-time run on the review branch; removed before merging
+    branches: [capitol-hearings-local-gov]
+    paths: [".github/workflows/population.yml"]
 
 permissions:
   contents: write
@@ -37,6 +40,10 @@ jobs:
           CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
         run: python scripts/city_trends.py
 
+      - name: City economy (jobs by industry and where they are)
+        continue-on-error: true
+        run: python scripts/city_economy.py
+
       - name: Refresh the JSON API
         run: python scripts/api.py
 
@@ -44,7 +51,7 @@ jobs:
         run: |
           git config user.name "MochiMunching"
           git config user.email "96800094+MochiMunching@users.noreply.github.com"
-          git add data/population.json data/city_trends.json api/
+          git add data/population.json data/city_trends.json data/city_economy.json api/
           git diff --cached --quiet || git commit -m "Update population estimates $(date -u +%F)"
           git pull --rebase --quiet || true
           git push
