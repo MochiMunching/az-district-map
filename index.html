@@ -62,6 +62,10 @@ h3{font-size:13px;font-weight:700;margin:20px 0 6px;color:var(--mut)}
 ul.l{list-style:none;padding:0;margin:0}ul.l li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}
 ul.l li span:last-child{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
 .lnk{all:unset;cursor:pointer;color:var(--acc2);font-weight:600}
+.ebars{display:flex;flex-direction:column;gap:2px}.ebar{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;padding:4px 6px;margin:0 -6px;border-radius:6px}
+.ebar:hover{background:var(--soft)}.ebar[aria-pressed=true]{background:var(--soft);font-weight:600}.ebar:focus-visible{outline:2px solid var(--acc2)}.ebar:disabled{cursor:default}.ebar:disabled:hover{background:none}
+.ebar .en{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ebar .et{height:10px;background:var(--line);border-radius:4px;overflow:hidden}.ebar .et i{display:block;height:100%;background:var(--acc2);border-radius:0 4px 4px 0}.ebar .ev2{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hubn{font:700 11px "Public Sans",sans-serif;color:#fff;text-align:center;line-height:16px;text-shadow:0 0 2px rgba(0,0,0,.6);pointer-events:none}
 .tctl{display:flex;flex-wrap:wrap;gap:6px 10px;margin:4px 0 8px}.seg2{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .tbtn{all:unset;cursor:pointer;font-size:13px;padding:5px 9px;min-height:20px;color:var(--ink)}.tbtn+.tbtn{border-left:1px solid var(--line)}.tbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}.tbtn:disabled{opacity:.4;cursor:not-allowed}.tbtn:focus-visible{outline:2px solid var(--acc2);outline-offset:-2px}
 #tchart{position:relative}.tstat{font-size:14px;margin-bottom:2px}.tstat b{font-size:20px}.tstat span{color:var(--mut)}.tstat em{font-style:normal;color:var(--ink);margin-left:6px;font-weight:600}
@@ -170,6 +174,7 @@ function applyTheme(t) {
   const dark = isDark();
   $("themeBtn").innerHTML = dark ? ICON_SUN + "Light theme" : ICON_MOON + "Dark theme";
   if (S.layers.ld) { for (const k of ["states", "counties", "ldo", "cdo", "cities"]) S.layers[k].setStyle(S.layers[k].options.style); restyle(); }
+  if (S.city && typeof drawHubs === "function") drawHubs(S.city, false);
 }
 $("themeBtn").onclick = () => { const t = isDark() ? "light" : "dark"; store("azmap-theme", t); applyTheme(t); };
 applyTheme(store("azmap-theme"));
@@ -194,7 +199,7 @@ const R = { us: pane("us", 390), dist: pane("dist", 400), trib: pane("trib", 410
 // only the district canvas takes clicks; decorative canvases above it let clicks through
 for (const n of ["us", "trib", "city", "cnty", "oth", "road", "hi"]) map.getPane(n).style.pointerEvents = "none";
 map.createPane("lbl").style.zIndex = 620; map.getPane("lbl").style.pointerEvents = "none";
-map.createPane("facp").style.zIndex = 640; map.createPane("mcp").style.zIndex = 630; map.getPane("mcp").style.pointerEvents = "none";
+map.createPane("facp").style.zIndex = 640; map.createPane("hubp").style.zIndex = 635; map.createPane("mcp").style.zIndex = 630; map.getPane("mcp").style.pointerEvents = "none";
 let tiles = null; window.azMap = map; window.azR = R;
 // the map measures itself once at load, before the header finishes laying out; re-measure whenever its box changes
 new ResizeObserver(() => map.invalidateSize({ pan: false })).observe(document.getElementById("map"));
@@ -257,7 +262,7 @@ async function load(name) {
 }
 (async () => {
   try {
-    const names = ["ld", "cd", "co", "counties", "meta", "states", "cities", "tribal", "econ", "elections", "hearings", "localgov", "city_info", "council_meetings", "population", "city_trends"]; let done = 0;
+    const names = ["ld", "cd", "co", "counties", "meta", "states", "cities", "tribal", "econ", "elections", "hearings", "localgov", "city_info", "council_meetings", "population", "city_trends", "city_economy"]; let done = 0;
     const res = await Promise.all(names.map(n => load(n).then(d => { $("status").textContent = `Loading map data… ${++done} of ${names.length}`; return d; })));
     names.forEach((n, i) => S.data[n] = res[i]);
     for (const lv of LEVELS) S.data[lv].features.forEach(f => { f.properties.i = JSON.parse(f.properties.info); f.properties.el = (S.data.elections[lv] || {})[lv === "co" ? f.properties.name : f.properties.district] || {}; });
@@ -378,7 +383,7 @@ function setLevel(lv, quiet) {
 }
 const feat = (lv, d) => S.data[lv].features.find(f => f.properties.district === d);
 function select(lv, d, zoom) {
-  S.city = null;
+  S.city = null; clearHubs();
   if (lv !== S.level) { S.level = lv; setLevel(lv, true); }
   S.sel = [lv, d]; const f = feat(lv, d);
   S.hi.clearLayers().addData(f); restyle();
@@ -441,7 +446,7 @@ function fitCard(pop, bounds) {
 }
 map.on("popupclose", () => document.body.classList.remove("pop"));
 map.on("popupopen", e => { document.body.classList.add("pop"); const b = e.popup.getElement().querySelector("[data-full]"); if (b) b.onclick = () => { map.closePopup(); setPanel(true); const P = $("panel"); P.scrollTop = 0; if (innerWidth <= 860) P.scrollIntoView({ behavior: "smooth" }); else { P.animate([{ background: "var(--soft)" }, { background: "transparent" }], 700); } }; });
-function clearSel() { S.city = null; S.sel = null; S.hi.clearLayers(); restyle(); setHash(); panel(); }
+function clearSel() { S.city = null; clearHubs(); S.sel = null; S.hi.clearLayers(); restyle(); setHash(); panel(); }
 function setHash() { const h = S.city ? "city-" + citySlug(S.city) : S.sel ? `${S.sel[0]}-${S.sel[1]}` : S.level !== "ld" ? S.level : ""; if (location.hash.slice(1) !== h) history.replaceState(null, "", h ? "#" + h : location.pathname); }
 function route() {
   const c = location.hash.match(/^#city-([a-z0-9-]+)$/);
@@ -600,7 +605,7 @@ function overview() {
 }
 function sources() {
   const M = S.data.meta;
-  return `<p class="note">Boundaries, population and demographics: Arizona Independent Redistricting Commission, Approved Official Maps (2022), lightly simplified (~12 m) from about 138,000 boundary points. Legislators: azleg.gov roster retrieved ${esc(M.legislators.retrieved)}. Cities: AZ State Land Dept incorporated boundaries with 2017 population estimates. Tribal lands: AZ State Land Dept 2015 land ownership. Counties and state outlines: Natural Earth (statewide scale; county lines are approximate at street zoom). County populations: 2020 Census.  City and county shares are by area, not population. Recent elections: OpenElections precinct results from the counties' official canvasses (2022, 2024 and 2026 general elections), totaled by district and county; Newest city and county populations: U.S. Census Bureau Population Estimates, checked monthly (district populations stay on the 2020 Census); Capitol hearings: azleg.gov committee agendas, checked twice a day; local government websites: ASU Library government guides; about 0.1% of 2024 votes came from precincts with no district listed and are left out. Economy: principal property taxpayers and employers from county and city Annual Comprehensive Financial Reports (FY2023–FY2025, linked in each list); facility locations from published coordinates. All of this data is also available as a free <a href="api/" target="_blank" rel="noopener" style="color:var(--acc2)">JSON API</a>.</p>`;
+  return `<p class="note">Boundaries, population and demographics: Arizona Independent Redistricting Commission, Approved Official Maps (2022), lightly simplified (~12 m) from about 138,000 boundary points. Legislators: azleg.gov roster retrieved ${esc(M.legislators.retrieved)}. Cities: AZ State Land Dept incorporated boundaries with 2017 population estimates. Tribal lands: AZ State Land Dept 2015 land ownership. Counties and state outlines: Natural Earth (statewide scale; county lines are approximate at street zoom). County populations: 2020 Census.  City and county shares are by area, not population. Recent elections: OpenElections precinct results from the counties' official canvasses (2022, 2024 and 2026 general elections), totaled by district and county; City jobs by industry: Census Bureau LEHD (LODES); newest city and county populations: U.S. Census Bureau Population Estimates, checked monthly (district populations stay on the 2020 Census); Capitol hearings: azleg.gov committee agendas, checked twice a day; local government websites: ASU Library government guides; about 0.1% of 2024 votes came from precincts with no district listed and are left out. Economy: principal property taxpayers and employers from county and city Annual Comprehensive Financial Reports (FY2023–FY2025, linked in each list); facility locations from published coordinates. All of this data is also available as a free <a href="api/" target="_blank" rel="noopener" style="color:var(--acc2)">JSON API</a>.</p>`;
 }
 
 // ---------- search ----------
@@ -624,6 +629,51 @@ function buildSearch() {
   q.addEventListener("blur", () => setTimeout(() => { cur = []; draw(); }, 150));
 }
 function showCity(name) { openCity(name, true); }
+
+// ---------- city economy: industries and where the jobs are ----------
+S.ecoSel = "C000";
+const SHORTSEC = { CNS01: "Agriculture", CNS02: "Mining", CNS03: "Utilities", CNS04: "Construction", CNS05: "Manufacturing", CNS06: "Wholesale", CNS07: "Retail", CNS08: "Transportation & warehousing", CNS09: "Information", CNS10: "Finance & insurance", CNS11: "Real estate", CNS12: "Professional services", CNS13: "Management of companies", CNS14: "Administrative & support", CNS15: "Education", CNS16: "Health care", CNS17: "Arts & recreation", CNS18: "Hotels & restaurants", CNS19: "Other services", CNS20: "Public administration" };
+const cityEco = name => ((S.data.city_economy || {}).cities || {})[name];
+function ecoCardLine(name) {
+  const e = cityEco(name); if (!e) return "";
+  return `<div class="ic-l">Largest industries (jobs in the city)</div><div class="ic-t">${e.sectors.slice(0, 3).map(s => `${esc(SHORTSEC[s.code])} ${Math.round(s.share)}%`).join(" · ")}</div>`;
+}
+function ecoBlock(name, pop) {
+  const e = cityEco(name), Y = S.data.city_economy.year; if (!e) return "";
+  const top = e.sectors.slice(0, 8), max = top[0].share, sel = e.hubs[S.ecoSel] ? S.ecoSel : "C000";
+  const spec = e.sectors.filter(s => s.lq >= 1.25 && s.jobs >= 50).sort((a, b) => b.lq - a.lq).slice(0, 3);
+  let h = `<h3>Economy · jobs located in ${esc(name)} (${Y})</h3>
+  <div class="tstat"><b>${fmt(e.jobs)}</b> <span>jobs${pop ? ` · ${(e.jobs / pop).toFixed(2)} per resident` : ""}</span></div>
+  ${spec.length ? `<p class="meta" style="margin:2px 0 8px">Specialties, compared with Arizona overall: ${spec.map(s => `<b>${esc(SHORTSEC[s.code])}</b> (${s.lq.toFixed(1)}× the state's share)`).join(", ")}.</p>` : ""}
+  <div class="ebars" role="list">${top.map(s => `<button class="ebar" role="listitem" data-eco="${s.code}" aria-pressed="${sel === s.code}"${e.hubs[s.code] ? "" : " disabled"}>
+    <span class="en">${esc(SHORTSEC[s.code])}</span>
+    <span class="et"><i style="width:${(100 * s.share / max).toFixed(1)}%"></i></span><span class="ev2">${Math.round(s.share)}% · ${fmt(s.jobs)}${s.lq >= 1.25 && s.jobs >= 50 ? ` <span class="tag">${s.lq.toFixed(1)}×</span>` : ""}</span></button>`).join("")}</div>
+  <div class="tctl" style="margin-top:8px"><div class="seg2"><button class="tbtn" data-eco="C000" aria-pressed="${sel === "C000"}">All jobs</button></div><span class="meta" style="align-self:center">Click an industry to see where its jobs are.</span></div>
+  <div id="ehubs"></div>
+  <p class="note" style="margin:6px 0 10px">Jobs located in the city, where people work, not where they live (Census Bureau LEHD, ${Y}). "×" marks industries the city has more of than Arizona as a whole. Hubs are areas about 1 km across with the most of those jobs.</p>`;
+  return h;
+}
+function drawHubs(name, fly) {
+  const e = cityEco(name), box = $("ehubs"); if (!e || !box) return;
+  const k = e.hubs[S.ecoSel] ? S.ecoSel : "C000", hs = e.hubs[k] || [], label = k === "C000" ? "all jobs" : SHORTSEC[k].toLowerCase() + " jobs";
+  S.layers.hubs = S.layers.hubs || L.layerGroup().addTo(map); S.layers.hubs.clearLayers();
+  const mx = Math.max(...hs.map(x => x.jobs), 1);
+  hs.forEach((x, i) => {
+    const m = L.circleMarker([x.lat, x.lon], { pane: "hubp", radius: 9 + 17 * Math.sqrt(x.jobs / mx), color: isDark() ? "#10161c" : "#fff", weight: 2, fillColor: isDark() ? "#e08a55" : "#8a3b12", fillOpacity: .85 })
+      .bindTooltip(`<b>${fmt(x.jobs)}</b> ${esc(label)} · area ${i + 1}<br>${x.share}% of ${esc(name)}'s ${esc(label)}`, { direction: "top" });
+    S.layers.hubs.addLayer(m);
+    S.layers.hubs.addLayer(L.marker([x.lat, x.lon], { pane: "hubp", interactive: false, icon: L.divIcon({ className: "hubn", html: String(i + 1), iconSize: [16, 16], iconAnchor: [8, 8] }) }));
+  });
+  box.innerHTML = hs.length ? `<div class="meta" style="margin:6px 0 2px;font-weight:600">Where ${esc(label)} are</div><ul class="l">${hs.map((x, i) => `<li><button class="lnk" data-hub="${i}">Area ${i + 1}</button><span>${fmt(x.jobs)} · ${x.share}%</span></li>`).join("")}</ul>` : `<p class="meta">No concentrated areas for this industry.</p>`;
+  box.querySelectorAll("[data-hub]").forEach(b => b.onclick = () => { const x = hs[+b.dataset.hub]; map.closePopup(); map.flyTo([x.lat, x.lon], Math.max(map.getZoom(), 13), { duration: 0.6 }); });
+  if (fly && hs.length) { map.closePopup(); const bb = L.latLngBounds(hs.map(x => [x.lat, x.lon])); map.flyToBounds(bb.pad(0.3), { maxZoom: 13, duration: 0.6 }); }
+}
+function wireEco(name) {
+  const P = $("panel");
+  P.querySelectorAll("[data-eco]").forEach(b => b.onclick = () => { S.ecoSel = b.dataset.eco; P.querySelectorAll("[data-eco]").forEach(x => x.setAttribute("aria-pressed", x.dataset.eco === S.ecoSel)); drawHubs(name, true); });
+  drawHubs(name, false);
+}
+function clearHubs() { if (S.layers.hubs) S.layers.hubs.clearLayers(); }
 
 // ---------- city trends chart ----------
 const TREND = {
@@ -726,6 +776,7 @@ function cityHearings(c) {
 function cityMeetings(c) { const t = AZDAY(); return c.cm ? c.cm.meetings.filter(m => m.date >= t) : []; }
 function openCity(name, zoom, at) {
   const c = cityData(name); if (!c) return;
+  if (S.city !== name) S.ecoSel = "C000";
   S.sel = null; S.city = name;
   S.hi.clearLayers().addData(c.f); restyle(); setHash(); panel();
   const D = c.idx, p = c.p, cp = cityPop(c), lds = D.ld.map(x => `LD ${x.d}${D.ld.length > 1 ? ` <span class="mut">(${pctArea(x.share)})</span>` : ""}`).join(", ");
@@ -735,6 +786,7 @@ function openCity(name, zoom, at) {
     <div class="ic-k"><div><b>${fmt(cp.pop)}</b><span>residents (${esc(cp.label.replace(" estimate", ""))})</span></div><div><b>${cp.growth == null ? (c.sqmi ? fmt(Math.round(c.sqmi)) : "–") : (cp.growth > 0 ? "+" : "") + cp.growth + "%"}</b><span>${cp.growth == null ? "sq mi" : "since 2020 Census"}</span></div><div><b>${c.sqmi ? fmt(Math.round(cp.pop / c.sqmi)) : "–"}</b><span>per sq mi</span></div></div>
     <div class="ic-l">Legislative districts</div><div class="ic-t">${lds || "–"}</div>
     <div class="ic-l">Congressional districts</div><div class="ic-t">${D.cd.map(x => `CD ${x.d}`).join(", ") || "–"}</div>
+    ${ecoCardLine(name)}
     ${nh ? `<div class="ic-l">Next Capitol hearing</div><div class="ic-t">${esc(hDate(nh.date))} · ${esc(cname(nh))}</div>` : ""}
     ${nm ? `<div class="ic-l">Next city meeting</div><div class="ic-t">${esc(hDate(nm.date))} · ${esc(nm.body)}</div>` : ""}
     <button class="ic-b" data-full>Full city profile →</button></div>`;
@@ -770,12 +822,13 @@ function cityPanel(name) {
   if (c.cm) h += (M.length ? M.slice(0, 12).map(meetingRow).join("") : `<p class="meta" style="margin:4px 0">No upcoming meetings are posted yet.</p>`) + `<p class="note" style="margin:6px 0 10px">From ${esc(name)}'s Legistar calendar, checked twice a day. <a href="${esc(cal)}" target="_blank" rel="noopener" style="color:var(--acc2)">Full calendar</a></p>`;
   else h += `<p class="meta" style="margin:4px 0">${esc(name)} posts its meeting notices and agendas on its own website${cal || c.web ? "" : ", but no official website was found"}.</p>`
     + (cal || c.web ? `<p style="margin:4px 0 10px"><a href="${esc(cal || find(c.web))}" target="_blank" rel="noopener" style="color:var(--acc2);font-weight:600">${cal ? "Council meetings and agendas" : `Find meeting agendas on ${esc(name)}'s website`}</a></p>` : "");
+  h += ecoBlock(name, cp.pop);
   const E = S.data.econ.cities[name];
-  if (E && (E.tax || E.emp)) h += `<h3>Economy · largest taxpayers and employers</h3>` + (E.tax ? econList(E.tax, "tax") : "") + (E.emp ? econList(E.emp, "emp") : "");
+  if (E && (E.tax || E.emp)) h += `<h3>Largest taxpayers and employers</h3>` + (E.tax ? econList(E.tax, "tax") : "") + (E.emp ? econList(E.emp, "emp") : "");
   h += `<p class="note">Population: ${cp.growth != null ? `U.S. Census Bureau estimate as of July 1, ${esc(S.data.population.cities_vintage)}` : "AZ State Land Dept 2017 estimate"}. Area from the city's incorporated boundary; district shares are by area. City meetings come from the Legistar Web API for cities that use it.</p>`;
   P.innerHTML = hideBtn() + h; P.scrollTop = 0;
   $("back").onclick = () => { map.closePopup(); clearSel(); }; $("hidePanel").onclick = () => setPanel(false);
-  wireTrends(name);
+  wireTrends(name); wireEco(name);
   P.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { const [l, n] = b.dataset.go.split("-"); map.closePopup(); select(l, +n, true); });
 }
 }
