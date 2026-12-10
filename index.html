@@ -62,6 +62,7 @@ h3{font-size:13px;font-weight:700;margin:20px 0 6px;color:var(--mut)}
 ul.l{list-style:none;padding:0;margin:0}ul.l li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}
 ul.l li span:last-child{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
 .lnk{all:unset;cursor:pointer;color:var(--acc2);font-weight:600}
+ul.news{list-style:none;margin:4px 0;padding:0}ul.news li{padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.35}ul.news a{color:var(--ink);font-weight:600;text-decoration:none}ul.news a:hover{color:var(--acc2);text-decoration:underline}ul.news .meta{display:block;margin-top:2px}
 .ebars{display:flex;flex-direction:column;gap:2px}.ebar{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;padding:4px 6px;margin:0 -6px;border-radius:6px}
 .ebar:hover{background:var(--soft)}.ebar[aria-pressed=true]{background:var(--soft);font-weight:600}.ebar:focus-visible{outline:2px solid var(--acc2)}.ebar:disabled{cursor:default}.ebar:disabled:hover{background:none}
 .ebar .en{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ebar .et{height:10px;background:var(--line);border-radius:4px;overflow:hidden}.ebar .et i{display:block;height:100%;background:var(--acc2);border-radius:0 4px 4px 0}.ebar .ev2{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -262,7 +263,7 @@ async function load(name) {
 }
 (async () => {
   try {
-    const names = ["ld", "cd", "co", "counties", "meta", "states", "cities", "tribal", "econ", "elections", "hearings", "localgov", "city_info", "council_meetings", "population", "city_trends", "city_economy"]; let done = 0;
+    const names = ["ld", "cd", "co", "counties", "meta", "states", "cities", "tribal", "econ", "elections", "hearings", "localgov", "city_info", "council_meetings", "population", "city_trends", "city_economy", "news"]; let done = 0;
     const res = await Promise.all(names.map(n => load(n).then(d => { $("status").textContent = `Loading map data… ${++done} of ${names.length}`; return d; })));
     names.forEach((n, i) => S.data[n] = res[i]);
     for (const lv of LEVELS) S.data[lv].features.forEach(f => { f.properties.i = JSON.parse(f.properties.info); f.properties.el = (S.data.elections[lv] || {})[lv === "co" ? f.properties.name : f.properties.district] || {}; });
@@ -489,6 +490,7 @@ function panel() {
   if (co) for (const olv of ["ld", "cd"]) h += `<h3>${NAME[olv]}s in this county · share of each district inside it</h3><ul class="l">${i[olv].map(o => `<li><button class="lnk" data-go="${olv}-${o.district}">${SHORT[olv]} ${o.district}</button><span>${o.share >= .995 ? "entirely" : Math.round(o.share * 100) + "%"}</span></li>`).join("")}</ul>`;
   else { const olv = lv === "ld" ? "cd" : "ld";
     h += `<h3>Overlapping ${NAME[olv].toLowerCase()}s · share of area</h3><ul class="l">${i.overlap.map(o => `<li><button class="lnk" data-go="${olv}-${o.district}">${SHORT[olv]} ${o.district}</button><span>${Math.round(o.share * 100)}%</span></li>`).join("")}</ul>`; }
+  h += newsPanel(lv, lv === "co" ? p.name : d, dname(lv, p));
   h += localGovPanel(lv, i, p);
   h += sources();
   P.innerHTML = hideBtn() + h; P.scrollTop = 0;
@@ -496,6 +498,22 @@ function panel() {
   P.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { const [l, n] = b.dataset.go.split("-"); select(l, +n, true); });
   P.querySelectorAll("[data-city]").forEach(b => b.onclick = () => showCity(b.dataset.city));
 }
+// ---------- local news ----------
+function ago(iso) {
+  const h = (Date.now() - new Date(iso)) / 36e5;
+  return h < 1 ? "just now" : h < 24 ? Math.round(h) + "h ago" : h < 48 ? "yesterday" : new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/Phoenix" });
+}
+function newsPanel(lv, key, label) {
+  const N = S.data.news || {}, items = ((N[lv] || {})[String(key)] || []);
+  const what = lv === "ld" ? "its state senator or representatives" : lv === "cd" ? "its U.S. representative" : "the county or its larger cities";
+  let h = `<h3>Local news</h3>`;
+  h += items.length ? `<ul class="news">${items.slice(0, 10).map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a><span class="meta">${esc(x.source.replace(/^www\./, ""))} · ${esc(ago(x.date))}</span></li>`).join("")}</ul>`
+    : `<p class="meta" style="margin:4px 0">${N.checked ? `No recent headlines found for ${esc(label)}.` : "Headlines haven't been collected yet."}</p>`;
+  if (items.length > 10) h += `<details class="ev"><summary>${items.length - 10} more</summary><ul class="news">${items.slice(10).map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a><span class="meta">${esc(x.source.replace(/^www\./, ""))} · ${esc(ago(x.date))}</span></li>`).join("")}</ul></details>`;
+  h += `<p class="note" style="margin:6px 0 10px">Headlines from the last ${N.days || 21} days that mention ${what}, from Google News, the GDELT news search and Arizona newsrooms${N.checked ? `, checked ${esc(ago(N.checked))}` : ""}. Links open the original articles; matches are by name, so an occasional story may be about someone else with the same name.</p>`;
+  return h;
+}
+
 // ---------- Capitol hearings and local government ----------
 const AZDAY = () => new Date(Date.now() - 7 * 36e5).toISOString().slice(0, 10);     // today in Arizona (UTC-7, no DST)
 const hDate = iso => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
@@ -605,7 +623,7 @@ function overview() {
 }
 function sources() {
   const M = S.data.meta;
-  return `<p class="note">Boundaries, population and demographics: Arizona Independent Redistricting Commission, Approved Official Maps (2022), lightly simplified (~12 m) from about 138,000 boundary points. Legislators: azleg.gov roster retrieved ${esc(M.legislators.retrieved)}. Cities: AZ State Land Dept incorporated boundaries with 2017 population estimates. Tribal lands: AZ State Land Dept 2015 land ownership. Counties and state outlines: Natural Earth (statewide scale; county lines are approximate at street zoom). County populations: 2020 Census.  City and county shares are by area, not population. Recent elections: OpenElections precinct results from the counties' official canvasses (2022, 2024 and 2026 general elections), totaled by district and county; City jobs by industry: Census Bureau LEHD (LODES); newest city and county populations: U.S. Census Bureau Population Estimates, checked monthly (district populations stay on the 2020 Census); Capitol hearings: azleg.gov committee agendas, checked twice a day; local government websites: ASU Library government guides; about 0.1% of 2024 votes came from precincts with no district listed and are left out. Economy: principal property taxpayers and employers from county and city Annual Comprehensive Financial Reports (FY2023–FY2025, linked in each list); facility locations from published coordinates. All of this data is also available as a free <a href="api/" target="_blank" rel="noopener" style="color:var(--acc2)">JSON API</a>.</p>`;
+  return `<p class="note">Boundaries, population and demographics: Arizona Independent Redistricting Commission, Approved Official Maps (2022), lightly simplified (~12 m) from about 138,000 boundary points. Legislators: azleg.gov roster retrieved ${esc(M.legislators.retrieved)}. Cities: AZ State Land Dept incorporated boundaries with 2017 population estimates. Tribal lands: AZ State Land Dept 2015 land ownership. Counties and state outlines: Natural Earth (statewide scale; county lines are approximate at street zoom). County populations: 2020 Census.  City and county shares are by area, not population. Recent elections: OpenElections precinct results from the counties' official canvasses (2022, 2024 and 2026 general elections), totaled by district and county; Local news: Google News and GDELT searches and Arizona newsroom feeds; city jobs by industry: Census Bureau LEHD (LODES); newest city and county populations: U.S. Census Bureau Population Estimates, checked monthly (district populations stay on the 2020 Census); Capitol hearings: azleg.gov committee agendas, checked twice a day; local government websites: ASU Library government guides; about 0.1% of 2024 votes came from precincts with no district listed and are left out. Economy: principal property taxpayers and employers from county and city Annual Comprehensive Financial Reports (FY2023–FY2025, linked in each list); facility locations from published coordinates. All of this data is also available as a free <a href="api/" target="_blank" rel="noopener" style="color:var(--acc2)">JSON API</a>.</p>`;
 }
 
 // ---------- search ----------

@@ -1,15 +1,13 @@
 name: Local news
 
 # Collects recent headlines for each legislative district, congressional district and county
-# (data/news.json) from the GDELT news API and Arizona newsroom RSS feeds, then refreshes the JSON API.
+# (data/news.json) from Google News search, the GDELT news API and Arizona newsroom RSS feeds,
+# then refreshes the JSON API.
 # Runs at 6:53 AM, 12:53 PM and 5:53 PM Arizona time (13:53, 19:53 and 00:53 UTC).
 on:
   schedule:
     - cron: "53 0,13,19 * * *"
   workflow_dispatch:
-  push:                      # one-time run on the review branch; removed before merging
-    branches: [capitol-hearings-local-gov]
-    paths: [".github/workflows/news.yml", "scripts/news.py"]
 
 permissions:
   contents: write

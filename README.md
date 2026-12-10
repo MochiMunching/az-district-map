@@ -26,6 +26,9 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - **City economy:** `scripts/city_economy.py` (same monthly job) counts the jobs located in each city by industry
   from Census LEHD (LODES) data, flags industries the city specialises in compared with Arizona, and finds the areas
   with the most jobs overall and in each top industry. The city profile shows them as bars and as numbered hubs on the map.
+- **Local news:** `.github/workflows/news.yml` runs `scripts/news.py` three times a day. For each legislative district
+  (its legislators), congressional district (its representative) and county, it searches Google News and GDELT and
+  matches Arizona newsroom RSS feeds by name, keeping headlines, outlets, dates and links in `data/news.json`.
 - **City profiles:** click a city name on the map (or search for it) for its population, area, districts,
   legislators, Capitol hearings and council meetings. `scripts/cities.py` builds `data/city_info.json` (area and
   meeting links); `scripts/council.py` reads upcoming meetings from the public Legistar API for cities that use it
@@ -85,6 +88,7 @@ Turn on **Street basemap** in the layer row to see the streets. District fills t
 | `scripts/population.py` | Downloads the newest Census population estimates (runs on GitHub) |
 | `scripts/city_trends.py` | Builds `data/city_trends.json` for the city charts (runs on GitHub) |
 | `scripts/city_economy.py` | Builds `data/city_economy.json`: jobs by industry and job hubs (runs on GitHub) |
+| `scripts/news.py` | Collects local headlines for districts and counties (runs on GitHub) |
 | `scripts/cities.py` | Builds `data/city_info.json`: city areas and council meeting links |
 | `scripts/council.py` | Reads upcoming council meetings from Legistar (runs on GitHub) |
 | `scripts/check_links.py` | Reports city and county websites that stopped answering |

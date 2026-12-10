@@ -34,7 +34,6 @@ FEEDS = {  # Arizona newsrooms with public RSS feeds
     "Arizona Capitol Times": "https://azcapitoltimes.com/feed/",
     "Arizona Luminaria": "https://azluminaria.org/feed/",
     "Cronkite News": "https://cronkitenews.azpbs.org/feed/",
-    "KJZZ": "https://www.kjzz.org/rss.xml",
     "Arizona Agenda": "https://www.arizonaagenda.com/feed",
 }
 # U.S. House members serving now (119th Congress), by district
@@ -42,6 +41,7 @@ HOUSE_NOW = {1: "David Schweikert", 2: "Eli Crane", 3: "Yassamin Ansari", 4: "Gr
              6: "Juan Ciscomani", 7: "Adelita Grijalva", 8: "Abraham Hamadeh", 9: "Paul Gosar"}
 # city names that are also common words or other places' names: county feeds don't match on these
 AMBIGUOUS = {"Page", "Globe", "Douglas", "Surprise", "Maricopa", "Florence", "Peoria", "Glendale", "Kingman", "Pima"}
+SOCIAL = {"facebook", "instagram", "x", "x.com", "twitter", "youtube", "tiktok", "linkedin", "reddit", "threads"}
 S = requests.Session(); S.headers.update({"User-Agent": "az-district-map (github.com/MochiMunching/az-district-map)"})
 NOW = datetime.now(timezone.utc)
 
@@ -189,7 +189,10 @@ def main():
             if hit:
                 got.setdefault(it["url"], {k: it[k] for k in ("title", "url", "source", "date")} | {"via": "RSS", "match": hit})
         seen, items = set(), []
+        for x in got.values():
+            x["title"] = re.sub(r"\s+", " ", x["title"]).strip()[:220]
         for x in sorted(got.values(), key=lambda x: x["date"], reverse=True):
+            if x["source"].lower() in SOCIAL or not x["title"]: continue
             t = re.sub(r"\W+", " ", x["title"].lower()).strip()
             if t in seen: continue
             seen.add(t); items.append(x)
