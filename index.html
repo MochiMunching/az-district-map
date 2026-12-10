@@ -124,7 +124,7 @@ details.alld>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0
     <div class="seg" role="group" aria-label="District level"><button id="bLD" aria-pressed="true">Legislative</button><button id="bCD" aria-pressed="false">Congressional</button><button id="bCO" aria-pressed="false">County</button></div>
     <select id="mode" aria-label="Colour districts by">
       <option value="district">Colour: district</option><option value="gov26">Governor 2026 result</option><option value="pres24">President 2024 result</option><option value="gov22">Governor 2022 result</option><option value="dev">Population deviation</option>
-      <option value="density">People per sq mi</option><option value="latino">Latino share</option><option value="native">Native American share</option><option value="white">Non-Hispanic white share</option>
+      <option value="growth">Population growth (counties)</option><option value="density">People per sq mi</option><option value="latino">Latino share</option><option value="native">Native American share</option><option value="white">Non-Hispanic white share</option>
     </select>
     <div class="sbox"><input id="q" type="search" placeholder="Search city, county, legislator or district" autocomplete="off" aria-label="Search"><div id="hits" role="listbox"></div></div>
   </div>
@@ -148,7 +148,7 @@ const LEVELS = ["ld", "cd", "co"];
 const dname = (lv, p) => lv === "co" ? p.name + " County" : NAME[lv] + " " + p.district;   // "Pima County" / "Legislative District 6"
 const sname = (lv, p) => lv === "co" ? p.name : SHORT[lv] + " " + p.district;              // "Pima" / "LD 6"
 const unit = lv => lv === "co" ? "county" : "district";
-const CO_MODES = ["district", "gov26", "pres24", "gov22", "density"];                                // colour modes with county data
+const CO_MODES = ["district", "gov26", "pres24", "gov22", "density"];  // grows when Census estimates are loaded                                // colour modes with county data
 
 const map = L.map("map", { preferCanvas: true, minZoom: 3, maxZoom: 15, maxBoundsViscosity: 1, attributionControl: true, zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 140, wheelDebounceTime: 25, zoomAnimationThreshold: 8, inertiaDeceleration: 2500 }).setView([34.2, -111.7], 7);
 map.attributionControl.setPrefix(false).addAttribution("Boundaries: AZ IRC 2022 · Cities: AZ State Land Dept · States &amp; counties: Natural Earth");
@@ -236,6 +236,7 @@ const MODES = {
   pres24: { label: "President 2024: two-party vote share (Harris D vs. Trump R)", color: p => div(clamp((tp(p, "pres24") - 30) / 40), "#e58a80", "#7fa9d6"), ramp: ["#e58a80", "#f7f7f7", "#7fa9d6"], ends: ["R 70%", "50/50", "D 70%"], val: p => twoParty(p, "pres24"), key: p => tp(p, "pres24") },
   gov22: { label: "Governor 2022: two-party vote share (Hobbs D vs. Lake R)", color: p => div(clamp((tp(p, "gov22") - 30) / 40), "#e58a80", "#7fa9d6"), ramp: ["#e58a80", "#f7f7f7", "#7fa9d6"], ends: ["R 70%", "50/50", "D 70%"], val: p => twoParty(p, "gov22"), key: p => tp(p, "gov22") },
   dev: { label: "Deviation from ideal district population", color: p => div(clamp(p.dev_p / 9 + .5), "#a99bd0", "#efb47a"), ramp: ["#a99bd0", "#f7f7f7", "#efb47a"], ends: ["−4.5%", "0", "+4.5%"], val: p => (p.dev_p > 0 ? "+" : "") + p.dev_p.toFixed(2) + "%", key: "dev_p" },
+  growth: { label: "Population growth since 2020 (Census estimate)", color: p => div(clamp(((p.growth ?? 0) + 10) / 40), "#a99bd0", "#efb47a"), ramp: ["#a99bd0", "#f7f7f7", "#efb47a"], ends: ["−10%", "+10%", "+30%"], val: p => p.growth == null ? "–" : (p.growth > 0 ? "+" : "") + p.growth.toFixed(1) + "%", key: p => p.growth ?? -99 },
   density: { label: "Residents per square mile (log scale)", color: p => seq(clamp(Math.log10(p.pop / p.sqmi) / 4)), ramp: [seq(0), seq(.5), seq(1)], ends: ["1", "100", "10,000"], val: p => fmt(Math.round(p.pop / p.sqmi)), key: p => p.pop / p.sqmi },
   latino: { label: "Latino share of population (2020 Census)", color: p => seq(clamp(p.latino / 80)), ramp: [seq(0), seq(.5), seq(1)], ends: ["0%", "40%", "80%"], val: p => pct(p.latino), key: "latino" },
   native: { label: "Native American share of population (2020 Census)", color: p => seq(clamp(p.native / 50)), ramp: [seq(0), seq(.5), seq(1)], ends: ["0%", "25%", "50%"], val: p => pct(p.native), key: "native" },
@@ -250,13 +251,18 @@ async function load(name) {
 }
 (async () => {
   try {
-    const names = ["ld", "cd", "co", "counties", "meta", "states", "cities", "tribal", "econ", "elections", "hearings", "localgov", "city_info", "council_meetings"]; let done = 0;
+    const names = ["ld", "cd", "co", "counties", "meta", "states", "cities", "tribal", "econ", "elections", "hearings", "localgov", "city_info", "council_meetings", "population"]; let done = 0;
     const res = await Promise.all(names.map(n => load(n).then(d => { $("status").textContent = `Loading map data… ${++done} of ${names.length}`; return d; })));
     names.forEach((n, i) => S.data[n] = res[i]);
     for (const lv of LEVELS) S.data[lv].features.forEach(f => { f.properties.i = JSON.parse(f.properties.info); f.properties.el = (S.data.elections[lv] || {})[lv === "co" ? f.properties.name : f.properties.district] || {}; });
     // which county each major facility sits in
     for (const f of S.data.econ.facilities) f.co = S.data.co.features.find(c => { const g = c.geometry; return (g.type === "Polygon" ? [g.coordinates] : g.coordinates).some(p => inPoly(f.lon, f.lat, p)); })?.properties.district;
     buildCityIndex();
+    // newest Census estimates: counties get a current population, growth and a race / ethnicity breakdown
+    const PO = S.data.population || {};
+    for (const f of S.data.co.features) { const c = (PO.counties || {})[f.properties.name]; if (!c) continue;
+      Object.assign(f.properties, { pop_est: c.pop, growth: c.growth_pct }, c.latino != null ? { latino: c.latino, white: c.white, black: c.black, asian: c.asian, native: c.native } : {}); }
+    if (PO.counties_vintage) CO_MODES.push("latino", "native", "white", "growth"); else if (PO.cities_vintage) CO_MODES.push("growth");
     $("status").remove(); build(); route();
   } catch (e) { $("status").textContent = "Couldn't load the map data (" + e.message + ")."; }
 })();
@@ -357,7 +363,8 @@ function setLevel(lv, quiet) {
   $("otherName").textContent = lv === "ld" ? "Congressional lines" : "Legislative lines";
   $("coLines").style.display = lv === "co" ? "none" : "";
   // counties have no IRC index, deviation or race data: those colour modes are switched off at the county level
-  for (const o of $("mode").options) o.disabled = lv === "co" && !CO_MODES.includes(o.value);
+  for (const o of $("mode").options) o.disabled = (lv === "co" && !CO_MODES.includes(o.value)) || (lv !== "co" && o.value === "growth");
+  if (lv !== "co" && S.mode === "growth") { S.mode = "district"; $("mode").value = "district"; }
   if (lv === "co" && !CO_MODES.includes(S.mode)) { S.mode = "district"; $("mode").value = "district"; }
   if (S.sel && S.sel[0] !== lv) { S.sel = null; S.hi.clearLayers(); }
   if (!quiet) map.closePopup(); // a card from the other level would be stale
@@ -390,7 +397,7 @@ function infoCard(lv, d, at) {
   const cities = cs.slice(0, 4).map(c => esc(c.name)).join(", ") + (cs.length > 4 ? ` +${cs.length - 4} more` : "");
   const html = `<div class="ic"><div class="ic-h">${esc(dname(lv, p))}</div>
     <div class="ic-sub">${co ? `County seat: ${esc(i.seat)} · ${i.ld.length} legislative, ${i.cd.length} congressional ${i.cd.length > 1 ? "districts" : "district"}` : `${esc(i.counties.map(c => c.name).join(", "))} ${i.counties.length > 1 ? "counties" : "County"}`}</div>
-    <div class="ic-k"><div><b>${fmt(p.pop)}</b><span>residents</span></div><div><b>${fmt(p.sqmi)}</b><span>sq mi</span></div>${co ? `<div><b>${fmt(Math.round(p.pop / p.sqmi))}</b><span>per sq mi</span></div>` : `<div><b>${pct(p.latino, 0)}</b><span>Latino</span></div>`}</div>
+    <div class="ic-k"><div><b>${fmt(co && p.pop_est ? p.pop_est : p.pop)}</b><span>residents${co && p.pop_est ? ` (${S.data.population.counties_vintage || S.data.population.cities_vintage})` : ""}</span></div><div><b>${fmt(p.sqmi)}</b><span>sq mi</span></div>${co ? `<div><b>${fmt(Math.round(p.pop / p.sqmi))}</b><span>per sq mi</span></div>` : `<div><b>${pct(p.latino, 0)}</b><span>Latino</span></div>`}</div>
     ${mem ? `<div class="ic-l">Current legislators</div>${mem}` : ""}
     ${econCard(lv, d, i)}
     ${p.el.gov26 ? `<div class="ic-l">Governor 2026 in this ${unit(lv)}</div>${resultBar(p, "gov26", 18)}` : ""}
@@ -448,7 +455,7 @@ function panel() {
   const co = lv === "co", ideal = Math.round(p.pop - p.dev), azPop = S.data.co.features.reduce((t, f) => t + f.properties.pop, 0);
   let h = `<button class="back" id="back">← All ${co ? "counties" : NAME[lv].toLowerCase() + "s"}</button><h2>${esc(dname(lv, p))}</h2>
   <div class="meta" style="color:var(--mut);font-size:14px">${co ? `County seat: ${esc(i.seat)}` : `${esc(i.counties.map(c => c.name).join(", "))} ${i.counties.length > 1 ? "counties" : "County"}`}</div>
-  <div class="kpi"><div><b>${fmt(p.pop)}</b><span>residents (2020 Census)</span></div>${co ? `<div><b>${pct(100 * p.pop / azPop)}</b><span>of Arizona's population</span></div>` : `<div><b>${p.dev > 0 ? "+" : ""}${fmt(p.dev)}</b><span>vs. ideal ${fmt(ideal)} (${p.dev_p > 0 ? "+" : ""}${p.dev_p.toFixed(2)}%)</span></div>`}
+  <div class="kpi"><div><b>${fmt(p.pop)}</b><span>residents (2020 Census)</span></div>${co && p.pop_est ? `<div><b>${fmt(p.pop_est)}</b><span>${esc(estLabel("counties"))} (${p.growth > 0 ? "+" : ""}${p.growth}% since 2020)</span></div>` : ""}${co ? `<div><b>${pct(100 * p.pop / azPop)}</b><span>of Arizona's population (2020)</span></div>` : `<div><b>${p.dev > 0 ? "+" : ""}${fmt(p.dev)}</b><span>vs. ideal ${fmt(ideal)} (${p.dev_p > 0 ? "+" : ""}${p.dev_p.toFixed(2)}%)</span></div>`}
   <div><b>${fmt(p.sqmi)}</b><span>square miles</span></div><div><b>${fmt(Math.round(p.pop / p.sqmi))}</b><span>people per sq mi</span></div></div>`;
   if (lv === "ld") {
     const order = m => (m.chamber === "S" ? 0 : 1);
@@ -457,6 +464,7 @@ function panel() {
     h += `<h3>Members-elect · 58th Legislature (Jan 2027)</h3>` + [...i.elect].sort((a, b) => order(a) - order(b)).map(m => `<div class="m"><span class="pty p${esc(m.party)}">${esc(m.party)}</span><b>${esc(m.name)}</b> <span class="tag">${m.chamber === "S" ? "Senate" : "House"}</span><span class="tag">${esc(m.status)}</span></div>`).join("")
       + `<div class="note" style="margin-top:6px">${esc(S.data.meta.members_elect.status)}</div>`;
   }
+  if (co && p.latino != null) h += `<h3>Demographics · ${esc(estLabel("counties"))}</h3>` + [["Latino", p.latino], ["NH white", p.white], ["Black", p.black], ["Asian / PI", p.asian], ["Native American", p.native]].map(([k, v]) => bar(k, v)).join("") + `<div class="note" style="margin-top:4px">${esc(S.data.population.race_note || "")}</div>`;
   if (!co) h += `<h3>Demographics · share of population</h3>` + [["Latino", p.latino], ["NH white", p.white], ["Black", p.black], ["Asian / PI", p.asian], ["Native American", p.native]].map(([k, v]) => bar(k, v)).join("")
     + `<h3>Citizen voting-age population · ${fmt(p.cvap)}</h3>` + [["Latino", p.cvap_latino], ["NH white", p.cvap_white], ["Black", p.cvap_black], ["Asian / PI", p.cvap_asian], ["Native American", p.cvap_native]].map(([k, v]) => bar(k, v)).join("")
     + `<div class="note" style="margin-top:4px">Voting-age population (18+): ${fmt(p.vap)}.</div>`;
@@ -586,7 +594,7 @@ function overview() {
 }
 function sources() {
   const M = S.data.meta;
-  return `<p class="note">Boundaries, population and demographics: Arizona Independent Redistricting Commission, Approved Official Maps (2022), lightly simplified (~12 m) from about 138,000 boundary points. Legislators: azleg.gov roster retrieved ${esc(M.legislators.retrieved)}. Cities: AZ State Land Dept incorporated boundaries with 2017 population estimates. Tribal lands: AZ State Land Dept 2015 land ownership. Counties and state outlines: Natural Earth (statewide scale; county lines are approximate at street zoom). County populations: 2020 Census.  City and county shares are by area, not population. Recent elections: OpenElections precinct results from the counties' official canvasses (2022, 2024 and 2026 general elections), totaled by district and county; Capitol hearings: azleg.gov committee agendas, checked twice a day; local government websites: ASU Library government guides; about 0.1% of 2024 votes came from precincts with no district listed and are left out. Economy: principal property taxpayers and employers from county and city Annual Comprehensive Financial Reports (FY2023–FY2025, linked in each list); facility locations from published coordinates. All of this data is also available as a free <a href="api/" target="_blank" rel="noopener" style="color:var(--acc2)">JSON API</a>.</p>`;
+  return `<p class="note">Boundaries, population and demographics: Arizona Independent Redistricting Commission, Approved Official Maps (2022), lightly simplified (~12 m) from about 138,000 boundary points. Legislators: azleg.gov roster retrieved ${esc(M.legislators.retrieved)}. Cities: AZ State Land Dept incorporated boundaries with 2017 population estimates. Tribal lands: AZ State Land Dept 2015 land ownership. Counties and state outlines: Natural Earth (statewide scale; county lines are approximate at street zoom). County populations: 2020 Census.  City and county shares are by area, not population. Recent elections: OpenElections precinct results from the counties' official canvasses (2022, 2024 and 2026 general elections), totaled by district and county; Newest city and county populations: U.S. Census Bureau Population Estimates, checked monthly (district populations stay on the 2020 Census); Capitol hearings: azleg.gov committee agendas, checked twice a day; local government websites: ASU Library government guides; about 0.1% of 2024 votes came from precincts with no district listed and are left out. Economy: principal property taxpayers and employers from county and city Annual Comprehensive Financial Reports (FY2023–FY2025, linked in each list); facility locations from published coordinates. All of this data is also available as a free <a href="api/" target="_blank" rel="noopener" style="color:var(--acc2)">JSON API</a>.</p>`;
 }
 
 // ---------- search ----------
@@ -599,7 +607,7 @@ function buildSearch() {
   for (const [cn, C] of Object.entries(D.econ.cities)) for (const L of [C.tax, C.emp]) if (L) L.rows.forEach(r => { const k = r.n + "|" + cn; if (seen.has(k)) return; seen.add(k);
     IDX.push({ t: r.n, s: r.n, sub: `${L === C.tax ? "taxpayer" : "employer"} · ${cn}`, go: () => showCity(cn) }); });
   D.econ.facilities.forEach(f => IDX.push({ t: f.n, s: f.n + " " + f.o, sub: f.k + " · LD " + f.ld, go: () => { map.flyTo([f.lat, f.lon], 11, { duration: 0.8 }); select("ld", f.ld, false); } }));
-  D.cities.features.forEach(f => IDX.push({ t: f.properties.name, s: f.properties.name, sub: "city/town · " + fmt(f.properties.pop), go: () => showCity(f.properties.name) }));
+  D.cities.features.forEach(f => IDX.push({ t: f.properties.name, s: f.properties.name, sub: "city/town · " + fmt((((S.data.population || {}).cities || {})[f.properties.name] || f.properties).pop), go: () => showCity(f.properties.name) }));
   const q = $("q"), hits = $("hits"); let cur = [], hiI = -1;
   const draw = () => { hits.innerHTML = cur.map((h, j) => `<button role="option" class="${j === hiI ? "on" : ""}" data-j="${j}">${esc(h.t)}<small>${esc(h.sub)}</small></button>`).join(""); hits.style.display = cur.length ? "block" : "none"; };
   const pick = j => { const h = cur[j]; if (!h) return; q.value = ""; cur = []; draw(); h.go(); };
@@ -612,6 +620,11 @@ function buildSearch() {
 function showCity(name) { openCity(name, true); }
 
 // ---------- cities and towns ----------
+const estLabel = k => { const v = (S.data.population || {})[k + "_vintage"] || (S.data.population || {}).cities_vintage; return v ? `${v} estimate` : "estimate"; };
+function cityPop(c) {      // newest Census estimate when loaded, otherwise the 2017 figure that came with the boundaries
+  const e = ((S.data.population || {}).cities || {})[c.f.properties.name];
+  return e ? { pop: e.pop, label: `${S.data.population.cities_vintage} estimate`, growth: e.growth_pct, base: e.base2020 } : { pop: c.p.pop, label: "2017 estimate", growth: null };
+}
 const citySlug = n => n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 function buildCityIndex() {
   S.cityIdx = {};
@@ -637,11 +650,11 @@ function openCity(name, zoom, at) {
   const c = cityData(name); if (!c) return;
   S.sel = null; S.city = name;
   S.hi.clearLayers().addData(c.f); restyle(); setHash(); panel();
-  const D = c.idx, p = c.p, lds = D.ld.map(x => `LD ${x.d}${D.ld.length > 1 ? ` <span class="mut">(${pctArea(x.share)})</span>` : ""}`).join(", ");
+  const D = c.idx, p = c.p, cp = cityPop(c), lds = D.ld.map(x => `LD ${x.d}${D.ld.length > 1 ? ` <span class="mut">(${pctArea(x.share)})</span>` : ""}`).join(", ");
   const nh = cityHearings(c).filter(h => !h.cancelled)[0], nm = cityMeetings(c).filter(m => !m.cancelled)[0];
   const html = `<div class="ic"><div class="ic-h">${esc(name)}</div>
     <div class="ic-sub">${p.inc ? `Incorporated ${p.inc} · ` : ""}${esc(D.co.map(x => x.name).join(", "))} ${D.co.length > 1 ? "counties" : "County"}</div>
-    <div class="ic-k"><div><b>${fmt(p.pop)}</b><span>residents (2017)</span></div><div><b>${c.sqmi ? fmt(Math.round(c.sqmi)) : "–"}</b><span>sq mi</span></div><div><b>${c.sqmi ? fmt(Math.round(p.pop / c.sqmi)) : "–"}</b><span>per sq mi</span></div></div>
+    <div class="ic-k"><div><b>${fmt(cp.pop)}</b><span>residents (${esc(cp.label.replace(" estimate", ""))})</span></div><div><b>${cp.growth == null ? (c.sqmi ? fmt(Math.round(c.sqmi)) : "–") : (cp.growth > 0 ? "+" : "") + cp.growth + "%"}</b><span>${cp.growth == null ? "sq mi" : "since 2020"}</span></div><div><b>${c.sqmi ? fmt(Math.round(cp.pop / c.sqmi)) : "–"}</b><span>per sq mi</span></div></div>
     <div class="ic-l">Legislative districts</div><div class="ic-t">${lds || "–"}</div>
     <div class="ic-l">Congressional districts</div><div class="ic-t">${D.cd.map(x => `CD ${x.d}`).join(", ") || "–"}</div>
     ${nh ? `<div class="ic-l">Next Capitol hearing</div><div class="ic-t">${esc(hDate(nh.date))} · ${esc(cname(nh))}</div>` : ""}
@@ -658,12 +671,12 @@ function meetingRow(m) {
 }
 function cityPanel(name) {
   const c = cityData(name), P = $("panel"); if (!c) return;
-  const D = c.idx, p = c.p, back = S.level === "co" ? "counties" : NAME[S.level].toLowerCase() + "s";
+  const D = c.idx, p = c.p, cp = cityPop(c), back = S.level === "co" ? "counties" : NAME[S.level].toLowerCase() + "s";
   const find = u => `https://www.google.com/search?q=${encodeURIComponent("site:" + u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "") + " council meeting agendas")}`;
   let h = `<button class="back" id="back">← All ${back}</button><h2>${esc(name)}</h2>
   <div class="meta" style="color:var(--mut);font-size:14px">${p.inc ? `Incorporated ${p.inc} · ` : ""}${D.co.map(x => `<button class="lnk" data-go="co-${x.d}">${esc(x.name)} County</button>`).join(", ")}${c.web ? ` · <a href="${esc(c.web)}" target="_blank" rel="noopener" style="color:var(--acc2)">Official website</a>` : ""}</div>
-  <div class="kpi"><div><b>${fmt(p.pop)}</b><span>residents (2017 estimate)</span></div><div><b>${c.sqmi ? fmt(Math.round(c.sqmi)) : "–"}</b><span>square miles</span></div>
-  <div><b>${c.sqmi ? fmt(Math.round(p.pop / c.sqmi)) : "–"}</b><span>people per sq mi</span></div><div><b>${D.ld.length} · ${D.cd.length}</b><span>legislative · congressional districts</span></div></div>`;
+  <div class="kpi"><div><b>${fmt(cp.pop)}</b><span>residents (${esc(cp.label)})</span></div>${cp.growth != null ? `<div><b>${cp.growth > 0 ? "+" : ""}${cp.growth}%</b><span>growth since 2020 (${fmt(cp.base)} in 2020)</span></div>` : ""}
+  <div><b>${c.sqmi ? fmt(Math.round(c.sqmi)) : "–"}</b><span>square miles</span></div><div><b>${c.sqmi ? fmt(Math.round(cp.pop / c.sqmi)) : "–"}</b><span>people per sq mi</span></div>${cp.growth == null ? `<div><b>${D.ld.length} · ${D.cd.length}</b><span>legislative · congressional districts</span></div>` : ""}</div>`;
   h += `<h3>Districts · share of the city's area</h3><ul class="l">${D.ld.map(x => `<li><button class="lnk" data-go="ld-${x.d}">Legislative District ${x.d}</button><span>${pctArea(x.share)}</span></li>`).join("")}${D.cd.map(x => `<li><button class="lnk" data-go="cd-${x.d}">Congressional District ${x.d}</button><span>${pctArea(x.share)}</span></li>`).join("")}</ul>`;
   const order = m => (m.chamber === "S" ? 0 : 1);
   h += `<h3>State legislators · ${esc(S.data.meta.legislators.session)}</h3>` + D.ld.map(x => { const i = feat("ld", x.d).properties.i;
@@ -680,7 +693,7 @@ function cityPanel(name) {
     + (cal || c.web ? `<p style="margin:4px 0 10px"><a href="${esc(cal || find(c.web))}" target="_blank" rel="noopener" style="color:var(--acc2);font-weight:600">${cal ? "Council meetings and agendas" : `Find meeting agendas on ${esc(name)}'s website`}</a></p>` : "");
   const E = S.data.econ.cities[name];
   if (E && (E.tax || E.emp)) h += `<h3>Economy · largest taxpayers and employers</h3>` + (E.tax ? econList(E.tax, "tax") : "") + (E.emp ? econList(E.emp, "emp") : "");
-  h += `<p class="note">Population: AZ State Land Dept 2017 estimates. Area from the city's incorporated boundary; district shares are by area. City meetings come from the Legistar Web API for cities that use it.</p>`;
+  h += `<p class="note">Population: ${cp.growth != null ? `U.S. Census Bureau estimate as of July 1, ${esc(S.data.population.cities_vintage)}` : "AZ State Land Dept 2017 estimate"}. Area from the city's incorporated boundary; district shares are by area. City meetings come from the Legistar Web API for cities that use it.</p>`;
   P.innerHTML = hideBtn() + h; P.scrollTop = 0;
   $("back").onclick = () => { map.closePopup(); clearSel(); }; $("hidePanel").onclick = () => setPanel(false);
   P.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { const [l, n] = b.dataset.go.split("-"); map.closePopup(); select(l, +n, true); });

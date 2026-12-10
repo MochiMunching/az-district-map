@@ -1,0 +1,43 @@
+name: Population estimates
+
+# Downloads the newest Census Bureau population estimates for Arizona cities, towns and counties
+# (data/population.json) and refreshes the JSON API. The Census Bureau publishes a new set each year
+# (counties in March, cities in May, county race and ethnicity in June); this checks on the 1st of
+# each month at 6:41 AM Arizona time and only commits when something changed.
+on:
+  schedule:
+    - cron: "41 13 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-updates
+  cancel-in-progress: false
+
+jobs:
+  population:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+
+      - name: Download Census estimates
+        run: python scripts/population.py
+
+      - name: Refresh the JSON API
+        run: python scripts/api.py
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name "MochiMunching"
+          git config user.email "96800094+MochiMunching@users.noreply.github.com"
+          git add data/population.json api/
+          git diff --cached --quiet || git commit -m "Update population estimates $(date -u +%F)"
+          git pull --rebase --quiet || true
+          git push

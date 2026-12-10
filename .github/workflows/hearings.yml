@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: hearings
+  group: data-updates
   cancel-in-progress: false
 
 jobs:
@@ -50,8 +50,9 @@ jobs:
 
       - name: Commit if anything changed
         run: |
-          git config user.name "hearings-bot"
-          git config user.email "hearings-bot@users.noreply.github.com"
+          git config user.name "MochiMunching"
+          git config user.email "96800094+MochiMunching@users.noreply.github.com"
           git add data/hearings.json data/council_meetings.json api/
           git diff --cached --quiet || git commit -m "Refresh Capitol hearings $(date -u +%F)"
+          git pull --rebase --quiet || true
           git push

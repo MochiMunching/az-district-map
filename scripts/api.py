@@ -21,6 +21,7 @@ ld, cd, co, cities, tribal = load("ld"), load("cd"), load("co"), load("cities"),
 el, econ, meta = load("elections"), load("econ"), load("meta")
 hear = load("hearings") if (DATA / "hearings.json").exists() else {"hearings": [], "by_ld": {}}
 cinfo = load("city_info")["cities"] if (DATA / "city_info.json").exists() else {}
+popest = load("population") if (DATA / "population.json").exists() else {}
 council = load("council_meetings")["cities"] if (DATA / "council_meetings.json").exists() else {}
 lgov = load("localgov") if (DATA / "localgov.json").exists() else {"cities": {}, "counties": {}}
 TODAY = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=7)).date().isoformat()   # Arizona time
@@ -120,10 +121,19 @@ def district_record(lv, f):
     rec["local_government"] = local_gov([c["name"] for c in i["counties"]], [c["name"] for c in i["cities"]])
     return rec, i
 
+def county_est(n):
+    e = (popest.get("counties") or {}).get(n)
+    if not e or not e.get("pop"): return None
+    out = {"population": e["pop"], "as_of": popest.get("counties_as_of") or popest.get("cities_as_of"), "growth_since_2020_pct": e.get("growth_pct")}
+    if e.get("latino") is not None:
+        out["demographics_pct"] = {k: e[k] for k in ("latino", "white", "black", "asian", "native")}; out["demographics_note"] = popest.get("race_note")
+    return out
+
 def county_record(f):
     p = f["properties"]; i = json.loads(p["info"]); n = p["name"]
     rec = {"id": "co-" + CO_SLUG[n], "level": "counties", "county": n, "name": f"{n} County", "slug": CO_SLUG[n], "county_seat": i["seat"],
            "population_2020": p["pop"], "area_sq_mi": p["sqmi"], "people_per_sq_mi": round(p["pop"] / p["sqmi"], 1),
+           "population_estimate": county_est(n),
            "label_point": {"lat": p["lbl"][0], "lon": p["lbl"][1]},
            "legislative_districts": [{**ref("ld", o["district"]), "share_of_district_inside_county": o["share"]} for o in i["ld"]],
            "congressional_districts": [{**ref("cd", o["district"]), "share_of_district_inside_county": o["share"]} for o in i["cd"]],
@@ -165,6 +175,8 @@ write("legislators.json", {"session": meta["legislators"]["session"], "retrieved
 for c in city_index.values():
     n, ci, cm = c["name"], cinfo.get(c["name"], {}), council.get(c["name"])
     c["area_sq_mi"] = ci.get("sqmi")
+    e = (popest.get("cities") or {}).get(n)
+    c["population_estimate"] = {"population": e["pop"], "as_of": popest.get("cities_as_of"), "population_2020_base": e["base2020"], "growth_since_2020_pct": e["growth_pct"]} if e else None
     c["website"] = (lgov["cities"].get(n) or {}).get("website")
     c["meetings_calendar"] = (cm or {}).get("calendar") or ci.get("calendar")
     c["upcoming_meetings"] = [m for m in (cm or {}).get("meetings", []) if m["date"] >= TODAY] if cm else None

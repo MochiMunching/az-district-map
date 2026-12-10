@@ -15,6 +15,10 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   It reads the committee agendas on azleg.gov, opens each agenda PDF, and ties the hearing to the districts of the
   legislators listed as members. Results go to `data/hearings.json` and show in each legislative district's panel.
   Run it by hand from the repo's **Actions** tab → **Capitol hearings** → **Run workflow**.
+- **Population estimates:** `.github/workflows/population.yml` runs `scripts/population.py` on the 1st of each month.
+  It downloads the newest Census Bureau estimates for every city, town and county (`data/population.json`): current
+  population, growth since 2020, and a race and ethnicity breakdown for counties. District populations stay on the
+  2020 Census, which the districts were drawn from.
 - **City profiles:** click a city name on the map (or search for it) for its population, area, districts,
   legislators, Capitol hearings and council meetings. `scripts/cities.py` builds `data/city_info.json` (area and
   meeting links); `scripts/council.py` reads upcoming meetings from the public Legistar API for cities that use it
@@ -71,6 +75,7 @@ Turn on **Street basemap** in the layer row to see the streets. District fills t
 | `scripts/county.py` | Rebuilds `co.json` (run after `build.py`) |
 | `scripts/states.py` | Rebuilds `states.json` |
 | `scripts/hearings.py` | Builds `data/hearings.json` from azleg.gov agendas (runs on GitHub) |
+| `scripts/population.py` | Downloads the newest Census population estimates (runs on GitHub) |
 | `scripts/cities.py` | Builds `data/city_info.json`: city areas and council meeting links |
 | `scripts/council.py` | Reads upcoming council meetings from Legistar (runs on GitHub) |
 | `scripts/check_links.py` | Reports city and county websites that stopped answering |
