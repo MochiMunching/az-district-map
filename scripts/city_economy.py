@@ -99,7 +99,7 @@ def main():
             cs = sorted(cells[(n, k)].values(), key=lambda c: -c[0])
             total = sum(c[0] for c in cs)
             return [{"lat": round(c[1] / c[0], 4), "lon": round(c[2] / c[0], 4), "jobs": c[0], "share": round(100 * c[0] / total, 1)}
-                    for c in cs[:HUBS] if c[0] >= max(10, .02 * total)]
+                    for c in cs[:HUBS] if c[0] >= 10]
         out[n] = {"jobs": tot, "sectors": secs, "hubs": {"C000": hubs("C000"), **{s["code"]: hubs(s["code"]) for s in secs[:TOP_SECTORS]}}}
     res = {"year": year, "source": "U.S. Census Bureau, LEHD Origin-Destination Employment Statistics (LODES 8), workplace area characteristics",
            "source_urls": [WAC.format(y=year), XWALK], "sectors": SECTORS,
