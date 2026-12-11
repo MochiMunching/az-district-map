@@ -66,6 +66,7 @@ ul.news{list-style:none;margin:4px 0;padding:0}ul.news li{padding:7px 0;border-b
 .ebars{display:flex;flex-direction:column;gap:2px}.ebar{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;padding:4px 6px;margin:0 -6px;border-radius:6px}
 .ebar:hover{background:var(--soft)}.ebar[aria-pressed=true]{background:var(--soft);font-weight:600}.ebar:focus-visible{outline:2px solid var(--acc2)}.ebar:disabled{cursor:default}.ebar:disabled:hover{background:none}
 .ebar .en{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ebar .et{height:10px;background:var(--line);border-radius:4px;overflow:hidden}.ebar .et i{display:block;height:100%;background:var(--acc2);border-radius:0 4px 4px 0}.ebar .ev2{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.leaflet-hubp-pane>svg{pointer-events:none}.leaflet-hubp-pane>svg path.leaflet-interactive{pointer-events:auto}
 .hubn{font:700 11px "Public Sans",sans-serif;color:#fff;text-align:center;line-height:16px;text-shadow:0 0 2px rgba(0,0,0,.6);pointer-events:none}
 .tctl{display:flex;flex-wrap:wrap;gap:6px 10px;margin:4px 0 8px}.seg2{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .tbtn{all:unset;cursor:pointer;font-size:13px;padding:5px 9px;min-height:20px;color:var(--ink)}.tbtn+.tbtn{border-left:1px solid var(--line)}.tbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}.tbtn:disabled{opacity:.4;cursor:not-allowed}.tbtn:focus-visible{outline:2px solid var(--acc2);outline-offset:-2px}
@@ -200,7 +201,7 @@ const R = { us: pane("us", 390), dist: pane("dist", 400), trib: pane("trib", 410
 // only the district canvas takes clicks; decorative canvases above it let clicks through
 for (const n of ["us", "trib", "city", "cnty", "oth", "road", "hi"]) map.getPane(n).style.pointerEvents = "none";
 map.createPane("lbl").style.zIndex = 620; map.getPane("lbl").style.pointerEvents = "none";
-map.createPane("facp").style.zIndex = 640; map.createPane("hubp").style.zIndex = 635; map.createPane("mcp").style.zIndex = 630; map.getPane("mcp").style.pointerEvents = "none";
+map.createPane("facp").style.zIndex = 640; map.createPane("hubp").style.zIndex = 635; S.hubR = L.svg({ pane: "hubp" }); /* SVG, so only the hub circles catch clicks, not the whole map */ map.createPane("mcp").style.zIndex = 630; map.getPane("mcp").style.pointerEvents = "none";
 let tiles = null; window.azMap = map; window.azR = R;
 // the map measures itself once at load, before the header finishes laying out; re-measure whenever its box changes
 new ResizeObserver(() => map.invalidateSize({ pan: false })).observe(document.getElementById("map"));
@@ -677,7 +678,7 @@ function drawHubs(name, fly) {
   S.layers.hubs = S.layers.hubs || L.layerGroup().addTo(map); S.layers.hubs.clearLayers();
   const mx = Math.max(...hs.map(x => x.jobs), 1);
   hs.forEach((x, i) => {
-    const m = L.circleMarker([x.lat, x.lon], { pane: "hubp", radius: 9 + 17 * Math.sqrt(x.jobs / mx), color: isDark() ? "#10161c" : "#fff", weight: 2, fillColor: isDark() ? "#e08a55" : "#8a3b12", fillOpacity: .85 })
+    const m = L.circleMarker([x.lat, x.lon], { pane: "hubp", renderer: S.hubR, radius: 9 + 17 * Math.sqrt(x.jobs / mx), color: isDark() ? "#10161c" : "#fff", weight: 2, fillColor: isDark() ? "#e08a55" : "#8a3b12", fillOpacity: .85 })
       .bindTooltip(`<b>${fmt(x.jobs)}</b> ${esc(label)} · area ${i + 1}<br>${x.share}% of ${esc(name)}'s ${esc(label)}`, { direction: "top" });
     S.layers.hubs.addLayer(m);
     S.layers.hubs.addLayer(L.marker([x.lat, x.lon], { pane: "hubp", interactive: false, icon: L.divIcon({ className: "hubn", html: String(i + 1), iconSize: [16, 16], iconAnchor: [8, 8] }) }));
