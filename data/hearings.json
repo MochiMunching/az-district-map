@@ -4,11 +4,11 @@
   "standing": "https://www.azleg.gov/standing-committees/",
   "interim": "https://www.azleg.gov/interim-committee-agendas/"
  },
- "updated": "2026-12-10T10:13-07:00",
- "checked": "2026-12-10T10:13-07:00",
+ "updated": "2026-12-11T23:38-07:00",
+ "checked": "2026-12-11T23:38-07:00",
  "window": {
-  "from": "2026-11-26",
-  "to": "2027-01-24"
+  "from": "2026-11-27",
+  "to": "2027-01-25"
  },
  "note": "Hearings are tied to a district when one of its legislators is listed as a member on the agenda. The 58th Legislature convenes January 11, 2027; agendas are usually posted a few days before each hearing.",
  "errors": [],
@@ -44,6 +44,23 @@
    "members": [],
    "matched_by": null,
    "livestream": "https://www.azleg.gov/videoplayer/?clientID=6361162879&eventID=2026121001",
+   "bills": [],
+   "districts": []
+  },
+  {
+   "date": "2026-12-16",
+   "committee": "Substance Use Disorder Treatment Standards and Oversight Study Committee",
+   "committee_id": null,
+   "kind": "interim",
+   "time": "11:00 A.M.",
+   "room": "SHR 1",
+   "revised": false,
+   "cancelled": false,
+   "agenda_url": "https://www.azleg.gov/iagenda/Senate/12162026substanceusedisordertreatmentstandardsoversightstudycommittee.1.2r.pdf",
+   "chamber": "S",
+   "members": [],
+   "matched_by": null,
+   "livestream": "https://www.azleg.gov/videoplayer/?clientID=6361162879&eventID=2026121002",
    "bills": [],
    "districts": []
   }

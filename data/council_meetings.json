@@ -1,6 +1,13 @@
 {
  "source": "Legistar Web API (webapi.legistar.com)",
- "checked": null,
- "errors": [],
+ "checked": "2026-12-11T23:38-07:00",
+ "window": {
+  "from": "2026-11-27",
+  "to": "2027-01-25"
+ },
+ "errors": [
+  "Phoenix: couldn't read the Legistar API",
+  "Mesa: couldn't read the Legistar API"
+ ],
  "cities": {}
 }
