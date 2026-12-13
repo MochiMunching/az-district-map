@@ -63,6 +63,11 @@ main{position:relative}
 ul.cr{margin:4px 0;padding-left:18px;font-size:13.5px;line-height:1.4}ul.cr li{margin:3px 0}
 .htab tr.hg td{font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;padding-top:10px;text-align:left}
 .hflag{font-size:11px;font-weight:600}
+.alerts{display:grid;gap:6px;margin-bottom:10px}.alert{border:1px solid var(--line);border-left:4px solid #e0c000;border-radius:6px;padding:6px 10px;background:var(--bg)}
+.alert summary{cursor:pointer;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:14px}.alert summary span{color:var(--mut);font-size:12.5px}
+.alert.sev-extreme{border-left-color:#7e0023}.alert.sev-severe{border-left-color:#e00000}.alert.sev-moderate{border-left-color:#ff7e00}
+.ok-line{margin:0 0 10px;font-size:13.5px;color:var(--mut)}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.day{border:1px solid var(--line);border-radius:8px;padding:6px 8px;display:flex;flex-direction:column;gap:1px;font-size:12px}.day span{color:var(--mut);font-weight:600}.day b{font-size:18px}.day small{color:var(--mut)}
 .htab td .sm{font-size:11.5px}.ibar{height:4px;background:var(--line);border-radius:2px;margin-top:3px;overflow:hidden}.ibar i{display:block;height:100%;background:var(--acc2)}.htab td,.htab th{padding:5px 4px}
 /* Profile layout: the heading stays put and only the tab's content scrolls, with its own scroll bar */
 aside.profile{display:flex;flex-direction:column;overflow:hidden;padding:0}
@@ -155,6 +160,7 @@ details.alld>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0
   <label id="coLines"><input type="checkbox" data-l="counties"><span class="sw" style="border:2px solid var(--lbl)"></span>County lines</label>
   <label><input type="checkbox" data-l="cities"><span class="sw" style="background:color-mix(in srgb,var(--lbl) 20%,transparent);border:1px solid var(--lbl)"></span>Cities &amp; towns</label>
   <label><input type="checkbox" data-l="water"><span class="sw" style="background:#2f6fb033;border:1px dashed #2f6fb0"></span>Groundwater areas</label>
+  <label><input type="checkbox" data-l="fires"><span class="sw" style="width:9px;height:9px;border-radius:50%;background:#e25822;border:1px solid #fff;box-shadow:0 0 0 1px #e25822"></span>Active wildfires <span class="mut" id="fireCnt" style="margin-left:4px">live</span></label>
   <label><input type="checkbox" data-l="crashes"><span class="sw" style="width:8px;height:8px;border-radius:50%;background:#c0392b;border:1px solid #fff;box-shadow:0 0 0 1px #c0392b"></span>Fatal crashes<span class="mut" id="crashYr" style="margin-left:4px"></span></label>
   <label><input type="checkbox" data-l="tribal"><span class="sw" style="background:#7a5c9955;border:1px dashed #7a5c99"></span>Tribal lands</label>
   <label><input type="checkbox" data-l="major" checked><span class="sw" style="width:9px;height:9px;border-radius:50%;background:var(--lbl);border:2px solid var(--halo);box-shadow:0 0 0 1px var(--lbl)"></span>Major cities</label>
@@ -386,6 +392,7 @@ function applyLayers() {
   if (CR && CR.points && !S.layers.crashes) { $("crashYr").textContent = CR.points_year;
     S.layers.crashes = L.layerGroup(CR.points.map(([la, lo, n, ped]) => L.circleMarker([la, lo], { renderer: R.road, interactive: false, radius: 2.5 + n, color: "#fff", weight: .8, fillColor: ped ? "#7a1f12" : "#c0392b", fillOpacity: .85 }))); }
   if (S.layers.crashes) on("crashes") ? S.layers.crashes.addTo(map) : S.layers.crashes.remove();
+  if (on("fires")) fireLayer().then(l => { if (on("fires")) l.addTo(map); }); else if (S.layers.fires) S.layers.fires.remove();
   if (on("tiles") && !tiles) {
     tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" }).addTo(map);
     let failed = 0; tiles.on("tileerror", () => { if (++failed === 4) { tiles.remove(); tiles = null; const i = document.querySelector("#layers input[data-l=tiles]"); i.checked = false; i.parentElement.lastChild.textContent = "Street basemap (unavailable in this viewer)"; } });
@@ -557,6 +564,7 @@ function panel() {
     ["housing", "Housing", "home values & rents", districtHousing(lv, d, i, p)],
     ["water", "Water", "groundwater & drought", waterPanel(lv, d, i, p)],
     ["health", "Health & safety", "crashes & health", healthPanel(lv, d, i, p)],
+    ["env", "Environment", "air, heat & fires · live", envShell("envBox")],
     ["news", "Local news", news.length ? `${news.length} headline${news.length > 1 ? "s" : ""}` : "no recent news", newsPanel(lv, co ? p.name : d, dname(lv, p))],
   ];
   if (!TABS.some(t => t[0] === S.dtab)) S.dtab = "overview";
@@ -570,7 +578,9 @@ function panel() {
   { const row = P.querySelector(".dtabs-in"), on = row.querySelector("[aria-selected=true]"); if (on) row.scrollLeft = on.offsetLeft - 8; }
   const all = [...document.querySelectorAll("#dtdock .dtab, .dtabs-in .dtab")];
   const pick = (k, focus, from) => { S.dtab = k; all.forEach(t => { const on = t.dataset.dtab === k; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; if (on && focus && t.parentNode === from) t.focus(); });
-    P.querySelectorAll(".dpane").forEach(x => x.hidden = x.id !== "dp-" + k); body.scrollTop = 0; setHash(); };
+    P.querySelectorAll(".dpane").forEach(x => x.hidden = x.id !== "dp-" + k); body.scrollTop = 0; setHash(); if (k === "env") envGo(); };
+  const envGo = () => fillEnv($("envBox"), { lv, key: lv === "co" ? d : d, pt: p.lbl, counties: lv === "co" ? [p.name] : i.counties.map(c => c.name), label: dname(lv, p) });
+  if (S.dtab === "env") envGo();
   for (const nav of [$("dtdock"), P.querySelector(".dtabs-in")]) { const tabs = [...nav.children];
     tabs.forEach((t, j) => { t.onclick = () => pick(t.dataset.dtab);
       t.onkeydown = e => { const n = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (n) { e.preventDefault(); pick(tabs[(j + n + tabs.length) % tabs.length].dataset.dtab, true, nav); } }; }); }
@@ -722,6 +732,77 @@ function cityWater(name) {
   const c = cityData(name), hits = (W.overlaps.cities || {})[name];
   const cos = c ? c.idx.co.map(x => x.name).filter(n => (W.drought || {})[n]) : [];
   return `<h3>Water</h3>` + groundwaterBlock(hits, "city") + (cos.length ? `<div style="font-weight:600;font-size:14px;margin-top:12px">Drought · week of ${esc(hDate(W.drought[cos[0]].date))}</div>${cos.map(n => droughtBar(n + " County", W.drought[n])).join("")}` : "");
+}
+
+// ---------- environment, live: air quality, weather and heat, NWS alerts, active wildfires ----------
+// Fetched straight from free public services when the tab opens (no key), cached for 10 minutes.
+const CO_FIPS = { Apache: "001", Cochise: "003", Coconino: "005", Gila: "007", Graham: "009", Greenlee: "011", "La Paz": "012", Maricopa: "013", Mohave: "015", Navajo: "017", Pima: "019", Pinal: "021", "Santa Cruz": "023", Yavapai: "025", Yuma: "027" };
+const LIVE = {
+  aq: (la, lo) => `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${la}&longitude=${lo}&current=us_aqi,pm2_5,pm10,ozone,dust&hourly=us_aqi&forecast_days=2&timezone=America%2FPhoenix`,
+  wx: (la, lo) => `https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,wind_gusts_10m&daily=temperature_2m_max,temperature_2m_min,apparent_temperature_max,uv_index_max,precipitation_probability_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FPhoenix&forecast_days=4`,
+  alerts: "https://api.weather.gov/alerts/active?area=AZ",
+  fires: "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Incident_Locations_Current/FeatureServer/0/query?where=POOState%3D%27US-AZ%27%20AND%20IncidentTypeCategory%3D%27WF%27&outFields=IncidentName,IncidentSize,PercentContained,FireDiscoveryDateTime,POOCounty&outSR=4326&f=geojson",
+};
+S.live = S.live || {};
+async function liveGet(url, json = true) {
+  const c = S.live[url]; if (c && Date.now() - c.t < 6e5) return c.v;
+  const r = await fetch(url, { headers: url.includes("weather.gov") ? { Accept: "application/geo+json" } : {} });
+  if (!r.ok) throw new Error(r.status);
+  const v = await r.json(); S.live[url] = { t: Date.now(), v }; return v;
+}
+const AQI = [[50, "Good", "#00b050"], [100, "Moderate", "#e0c000"], [150, "Unhealthy for sensitive groups", "#ff7e00"], [200, "Unhealthy", "#e00000"], [300, "Very unhealthy", "#8f3f97"], [1e9, "Hazardous", "#7e0023"]];
+const aqiCat = v => AQI.find(a => v <= a[0]);
+const HEAT = t => t >= 110 ? ["Extreme heat", "#7e0023"] : t >= 105 ? ["Dangerous heat", "#e00000"] : t >= 100 ? ["Very hot", "#ff7e00"] : null;
+function featGeoms(lv, key) { const f = lv === "cities" ? (cityData(key) || {}).f : feat(lv, key); if (!f) return []; const g = f.geometry; return g.type === "Polygon" ? [g.coordinates] : g.coordinates; }
+const inPlace = (polys, lo, la) => polys.some(poly => inPoly(lo, la, poly));
+function envShell(id) { return `<h3>Environment · live</h3><div id="${id}" class="env"><p class="meta">Loading current conditions…</p></div>`; }
+async function fillEnv(box, o) {   // o: { lv, key, pt:[lat,lon], counties:[names], label }
+  if (!box || box.dataset.done) return; box.dataset.done = "1";
+  const [la, lo] = o.pt.map(v => +v.toFixed(3)), fips = o.counties.map(n => "004" + (CO_FIPS[n] || "")).filter(x => x.length === 6);
+  const [aq, wx, al, fi] = await Promise.allSettled([liveGet(LIVE.aq(la, lo)), liveGet(LIVE.wx(la, lo)), liveGet(LIVE.alerts), liveGet(LIVE.fires)]);
+  const when = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Phoenix" });
+  let h = `<p class="meta" style="margin:0 0 8px">Near ${esc(o.label)} · checked ${when} Arizona time</p>`;
+  // alerts
+  if (al.status === "fulfilled") {
+    const A = (al.value.features || []).map(f => f.properties).filter(p => (p.geocode && p.geocode.SAME || []).some(c => fips.includes(c)))
+      .sort((a, b) => ["Extreme", "Severe", "Moderate", "Minor", "Unknown"].indexOf(a.severity) - ["Extreme", "Severe", "Moderate", "Minor", "Unknown"].indexOf(b.severity));
+    const seen = new Set(), U = A.filter(p => !seen.has(p.event + p.ends) && seen.add(p.event + p.ends));
+    h += U.length ? `<div class="alerts">${U.map(p => `<details class="alert sev-${esc((p.severity || "").toLowerCase())}"><summary><b>${esc(p.event)}</b><span>${p.ends || p.expires ? "until " + esc(new Date(p.ends || p.expires).toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "America/Phoenix" })) : ""}</span></summary>
+      <div class="meta" style="margin:4px 0">${esc(p.areaDesc || "")}</div><p style="white-space:pre-line;margin:4px 0;font-size:13px">${esc((p.description || "").slice(0, 900))}</p>${p.instruction ? `<p style="white-space:pre-line;margin:4px 0;font-size:13px"><b>What to do:</b> ${esc(p.instruction.slice(0, 500))}</p>` : ""}</details>`).join("")}</div>`
+      : `<p class="ok-line">No National Weather Service alerts for ${o.counties.length > 1 ? "these counties" : esc(o.counties[0] || "this area") + " County"} right now.</p>`;
+  } else h += `<p class="meta">Weather alerts couldn't be loaded right now.</p>`;
+  // air quality + weather
+  let k = "";
+  if (aq.status === "fulfilled" && aq.value.current) { const c = aq.value.current, v = Math.round(c.us_aqi), cat = aqiCat(v);
+    const hr = (aq.value.hourly || {}), nx = (hr.us_aqi || []).slice(0, 48).filter(x => x != null), peak = nx.length ? Math.round(Math.max(...nx)) : null;
+    k += `<div><b style="color:${cat[2]}">${v}</b><span>air quality index · <strong style="color:var(--ink)">${esc(cat[1])}</strong>${peak != null && peak > v ? ` · up to ${peak} in the next 2 days` : ""}</span></div>`; }
+  if (wx.status === "fulfilled" && wx.value.current) { const c = wx.value.current, d = wx.value.daily || {};
+    k += `<div><b>${Math.round(c.temperature_2m)}°F</b><span>now, feels like ${Math.round(c.apparent_temperature)}° · humidity ${Math.round(c.relative_humidity_2m)}% · wind ${Math.round(c.wind_speed_10m)} mph${c.wind_gusts_10m > c.wind_speed_10m + 8 ? `, gusts ${Math.round(c.wind_gusts_10m)}` : ""}</span></div>`;
+    if (d.time) { const days = d.time.map((t, j) => ({ t, hi: d.temperature_2m_max[j], lo: d.temperature_2m_min[j], fl: d.apparent_temperature_max[j], uv: d.uv_index_max[j], pp: d.precipitation_probability_max[j] }));
+      const hot = days.map(x => HEAT(Math.max(x.hi, x.fl)));
+      k = `<div class="kpi" style="margin-top:4px">${k}</div><div class="days">${days.map((x, j) => `<div class="day"><span>${j ? esc(new Date(x.t + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" })) : "Today"}</span><b${hot[j] ? ` style="color:${hot[j][1]}"` : ""}>${Math.round(x.hi)}°</b><small>${Math.round(x.lo)}° low</small><small>UV ${Math.round(x.uv)}${x.pp >= 20 ? ` · ${x.pp}% rain` : ""}</small>${hot[j] ? `<small style="color:${hot[j][1]};font-weight:600">${hot[j][0]}</small>` : ""}</div>`).join("")}</div>`; }
+  } else if (k) k = `<div class="kpi" style="margin-top:4px">${k}</div>`;
+  h += k || `<p class="meta">Air quality and weather couldn't be loaded right now.</p>`;
+  if (aq.status === "fulfilled" && aq.value.current) h += `<p class="note" style="margin:4px 0 0">Air quality index (U.S. EPA scale) for the point at the center of ${esc(o.label)}; it can differ across a large district. 0–50 good, 51–100 moderate, 101–150 unhealthy for sensitive groups, 151+ unhealthy.</p>`;
+  // fires
+  if (fi.status === "fulfilled") {
+    const polys = featGeoms(o.lv, o.key), F = (fi.value.features || []).filter(f => f.geometry).map(f => ({ ...f.properties, lo: f.geometry.coordinates[0], la: f.geometry.coordinates[1] }));
+    const here = F.filter(x => inPlace(polys, x.lo, x.la)).sort((a, b) => (b.IncidentSize || 0) - (a.IncidentSize || 0));
+    h += `<div style="font-weight:600;font-size:14px;margin-top:14px">Active wildfires</div>` + (here.length ? `<ul class="l">${here.map(x => `<li><span><b>${esc(x.IncidentName)}</b><span class="meta" style="display:block">${x.FireDiscoveryDateTime ? "Started " + esc(new Date(x.FireDiscoveryDateTime).toLocaleDateString("en-US", { month: "short", day: "numeric" })) : ""}</span></span><span>${x.IncidentSize != null ? fmt(Math.round(x.IncidentSize)) + " acres" : "size unknown"}${x.PercentContained != null ? ` · ${Math.round(x.PercentContained)}% contained` : ""}</span></li>`).join("")}</ul>`
+      : `<p class="meta" style="margin:4px 0">No active wildfires reported in this ${esc(o.lv === "cities" ? "city" : unit(o.lv))}. ${F.length ? `${F.length} active in Arizona; turn on "Active wildfires" under Map layers to see them.` : "None active in Arizona right now."}</p>`);
+  } else h += `<p class="meta">Wildfire data couldn't be loaded right now.</p>`;
+  h += `<p class="note" style="margin:8px 0 10px">Live from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (air quality from the Copernicus atmosphere model; weather forecast), <a href="https://www.weather.gov/psr/" target="_blank" rel="noopener">National Weather Service</a> alerts and <a href="https://data-nifc.opendata.arcgis.com/" target="_blank" rel="noopener">National Interagency Fire Center</a> incidents. For official air-quality readings and health advice see <a href="https://www.airnow.gov/" target="_blank" rel="noopener">AirNow</a>; for heat safety, <a href="https://www.azdhs.gov/preparedness/epidemiology-disease-control/extreme-weather/heat-safety/" target="_blank" rel="noopener">ADHS</a>.</p>`;
+  box.innerHTML = h;
+}
+async function fireLayer() {
+  if (S.layers.fires) return S.layers.fires;
+  try { const v = await liveGet(LIVE.fires);
+    S.layers.fires = L.layerGroup((v.features || []).filter(f => f.geometry).map(f => { const p = f.properties, a = p.IncidentSize || 0;
+      return L.circleMarker([f.geometry.coordinates[1], f.geometry.coordinates[0]], { pane: "facp", radius: 5 + Math.min(14, Math.sqrt(a) / 12), color: "#fff", weight: 1.5, fillColor: "#e25822", fillOpacity: .9 })
+        .bindTooltip(`<b>${esc(p.IncidentName)} Fire</b><br>${a ? fmt(Math.round(a)) + " acres" : "size unknown"}${p.PercentContained != null ? ` · ${Math.round(p.PercentContained)}% contained` : ""}`); }));
+    $("fireCnt").textContent = `(${(v.features || []).length} now)`;
+  } catch { $("fireCnt").textContent = "(unavailable)"; S.layers.fires = L.layerGroup(); }
+  return S.layers.fires;
 }
 
 // ---------- health and safety: fatal crashes (NHTSA FARS) and CDC PLACES health measures ----------
@@ -1166,6 +1247,7 @@ function cityPanel(name) {
   h += cityHousing(name);
   h += cityWater(name);
   h += cityHealth(name);
+  h += envShell("envCity");
   const order = m => (m.chamber === "S" ? 0 : 1);
   h += `<h3>State legislators · ${esc(S.data.meta.legislators.session)}</h3>` + D.ld.map(x => { const i = feat("ld", x.d).properties.i;
     return `<div class="meta" style="margin:10px 0 2px;font-weight:600">LD ${x.d}</div>` + [...i.members].sort((a, b) => order(a) - order(b)).map(m => `<div class="m"><span class="pty p${esc(m.party)}">${esc(m.party)}</span><b>${esc(m.name)}</b> <span class="meta">${m.chamber === "S" ? "Senator" : "Representative"}</span>
@@ -1186,6 +1268,7 @@ function cityPanel(name) {
   P.innerHTML = hideBtn() + h; P.scrollTop = 0;
   $("back").onclick = () => { map.closePopup(); clearSel(); }; $("hidePanel").onclick = () => setPanel(false);
   wireTrends(name); wireEco(name);
+  { const c = cityData(name); if (c) fillEnv($("envCity"), { lv: "cities", key: name, pt: c.p.lbl, counties: c.idx.co.map(x => x.name), label: name }); }
   P.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { const [l, n] = b.dataset.go.split("-"); map.closePopup(); select(l, +n, true); });
 }
 }

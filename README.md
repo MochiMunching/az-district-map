@@ -44,6 +44,10 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   the newest five years of NHTSA FARS data, placed in its district, county and city (and a "Fatal crashes" map layer
   for the newest year), and CDC PLACES health estimates for adults by county, city and census tract, averaged up to
   each district by tract population (`data/safety_health.json`). Shown in each profile's Health & safety tab.
+- **Environment (live):** each profile's Environment tab and each city profile load current conditions straight from
+  free public services when opened, with no workflow or key: air quality index and a 4-day weather and heat outlook from
+  Open-Meteo, National Weather Service alerts for the area's counties (heat, wind, dust, flood, fire weather), and active
+  wildfires from the National Interagency Fire Center, which also feed the live "Active wildfires" map layer.
 - **Local news:** `.github/workflows/news.yml` runs `scripts/news.py` three times a day. For each legislative district
   (its legislators), congressional district (its representative) and county, it searches Google News and GDELT and
   matches Arizona newsroom RSS feeds by name, keeping headlines, outlets, dates and links in `data/news.json`.
