@@ -35,6 +35,11 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   employers, business locations and average pay overall and by industry (BLS QCEW), the monthly unemployment rate
   (BLS LAUS) and applications to start a business each year (Census Business Formation Statistics), in
   `data/county_economy.json`. Shown at the top of each district's and county's Economy tab.
+- **Water:** `.github/workflows/water.yml` runs `scripts/water.py` every Friday: Arizona Department of Water Resources
+  groundwater Active Management Areas and Irrigation Non-Expansion Areas (with the share of each district, county and
+  city inside them, and a "Groundwater areas" map layer), Lake Mead and Lake Powell elevations from Reclamation, and
+  drought by county from the U.S. Drought Monitor (`data/water.json`). The Colorado River operating rules are a short
+  hand-written summary in the script (`COLORADO`), to update each August when Reclamation sets the next period.
 - **Local news:** `.github/workflows/news.yml` runs `scripts/news.py` three times a day. For each legislative district
   (its legislators), congressional district (its representative) and county, it searches Google News and GDELT and
   matches Arizona newsroom RSS feeds by name, keeping headlines, outlets, dates and links in `data/news.json`.

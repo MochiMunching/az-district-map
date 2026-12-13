@@ -32,8 +32,8 @@ AMA_URL = ("https://azwatermaps.azwater.gov/arcgis/rest/services/General/AMA_and
            "?where=1%3D1&outFields=*&outSR=4326&f=geojson")
 AMA_PAGE = "https://www.azwater.gov/ama"
 LAKES = {  # Reclamation Upper Colorado hydrodata: site id; parameter 49 = pool elevation (ft)
-    "mead": {"name": "Lake Mead", "site": 921, "rise": 6123},
-    "powell": {"name": "Lake Powell", "site": 919, "rise": None},
+    "mead": {"name": "Lake Mead", "site": 921, "full": "1941-01-01"},      # record low counted after first filling
+    "powell": {"name": "Lake Powell", "site": 919, "full": "1980-07-01"},
 }
 HYDRO = "https://www.usbr.gov/uc/water/hydrodata/reservoir_data/{site}/csv/49.csv"
 USDM = ("https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent"
@@ -46,7 +46,9 @@ AMA_INFO = {
     "PRESCOTT AMA": "Goal: safe-yield, pumping no more groundwater than is naturally and artificially recharged.",
     "PINAL AMA": "Goal: allow non-farm water uses to develop while preserving the farm economy as long as feasible.",
     "SANTA CRUZ AMA": "Goal: safe-yield and preventing long-term declines in the local water table.",
-    "DOUGLAS AMA": "Designated by local voters in 2022; ADWR is setting its management goal.",
+    "DOUGLAS AMA": "Designated by local voters in 2022; see ADWR for its management goal.",
+    "WILLCOX AMA": "A newer AMA; see ADWR for its management goal.",
+    "RANEGRAS PLAIN AMA": "A newer AMA; see ADWR for its management goal.",
 }
 KIND_INFO = {
     "AMA": "Active Management Area: groundwater pumping is metered and regulated, new farmland can't be irrigated, "
@@ -152,7 +154,7 @@ def outlines(areas):
 
 
 # ---------- reservoirs ----------
-def lake(site):
+def lake(site, full):
     r = get(HYDRO.format(site=site))
     if not r:
         return None
@@ -174,13 +176,13 @@ def lake(site):
             monthly[d[:7]] = v          # last reading of each month
     return {"latest": pts[-1], "monthly": [[k, v] for k, v in sorted(monthly.items())],
             "year_ago": next((p for p in reversed(pts) if p[0] <= (date.fromisoformat(pts[-1][0]) - timedelta(days=365)).isoformat()), None),
-            "record_low": min(pts, key=lambda p: p[1])}
+            "record_low": min((p for p in pts if p[0] >= full), key=lambda p: p[1])}
 
 
 def lakes():
     out = {}
     for k, L in LAKES.items():
-        s = lake(L["site"])
+        s = lake(L["site"], L["full"])
         if s:
             out[k] = {"name": L["name"], **s}
             print(f"  {L['name']}: {s['latest'][1]} ft on {s['latest'][0]}")
