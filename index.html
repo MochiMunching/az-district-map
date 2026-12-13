@@ -41,20 +41,24 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .layers input{width:16px;height:16px;accent-color:var(--acc)}
 .sw{width:14px;height:10px;border-radius:2px;display:inline-block}
 main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:minmax(0,1fr);min-height:0}
-main.prof{grid-template-columns:minmax(0,1fr) 540px}
-.dhead{padding-bottom:10px;border-bottom:1px solid var(--line)}
-.dwrap{display:flex;gap:16px;align-items:flex-start}
-.dtabs{position:sticky;top:0;flex:none;width:112px;display:flex;flex-direction:column;gap:2px;padding-top:12px}
-.dtab{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:1px;padding:8px 10px;border-radius:8px;border-left:3px solid transparent;font-size:14px;font-weight:600;color:var(--mut)}
+main{position:relative}
+/* District profile tabs: folder tabs docked on the panel's left edge, over the map, so the panel keeps its width */
+#dtdock{position:absolute;top:150px;right:400px;z-index:1100;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+#dtdock:empty,main.collapsed #dtdock{display:none}
+.dtab{all:unset;pointer-events:auto;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:flex-end;gap:1px;min-width:96px;padding:8px 12px 8px 14px;margin-right:-1px;background:var(--bg);border:1px solid var(--line);border-right:0;border-radius:9px 0 0 9px;box-shadow:-2px 2px 8px rgba(0,0,0,.10);font-size:14px;font-weight:600;color:var(--mut);text-align:right}
 .dtab small{font-size:11.5px;font-weight:400;color:var(--mut)}
-.dtab:hover{background:var(--soft);color:var(--ink)}
-.dtab[aria-selected=true]{background:var(--soft);color:var(--ink);border-left-color:var(--acc)}
+.dtab:hover{color:var(--ink);background:var(--soft)}
+.dtab[aria-selected=true]{color:var(--ink);background:var(--bg);box-shadow:inset 3px 0 0 var(--acc),-2px 2px 8px rgba(0,0,0,.12);padding-right:13px}
 .dtab:focus-visible{outline:2px solid var(--acc2);outline-offset:-2px}
-.dbody{flex:1;min-width:0}
-.dbody>h3:first-child{margin-top:14px}
+.dtabs-in{display:none}
+/* Profile layout: the heading stays put and only the tab's content scrolls, with its own scroll bar */
+aside.profile{display:flex;flex-direction:column;overflow:hidden;padding:0}
+aside.profile .phead{flex:none;padding:16px 18px 10px;border-bottom:1px solid var(--line)}
+aside.profile .dbody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 18px 28px;scrollbar-gutter:stable}
+.dbody .dpane>h3:first-child,.dbody .dpane>.kpi:first-child{margin-top:14px}
 #map{background:var(--sea);min-height:0}
 aside{border-left:1px solid var(--line);overflow:auto;padding:16px 18px 28px}
-@media(max-width:860px){main,main.prof{grid-template-columns:1fr;grid-template-rows:62vh auto}.dwrap{display:block}.dtabs{position:static;width:auto;flex-direction:row;overflow-x:auto;gap:4px;padding:10px 0 2px;border-bottom:1px solid var(--line)}.dtab{flex:none;border-left:0;border-bottom:3px solid transparent;border-radius:8px 8px 0 0}.dtab[aria-selected=true]{border-bottom-color:var(--acc)}aside{border-left:0;border-top:1px solid var(--line);overflow:visible}body{display:block}.ctl{margin-left:0}.sbox input{width:100%}.sbox{flex:1 1 200px}}
+@media(max-width:860px){main{grid-template-columns:1fr;grid-template-rows:62vh auto}#dtdock{display:none}aside.profile{display:block;overflow:visible}aside.profile .dbody{overflow:visible;padding:0 18px 28px}.dtabs-in{display:flex;gap:4px;overflow-x:auto;padding:10px 0 0;margin-bottom:-11px}.dtabs-in .dtab{flex:none;align-items:flex-start;min-width:0;margin:0;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;box-shadow:none;text-align:left;padding:7px 11px}.dtabs-in .dtab[aria-selected=true]{box-shadow:inset 0 3px 0 var(--acc);padding-right:11px}aside{border-left:0;border-top:1px solid var(--line);overflow:visible}body{display:block}.ctl{margin-left:0}.sbox input{width:100%}.sbox{flex:1 1 200px}}
 h2{font-size:24px;line-height:1.1;margin:2px 0 4px;letter-spacing:-.01em}
 h3{font-size:13px;font-weight:700;margin:20px 0 6px;color:var(--mut)}
 .back{all:unset;cursor:pointer;color:var(--acc2);font-weight:600;font-size:14px;padding:6px 0}
@@ -153,6 +157,7 @@ details.alld>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0
   </div>
 </header>
 <main>
+  <nav id="dtdock" role="tablist" aria-label="District profile" aria-orientation="vertical"></nav>
   <div class="mapwrap"><div id="map"></div><div id="legend"></div><div id="status">Loading map data…</div><button class="pbtn" id="showPanel" aria-label="Show side panel"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 5 8l5 5"/></svg>Show panel</button></div>
   <aside id="panel"></aside>
 </main>
@@ -400,22 +405,12 @@ function setLevel(lv, quiet) {
   if (!quiet) map.closePopup(); // a card from the other level would be stale
   applyLayers(); legend(); if (!quiet) setHash(); panel();
 }
-// A district profile makes the side panel wider. Resize the map in one step and keep the same place
-// in the middle of it, so opening or closing a profile never shifts what the map is showing.
-function setProf(on) {
-  const M = document.querySelector("main"); if (M.classList.contains("prof") === on) return;
-  const c = map.getCenter(), z = map.getZoom();
-  M.style.transition = "none"; M.classList.toggle("prof", on); void M.offsetWidth;   // resize in one step, not animated
-  map.invalidateSize({ pan: false }); map.setView(c, z, { animate: false });
-  requestAnimationFrame(() => { M.style.transition = ""; });
-}
 const feat = (lv, d) => S.data[lv].features.find(f => f.properties.district === d);
 function select(lv, d, zoom) {
   S.city = null; clearHubs();
   if (lv !== S.level) { S.level = lv; setLevel(lv, true); }
   S.sel = [lv, d]; const f = feat(lv, d);
   S.hi.clearLayers().addData(f); restyle();
-  setProf(true);   // widen the panel before measuring where to fly, or the map lands off target
   if (zoom) map.flyToBounds(L.geoJSON(f).getBounds(), { padding: [30, 30], maxZoom: 12, duration: 0.8 });
   setHash(); panel(); if (innerWidth <= 860 && zoom !== false) $("panel").scrollIntoView({ behavior: "smooth" });
 }
@@ -488,7 +483,7 @@ addEventListener("hashchange", route);
 
 // ---------- panel ----------
 function panel() {
-  setProf(!!(S.sel && !S.city));
+  $("dtdock").innerHTML = ""; $("panel").classList.remove("profile");
   if (S.city) return cityPanel(S.city);
   const P = $("panel");
   if (!S.sel) { P.innerHTML = hideBtn() + overview(); P.querySelector("details.alld").ontoggle = e => S.allOpen = e.target.open; $("hidePanel").onclick = () => setPanel(false); P.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => { const k = th.dataset.k; S.sort = [k, S.sort[0] === k ? -S.sort[1] : (k === "district" ? 1 : -1)]; panel(); });
@@ -532,15 +527,20 @@ function panel() {
     ["news", "Local news", news.length ? `${news.length} headline${news.length > 1 ? "s" : ""}` : "no recent news", newsPanel(lv, co ? p.name : d, dname(lv, p))],
   ];
   if (!TABS.some(t => t[0] === S.dtab)) S.dtab = "overview";
-  h = head + `<div class="dwrap"><nav class="dtabs" role="tablist" aria-label="District profile" aria-orientation="vertical">${TABS.map(([k, label, sub]) =>
-      `<button class="dtab" role="tab" id="dt-${k}" data-dtab="${k}" aria-selected="${S.dtab === k}" aria-controls="dp-${k}" tabindex="${S.dtab === k ? 0 : -1}">${esc(label)}<small>${esc(sub)}</small></button>`).join("")}</nav>
-    <div class="dbody">${TABS.map(([k, , , html]) => `<div class="dpane" role="tabpanel" id="dp-${k}" aria-labelledby="dt-${k}"${S.dtab === k ? "" : " hidden"}>${html}</div>`).join("")}</div></div>`;
-  P.innerHTML = hideBtn() + h; P.scrollTop = 0;
-  const tabs = [...P.querySelectorAll(".dtab")];
-  const pick = (k, focus) => { S.dtab = k; tabs.forEach(t => { const on = t.dataset.dtab === k; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
-    P.querySelectorAll(".dpane").forEach(x => x.hidden = x.id !== "dp-" + k); P.scrollTop = 0; setHash(); };
-  tabs.forEach((t, j) => { t.onclick = () => pick(t.dataset.dtab);
-    t.onkeydown = e => { const n = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (n) { e.preventDefault(); pick(tabs[(j + n + tabs.length) % tabs.length].dataset.dtab, true); } }; });
+  const tabBtns = id => TABS.map(([k, label, sub]) =>
+      `<button class="dtab" role="tab" ${id ? `id="dt-${k}" aria-controls="dp-${k}"` : ""} data-dtab="${k}" aria-selected="${S.dtab === k}" tabindex="${S.dtab === k ? 0 : -1}">${esc(label)}<small>${esc(sub)}</small></button>`).join("");
+  $("dtdock").innerHTML = tabBtns(true);                                     // desktop: folder tabs on the panel's edge
+  h = `<div class="phead">${hideBtn()}${head}<nav class="dtabs-in" role="tablist" aria-label="District profile">${tabBtns(false)}</nav></div>`   // phones: a tab row
+    + `<div class="dbody">${TABS.map(([k, , , html]) => `<div class="dpane" role="tabpanel" id="dp-${k}" aria-labelledby="dt-${k}"${S.dtab === k ? "" : " hidden"}>${html}</div>`).join("")}</div>`;
+  P.classList.add("profile"); P.innerHTML = h;
+  const body = P.querySelector(".dbody"); body.scrollTop = 0;
+  { const row = P.querySelector(".dtabs-in"), on = row.querySelector("[aria-selected=true]"); if (on) row.scrollLeft = on.offsetLeft - 8; }
+  const all = [...document.querySelectorAll("#dtdock .dtab, .dtabs-in .dtab")];
+  const pick = (k, focus, from) => { S.dtab = k; all.forEach(t => { const on = t.dataset.dtab === k; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; if (on && focus && t.parentNode === from) t.focus(); });
+    P.querySelectorAll(".dpane").forEach(x => x.hidden = x.id !== "dp-" + k); body.scrollTop = 0; setHash(); };
+  for (const nav of [$("dtdock"), P.querySelector(".dtabs-in")]) { const tabs = [...nav.children];
+    tabs.forEach((t, j) => { t.onclick = () => pick(t.dataset.dtab);
+      t.onkeydown = e => { const n = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (n) { e.preventDefault(); pick(tabs[(j + n + tabs.length) % tabs.length].dataset.dtab, true, nav); } }; }); }
   $("back").onclick = clearSel; $("hidePanel").onclick = () => setPanel(false);
   P.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { const [l, n] = b.dataset.go.split("-"); select(l, +n, true); });
   P.querySelectorAll("[data-city]").forEach(b => b.onclick = () => showCity(b.dataset.city));
@@ -880,6 +880,7 @@ function meetingRow(m) {
 }
 function cityPanel(name) {
   const c = cityData(name), P = $("panel"); if (!c) return;
+  $("dtdock").innerHTML = ""; P.classList.remove("profile");
   const D = c.idx, p = c.p, cp = cityPop(c), back = S.level === "co" ? "counties" : NAME[S.level].toLowerCase() + "s";
   const find = u => `https://www.google.com/search?q=${encodeURIComponent("site:" + u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "") + " council meeting agendas")}`;
   let h = `<button class="back" id="back">← All ${back}</button><h2>${esc(name)}</h2>
