@@ -122,7 +122,7 @@ def fars_year(y):
     rows = csv.DictReader(io.StringIO(z.read(name).decode("latin-1")))
     out = []
     for row in rows:
-        row = {k.strip().upper(): v for k, v in row.items() if k}
+        row = {re.sub(r"[^A-Z_0-9]", "", k.upper()): v for k, v in row.items() if k}   # some years start with a byte-order mark
         if row.get("STATE") not in ("4", "04"):
             continue
         try:
