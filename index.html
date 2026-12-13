@@ -61,6 +61,8 @@ main{position:relative}
 .dbar{display:flex;height:12px;border-radius:3px;overflow:hidden;background:var(--soft);border:1px solid var(--line)}.dbar i{display:block;height:100%}.dw{color:var(--mut);font-size:12px;white-space:nowrap}
 .dleg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;color:var(--mut);margin-top:4px}.dleg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;border:1px solid var(--line);vertical-align:-1px}
 ul.cr{margin:4px 0;padding-left:18px;font-size:13.5px;line-height:1.4}ul.cr li{margin:3px 0}
+.htab tr.hg td{font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;padding-top:10px;text-align:left}
+.hflag{font-size:11px;font-weight:600}
 .htab td .sm{font-size:11.5px}.ibar{height:4px;background:var(--line);border-radius:2px;margin-top:3px;overflow:hidden}.ibar i{display:block;height:100%;background:var(--acc2)}.htab td,.htab th{padding:5px 4px}
 /* Profile layout: the heading stays put and only the tab's content scrolls, with its own scroll bar */
 aside.profile{display:flex;flex-direction:column;overflow:hidden;padding:0}
@@ -153,6 +155,7 @@ details.alld>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0
   <label id="coLines"><input type="checkbox" data-l="counties"><span class="sw" style="border:2px solid var(--lbl)"></span>County lines</label>
   <label><input type="checkbox" data-l="cities"><span class="sw" style="background:color-mix(in srgb,var(--lbl) 20%,transparent);border:1px solid var(--lbl)"></span>Cities &amp; towns</label>
   <label><input type="checkbox" data-l="water"><span class="sw" style="background:#2f6fb033;border:1px dashed #2f6fb0"></span>Groundwater areas</label>
+  <label><input type="checkbox" data-l="crashes"><span class="sw" style="width:8px;height:8px;border-radius:50%;background:#c0392b;border:1px solid #fff;box-shadow:0 0 0 1px #c0392b"></span>Fatal crashes<span class="mut" id="crashYr" style="margin-left:4px"></span></label>
   <label><input type="checkbox" data-l="tribal"><span class="sw" style="background:#7a5c9955;border:1px dashed #7a5c99"></span>Tribal lands</label>
   <label><input type="checkbox" data-l="major" checked><span class="sw" style="width:9px;height:9px;border-radius:50%;background:var(--lbl);border:2px solid var(--halo);box-shadow:0 0 0 1px var(--lbl)"></span>Major cities</label>
   <label><input type="checkbox" data-l="fac" checked><span class="sw" style="width:11px;height:11px;background:#b5541f;transform:rotate(45deg);border:2px solid #fff;box-shadow:0 0 0 1px #b5541f"></span>Major facilities</label>
@@ -303,7 +306,8 @@ async function load(name) {
     names.forEach((n, i) => S.data[n] = res[i]);
     S.data.housing = await load("housing").catch(() => ({}));
     S.data.county_economy = await load("county_economy").catch(() => ({}));
-    S.data.water = await load("water").catch(() => ({}));   // optional: built monthly by scripts/housing.py
+    S.data.water = await load("water").catch(() => ({}));
+    S.data.safety_health = await load("safety_health").catch(() => ({}));   // optional: built monthly by scripts/housing.py
     for (const lv of LEVELS) S.data[lv].features.forEach(f => { f.properties.i = JSON.parse(f.properties.info); f.properties.el = (S.data.elections[lv] || {})[lv === "co" ? f.properties.name : f.properties.district] || {}; });
     // which county each major facility sits in
     for (const f of S.data.econ.facilities) f.co = S.data.co.features.find(c => { const g = c.geometry; return (g.type === "Polygon" ? [g.coordinates] : g.coordinates).some(p => inPoly(f.lon, f.lat, p)); })?.properties.district;
@@ -378,6 +382,10 @@ function applyLayers() {
   const W = (S.data.water || {}).outlines;   // groundwater management areas (built once the water data has loaded)
   if (W && !S.layers.water) S.layers.water = L.geoJSON(W, { renderer: R.trib, interactive: false, style: f => ({ color: "#2f6fb0", weight: f.properties.kind === "AMA" ? 1.8 : 1.2, dashArray: f.properties.kind === "AMA" ? "6 3" : "2 3", fillColor: "#2f6fb0", fillOpacity: f.properties.kind === "AMA" ? .14 : .07 }) });
   if (S.layers.water) on("water") ? S.layers.water.addTo(map) : S.layers.water.remove();
+  const CR = (S.data.safety_health || {}).crashes;   // fatal crash locations, newest year
+  if (CR && CR.points && !S.layers.crashes) { $("crashYr").textContent = CR.points_year;
+    S.layers.crashes = L.layerGroup(CR.points.map(([la, lo, n, ped]) => L.circleMarker([la, lo], { renderer: R.road, interactive: false, radius: 2.5 + n, color: "#fff", weight: .8, fillColor: ped ? "#7a1f12" : "#c0392b", fillOpacity: .85 }))); }
+  if (S.layers.crashes) on("crashes") ? S.layers.crashes.addTo(map) : S.layers.crashes.remove();
   if (on("tiles") && !tiles) {
     tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" }).addTo(map);
     let failed = 0; tiles.on("tileerror", () => { if (++failed === 4) { tiles.remove(); tiles = null; const i = document.querySelector("#layers input[data-l=tiles]"); i.checked = false; i.parentElement.lastChild.textContent = "Street basemap (unavailable in this viewer)"; } });
@@ -548,6 +556,7 @@ function panel() {
     ["economy", "Economy", "jobs, pay & employers", econPanel(lv, d, i, p)],
     ["housing", "Housing", "home values & rents", districtHousing(lv, d, i, p)],
     ["water", "Water", "groundwater & drought", waterPanel(lv, d, i, p)],
+    ["health", "Health & safety", "crashes & health", healthPanel(lv, d, i, p)],
     ["news", "Local news", news.length ? `${news.length} headline${news.length > 1 ? "s" : ""}` : "no recent news", newsPanel(lv, co ? p.name : d, dname(lv, p))],
   ];
   if (!TABS.some(t => t[0] === S.dtab)) S.dtab = "overview";
@@ -713,6 +722,48 @@ function cityWater(name) {
   const c = cityData(name), hits = (W.overlaps.cities || {})[name];
   const cos = c ? c.idx.co.map(x => x.name).filter(n => (W.drought || {})[n]) : [];
   return `<h3>Water</h3>` + groundwaterBlock(hits, "city") + (cos.length ? `<div style="font-weight:600;font-size:14px;margin-top:12px">Drought · week of ${esc(hDate(W.drought[cos[0]].date))}</div>${cos.map(n => droughtBar(n + " County", W.drought[n])).join("")}` : "");
+}
+
+// ---------- health and safety: fatal crashes (NHTSA FARS) and CDC PLACES health measures ----------
+const SH = () => S.data.safety_health || {};
+function crashBlock(rec, pop, what, st, stPop) {
+  const C = SH().crashes; if (!C || !rec) return "";
+  const n = C.years.length, rate = pop ? 100000 * rec.deaths / n / pop : null, srate = st && stPop ? 100000 * st.deaths / n / stPop : null;
+  const by = rec.by_year, mx = Math.max(...by.map(x => x[1]), 1);
+  return `<div style="font-weight:600;font-size:14px;margin-top:10px">Traffic deaths · ${esc(C.years[0])}–${esc(C.years[n - 1])}</div>
+  <div class="kpi" style="margin-top:6px"><div><b>${fmt(rec.deaths)}</b><span>people killed in ${fmt(rec.crashes)} crashes over ${n} years</span></div>
+  <div><b>${rate != null ? rate.toFixed(1) : "–"}</b><span>deaths a year per 100,000 residents${srate != null ? ` · Arizona ${srate.toFixed(1)}` : ""}</span></div>
+  <div><b>${rec.crashes ? Math.round(100 * rec.ped_crashes / rec.crashes) : 0}%</b><span>of fatal crashes killed or involved a pedestrian or cyclist</span></div>
+  <div><b>${rec.crashes ? Math.round(100 * rec.night / rec.crashes) : 0}%</b><span>happened between 6 p.m. and 6 a.m.</span></div></div>
+  <div class="pbars" style="height:70px" role="img" aria-label="Traffic deaths per year">${by.map(x => `<div class="pb" title="${esc(x[0])}: ${fmt(x[1])} deaths"><div class="pbs"><i class="sf" style="height:${(100 * x[1] / mx).toFixed(1)}%;background:#c0392b;border-radius:3px 3px 0 0"></i></div><span>’${esc(x[0].slice(2))}</span></div>`).join("")}</div>
+  <p class="note" style="margin:4px 0 0">Every fatal crash on Arizona roads, placed by its location${what !== "county" && what !== "city" ? ` in this ${what}` : ""}; final federal data runs about two years behind. Turn on "Fatal crashes" under Map layers to see where ${esc(C.points_year)}'s crashes happened.</p>`;
+}
+function healthTable(rec, label) {
+  const H = SH().health; if (!H || !rec) return "";
+  const st = H.state || {}, groups = {};
+  for (const [m, d] of Object.entries(H.measures || {})) if (rec[m] != null) (groups[d.group] = groups[d.group] || []).push([m, d]);
+  const order = ["Access", "Conditions", "Mental health", "Behaviors", "Social needs"];
+  const goodHigher = new Set(["CHECKUP", "DENTAL"]);
+  const rows = order.filter(g => groups[g]).map(g => `<tr class="hg"><td colspan="3">${esc(g)}</td></tr>` + groups[g].map(([m, d]) => {
+    const v = rec[m], a = st[m], diff = a != null ? v - a : null, worse = diff == null || Math.abs(diff) < 1 ? 0 : (goodHigher.has(m) ? diff < 0 : diff > 0) ? 1 : -1;
+    return `<tr><td style="white-space:normal">${esc(d.label)}</td><td><b>${v.toFixed(1)}%</b>${worse ? ` <span class="hflag ${worse > 0 ? "up" : "dn"}">${worse > 0 ? "worse" : "better"}</span>` : ""}</td><td>${a != null ? a.toFixed(1) + "%" : "–"}</td></tr>`; }).join("")).join("");
+  return `<div style="font-weight:600;font-size:14px;margin-top:16px">Health of adults${label ? " · " + esc(label) : ""}</div><div class="scroll"><table class="htab"><thead><tr><th>Measure</th><th>Here</th><th>Arizona</th></tr></thead><tbody style="cursor:default">${rows}</tbody></table></div>
+  <p class="note" style="margin:4px 0 0">Share of adults, from <a href="https://www.cdc.gov/places/" target="_blank" rel="noopener">CDC PLACES</a> (${esc(H.release)} release; survey years ${esc([...new Set(Object.values(H.measures).map(x => x.year))].sort().join(" and "))}). These are model-based estimates, not counts. "Worse" or "better" marks a gap of a point or more from the state.</p>`;
+}
+function healthPanel(lv, d, i, p) {
+  const X = SH(); if (!X.updated) return `<h3>Health and safety</h3><p class="meta">Health and safety data hasn't been collected yet.</p>`;
+  const key = lv === "co" ? p.name : String(d), C = X.crashes || {}, H = X.health || {};
+  const stPop = S.data.co.features.reduce((t, f) => t + f.properties.pop, 0);
+  let h = `<h3>Health and safety</h3>` + crashBlock((C[lv] || {})[key], lv === "co" ? p.pop : p.pop, unit(lv), (C.state || {}).Arizona, stPop);
+  h += healthTable((H[lv] || {})[key], lv === "co" ? "" : "averaged over this district's census tracts");
+  return h + `<p class="note" style="margin:8px 0 10px">Sources: ${Object.values(X.sources || {}).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(", ")}. Updated monthly, last on ${esc(X.updated)}.</p>`;
+}
+function cityHealth(name) {
+  const X = SH(); if (!X.updated) return "";
+  const c = cityData(name), pop = c ? cityPop(c).pop : null, C = X.crashes || {}, H = X.health || {};
+  const stPop = S.data.co.features.reduce((t, f) => t + f.properties.pop, 0);
+  const cr = crashBlock((C.cities || {})[name], pop, "city", (C.state || {}).Arizona, stPop), he = healthTable((H.cities || {})[name], "");
+  return cr || he ? `<h3>Health and safety</h3>${cr}${he}` : "";
 }
 
 // ---------- local economy: jobs, pay, unemployment and new businesses by county ----------
@@ -1114,6 +1165,7 @@ function cityPanel(name) {
   h += trendsBlock(name);
   h += cityHousing(name);
   h += cityWater(name);
+  h += cityHealth(name);
   const order = m => (m.chamber === "S" ? 0 : 1);
   h += `<h3>State legislators · ${esc(S.data.meta.legislators.session)}</h3>` + D.ld.map(x => { const i = feat("ld", x.d).properties.i;
     return `<div class="meta" style="margin:10px 0 2px;font-weight:600">LD ${x.d}</div>` + [...i.members].sort((a, b) => order(a) - order(b)).map(m => `<div class="m"><span class="pty p${esc(m.party)}">${esc(m.party)}</span><b>${esc(m.name)}</b> <span class="meta">${m.chamber === "S" ? "Senator" : "Representative"}</span>

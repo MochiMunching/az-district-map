@@ -40,6 +40,10 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   city inside them, and a "Groundwater areas" map layer), Lake Mead and Lake Powell elevations from Reclamation, and
   drought by county from the U.S. Drought Monitor (`data/water.json`). The Colorado River operating rules are a short
   hand-written summary in the script (`COLORADO`), to update each August when Reclamation sets the next period.
+- **Health and safety:** the monthly housing job also runs `scripts/safety_health.py`: every fatal traffic crash from
+  the newest five years of NHTSA FARS data, placed in its district, county and city (and a "Fatal crashes" map layer
+  for the newest year), and CDC PLACES health estimates for adults by county, city and census tract, averaged up to
+  each district by tract population (`data/safety_health.json`). Shown in each profile's Health & safety tab.
 - **Local news:** `.github/workflows/news.yml` runs `scripts/news.py` three times a day. For each legislative district
   (its legislators), congressional district (its representative) and county, it searches Google News and GDELT and
   matches Arizona newsroom RSS feeds by name, keeping headlines, outlets, dates and links in `data/news.json`.

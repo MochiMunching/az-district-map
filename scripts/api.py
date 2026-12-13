@@ -216,6 +216,11 @@ if (DATA / "water.json").exists():
     write("water.json", {k: v for k, v in wt.items() if k != "outlines"} | {"note": "overlaps: share of each district, county and city (by area) inside each groundwater Active Management Area (AMA) or Irrigation Non-Expansion Area (INA). "
                          "lakes: elevation in feet, monthly last reading. drought: % of each county in each U.S. Drought Monitor category (categorical, not cumulative)."})
     write("geo/groundwater_areas.json", wt.get("outlines") or {})
+if (DATA / "safety_health.json").exists():
+    sh = load("safety_health")
+    write("safety_health.json", {**sh, "note": "crashes: NHTSA FARS fatal crashes placed by location (ld and cd by district number, co and cities by name); deaths, crashes, "
+                                 "ped_crashes (a pedestrian, cyclist or other non-occupant involved), night (6 p.m.-6 a.m.), by_year; points = [lat, lon, deaths, pedestrian 0/1] for points_year. "
+                                 "health: CDC PLACES crude prevalence (% of adults) by measure id; districts are population-weighted averages of census tracts."})
 if (DATA / "news.json").exists():
     nw = load("news")
     write("news.json", {"checked": nw.get("checked"), "days": nw.get("days"), "note": nw.get("note"), "sources": nw.get("sources"),
@@ -241,7 +246,7 @@ write("index.json", {
         "legislative_districts": f"{BASE}/legislative/index.json", "legislative_district": f"{BASE}/legislative/{{1-30}}.json",
         "congressional_districts": f"{BASE}/congressional/index.json", "congressional_district": f"{BASE}/congressional/{{1-9}}.json",
         "counties": f"{BASE}/counties/index.json", "county": f"{BASE}/counties/{{slug}}.json",
-        "legislators": f"{BASE}/legislators.json", "capitol_hearings": f"{BASE}/hearings.json", "city_trends": f"{BASE}/city_trends.json", "city_economy": f"{BASE}/city_economy.json", "housing": f"{BASE}/housing.json", "county_economy": f"{BASE}/county_economy.json", "water": f"{BASE}/water.json", "boundaries_groundwater_areas": f"{BASE}/geo/groundwater_areas.json", "news": f"{BASE}/news.json", "local_government": f"{BASE}/local_government.json", "cities": f"{BASE}/cities.json", "elections": f"{BASE}/elections.json", "economy": f"{BASE}/economy.json",
+        "legislators": f"{BASE}/legislators.json", "capitol_hearings": f"{BASE}/hearings.json", "city_trends": f"{BASE}/city_trends.json", "city_economy": f"{BASE}/city_economy.json", "housing": f"{BASE}/housing.json", "county_economy": f"{BASE}/county_economy.json", "water": f"{BASE}/water.json", "safety_health": f"{BASE}/safety_health.json", "boundaries_groundwater_areas": f"{BASE}/geo/groundwater_areas.json", "news": f"{BASE}/news.json", "local_government": f"{BASE}/local_government.json", "cities": f"{BASE}/cities.json", "elections": f"{BASE}/elections.json", "economy": f"{BASE}/economy.json",
         "boundaries_legislative": f"{BASE}/geo/legislative.json", "boundaries_congressional": f"{BASE}/geo/congressional.json", "boundaries_counties": f"{BASE}/geo/counties.json"},
     "county_slugs": sorted(CO_SLUG.values()),
     "data_dates": {"legislators_retrieved": meta["legislators"]["retrieved"], "members_elect_status": meta["members_elect"]["status"]},
