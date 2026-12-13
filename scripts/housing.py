@@ -168,9 +168,9 @@ def bps_rows(url):
 
 
 def units(row, start):
-    """The 12 estimate columns after the name: 1-unit, 2-unit, 3-4 and 5+ (buildings, units, value each)."""
+    """After the name come 1-unit, 2-unit, 3-4 and 5+ columns, each as buildings, units, value; take the units."""
     try:
-        u = [int(float(row[start + j])) for j in (1, 4, 7, 10)]
+        u = [int(float(row[start + j])) for j in (2, 5, 8, 11)]
     except (ValueError, IndexError):
         return None
     return u[0], u[1] + u[2] + u[3]
