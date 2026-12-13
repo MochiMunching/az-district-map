@@ -26,7 +26,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests openpyxl shapely
+      - run: pip install requests openpyxl shapely pyshp
 
       - name: Housing and cost of living
         env:
@@ -41,6 +41,10 @@ jobs:
         continue-on-error: true
         run: python scripts/safety_health.py
 
+      - name: Schools (NCES, A-F grades, school district boundaries)
+        continue-on-error: true
+        run: python scripts/schools.py
+
       - name: Refresh the JSON API
         run: python scripts/api.py
 
@@ -48,7 +52,7 @@ jobs:
         run: |
           git config user.name "MochiMunching"
           git config user.email "96800094+MochiMunching@users.noreply.github.com"
-          git add data/housing.json data/county_economy.json data/safety_health.json api/
+          git add data/housing.json data/county_economy.json data/safety_health.json data/schools.json api/
           git diff --cached --quiet || git commit -m "Update housing and economy data $(date -u +%F)"
           git pull --rebase --quiet || true
           git push
