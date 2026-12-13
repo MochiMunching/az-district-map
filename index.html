@@ -63,6 +63,8 @@ main{position:relative}
 ul.cr{margin:4px 0;padding-left:18px;font-size:13.5px;line-height:1.4}ul.cr li{margin:3px 0}
 .htab tr.hg td{font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;padding-top:10px;text-align:left}
 .hflag{font-size:11px;font-weight:600}
+.leaflet-tooltip.firelbl{background:light-dark(rgba(255,255,255,.88),rgba(24,28,34,.85));border:0;box-shadow:0 0 0 1px rgba(226,88,34,.5);color:light-dark(#8a2b0a,#ffb08a);font-size:11px;padding:0 4px;border-radius:3px}
+.leaflet-tooltip.firelbl:before{display:none}.leaflet-tooltip.firelbl.big{font-size:12.5px}
 .lg{display:inline-block;min-width:18px;text-align:center;border-radius:4px;font-weight:700;font-size:12px;color:#13202b;padding:0 3px}
 .gbar{display:flex;height:8px;border-radius:3px;overflow:hidden;margin-top:3px;max-width:240px}.gbar i{display:block;height:100%}
 .alerts{display:grid;gap:6px;margin-bottom:10px}.alert{border:1px solid var(--line);border-left:4px solid #e0c000;border-radius:6px;padding:6px 10px;background:var(--bg)}
@@ -799,16 +801,30 @@ async function fillEnv(box, o) {   // o: { lv, key, pt:[lat,lon], counties:[name
   h += `<p class="note" style="margin:8px 0 10px">Live from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (air quality from the Copernicus atmosphere model; weather forecast), <a href="https://www.weather.gov/psr/" target="_blank" rel="noopener">National Weather Service</a> alerts and <a href="https://data-nifc.opendata.arcgis.com/" target="_blank" rel="noopener">National Interagency Fire Center</a> incidents. For official air-quality readings and health advice see <a href="https://www.airnow.gov/" target="_blank" rel="noopener">AirNow</a>; for heat safety, <a href="https://www.azdhs.gov/preparedness/epidemiology-disease-control/extreme-weather/heat-safety/" target="_blank" rel="noopener">ADHS</a>.</p>`;
   box.innerHTML = h;
 }
-async function fireLayer() {
-  if (S.layers.fires) return S.layers.fires;
-  try { const v = await liveGet(LIVE.fires);
-    S.layers.fires = L.layerGroup((v.features || []).filter(f => f.geometry).map(f => { const p = f.properties, a = p.IncidentSize || 0;
-      return L.circleMarker([f.geometry.coordinates[1], f.geometry.coordinates[0]], { pane: "facp", radius: 5 + Math.min(14, Math.sqrt(a) / 12), color: "#fff", weight: 1.5, fillColor: "#e25822", fillOpacity: .9 })
-        .bindTooltip(`<b>${esc(p.IncidentName)} Fire</b><br>${a ? fmt(Math.round(a)) + " acres" : "size unknown"}${p.PercentContained != null ? ` · ${Math.round(p.PercentContained)}% contained` : ""}`); }));
-    $("fireCnt").textContent = `(${(v.features || []).length} now)`;
-  } catch { $("fireCnt").textContent = "(unavailable)"; S.layers.fires = L.layerGroup(); }
+const acres = a => a >= 10 ? fmt(Math.round(a)) : a > 0 ? (Math.round(a * 10) / 10 || 0.1).toString() : "?";
+async function fireLayer(fresh) {
+  if (S.layers.fires && !fresh) return S.layers.fires;
+  if (fresh) delete S.live[LIVE.fires];
+  const old = S.layers.fires;
+  try { const v = await liveGet(LIVE.fires), F = (v.features || []).filter(f => f.geometry);
+    S.layers.fires = L.layerGroup(F.map(f => { const p = f.properties, a = p.IncidentSize || 0;
+      const m = L.circleMarker([f.geometry.coordinates[1], f.geometry.coordinates[0]], { pane: "facp", radius: 5 + Math.min(14, Math.sqrt(a) / 12), color: "#fff", weight: 1.5, fillColor: "#e25822", fillOpacity: .9 })
+        .bindPopup(`<b>${esc(p.IncidentName)} Fire</b><br>${a ? fmt(Math.round(a * 10) / 10) + " acres" : "size unknown"}${p.PercentContained != null ? ` · ${Math.round(p.PercentContained)}% contained` : ""}${p.POOCounty ? `<br>${esc(p.POOCounty)} County` : ""}${p.FireDiscoveryDateTime ? ` · started ${esc(new Date(p.FireDiscoveryDateTime).toLocaleDateString("en-US", { month: "short", day: "numeric" }))}` : ""}`);
+      // acreage label beside each fire; the bigger the fire, the bolder the label
+      return m.bindTooltip(`${a >= 1000 ? "<b>" + acres(a) + "</b>" : acres(a)} ac`, { permanent: true, direction: "right", offset: [6 + Math.min(14, Math.sqrt(a) / 12), 0], className: "firelbl" + (a >= 1000 ? " big" : "") });
+    }));
+    const tot = F.reduce((t, f) => t + (f.properties.IncidentSize || 0), 0);
+    S.fireAt = new Date();
+    $("fireCnt").textContent = `(${F.length} now · ${acres(tot)} ac · ${S.fireAt.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })})`;
+    $("fireCnt").title = "Updates every hour while this layer is on";
+  } catch { if (old && fresh) return (S.layers.fires = old); $("fireCnt").textContent = "(unavailable)"; S.layers.fires = L.layerGroup(); }
+  if (old && old !== S.layers.fires) old.remove();
   return S.layers.fires;
 }
+// refresh the wildfire layer every hour while it's showing (and on return to the tab if an hour has passed)
+function fireTick() { if (on("fires") && (!S.fireAt || Date.now() - S.fireAt >= 36e5)) fireLayer(true).then(l => { if (on("fires")) l.addTo(map); }); }
+setInterval(fireTick, 3e5);   // check every 5 minutes, refresh once the data is an hour old
+document.addEventListener("visibilitychange", () => { if (!document.hidden) fireTick(); });
 
 // ---------- schools: NCES schools and districts, A-F grades, school district boundaries ----------
 // data/schools.json is large, so it loads in the background the first time it's needed.
