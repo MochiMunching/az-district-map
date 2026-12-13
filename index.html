@@ -40,7 +40,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .layers label{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:32px;border-radius:6px;padding:0 4px;margin:0 -4px}.layers label:hover{background:var(--soft)}.layers .sw{flex:none}
 .layers input{width:16px;height:16px;accent-color:var(--acc)}
 .sw{width:14px;height:10px;border-radius:2px;display:inline-block}
-main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 400px;transition:grid-template-columns .2s}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:minmax(0,1fr);min-height:0}
 main.prof{grid-template-columns:minmax(0,1fr) 540px}
 .dhead{padding-bottom:10px;border-bottom:1px solid var(--line)}
 .dwrap{display:flex;gap:16px;align-items:flex-start}
@@ -51,7 +51,7 @@ main.prof{grid-template-columns:minmax(0,1fr) 540px}
 .dtab[aria-selected=true]{background:var(--soft);color:var(--ink);border-left-color:var(--acc)}
 .dtab:focus-visible{outline:2px solid var(--acc2);outline-offset:-2px}
 .dbody{flex:1;min-width:0}
-.dbody>h3:first-child{margin-top:14px}grid-template-rows:minmax(0,1fr);min-height:0}
+.dbody>h3:first-child{margin-top:14px}
 #map{background:var(--sea);min-height:0}
 aside{border-left:1px solid var(--line);overflow:auto;padding:16px 18px 28px}
 @media(max-width:860px){main,main.prof{grid-template-columns:1fr;grid-template-rows:62vh auto}.dwrap{display:block}.dtabs{position:static;width:auto;flex-direction:row;overflow-x:auto;gap:4px;padding:10px 0 2px;border-bottom:1px solid var(--line)}.dtab{flex:none;border-left:0;border-bottom:3px solid transparent;border-radius:8px 8px 0 0}.dtab[aria-selected=true]{border-bottom-color:var(--acc)}aside{border-left:0;border-top:1px solid var(--line);overflow:visible}body{display:block}.ctl{margin-left:0}.sbox input{width:100%}.sbox{flex:1 1 200px}}
@@ -215,7 +215,13 @@ map.createPane("lbl").style.zIndex = 620; map.getPane("lbl").style.pointerEvents
 map.createPane("facp").style.zIndex = 640; map.createPane("hubp").style.zIndex = 635; S.hubR = L.svg({ pane: "hubp" }); /* SVG, so only the hub circles catch clicks, not the whole map */ map.createPane("mcp").style.zIndex = 630; map.getPane("mcp").style.pointerEvents = "none";
 let tiles = null; window.azMap = map; window.azR = R;
 // the map measures itself once at load, before the header finishes laying out; re-measure whenever its box changes
-new ResizeObserver(() => map.invalidateSize({ pan: false })).observe(document.getElementById("map"));
+// Resizing in the middle of a fly-to stops the flight part-way, and Leaflet's max-bounds check then pans the
+// half-finished view, which can leave the map over empty ground outside Arizona. Wait for the flight to land.
+let resizeWait = false;
+new ResizeObserver(() => {
+  if (map._flyToFrame || map._animatingZoom || map._panAnim?._inProgress) { if (!resizeWait) { resizeWait = true; map.once("moveend", () => { resizeWait = false; map.invalidateSize({ pan: false }); }); } return; }
+  map.invalidateSize({ pan: false });
+}).observe(document.getElementById("map"));
 
 // ---------- dynamic wheel zoom: everything stays on screen and is redrawn live while zooming ----------
 map.scrollWheelZoom.disable();
@@ -394,12 +400,22 @@ function setLevel(lv, quiet) {
   if (!quiet) map.closePopup(); // a card from the other level would be stale
   applyLayers(); legend(); if (!quiet) setHash(); panel();
 }
+// A district profile makes the side panel wider. Resize the map in one step and keep the same place
+// in the middle of it, so opening or closing a profile never shifts what the map is showing.
+function setProf(on) {
+  const M = document.querySelector("main"); if (M.classList.contains("prof") === on) return;
+  const c = map.getCenter(), z = map.getZoom();
+  M.style.transition = "none"; M.classList.toggle("prof", on); void M.offsetWidth;   // resize in one step, not animated
+  map.invalidateSize({ pan: false }); map.setView(c, z, { animate: false });
+  requestAnimationFrame(() => { M.style.transition = ""; });
+}
 const feat = (lv, d) => S.data[lv].features.find(f => f.properties.district === d);
 function select(lv, d, zoom) {
   S.city = null; clearHubs();
   if (lv !== S.level) { S.level = lv; setLevel(lv, true); }
   S.sel = [lv, d]; const f = feat(lv, d);
   S.hi.clearLayers().addData(f); restyle();
+  setProf(true);   // widen the panel before measuring where to fly, or the map lands off target
   if (zoom) map.flyToBounds(L.geoJSON(f).getBounds(), { padding: [30, 30], maxZoom: 12, duration: 0.8 });
   setHash(); panel(); if (innerWidth <= 860 && zoom !== false) $("panel").scrollIntoView({ behavior: "smooth" });
 }
@@ -472,7 +488,7 @@ addEventListener("hashchange", route);
 
 // ---------- panel ----------
 function panel() {
-  document.querySelector("main").classList.toggle("prof", !!(S.sel && !S.city));
+  setProf(!!(S.sel && !S.city));
   if (S.city) return cityPanel(S.city);
   const P = $("panel");
   if (!S.sel) { P.innerHTML = hideBtn() + overview(); P.querySelector("details.alld").ontoggle = e => S.allOpen = e.target.open; $("hidePanel").onclick = () => setPanel(false); P.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => { const k = th.dataset.k; S.sort = [k, S.sort[0] === k ? -S.sort[1] : (k === "district" ? 1 : -1)]; panel(); });
