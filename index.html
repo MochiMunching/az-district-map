@@ -78,8 +78,8 @@ ul.l{list-style:none;padding:0;margin:0}ul.l li{display:flex;justify-content:spa
 ul.l li span:last-child{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
 .lnk{all:unset;cursor:pointer;color:var(--acc2);font-weight:600}
 ul.news{list-style:none;margin:4px 0;padding:0}ul.news li{padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.35}ul.news a{color:var(--ink);font-weight:600;text-decoration:none}ul.news a:hover{color:var(--acc2);text-decoration:underline}ul.news .meta{display:block;margin-top:2px}
-.ebars{display:flex;flex-direction:column;gap:2px}.ebar{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;padding:4px 6px;margin:0 -6px;border-radius:6px}
-.ebar:hover{background:var(--soft)}.ebar[aria-pressed=true]{background:var(--soft);font-weight:600}.ebar:focus-visible{outline:2px solid var(--acc2)}.ebar:disabled{cursor:default}.ebar:disabled:hover{background:none}
+.ebars{display:flex;flex-direction:column;gap:2px}.ebar{all:unset;cursor:default;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;padding:4px 6px;margin:0 -6px;border-radius:6px}
+.ebar[aria-pressed=true]{background:var(--soft);font-weight:600}.ebar:focus-visible{outline:2px solid var(--acc2)}.ebar:disabled{cursor:default}.ebar:disabled:hover{background:none}
 .ebar .en{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ebar .et{height:10px;background:var(--line);border-radius:4px;overflow:hidden}.ebar .et i{display:block;height:100%;background:var(--acc2);border-radius:0 4px 4px 0}.ebar .ev2{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
 .leaflet-hubp-pane>svg{pointer-events:none}.leaflet-hubp-pane>svg path.leaflet-interactive{pointer-events:auto}
 .hubn{font:700 11px "Public Sans",sans-serif;color:#fff;text-align:center;line-height:16px;text-shadow:0 0 2px rgba(0,0,0,.6);pointer-events:none}
@@ -192,7 +192,7 @@ function applyTheme(t) {
   const dark = isDark();
   $("themeBtn").innerHTML = dark ? ICON_SUN + "Light theme" : ICON_MOON + "Dark theme";
   if (S.layers.ld) { for (const k of ["states", "counties", "ldo", "cdo", "cities"]) S.layers[k].setStyle(S.layers[k].options.style); restyle(); }
-  if (S.city && typeof drawHubs === "function") drawHubs(S.city, false);
+
 }
 $("themeBtn").onclick = () => { const t = isDark() ? "light" : "dark"; store("azmap-theme", t); applyTheme(t); };
 applyTheme(store("azmap-theme"));
@@ -724,12 +724,10 @@ function ecoBlock(name, pop) {
   let h = `<h3>Economy · jobs located in ${esc(name)} (${Y})</h3>
   <div class="tstat"><b>${fmt(e.jobs)}</b> <span>jobs${pop ? ` · ${(e.jobs / pop).toFixed(2)} per resident` : ""}</span></div>
   ${spec.length ? `<p class="meta" style="margin:2px 0 8px">Specialties, compared with Arizona overall: ${spec.map(s => `<b>${esc(SHORTSEC[s.code])}</b> (${s.lq.toFixed(1)}× the state's share)`).join(", ")}.</p>` : ""}
-  <div class="ebars" role="list">${top.map(s => `<button class="ebar" role="listitem" data-eco="${s.code}" aria-pressed="${sel === s.code}"${e.hubs[s.code] ? "" : " disabled"}>
+  <div class="ebars" role="list">${top.map(s => `<div class="ebar" role="listitem">
     <span class="en">${esc(SHORTSEC[s.code])}</span>
-    <span class="et"><i style="width:${(100 * s.share / max).toFixed(1)}%"></i></span><span class="ev2">${Math.round(s.share)}% · ${fmt(s.jobs)}${s.lq >= 1.25 && s.jobs >= 50 ? ` <span class="tag">${s.lq.toFixed(1)}×</span>` : ""}</span></button>`).join("")}</div>
-  <div class="tctl" style="margin-top:8px"><div class="seg2"><button class="tbtn" data-eco="C000" aria-pressed="${sel === "C000"}">All jobs</button></div><span class="meta" style="align-self:center">Click an industry to see where its jobs are.</span></div>
-  <div id="ehubs"></div>
-  <p class="note" style="margin:6px 0 10px">Jobs located in the city, where people work, not where they live (Census Bureau LEHD, ${Y}). "×" marks industries the city has more of than Arizona as a whole. Hubs are areas about 1 km across with the most of those jobs.</p>`;
+    <span class="et"><i style="width:${(100 * s.share / max).toFixed(1)}%"></i></span><span class="ev2">${Math.round(s.share)}% · ${fmt(s.jobs)}${s.lq >= 1.25 && s.jobs >= 50 ? ` <span class="tag">${s.lq.toFixed(1)}×</span>` : ""}</span></div>`).join("")}</div>
+  <p class="note" style="margin:6px 0 10px">Jobs located in the city, where people work, not where they live (Census Bureau LEHD, ${Y}). "×" marks industries the city has more of than Arizona as a whole.</p>`;
   return h;
 }
 function drawHubs(name, fly) {
@@ -747,7 +745,7 @@ function drawHubs(name, fly) {
   box.querySelectorAll("[data-hub]").forEach(b => b.onclick = () => { const x = hs[+b.dataset.hub]; map.closePopup(); map.flyTo([x.lat, x.lon], Math.max(map.getZoom(), 13), { duration: 0.6 }); });
   if (fly && hs.length) { map.closePopup(); const bb = L.latLngBounds(hs.map(x => [x.lat, x.lon])); map.flyToBounds(bb.pad(0.3), { maxZoom: 13, duration: 0.6 }); }
 }
-function wireEco(name) {
+function wireEco(name) { clearHubs(); return;   // job-hub bubbles removed: too coarse to say much about a specific area
   const P = $("panel");
   P.querySelectorAll("[data-eco]").forEach(b => b.onclick = () => { S.ecoSel = b.dataset.eco; P.querySelectorAll("[data-eco]").forEach(x => x.setAttribute("aria-pressed", x.dataset.eco === S.ecoSel)); drawHubs(name, true); });
   drawHubs(name, false);
