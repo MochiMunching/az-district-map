@@ -31,6 +31,10 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   year from the Census Building Permits Survey, and, with the `CENSUS_API_KEY` secret, Census ACS rents, home values and
   the share of renters paying 30% or more of income, down to each legislative and congressional district
   (`data/housing.json`). Shown in each district's Housing tab, and as Home value and Rent in the city trend chart.
+- **Local economy:** the same monthly job runs `scripts/county_economy.py` for every county and the state: jobs at
+  employers, business locations and average pay overall and by industry (BLS QCEW), the monthly unemployment rate
+  (BLS LAUS) and applications to start a business each year (Census Business Formation Statistics), in
+  `data/county_economy.json`. Shown at the top of each district's and county's Economy tab.
 - **Local news:** `.github/workflows/news.yml` runs `scripts/news.py` three times a day. For each legislative district
   (its legislators), congressional district (its representative) and county, it searches Google News and GDELT and
   matches Arizona newsroom RSS feeds by name, keeping headlines, outlets, dates and links in `data/news.json`.

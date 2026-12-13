@@ -206,6 +206,11 @@ if (DATA / "housing.json").exists():
     write("housing.json", {**hz, "note": "home_value and rent: Zillow typical values, [YYYY-MM, dollars] monthly. permits: [year, single-family units, units in 2+ unit buildings]. "
                            "acs: Census 5-year estimates (rent and value in dollars; burden = % of renters paying 30%+ of income; owner = % owner-occupied; rent_share = median rent x 12 / median household income). "
                            "ld and cd are keyed by district number."})
+if (DATA / "county_economy.json").exists():
+    ce2 = load("county_economy")
+    write("county_economy.json", {**ce2, "note": "By county and statewide. qcew: BLS jobs at employers located in the area (third month of the quarter), establishments, average weekly wage, "
+                                  "*_chg = % change from the same quarter a year earlier, industries = private NAICS sectors. unemployment: [YYYY-MM, rate %] monthly. "
+                                  "labor_force: [YYYY-MM, people]. business_applications: [year, applications for an employer ID number]."})
 if (DATA / "news.json").exists():
     nw = load("news")
     write("news.json", {"checked": nw.get("checked"), "days": nw.get("days"), "note": nw.get("note"), "sources": nw.get("sources"),
@@ -231,7 +236,7 @@ write("index.json", {
         "legislative_districts": f"{BASE}/legislative/index.json", "legislative_district": f"{BASE}/legislative/{{1-30}}.json",
         "congressional_districts": f"{BASE}/congressional/index.json", "congressional_district": f"{BASE}/congressional/{{1-9}}.json",
         "counties": f"{BASE}/counties/index.json", "county": f"{BASE}/counties/{{slug}}.json",
-        "legislators": f"{BASE}/legislators.json", "capitol_hearings": f"{BASE}/hearings.json", "city_trends": f"{BASE}/city_trends.json", "city_economy": f"{BASE}/city_economy.json", "housing": f"{BASE}/housing.json", "news": f"{BASE}/news.json", "local_government": f"{BASE}/local_government.json", "cities": f"{BASE}/cities.json", "elections": f"{BASE}/elections.json", "economy": f"{BASE}/economy.json",
+        "legislators": f"{BASE}/legislators.json", "capitol_hearings": f"{BASE}/hearings.json", "city_trends": f"{BASE}/city_trends.json", "city_economy": f"{BASE}/city_economy.json", "housing": f"{BASE}/housing.json", "county_economy": f"{BASE}/county_economy.json", "news": f"{BASE}/news.json", "local_government": f"{BASE}/local_government.json", "cities": f"{BASE}/cities.json", "elections": f"{BASE}/elections.json", "economy": f"{BASE}/economy.json",
         "boundaries_legislative": f"{BASE}/geo/legislative.json", "boundaries_congressional": f"{BASE}/geo/congressional.json", "boundaries_counties": f"{BASE}/geo/counties.json"},
     "county_slugs": sorted(CO_SLUG.values()),
     "data_dates": {"legislators_retrieved": meta["legislators"]["retrieved"], "members_elect_status": meta["members_elect"]["status"]},
