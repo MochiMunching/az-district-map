@@ -1,8 +1,9 @@
-name: Housing and cost of living
+name: Housing and economy
 
 # Home values and rents (Zillow Research), rents, home values and housing cost burden (Census ACS 5-year,
 # needs the CENSUS_API_KEY secret) and new housing permits (Census Building Permits Survey) for every
-# city, county and district: data/housing.json. Zillow publishes mid-month, so this runs on the 20th
+# city, county and district: data/housing.json. County jobs, pay, unemployment and new-business applications
+# (BLS QCEW and LAUS, Census Business Formation Statistics): data/county_economy.json. Zillow publishes mid-month, so this runs on the 20th
 # of each month at 6:23 AM Arizona time and only commits when something changed.
 on:
   schedule:
@@ -32,6 +33,10 @@ jobs:
           CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
         run: python scripts/housing.py
 
+      - name: County economy (jobs, pay, unemployment, new businesses)
+        continue-on-error: true
+        run: python scripts/county_economy.py
+
       - name: Refresh the JSON API
         run: python scripts/api.py
 
@@ -39,7 +44,7 @@ jobs:
         run: |
           git config user.name "MochiMunching"
           git config user.email "96800094+MochiMunching@users.noreply.github.com"
-          git add data/housing.json api/
-          git diff --cached --quiet || git commit -m "Update housing data $(date -u +%F)"
+          git add data/housing.json data/county_economy.json api/
+          git diff --cached --quiet || git commit -m "Update housing and economy data $(date -u +%F)"
           git pull --rebase --quiet || true
           git push
