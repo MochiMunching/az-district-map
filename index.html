@@ -51,6 +51,12 @@ main{position:relative}
 .dtab[aria-selected=true]{color:var(--ink);background:var(--bg);box-shadow:inset 3px 0 0 var(--acc),-2px 2px 8px rgba(0,0,0,.12);padding-right:13px}
 .dtab:focus-visible{outline:2px solid var(--acc2);outline-offset:-2px}
 .dtabs-in{display:none}
+.tctl .seg2{flex-wrap:wrap}
+.up{color:#b0412a}.dn{color:#2f6fb0}
+.pbars{display:flex;align-items:flex-end;gap:4px;height:96px;margin-top:6px}.pb{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%}
+.pbs{flex:1;width:100%;display:flex;flex-direction:column-reverse;justify-content:flex-start}.pbs i{display:block;width:100%}.pbs .sf{background:var(--acc2);border-radius:0}.pbs .mf{background:color-mix(in srgb,var(--acc2) 45%,var(--bg));border-radius:3px 3px 0 0}
+.pb span{font-size:10.5px;color:var(--mut)}
+.htab td .sm{font-size:11.5px}.htab td,.htab th{padding:5px 4px}
 /* Profile layout: the heading stays put and only the tab's content scrolls, with its own scroll bar */
 aside.profile{display:flex;flex-direction:column;overflow:hidden;padding:0}
 aside.profile .phead{flex:none;padding:16px 18px 10px;border-bottom:1px solid var(--line)}
@@ -289,6 +295,7 @@ async function load(name) {
     const names = ["ld", "cd", "co", "counties", "meta", "states", "cities", "tribal", "econ", "elections", "hearings", "localgov", "city_info", "council_meetings", "population", "city_trends", "city_economy", "news"]; let done = 0;
     const res = await Promise.all(names.map(n => load(n).then(d => { $("status").textContent = `Loading map data… ${++done} of ${names.length}`; return d; })));
     names.forEach((n, i) => S.data[n] = res[i]);
+    S.data.housing = await load("housing").catch(() => ({}));   // optional: built monthly by scripts/housing.py
     for (const lv of LEVELS) S.data[lv].features.forEach(f => { f.properties.i = JSON.parse(f.properties.info); f.properties.el = (S.data.elections[lv] || {})[lv === "co" ? f.properties.name : f.properties.district] || {}; });
     // which county each major facility sits in
     for (const f of S.data.econ.facilities) f.co = S.data.co.features.find(c => { const g = c.geometry; return (g.type === "Polygon" ? [g.coordinates] : g.coordinates).some(p => inPoly(f.lon, f.lat, p)); })?.properties.district;
@@ -528,6 +535,7 @@ function panel() {
     ["overview", "Overview", "people & results", h],
     ["legislation", "Legislation", up ? `${up} upcoming hearing${up > 1 ? "s" : ""}` : "hearings & meetings", (lv === "ld" ? hearingsPanel(d) : hearingsMulti(lds, lv)) + localGovPanel(lv, i, p)],
     ["economy", "Economy", ecoN ? "taxpayers & employers" : "no lists yet", econPanel(lv, d, i)],
+    ["housing", "Housing", "home values & rents", districtHousing(lv, d, i, p)],
     ["news", "Local news", news.length ? `${news.length} headline${news.length > 1 ? "s" : ""}` : "no recent news", newsPanel(lv, co ? p.name : d, dname(lv, p))],
   ];
   if (!TABS.some(t => t[0] === S.dtab)) S.dtab = "overview";
@@ -762,9 +770,13 @@ const TREND = {
   jobs: { label: "Jobs", unit: "employed residents", note: () => "Residents with a job (BLS Local Area Unemployment Statistics), monthly, not seasonally adjusted. Published for cities of about 25,000 people or more." },
   unemployment: { label: "Unemployment", unit: "%", note: () => "Unemployment rate (BLS Local Area Unemployment Statistics), monthly, not seasonally adjusted." },
   income: { label: "Income", unit: "$", note: () => "Median household income from the Census Bureau's 5-year American Community Survey, shown by the survey's last year; not adjusted for inflation." },
+  home_value: { label: "Home value", unit: "$", note: () => "Zillow Home Value Index: the typical value of homes in the middle third of the market, monthly, seasonally adjusted." },
+  rent: { label: "Rent", unit: "$", note: () => "Zillow Observed Rent Index: typical asking rent across all rental homes, monthly. Published for larger cities." },
 };
+const cityTrend = name => { const T = ((S.data.city_trends || {}).cities || {})[name] || {}, H = ((S.data.housing || {}).cities || {})[name] || {};
+  return { ...T, ...(H.home_value ? { home_value: H.home_value } : {}), ...(H.rent ? { rent: H.rent } : {}) }; };
 S.trend = S.trend || { m: "population", span: 5 };
-const tfmt = (k, v) => k === "unemployment" ? v.toFixed(1) + "%" : k === "income" ? "$" + fmt(Math.round(v)) : fmt(Math.round(v));
+const tfmt = (k, v) => k === "unemployment" ? v.toFixed(1) + "%" : ["income", "home_value", "rent"].includes(k) ? "$" + fmt(Math.round(v)) : fmt(Math.round(v));
 const tperiod = p => p.length === 7 ? new Date(p + "-15T12:00:00Z").toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }) : p;
 function trendSlice(series, span) {
   if (!series || !series.length) return [];
@@ -775,8 +787,63 @@ function trendSlice(series, span) {
   }
   return series.filter(d => +d[0] >= +last - span);
 }
+// ---------- housing and cost of living ----------
+const HZ = () => S.data.housing || {};
+const lastOf = s => s && s.length ? s[s.length - 1] : null;
+function yoy(s) { const b = lastOf(s); if (!b) return null; const a = s.find(x => x[0] === (+b[0].slice(0, 4) - 1) + b[0].slice(4)); return a ? 100 * (b[1] - a[1]) / a[1] : null; }
+const yoyTxt = s => { const v = yoy(s); return v == null ? "" : ` · ${chgTxt(v)} in a year`; };
+const chgTxt = v => v == null ? "" : `<span class="${v >= 0 ? "up" : "dn"}">${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(1)}%</span>`;
+const monthTxt = p => tperiod(p);
+function housingKpis(rec, label) {
+  const hv = lastOf(rec.home_value), rt = lastOf(rec.rent), a = rec.acs, st = (HZ().state || {}).Arizona || {}, sv = lastOf(st.home_value);
+  const k = [];
+  if (hv) k.push(`<div><b>$${fmt(hv[1])}</b><span>typical home value${yoyTxt(rec.home_value)}${sv && label !== "Arizona" ? ` · Arizona $${fmt(sv[1])}` : ""}</span></div>`);
+  if (rt) k.push(`<div><b>$${fmt(rt[1])}</b><span>typical rent a month${yoyTxt(rec.rent)}</span></div>`);
+  if (a && a.burden != null) k.push(`<div><b>${a.burden}%</b><span>of renters pay 30%+ of income on housing</span></div>`);
+  if (a && a.rent) k.push(`<div><b>$${fmt(a.rent)}</b><span>median rent paid (incl. utilities)${a.rent_share ? ` · ${a.rent_share}% of median income` : ""}</span></div>`);
+  if (a && a.value && !hv) k.push(`<div><b>$${fmt(a.value)}</b><span>median home value (owners' estimate)</span></div>`);
+  if (a && a.owner != null) k.push(`<div><b>${a.owner}%</b><span>of homes are owner-occupied</span></div>`);
+  if (k.length % 2) k.push(`<div></div>`);
+  return k.length ? `<div class="kpi">${k.join("")}</div>` : "";
+}
+function permitsBars(s, label) {
+  if (!s || !s.length) return "";
+  const d = s.slice(-10), mx = Math.max(...d.map(x => x[1] + x[2]), 1), last = d[d.length - 1];
+  return `<div style="font-weight:600;font-size:14px;margin-top:14px">New homes permitted${label ? ` · ${esc(label)}` : ""}</div>
+  <div class="pbars" role="img" aria-label="New housing units permitted each year, ${esc(d[0][0])} to ${esc(last[0])}">${d.map(x => `<div class="pb" title="${esc(x[0])}: ${fmt(x[1] + x[2])} units (${fmt(x[1])} single-family, ${fmt(x[2])} in buildings of 2+ units)"><div class="pbs"><i class="sf" style="height:${(100 * x[1] / mx).toFixed(1)}%"></i><i class="mf" style="height:${(100 * x[2] / mx).toFixed(1)}%"></i></div><span>’${esc(x[0].slice(2))}</span></div>`).join("")}</div>
+  <div class="meta" style="margin-top:2px;font-size:12.5px"><span class="sw" style="background:var(--acc2)"></span> single-family · <span class="sw" style="background:color-mix(in srgb,var(--acc2) 45%,var(--bg))"></span> apartments and other multi-unit · ${esc(last[0])}: <b>${fmt(last[1] + last[2])}</b> units</div>`;
+}
+function housingNote() {
+  const H = HZ(), src = H.sources || {};
+  const bits = [src.zillow && `typical home values and rents from <a href="${esc(src.zillow.url)}" target="_blank" rel="noopener">Zillow Research</a>`,
+    src.acs && `rents paid, cost burden and ownership from the ${esc(src.acs.name)}`,
+    src.permits && `new homes from the <a href="${esc(src.permits.url)}" target="_blank" rel="noopener">Census Building Permits Survey</a>`].filter(Boolean);
+  return `<p class="note" style="margin:8px 0 10px">${bits.length ? bits.join("; ") + "." : ""} Zillow's figures are typical asking prices and rents; the Census figures are what residents report paying. ${src.acs ? "" : "Census rent and cost-burden figures appear once the CENSUS_API_KEY secret is added. "}Updated monthly${H.updated ? `, last on ${esc(H.updated)}` : ""}.</p>`;
+}
+function cityHousing(name) {
+  const rec = (HZ().cities || {})[name]; if (!rec) return "";
+  return `<h3>Housing and cost of living</h3>${housingKpis(rec, name)}${permitsBars(rec.permits)}${housingNote()}`;
+}
+function districtHousing(lv, d, i, p) {
+  const H = HZ(); if (!H.updated) return `<h3>Housing and cost of living</h3><p class="meta">Housing data hasn't been collected yet.</p>`;
+  const own = lv === "co" ? (H.counties || {})[p.name] : (H[lv] || {})[String(d)];
+  let h = `<h3>Housing and cost of living</h3>`;
+  h += own && own.acs ? housingKpis({ acs: own.acs }, "") : lv === "co" && own ? housingKpis(own, p.name) : "";
+  if (lv === "co" && own) h += permitsBars(own.permits, p.name + " County");
+  const cs = [...i.cities].filter(c => (H.cities || {})[c.name]).sort((a, b) => b.pop * b.share - a.pop * a.share);
+  const row = (label, r, tag) => { const hv = lastOf(r.home_value), rt = lastOf(r.rent), pm = lastOf(r.permits);
+    return `<tr><td style="white-space:normal">${label}${tag ? ` <span class="tag">${tag}</span>` : ""}</td><td>${hv ? "$" + fmt(Math.round(hv[1] / 1000)) + "K" : "–"}${hv ? `<div class="sm">${chgTxt(yoy(r.home_value))}</div>` : ""}</td><td>${rt ? "$" + fmt(rt[1]) : r.acs && r.acs.rent ? `$${fmt(r.acs.rent)}*` : "–"}${rt ? `<div class="sm">${chgTxt(yoy(r.rent))}</div>` : ""}</td><td>${pm ? fmt(pm[1] + pm[2]) : "–"}</td></tr>`; };
+  const st = (H.state || {}).Arizona;
+  if (cs.length || st) {
+    const yr = (lastOf(((H.cities || {})[cs[0]?.name] || {}).permits) || [""])[0];
+    h += `<div style="font-weight:600;font-size:14px;margin-top:14px">Cities and towns ${lv === "co" ? "in this county" : "in this district"}</div><div class="scroll"><table class="htab"><thead><tr><th>Place</th><th>Home value</th><th>Rent</th><th>New homes${yr ? " " + esc(yr) : ""}</th></tr></thead><tbody style="cursor:default">`
+      + cs.map(c => row(`<button class="lnk" data-city="${esc(c.name)}">${esc(c.name)}</button>`, H.cities[c.name], lv === "co" || c.share >= .995 ? "" : Math.round(c.share * 100) + "%")).join("")
+      + (st ? row("<b>Arizona</b>", st) : "") + `</tbody></table></div><p class="note" style="margin:4px 0 0">Home value and rent are Zillow's typical figures with the change over the past year. ${lv === "co" ? "" : "Tags show how much of each city lies in this district; figures cover the whole city. "}* Census median rent paid, where Zillow has no rent index.</p>`;
+  }
+  return h + housingNote();
+}
 function trendsBlock(name) {
-  const T = ((S.data.city_trends || {}).cities || {})[name] || {};
+  const T = cityTrend(name);
   if (!Object.keys(T).length) return "";
   if (!T[S.trend.m]) S.trend.m = Object.keys(TREND).find(k => T[k]);
   const btn = (grp, v, lab, on, dis, tip) => `<button class="tbtn" data-${grp}="${v}" aria-pressed="${on}"${dis ? ` disabled title="${esc(tip)}"` : ""}>${lab}</button>`;
@@ -786,7 +853,7 @@ function trendsBlock(name) {
 }
 function drawTrend(name) {
   const box = $("tchart"); if (!box) return;
-  const k = S.trend.m, T = (S.data.city_trends.cities || {})[name] || {}, d = trendSlice(T[k], S.trend.span);
+  const k = S.trend.m, T = cityTrend(name), d = trendSlice(T[k], S.trend.span);
   if (d.length < 2) { box.innerHTML = `<p class="meta">Not enough data for this span.</p>`; return; }
   const a = d[0], b = d[d.length - 1], chg = k === "unemployment" ? `${b[1] - a[1] >= 0 ? "+" : "−"}${Math.abs(b[1] - a[1]).toFixed(1)} pts` : `${b[1] >= a[1] ? "+" : "−"}${Math.abs(100 * (b[1] - a[1]) / a[1]).toFixed(1)}%`;
   const W = 340, H = 170, L = 52, R = 10, Tp = 10, B = 24;
@@ -910,6 +977,7 @@ function cityPanel(name) {
   const lvl = S.level, rows = D[lvl], title = lvl === "ld" ? "Legislative districts" : lvl === "cd" ? "Congressional districts" : "Counties";
   h += `<h3>${title} · share of the city's area</h3><ul class="l">${rows.map(x => `<li><button class="lnk" data-go="${lvl}-${lvl === "co" ? coNumOf(x.name) : x.d}">${lvl === "co" ? esc(x.name) + " County" : `${NAME[lvl]} ${x.d}`}</button><span>${pctArea(x.share)}</span></li>`).join("")}</ul>`;
   h += trendsBlock(name);
+  h += cityHousing(name);
   const order = m => (m.chamber === "S" ? 0 : 1);
   h += `<h3>State legislators · ${esc(S.data.meta.legislators.session)}</h3>` + D.ld.map(x => { const i = feat("ld", x.d).properties.i;
     return `<div class="meta" style="margin:10px 0 2px;font-weight:600">LD ${x.d}</div>` + [...i.members].sort((a, b) => order(a) - order(b)).map(m => `<div class="m"><span class="pty p${esc(m.party)}">${esc(m.party)}</span><b>${esc(m.name)}</b> <span class="meta">${m.chamber === "S" ? "Senator" : "Representative"}</span>

@@ -26,6 +26,11 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - **City economy:** `scripts/city_economy.py` (same monthly job) counts the jobs located in each city by industry
   from Census LEHD (LODES) data, flags industries the city specialises in compared with Arizona, and finds the areas
   with the most jobs overall and in each top industry. The city profile shows them as bars.
+- **Housing and cost of living:** `.github/workflows/housing.yml` runs `scripts/housing.py` on the 20th of each month.
+  It downloads Zillow Research's typical home values and rents for cities and counties, new housing units permitted each
+  year from the Census Building Permits Survey, and, with the `CENSUS_API_KEY` secret, Census ACS rents, home values and
+  the share of renters paying 30% or more of income, down to each legislative and congressional district
+  (`data/housing.json`). Shown in each district's Housing tab, and as Home value and Rent in the city trend chart.
 - **Local news:** `.github/workflows/news.yml` runs `scripts/news.py` three times a day. For each legislative district
   (its legislators), congressional district (its representative) and county, it searches Google News and GDELT and
   matches Arizona newsroom RSS feeds by name, keeping headlines, outlets, dates and links in `data/news.json`.
