@@ -403,6 +403,7 @@ function setLevel(lv, quiet) {
   if (lv === "co" && !CO_MODES.includes(S.mode)) { S.mode = "district"; $("mode").value = "district"; }
   if (S.sel && S.sel[0] !== lv) { S.sel = null; S.hi.clearLayers(); }
   if (!quiet) map.closePopup(); // a card from the other level would be stale
+  if (!quiet && S.city) setTimeout(() => S.city && openCity(S.city, false), 0);   // redraw the city card for the new level
   applyLayers(); legend(); if (!quiet) setHash(); panel();
 }
 const feat = (lv, d) => S.data[lv].features.find(f => f.properties.district === d);
@@ -861,8 +862,9 @@ function openCity(name, zoom, at) {
   const html = `<div class="ic"><div class="ic-h">${esc(name)}</div>
     <div class="ic-sub">${p.inc ? `Incorporated ${p.inc} · ` : ""}${esc(D.co.map(x => x.name).join(", "))} ${D.co.length > 1 ? "counties" : "County"}</div>
     <div class="ic-k"><div><b>${fmt(cp.pop)}</b><span>residents (${esc(cp.label.replace(" estimate", ""))})</span></div><div><b>${cp.growth == null ? (c.sqmi ? fmt(Math.round(c.sqmi)) : "–") : (cp.growth > 0 ? "+" : "") + cp.growth + "%"}</b><span>${cp.growth == null ? "sq mi" : "since 2020 Census"}</span></div><div><b>${c.sqmi ? fmt(Math.round(cp.pop / c.sqmi)) : "–"}</b><span>per sq mi</span></div></div>
-    <div class="ic-l">Legislative districts</div><div class="ic-t">${lds || "–"}</div>
-    <div class="ic-l">Congressional districts</div><div class="ic-t">${D.cd.map(x => `CD ${x.d}`).join(", ") || "–"}</div>
+    ${S.level === "ld" ? `<div class="ic-l">Legislative districts</div><div class="ic-t">${lds || "–"}</div>`
+      : S.level === "cd" ? `<div class="ic-l">Congressional districts</div><div class="ic-t">${D.cd.map(x => `CD ${x.d}${D.cd.length > 1 ? ` <span class="mut">(${pctArea(x.share)})</span>` : ""}`).join(", ") || "–"}</div>`
+      : `<div class="ic-l">${D.co.length > 1 ? "Counties" : "County"}</div><div class="ic-t">${D.co.map(x => `${esc(x.name)} County${D.co.length > 1 ? ` <span class="mut">(${pctArea(x.share)})</span>` : ""}`).join(", ")}</div>`}
     ${ecoCardLine(name)}
     ${nh ? `<div class="ic-l">Next Capitol hearing</div><div class="ic-t">${esc(hDate(nh.date))} · ${esc(cname(nh))}</div>` : ""}
     ${nm ? `<div class="ic-l">Next city meeting</div><div class="ic-t">${esc(hDate(nm.date))} · ${esc(nm.body)}</div>` : ""}
@@ -876,6 +878,7 @@ function meetingRow(m) {
   const links = [m.agenda_url && `<a href="${esc(m.agenda_url)}" target="_blank" rel="noopener">Agenda</a>`, m.details_url && `<a href="${esc(m.details_url)}" target="_blank" rel="noopener">Details</a>`, m.video_url && `<a href="${esc(m.video_url)}" target="_blank" rel="noopener">Video</a>`].filter(Boolean).join(" · ");
   return `<div class="hr${m.cancelled ? " hx" : ""}"><div class="hd"><b>${esc(hDate(m.date))}</b> <span>${esc(m.cancelled ? "Cancelled" : m.time || "")}</span></div><div><b>${esc(m.body)}</b>${m.location ? ` · ${esc(m.location)}` : ""}</div>${links ? `<div class="meta">${links}</div>` : ""}</div>`;
 }
+const coNumOf = n => S.data.co.features.find(f => f.properties.name === n)?.properties.district;
 function cityPanel(name) {
   const c = cityData(name), P = $("panel"); if (!c) return;
   $("dtdock").innerHTML = ""; P.classList.remove("profile");
@@ -885,7 +888,9 @@ function cityPanel(name) {
   <div class="meta" style="color:var(--mut);font-size:14px">${p.inc ? `Incorporated ${p.inc} · ` : ""}${D.co.map(x => `<button class="lnk" data-go="co-${x.d}">${esc(x.name)} County</button>`).join(", ")}${c.web ? ` · <a href="${esc(c.web)}" target="_blank" rel="noopener" style="color:var(--acc2)">Official website</a>` : ""}</div>
   <div class="kpi"><div><b>${fmt(cp.pop)}</b><span>residents (${esc(cp.label)})</span></div>${cp.growth != null ? `<div><b>${cp.growth > 0 ? "+" : ""}${cp.growth}%</b><span>growth since the 2020 Census (${fmt(cp.base)})</span></div>` : ""}
   <div><b>${c.sqmi ? fmt(Math.round(c.sqmi)) : "–"}</b><span>square miles</span></div><div><b>${c.sqmi ? fmt(Math.round(cp.pop / c.sqmi)) : "–"}</b><span>people per sq mi</span></div>${cp.growth == null ? `<div><b>${D.ld.length} · ${D.cd.length}</b><span>legislative · congressional districts</span></div>` : ""}</div>`;
-  h += `<h3>Districts · share of the city's area</h3><ul class="l">${D.ld.map(x => `<li><button class="lnk" data-go="ld-${x.d}">Legislative District ${x.d}</button><span>${pctArea(x.share)}</span></li>`).join("")}${D.cd.map(x => `<li><button class="lnk" data-go="cd-${x.d}">Congressional District ${x.d}</button><span>${pctArea(x.share)}</span></li>`).join("")}</ul>`;
+  // only the districts of the level picked at the top (Legislative, Congressional or County)
+  const lvl = S.level, rows = D[lvl], title = lvl === "ld" ? "Legislative districts" : lvl === "cd" ? "Congressional districts" : "Counties";
+  h += `<h3>${title} · share of the city's area</h3><ul class="l">${rows.map(x => `<li><button class="lnk" data-go="${lvl}-${lvl === "co" ? coNumOf(x.name) : x.d}">${lvl === "co" ? esc(x.name) + " County" : `${NAME[lvl]} ${x.d}`}</button><span>${pctArea(x.share)}</span></li>`).join("")}</ul>`;
   h += trendsBlock(name);
   const order = m => (m.chamber === "S" ? 0 : 1);
   h += `<h3>State legislators · ${esc(S.data.meta.legislators.session)}</h3>` + D.ld.map(x => { const i = feat("ld", x.d).properties.i;
