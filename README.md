@@ -48,6 +48,11 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   free public services when opened, with no workflow or key: air quality index and a 4-day weather and heat outlook from
   Open-Meteo, National Weather Service alerts for the area's counties (heat, wind, dust, flood, fire weather), and active
   wildfires from the National Interagency Fire Center, which also feed the live "Active wildfires" map layer.
+- **Schools:** the monthly housing job also runs `scripts/schools.py`: every public and charter school and school
+  district from the NCES Common Core of Data (via the Urban Institute's Education Data API), Census school district
+  boundaries to find which districts serve each place, and Arizona A-F letter grades (`data/schools.json`). The State
+  Board of Education's site blocks GitHub's servers, so each fall download the newest "A-F Letter Grades" spreadsheet
+  from https://azsbe.az.gov/parents/a-f-school-letter-grades and commit it as `data/letter_grades.xlsx`.
 - **Local news:** `.github/workflows/news.yml` runs `scripts/news.py` three times a day. For each legislative district
   (its legislators), congressional district (its representative) and county, it searches Google News and GDELT and
   matches Arizona newsroom RSS feeds by name, keeping headlines, outlets, dates and links in `data/news.json`.

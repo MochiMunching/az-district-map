@@ -221,6 +221,11 @@ if (DATA / "safety_health.json").exists():
     write("safety_health.json", {**sh, "note": "crashes: NHTSA FARS fatal crashes placed by location (ld and cd by district number, co and cities by name); deaths, crashes, "
                                  "ped_crashes (a pedestrian, cyclist or other non-occupant involved), night (6 p.m.-6 a.m.), by_year; points = [lat, lon, deaths, pedestrian 0/1] for points_year. "
                                  "health: CDC PLACES crude prevalence (% of adults) by measure id; districts are population-weighted averages of census tracts."})
+if (DATA / "schools.json").exists():
+    sc = load("schools")
+    write("schools.json", {**sc, "note": "schools: NCES directory (id = Arizona entity id, nces = NCES school id, lea = NCES district id, enr = enrollment, lvl = level, ch = charter, v = online, lo/hi = grades offered, g = A-F letter grade). "
+                           "districts: keyed by NCES district id (ratio = students per teacher; per_pupil = current spending per student in the finance year; grades = students in schools with each letter grade). "
+                           "places: indexes into schools for the schools located in each district, county and city. boundaries: [district id, U/E/S, share of the place's area] for the school districts covering each place."})
 if (DATA / "news.json").exists():
     nw = load("news")
     write("news.json", {"checked": nw.get("checked"), "days": nw.get("days"), "note": nw.get("note"), "sources": nw.get("sources"),
@@ -246,7 +251,7 @@ write("index.json", {
         "legislative_districts": f"{BASE}/legislative/index.json", "legislative_district": f"{BASE}/legislative/{{1-30}}.json",
         "congressional_districts": f"{BASE}/congressional/index.json", "congressional_district": f"{BASE}/congressional/{{1-9}}.json",
         "counties": f"{BASE}/counties/index.json", "county": f"{BASE}/counties/{{slug}}.json",
-        "legislators": f"{BASE}/legislators.json", "capitol_hearings": f"{BASE}/hearings.json", "city_trends": f"{BASE}/city_trends.json", "city_economy": f"{BASE}/city_economy.json", "housing": f"{BASE}/housing.json", "county_economy": f"{BASE}/county_economy.json", "water": f"{BASE}/water.json", "safety_health": f"{BASE}/safety_health.json", "boundaries_groundwater_areas": f"{BASE}/geo/groundwater_areas.json", "news": f"{BASE}/news.json", "local_government": f"{BASE}/local_government.json", "cities": f"{BASE}/cities.json", "elections": f"{BASE}/elections.json", "economy": f"{BASE}/economy.json",
+        "legislators": f"{BASE}/legislators.json", "capitol_hearings": f"{BASE}/hearings.json", "city_trends": f"{BASE}/city_trends.json", "city_economy": f"{BASE}/city_economy.json", "housing": f"{BASE}/housing.json", "county_economy": f"{BASE}/county_economy.json", "water": f"{BASE}/water.json", "safety_health": f"{BASE}/safety_health.json", "schools": f"{BASE}/schools.json", "boundaries_groundwater_areas": f"{BASE}/geo/groundwater_areas.json", "news": f"{BASE}/news.json", "local_government": f"{BASE}/local_government.json", "cities": f"{BASE}/cities.json", "elections": f"{BASE}/elections.json", "economy": f"{BASE}/economy.json",
         "boundaries_legislative": f"{BASE}/geo/legislative.json", "boundaries_congressional": f"{BASE}/geo/congressional.json", "boundaries_counties": f"{BASE}/geo/counties.json"},
     "county_slugs": sorted(CO_SLUG.values()),
     "data_dates": {"legislators_retrieved": meta["legislators"]["retrieved"], "members_elect_status": meta["members_elect"]["status"]},

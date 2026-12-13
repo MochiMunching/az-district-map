@@ -7,8 +7,10 @@ sources, no keys:
   location, grades, enrollment and teachers, and every school district with enrollment and spending.
   Census TIGER school district boundaries: which school districts cover each legislative and congressional
   district, county and city, and how much of its area.
-  Arizona A-F letter grades: the newest State Board of Education spreadsheet, matched to schools by their
-  Arizona Department of Education entity ID.
+  Arizona A-F letter grades: the State Board of Education spreadsheet, matched to schools by their Arizona Department
+  of Education entity ID. The Board's site blocks GitHub's servers, so once a year (grades come out in the fall)
+  download the newest "A-F Letter Grades" spreadsheet from https://azsbe.az.gov/parents/a-f-school-letter-grades
+  and commit it as data/letter_grades.xlsx; the script reads it from there.
 
 Each part is optional: a source that can't be reached keeps its last good copy.
 
@@ -124,7 +126,42 @@ def nces():
 
 
 # ---------- A-F letter grades ----------
+def read_grades(content, label):
+    import openpyxl
+    try:
+        wb = openpyxl.load_workbook(io.BytesIO(content), read_only=True, data_only=True)
+    except Exception as e:
+        print(f"  ! {label}: {e}"); return {}
+    out = {}
+    for ws in wb.worksheets:
+        head = None
+        for row in ws.iter_rows(values_only=True):
+            cells = [("" if c is None else str(c).strip()) for c in row]
+            low = [c.lower() for c in cells]
+            if head is None:
+                if any("entity" in c for c in low) and any("grade" in c for c in low):
+                    head = low
+                    ents = [i for i, c in enumerate(low) if "entity" in c]
+                    ent_i = next((i for i in ents if "school" in low[i]), ents[-1])
+                    gr_i = next(i for i, c in enumerate(low) if "letter grade" in c or c in ("grade", "overall grade", "letter_grade", "lettergrade"))
+                    print(f"  grades sheet '{ws.title}': entity col '{cells[ent_i]}', grade col '{cells[gr_i]}'")
+                continue
+            if len(cells) <= max(ent_i, gr_i):
+                continue
+            ent = re.sub(r"\D", "", cells[ent_i].split(".")[0]); g = cells[gr_i].upper().strip()
+            if ent and re.fullmatch(r"[ABCDF]", g):
+                out[ent] = g
+    return out
+
+
 def grades():
+    local = sorted(DATA.glob("letter_grades*.xls*"))
+    for f in reversed(local):
+        out = read_grades(f.read_bytes(), f.name)
+        if out:
+            yrs = [int(y) for y in re.findall(r"20\d\d", f.name)]
+            print(f"  grades: {len(out)} schools graded, from {f.name}")
+            return {"grades": out, "year": f"{yrs[-1] - 1}–{str(yrs[-1])[2:]}" if yrs else "", "source": "https://azsbe.az.gov/parents/a-f-school-letter-grades", "label": f.name}
     links = []
     for page in GRADES_PAGES:
         r = get(page)
@@ -136,40 +173,13 @@ def grades():
                 yrs = [int(y) for y in re.findall(r"20\d\d", href + " " + text)]
                 links.append((max(yrs) if yrs else 0, requests.compat.urljoin(page, href), text.strip()))
     links.sort(reverse=True)
-    print(f"  grade files found: {[(y, t) for y, _, t in links[:6]]}")
-    import openpyxl
     for y, url, text in links[:4]:
         r = get(url)
-        if not r:
-            continue
-        try:
-            wb = openpyxl.load_workbook(io.BytesIO(r.content), read_only=True, data_only=True)
-        except Exception as e:
-            print(f"  ! {url}: {e}"); continue
-        out = {}
-        for ws in wb.worksheets:
-            rows = ws.iter_rows(values_only=True)
-            head = None
-            for row in rows:
-                cells = [("" if c is None else str(c).strip()) for c in row]
-                low = [c.lower() for c in cells]
-                if head is None:
-                    if any("entity" in c for c in low) and any("grade" in c for c in low):
-                        head = low
-                        ent_i = next(i for i, c in enumerate(low) if "school" in c and "entity" in c) if any("school" in c and "entity" in c for c in low) else next(i for i, c in enumerate(low) if "entity" in c)
-                        gr_i = next(i for i, c in enumerate(low) if "letter grade" in c or c in ("grade", "overall grade", "letter_grade"))
-                        print(f"  grades sheet '{ws.title}': entity col '{cells[ent_i]}', grade col '{cells[gr_i]}'")
-                    continue
-                if len(cells) <= max(ent_i, gr_i):
-                    continue
-                ent = re.sub(r"\D", "", cells[ent_i]); g = cells[gr_i].upper().strip()
-                if ent and re.fullmatch(r"[ABCDF]", g):
-                    out[ent] = g
+        out = read_grades(r.content, url) if r else {}
         if out:
-            year = f"{y - 1}–{str(y)[2:]}" if y else ""
             print(f"  grades: {len(out)} schools graded, from {text or url}")
-            return {"grades": out, "year": year, "source": url, "label": text}
-    print("  grades: none read")
+            return {"grades": out, "year": f"{y - 1}–{str(y)[2:]}" if y else "", "source": url, "label": text}
+    print("  grades: none read (add data/letter_grades.xlsx; see the note at the top of this script)")
     return None
 
 

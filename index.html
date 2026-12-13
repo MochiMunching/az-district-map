@@ -63,6 +63,8 @@ main{position:relative}
 ul.cr{margin:4px 0;padding-left:18px;font-size:13.5px;line-height:1.4}ul.cr li{margin:3px 0}
 .htab tr.hg td{font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;padding-top:10px;text-align:left}
 .hflag{font-size:11px;font-weight:600}
+.lg{display:inline-block;min-width:18px;text-align:center;border-radius:4px;font-weight:700;font-size:12px;color:#13202b;padding:0 3px}
+.gbar{display:flex;height:8px;border-radius:3px;overflow:hidden;margin-top:3px;max-width:240px}.gbar i{display:block;height:100%}
 .alerts{display:grid;gap:6px;margin-bottom:10px}.alert{border:1px solid var(--line);border-left:4px solid #e0c000;border-radius:6px;padding:6px 10px;background:var(--bg)}
 .alert summary{cursor:pointer;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:14px}.alert summary span{color:var(--mut);font-size:12.5px}
 .alert.sev-extreme{border-left-color:#7e0023}.alert.sev-severe{border-left-color:#e00000}.alert.sev-moderate{border-left-color:#ff7e00}
@@ -161,6 +163,7 @@ details.alld>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0
   <label><input type="checkbox" data-l="cities"><span class="sw" style="background:color-mix(in srgb,var(--lbl) 20%,transparent);border:1px solid var(--lbl)"></span>Cities &amp; towns</label>
   <label><input type="checkbox" data-l="water"><span class="sw" style="background:#2f6fb033;border:1px dashed #2f6fb0"></span>Groundwater areas</label>
   <label><input type="checkbox" data-l="fires"><span class="sw" style="width:9px;height:9px;border-radius:50%;background:#e25822;border:1px solid #fff;box-shadow:0 0 0 1px #e25822"></span>Active wildfires <span class="mut" id="fireCnt" style="margin-left:4px">live</span></label>
+  <label><input type="checkbox" data-l="schools"><span class="sw" style="width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid #1f5f8b"></span>Schools</label>
   <label><input type="checkbox" data-l="crashes"><span class="sw" style="width:8px;height:8px;border-radius:50%;background:#c0392b;border:1px solid #fff;box-shadow:0 0 0 1px #c0392b"></span>Fatal crashes<span class="mut" id="crashYr" style="margin-left:4px"></span></label>
   <label><input type="checkbox" data-l="tribal"><span class="sw" style="background:#7a5c9955;border:1px dashed #7a5c99"></span>Tribal lands</label>
   <label><input type="checkbox" data-l="major" checked><span class="sw" style="width:9px;height:9px;border-radius:50%;background:var(--lbl);border:2px solid var(--halo);box-shadow:0 0 0 1px var(--lbl)"></span>Major cities</label>
@@ -392,6 +395,7 @@ function applyLayers() {
   if (CR && CR.points && !S.layers.crashes) { $("crashYr").textContent = CR.points_year;
     S.layers.crashes = L.layerGroup(CR.points.map(([la, lo, n, ped]) => L.circleMarker([la, lo], { renderer: R.road, interactive: false, radius: 2.5 + n, color: "#fff", weight: .8, fillColor: ped ? "#7a1f12" : "#c0392b", fillOpacity: .85 }))); }
   if (S.layers.crashes) on("crashes") ? S.layers.crashes.addTo(map) : S.layers.crashes.remove();
+  if (on("schools")) { needSchools(); const sl = schoolLayer(); if (sl) sl.addTo(map); } else if (S.layers.schools) S.layers.schools.remove();
   if (on("fires")) fireLayer().then(l => { if (on("fires")) l.addTo(map); }); else if (S.layers.fires) S.layers.fires.remove();
   if (on("tiles") && !tiles) {
     tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" }).addTo(map);
@@ -564,6 +568,7 @@ function panel() {
     ["housing", "Housing", "home values & rents", districtHousing(lv, d, i, p)],
     ["water", "Water", "groundwater & drought", waterPanel(lv, d, i, p)],
     ["health", "Health & safety", "crashes & health", healthPanel(lv, d, i, p)],
+    ["schools", "Schools", "districts, schools & grades", schoolsPanel(lv, lv === "co" ? p.name : String(d), dname(lv, p))],
     ["env", "Environment", "air, heat & fires · live", envShell("envBox")],
     ["news", "Local news", news.length ? `${news.length} headline${news.length > 1 ? "s" : ""}` : "no recent news", newsPanel(lv, co ? p.name : d, dname(lv, p))],
   ];
@@ -803,6 +808,57 @@ async function fireLayer() {
     $("fireCnt").textContent = `(${(v.features || []).length} now)`;
   } catch { $("fireCnt").textContent = "(unavailable)"; S.layers.fires = L.layerGroup(); }
   return S.layers.fires;
+}
+
+// ---------- schools: NCES schools and districts, A-F grades, school district boundaries ----------
+// data/schools.json is large, so it loads in the background the first time it's needed.
+let schoolsLoading = null;
+function needSchools() {
+  if (S.data.schools || schoolsLoading) return !!S.data.schools;
+  schoolsLoading = load("schools").then(d => { S.data.schools = d; }).catch(() => { S.data.schools = {}; }).finally(() => { if (S.sel || S.city) panel(); if (on("schools")) applyLayers(); });
+  return false;
+}
+const GCOL = { A: "#1a9850", B: "#91cf60", C: "#fee08b", D: "#fc8d59", F: "#d73027" };
+const gradeLbl = g => `<span class="lg" style="background:${GCOL[g]}">${g}</span>`;
+function gradeBar(mix) {
+  const tot = Object.values(mix || {}).reduce((a, b) => a + b, 0); if (!tot) return "";
+  return `<span class="gbar" title="${"ABCDF".split("").filter(g => mix[g]).map(g => `${g}: ${Math.round(100 * mix[g] / tot)}% of students`).join(", ")}">${"ABCDF".split("").filter(g => mix[g]).map(g => `<i style="width:${(100 * mix[g] / tot).toFixed(1)}%;background:${GCOL[g]}"></i>`).join("")}</span>`;
+}
+const gradeSpan = (lo, hi) => { const t = g => g === -1 ? "PK" : g === 0 ? "K" : g; return lo == null || hi == null ? "" : `${t(lo)}–${t(hi)}`; };
+function schoolsPanel(lv, key, label) {
+  if (!needSchools()) return `<h3>Schools</h3><p class="meta">Loading school data…</p>`;
+  const D = S.data.schools; if (!D.schools) return `<h3>Schools</h3><p class="meta">School data hasn't been collected yet.</p>`;
+  const idx = ((D.places || {})[lv] || {})[key] || [], all = idx.map(j => D.schools[j]), sch = all.filter(s => !s.v), online = all.length - sch.length;
+  const enr = sch.reduce((t, s) => t + s.enr, 0), chE = sch.filter(s => s.ch).reduce((t, s) => t + s.enr, 0);
+  const mix = {}; sch.forEach(s => { if (s.g) mix[s.g] = (mix[s.g] || 0) + s.enr; });
+  const GM = D.grades_meta;
+  let h = `<h3>Schools</h3><div class="kpi" style="margin-top:4px"><div><b>${fmt(sch.length)}</b><span>public and charter schools located here</span></div>
+    <div><b>${fmt(enr)}</b><span>students enrolled (${esc(D.years.schools - 1)}–${String(D.years.schools).slice(2)})</span></div>
+    <div><b>${enr ? Math.round(100 * chE / enr) : 0}%</b><span>of those students attend charter schools</span></div>
+    <div><b>${Object.keys(mix).length ? Math.round(100 * ((mix.A || 0) + (mix.B || 0)) / Object.values(mix).reduce((a, b) => a + b, 0)) + "%" : "–"}</b><span>${Object.keys(mix).length ? `of graded students are in A or B schools (${esc(GM.year)})` : "letter grades not loaded yet"}</span></div></div>
+    ${Object.keys(mix).length ? `<div style="margin-top:8px">${gradeBar(mix)}</div><div class="dleg">${"ABCDF".split("").map(g => `<span><i style="background:${GCOL[g]}"></i>${g}</span>`).join("")}</div>` : ""}`;
+  // school districts covering the place
+  const B = ((D.boundaries || {})[lv] || {})[key] || [];
+  if (B.length) {
+    const T = { U: "Unified (K–12)", E: "Elementary", S: "High school" };
+    h += `<div style="font-weight:600;font-size:14px;margin-top:16px">School districts that serve this ${lv === "cities" ? "city" : unit(lv)}</div><div class="scroll"><table class="htab"><thead><tr><th>District</th><th>Students</th><th>Per teacher</th><th>Spending</th></tr></thead><tbody style="cursor:default">${B.map(([id, t, sh]) => { const d = D.districts[id]; if (!d) return "";
+      return `<tr><td style="white-space:normal">${esc(d.name)}<div class="sm mut">${esc(T[t] || "")} · ${sh >= .995 ? "covers all of it" : Math.round(sh * 100) + "% of the area"}</div>${d.grades ? gradeBar(d.grades) : ""}</td><td>${fmt(d.enrollment)}</td><td>${d.ratio ?? "–"}</td><td>${d.per_pupil ? "$" + fmt(d.per_pupil) : "–"}</td></tr>`; }).join("")}</tbody></table></div>
+      <p class="note" style="margin:4px 0 0">District-wide figures. Spending is current operating spending per student in fiscal ${esc(D.years.finance)}, the newest federal school finance data. In much of Arizona, separate elementary and high school districts serve the same area.</p>`;
+  }
+  // the schools themselves
+  if (sch.length) {
+    const rows = [...sch].sort((a, b) => b.enr - a.enr);
+    const row = s => `<li><span><b>${esc(s.n)}</b><span class="meta" style="display:block">${esc(s.lvl)} · grades ${esc(gradeSpan(s.lo, s.hi))}${s.ch ? " · charter" : ""}${s.v ? " · online" : ""}</span></span><span>${s.g ? gradeLbl(s.g) + " " : ""}${fmt(s.enr)}</span></li>`;
+    h += `<div style="font-weight:600;font-size:14px;margin-top:16px">Largest schools here</div><ul class="l">${rows.slice(0, 8).map(row).join("")}</ul>`
+      + (rows.length > 8 ? `<details class="ev"><summary>All ${rows.length} schools</summary><ul class="l">${rows.slice(8).map(row).join("")}</ul></details>` : "");
+  }
+  return h + `<p class="note" style="margin:8px 0 10px">Schools are placed by their address; students may live elsewhere.${online ? ` ${online} online school${online > 1 ? "s" : ""} with an office here ${online > 1 ? "are" : "is"} left out, since they enroll students statewide.` : ""} Sources: <a href="${esc(D.sources.nces.url)}" target="_blank" rel="noopener">${esc(D.sources.nces.name)}</a>, <a href="${esc(D.sources.boundaries.url)}" target="_blank" rel="noopener">${esc(D.sources.boundaries.name)}</a>${GM ? `, <a href="${esc(D.sources.grades.url)}" target="_blank" rel="noopener">${esc(D.sources.grades.name)}</a> (${esc(GM.year)})` : ""}. Turn on "Schools" under Map layers to see them. For each school's full report card see <a href="https://azreportcards.azed.gov/" target="_blank" rel="noopener">Arizona School Report Cards</a>.</p>`;
+}
+function schoolLayer() {
+  const D = S.data.schools; if (!D || !D.schools) return null;
+  if (!S.layers.schools) S.layers.schools = L.layerGroup(D.schools.map(s => L.circleMarker([s.lat, s.lon], { renderer: R.road, radius: s.enr > 1500 ? 6 : s.enr > 600 ? 5 : 4, color: s.ch ? "#6b4fa0" : "#1f5f8b", weight: 1.2, fillColor: s.g ? GCOL[s.g] : "#fff", fillOpacity: .95 })
+    .bindTooltip(`<b>${esc(s.n)}</b><br>${esc(s.lvl)}${s.ch ? " · charter" : ""} · ${fmt(s.enr)} students${s.g ? ` · grade ${s.g}` : ""}`)));
+  return S.layers.schools;
 }
 
 // ---------- health and safety: fatal crashes (NHTSA FARS) and CDC PLACES health measures ----------
@@ -1247,6 +1303,7 @@ function cityPanel(name) {
   h += cityHousing(name);
   h += cityWater(name);
   h += cityHealth(name);
+  h += schoolsPanel("cities", name, name);
   h += envShell("envCity");
   const order = m => (m.chamber === "S" ? 0 : 1);
   h += `<h3>State legislators · ${esc(S.data.meta.legislators.session)}</h3>` + D.ld.map(x => { const i = feat("ld", x.d).properties.i;
