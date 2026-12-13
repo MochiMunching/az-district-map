@@ -129,9 +129,7 @@ EQ = lambda g: transform(lambda x, y, z=None: (x * math.cos(math.radians(34)), y
 
 
 def arizona():
-    st = json.loads((DATA / "states.json").read_text())
-    f = next(f for f in st["features"] if re.search(r"arizona", json.dumps(f["properties"]), re.I))
-    return geom(f)
+    return unary_union([geom(f) for f in json.loads((DATA / "co.json").read_text())["features"]]).buffer(0.01)
 
 
 # ---------- utilities: EIA-861 ----------
