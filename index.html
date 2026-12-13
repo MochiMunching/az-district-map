@@ -40,10 +40,21 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .layers label{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:32px;border-radius:6px;padding:0 4px;margin:0 -4px}.layers label:hover{background:var(--soft)}.layers .sw{flex:none}
 .layers input{width:16px;height:16px;accent-color:var(--acc)}
 .sw{width:14px;height:10px;border-radius:2px;display:inline-block}
-main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:minmax(0,1fr);min-height:0}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 400px;transition:grid-template-columns .2s}
+main.prof{grid-template-columns:minmax(0,1fr) 540px}
+.dhead{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.dwrap{display:flex;gap:16px;align-items:flex-start}
+.dtabs{position:sticky;top:0;flex:none;width:112px;display:flex;flex-direction:column;gap:2px;padding-top:12px}
+.dtab{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:1px;padding:8px 10px;border-radius:8px;border-left:3px solid transparent;font-size:14px;font-weight:600;color:var(--mut)}
+.dtab small{font-size:11.5px;font-weight:400;color:var(--mut)}
+.dtab:hover{background:var(--soft);color:var(--ink)}
+.dtab[aria-selected=true]{background:var(--soft);color:var(--ink);border-left-color:var(--acc)}
+.dtab:focus-visible{outline:2px solid var(--acc2);outline-offset:-2px}
+.dbody{flex:1;min-width:0}
+.dbody>h3:first-child{margin-top:14px}grid-template-rows:minmax(0,1fr);min-height:0}
 #map{background:var(--sea);min-height:0}
 aside{border-left:1px solid var(--line);overflow:auto;padding:16px 18px 28px}
-@media(max-width:860px){main{grid-template-columns:1fr;grid-template-rows:62vh auto}aside{border-left:0;border-top:1px solid var(--line);overflow:visible}body{display:block}.ctl{margin-left:0}.sbox input{width:100%}.sbox{flex:1 1 200px}}
+@media(max-width:860px){main,main.prof{grid-template-columns:1fr;grid-template-rows:62vh auto}.dwrap{display:block}.dtabs{position:static;width:auto;flex-direction:row;overflow-x:auto;gap:4px;padding:10px 0 2px;border-bottom:1px solid var(--line)}.dtab{flex:none;border-left:0;border-bottom:3px solid transparent;border-radius:8px 8px 0 0}.dtab[aria-selected=true]{border-bottom-color:var(--acc)}aside{border-left:0;border-top:1px solid var(--line);overflow:visible}body{display:block}.ctl{margin-left:0}.sbox input{width:100%}.sbox{flex:1 1 200px}}
 h2{font-size:24px;line-height:1.1;margin:2px 0 4px;letter-spacing:-.01em}
 h3{font-size:13px;font-weight:700;margin:20px 0 6px;color:var(--mut)}
 .back{all:unset;cursor:pointer;color:var(--acc2);font-weight:600;font-size:14px;padding:6px 0}
@@ -449,26 +460,29 @@ function fitCard(pop, bounds) {
 map.on("popupclose", () => document.body.classList.remove("pop"));
 map.on("popupopen", e => { document.body.classList.add("pop"); const b = e.popup.getElement().querySelector("[data-full]"); if (b) b.onclick = () => { map.closePopup(); setPanel(true); const P = $("panel"); P.scrollTop = 0; if (innerWidth <= 860) P.scrollIntoView({ behavior: "smooth" }); else { P.animate([{ background: "var(--soft)" }, { background: "transparent" }], 700); } }; });
 function clearSel() { S.city = null; clearHubs(); S.sel = null; S.hi.clearLayers(); restyle(); setHash(); panel(); }
-function setHash() { const h = S.city ? "city-" + citySlug(S.city) : S.sel ? `${S.sel[0]}-${S.sel[1]}` : S.level !== "ld" ? S.level : ""; if (location.hash.slice(1) !== h) history.replaceState(null, "", h ? "#" + h : location.pathname); }
+function setHash() { const h = S.city ? "city-" + citySlug(S.city) : S.sel ? `${S.sel[0]}-${S.sel[1]}${S.dtab && S.dtab !== "overview" ? "~" + S.dtab : ""}` : S.level !== "ld" ? S.level : ""; if (location.hash.slice(1) !== h) history.replaceState(null, "", h ? "#" + h : location.pathname); }
 function route() {
   const c = location.hash.match(/^#city-([a-z0-9-]+)$/);
   if (c) { const f = S.data.cities.features.find(x => citySlug(x.properties.name) === c[1]); if (f && S.city !== f.properties.name) openCity(f.properties.name, true); return; }
-  const m = location.hash.match(/^#(ld|cd|co)(?:-(\d+))?$/); if (!m) return;
+  const m = location.hash.match(/^#(ld|cd|co)(?:-(\d+))?(?:~(\w+))?$/); if (!m) return;
+  if (m[3]) S.dtab = m[3];
   if (m[2] && feat(m[1], +m[2])) select(m[1], +m[2], true); else setLevel(m[1]);
 }
 addEventListener("hashchange", route);
 
 // ---------- panel ----------
 function panel() {
+  document.querySelector("main").classList.toggle("prof", !!(S.sel && !S.city));
   if (S.city) return cityPanel(S.city);
   const P = $("panel");
   if (!S.sel) { P.innerHTML = hideBtn() + overview(); P.querySelector("details.alld").ontoggle = e => S.allOpen = e.target.open; $("hidePanel").onclick = () => setPanel(false); P.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => { const k = th.dataset.k; S.sort = [k, S.sort[0] === k ? -S.sort[1] : (k === "district" ? 1 : -1)]; panel(); });
     P.querySelectorAll("tbody tr").forEach(tr => tr.onclick = () => select(S.level, +tr.dataset.d, true)); return; }
   const [lv, d] = S.sel, p = feat(lv, d).properties, i = p.i;
   const co = lv === "co", ideal = Math.round(p.pop - p.dev), azPop = S.data.co.features.reduce((t, f) => t + f.properties.pop, 0);
-  let h = `<button class="back" id="back">← All ${co ? "counties" : NAME[lv].toLowerCase() + "s"}</button><h2>${esc(dname(lv, p))}</h2>
-  <div class="meta" style="color:var(--mut);font-size:14px">${co ? `County seat: ${esc(i.seat)}` : `${esc(i.counties.map(c => c.name).join(", "))} ${i.counties.length > 1 ? "counties" : "County"}`}</div>
-  <div class="kpi"><div><b>${fmt(p.pop)}</b><span>residents (2020 Census)</span></div>${co && p.pop_est ? `<div><b>${fmt(p.pop_est)}</b><span>${esc(estLabel("counties"))} (${p.growth > 0 ? "+" : ""}${p.growth}% since 2020)</span></div>` : ""}${co ? `<div><b>${pct(100 * p.pop / azPop)}</b><span>of Arizona's population (2020)</span></div>` : `<div><b>${p.dev > 0 ? "+" : ""}${fmt(p.dev)}</b><span>vs. ideal ${fmt(ideal)} (${p.dev_p > 0 ? "+" : ""}${p.dev_p.toFixed(2)}%)</span></div>`}
+  let head = `<button class="back" id="back">← All ${co ? "counties" : NAME[lv].toLowerCase() + "s"}</button><h2>${esc(dname(lv, p))}</h2>
+  <div class="meta" style="color:var(--mut);font-size:14px">${co ? `County seat: ${esc(i.seat)}` : `${esc(i.counties.map(c => c.name).join(", "))} ${i.counties.length > 1 ? "counties" : "County"}`}</div>`;
+  // Overview: who represents it and who lives there
+  let h = `<div class="kpi" style="margin-top:14px"><div><b>${fmt(p.pop)}</b><span>residents (2020 Census)</span></div>${co && p.pop_est ? `<div><b>${fmt(p.pop_est)}</b><span>${esc(estLabel("counties"))} (${p.growth > 0 ? "+" : ""}${p.growth}% since 2020)</span></div>` : ""}${co ? `<div><b>${pct(100 * p.pop / azPop)}</b><span>of Arizona's population (2020)</span></div>` : `<div><b>${p.dev > 0 ? "+" : ""}${fmt(p.dev)}</b><span>vs. ideal ${fmt(ideal)} (${p.dev_p > 0 ? "+" : ""}${p.dev_p.toFixed(2)}%)</span></div>`}
   <div><b>${fmt(p.sqmi)}</b><span>square miles</span></div><div><b>${fmt(Math.round(p.pop / p.sqmi))}</b><span>people per sq mi</span></div></div>`;
   if (lv === "ld") {
     const order = m => (m.chamber === "S" ? 0 : 1);
@@ -481,9 +495,7 @@ function panel() {
   if (!co) h += `<h3>Demographics · share of population</h3>` + [["Latino", p.latino], ["NH white", p.white], ["Black", p.black], ["Asian / PI", p.asian], ["Native American", p.native]].map(([k, v]) => bar(k, v)).join("")
     + `<h3>Citizen voting-age population · ${fmt(p.cvap)}</h3>` + [["Latino", p.cvap_latino], ["NH white", p.cvap_white], ["Black", p.cvap_black], ["Asian / PI", p.cvap_asian], ["Native American", p.cvap_native]].map(([k, v]) => bar(k, v)).join("")
     + `<div class="note" style="margin-top:4px">Voting-age population (18+): ${fmt(p.vap)}.</div>`;
-  if (lv === "ld") h += hearingsPanel(d);
   h += recentPanel(lv, d, p);
-  h += econPanel(lv, d, i);
   h += `<h3>Cities and towns</h3>` + (i.cities.length ? `<ul class="l">${(co ? [...i.cities].sort((a, b) => b.pop - a.pop) : i.cities).map(c => `<li><button class="lnk" data-city="${esc(c.name)}">${esc(c.name)}</button><span>${c.share >= .995 ? "entirely" : Math.round(c.share * 100) + "% of city area"} · ${fmt(c.pop)}</span></li>`).join("")}</ul>` : `<p class="meta">No incorporated places.</p>`);
   const coNum = n => S.data.co.features.find(f => f.properties.name === n)?.properties.district;
   if (!co) h += `<h3>Counties · share of district area</h3><ul class="l">${i.counties.map(c => `<li><button class="lnk" data-go="co-${coNum(c.name)}">${esc(c.name)}</button><span>${Math.round(c.share * 100)}%</span></li>`).join("")}</ul>`;
@@ -491,10 +503,28 @@ function panel() {
   if (co) for (const olv of ["ld", "cd"]) h += `<h3>${NAME[olv]}s in this county · share of each district inside it</h3><ul class="l">${i[olv].map(o => `<li><button class="lnk" data-go="${olv}-${o.district}">${SHORT[olv]} ${o.district}</button><span>${o.share >= .995 ? "entirely" : Math.round(o.share * 100) + "%"}</span></li>`).join("")}</ul>`;
   else { const olv = lv === "ld" ? "cd" : "ld";
     h += `<h3>Overlapping ${NAME[olv].toLowerCase()}s · share of area</h3><ul class="l">${i.overlap.map(o => `<li><button class="lnk" data-go="${olv}-${o.district}">${SHORT[olv]} ${o.district}</button><span>${Math.round(o.share * 100)}%</span></li>`).join("")}</ul>`; }
-  h += newsPanel(lv, lv === "co" ? p.name : d, dname(lv, p));
-  h += localGovPanel(lv, i, p);
   h += sources();
+  // the other tabs
+  const lds = lv === "ld" ? [d] : co ? i.ld.map(o => o.district) : i.overlap.map(o => o.district);
+  const news = ((S.data.news || {})[lv] || {})[String(co ? p.name : d)] || [];
+  const up = upcomingHearings(lds).length;
+  const ecoN = facIn(lv, d).length + i.cities.filter(c => S.data.econ.cities[c.name]).length + i.counties.filter(c => S.data.econ.counties[c.name]).length;
+  const TABS = [
+    ["overview", "Overview", "people & results", h],
+    ["legislation", "Legislation", up ? `${up} upcoming hearing${up > 1 ? "s" : ""}` : "hearings & meetings", (lv === "ld" ? hearingsPanel(d) : hearingsMulti(lds, lv)) + localGovPanel(lv, i, p)],
+    ["economy", "Economy", ecoN ? "taxpayers & employers" : "no lists yet", econPanel(lv, d, i)],
+    ["news", "Local news", news.length ? `${news.length} headline${news.length > 1 ? "s" : ""}` : "no recent news", newsPanel(lv, co ? p.name : d, dname(lv, p))],
+  ];
+  if (!TABS.some(t => t[0] === S.dtab)) S.dtab = "overview";
+  h = head + `<div class="dwrap"><nav class="dtabs" role="tablist" aria-label="District profile" aria-orientation="vertical">${TABS.map(([k, label, sub]) =>
+      `<button class="dtab" role="tab" id="dt-${k}" data-dtab="${k}" aria-selected="${S.dtab === k}" aria-controls="dp-${k}" tabindex="${S.dtab === k ? 0 : -1}">${esc(label)}<small>${esc(sub)}</small></button>`).join("")}</nav>
+    <div class="dbody">${TABS.map(([k, , , html]) => `<div class="dpane" role="tabpanel" id="dp-${k}" aria-labelledby="dt-${k}"${S.dtab === k ? "" : " hidden"}>${html}</div>`).join("")}</div></div>`;
   P.innerHTML = hideBtn() + h; P.scrollTop = 0;
+  const tabs = [...P.querySelectorAll(".dtab")];
+  const pick = (k, focus) => { S.dtab = k; tabs.forEach(t => { const on = t.dataset.dtab === k; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+    P.querySelectorAll(".dpane").forEach(x => x.hidden = x.id !== "dp-" + k); P.scrollTop = 0; setHash(); };
+  tabs.forEach((t, j) => { t.onclick = () => pick(t.dataset.dtab);
+    t.onkeydown = e => { const n = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (n) { e.preventDefault(); pick(tabs[(j + n + tabs.length) % tabs.length].dataset.dtab, true); } }; });
   $("back").onclick = clearSel; $("hidePanel").onclick = () => setPanel(false);
   P.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { const [l, n] = b.dataset.go.split("-"); select(l, +n, true); });
   P.querySelectorAll("[data-city]").forEach(b => b.onclick = () => showCity(b.dataset.city));
@@ -546,6 +576,20 @@ function hearingsPanel(d) {
   h += `<p class="note" style="margin:6px 0 10px">Hearings of committees this district's senator or representatives sit on, from azleg.gov agendas${checked ? `, checked ${esc(checked)} Arizona time` : " (not checked yet)"}. ${H.errors && H.errors.length ? "The last check couldn't reach azleg.gov, so this list may be out of date. " : ""}Anyone can register for or against a bill on an agenda, or ask to testify, with the Legislature's <a href="https://www.azleg.gov/alispdfs/Using_the_Request_to_Speak_Program.pdf" target="_blank" rel="noopener" style="color:var(--acc2)">Request to Speak</a> system.</p>`;
   return h;
 }
+function upcomingHearings(lds) {
+  const H = S.data.hearings, t = AZDAY(), seen = new Set(), out = [];
+  for (const d of lds) for (const k of (H.by_ld[d] || [])) if (!seen.has(k)) { seen.add(k); out.push(H.hearings[k]); }
+  return out.filter(x => x.date >= t).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+}
+function hearingsMulti(lds, lv) {
+  const H = S.data.hearings, up = upcomingHearings(lds);
+  const checked = H.checked ? new Date(H.checked).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Phoenix" }) : null;
+  let h = `<h3>Capitol hearings · legislators from overlapping districts</h3>`;
+  h += up.length ? up.map(x => hearingRow(x, lds, "Members from here: ")).join("")
+    : `<p class="meta" style="margin:4px 0">No committee hearings are scheduled for legislators from the ${lds.length} legislative districts in this ${unit(lv)} right now. ${AZDAY() < "2027-01-11" ? "The 58th Legislature convenes January 11, 2027; " : ""}agendas are usually posted a few days before each hearing.</p>`;
+  h += `<p class="note" style="margin:6px 0 10px">Covers LD ${lds.join(", ")}. From azleg.gov agendas${checked ? `, checked ${esc(checked)} Arizona time` : ""}. Open a legislative district for its past hearings too.</p>`;
+  return h;
+}
 function localGovPanel(lv, i, p) {
   const G = S.data.localgov, find = u => `https://www.google.com/search?q=${encodeURIComponent("site:" + u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "") + " meeting agendas")}`;
   const row = (name, sub, u) => `<li><span>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener" style="color:var(--acc2);font-weight:600">${esc(name)}</a>` : `<b>${esc(name)}</b>`}<span class="meta" style="display:block">${esc(sub)}</span></span><span>${u ? `<a href="${esc(find(u))}" target="_blank" rel="noopener" style="color:var(--acc2)">Find agendas</a>` : "No website found"}</span></li>`;
@@ -567,7 +611,7 @@ function econCard(lv, d, i) {
 }
 function econList(L, kind) {
   const num = kind === "tax" ? r => money(r.v) : r => fmt(r.v);
-  return `<details class="ev"><summary>${esc(L.label)}</summary><table><thead><tr><th>#</th><th style="text-align:left">${kind === "tax" ? "Taxpayer" : "Employer"}</th><th>${kind === "tax" ? "Value" : "Jobs"}</th><th>Share</th></tr></thead>
+  return `<details class="ev" open><summary>${esc(L.label)}</summary><table><thead><tr><th>#</th><th style="text-align:left">${kind === "tax" ? "Taxpayer" : "Employer"}</th><th>${kind === "tax" ? "Value" : "Jobs"}</th><th>Share</th></tr></thead>
     <tbody style="cursor:default">${L.rows.map(r => `<tr><td>${esc(r.r)}</td><td style="text-align:left">${esc(r.n)}</td><td>${num(r)}</td><td>${r.p == null ? "–" : esc(r.p) + "%"}</td></tr>`).join("")}</tbody></table>
     <div class="src">Source: <a href="${esc(L.url)}" target="_blank" rel="noopener">${esc(L.src)}</a></div></details>`;
 }
