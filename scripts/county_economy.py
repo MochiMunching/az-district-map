@@ -29,8 +29,7 @@ COUNTY_FIPS = {"Apache": "001", "Cochise": "003", "Coconino": "005", "Gila": "00
                "Santa Cruz": "023", "Yavapai": "025", "Yuma": "027"}
 QCEW = "https://data.bls.gov/cew/data/api/{y}/{q}/area/{area}.csv"
 BLS = "https://api.bls.gov/publicAPI/v1/timeseries/data/"
-BFS = ["https://www.census.gov/econ/bfs/csv/bfs_county_apps_annual.csv",
-       "https://www.census.gov/econ/bfs/csv/county.csv"]
+BFS = "https://www.census.gov/econ/bfs/xlsx/bfs_county_apps_annual.xlsx"   # released each June
 SECTORS = {"11": "Agriculture", "21": "Mining", "22": "Utilities", "23": "Construction", "31-33": "Manufacturing",
            "42": "Wholesale", "44-45": "Retail", "48-49": "Transportation & warehousing", "51": "Information",
            "52": "Finance & insurance", "53": "Real estate", "54": "Professional services", "55": "Management of companies",
@@ -136,38 +135,33 @@ def laus():
 
 # ---------- BFS ----------
 def bfs():
-    for url in BFS:
-        r = get(url)
-        if not r:
-            continue
-        text = r.content.decode("utf-8-sig", "replace")
-        rows = list(csv.reader(io.StringIO(text)))
-        head_i = next((i for i, row in enumerate(rows[:15]) if any("county" in c.lower() for c in row) and any(re.match(r"(19|20)\d\d$", c.strip()) for c in row)), None)
+    r = get(BFS)
+    if not r:
+        print("  bfs: not reachable"); return {}, None
+    try:
+        import openpyxl
+    except ImportError:
+        print("  bfs: needs openpyxl (pip install openpyxl)"); return {}, None
+    wb = openpyxl.load_workbook(io.BytesIO(r.content), read_only=True, data_only=True)
+    by_code = {v: k for k, v in COUNTY_FIPS.items()}
+    for ws in wb.worksheets:
+        rows = [[("" if c is None else str(c).strip()) for c in row] for row in ws.iter_rows(values_only=True)]
+        head_i = next((i for i, row in enumerate(rows[:30]) if any("county code" in c.lower() for c in row)), None)
         if head_i is None:
-            print(f"  bfs: unexpected layout at {url}: {rows[:3]}"); continue
-        head = [c.strip() for c in rows[head_i]]
-        yrs = [(i, c) for i, c in enumerate(head) if re.match(r"(19|20)\d\d$", c)]
-        st_i = next((i for i, c in enumerate(head) if c.lower() in ("state", "st", "stfips", "state_fips")), None)
-        co_i = next((i for i, c in enumerate(head) if "county" in c.lower() and "fips" in c.lower()), None)
-        nm_i = next((i for i, c in enumerate(head) if "county" in c.lower() and "name" in c.lower()), None)
+            continue
+        head = rows[head_i]
+        code_i = next(i for i, c in enumerate(head) if "county code" in c.lower())
+        yrs = [(i, m.group(1)) for i, c in enumerate(head) for m in [re.search(r"((?:19|20)\d\d)", c)] if m]
         out = {}
-        by_code = {v: k for k, v in COUNTY_FIPS.items()}
         for row in rows[head_i + 1:]:
-            if len(row) < len(head):
-                continue
-            n = None
-            if co_i is not None:
-                c = re.sub(r"\D", "", row[co_i]).zfill(5)
-                if c.startswith("04"):
-                    n = by_code.get(c[2:])
-            if not n and nm_i is not None and (st_i is None or row[st_i].strip() in ("AZ", "04", "4", "Arizona")):
-                n = next((k for k in COUNTY_FIPS if row[nm_i].strip().lower().startswith(k.lower())), None)
+            c = re.sub(r"\D", "", row[code_i] if code_i < len(row) else "").zfill(5)
+            n = by_code.get(c[2:]) if c.startswith("04") else None
             if n:
-                out[n] = [[y, int(num(row[i]))] for i, y in yrs[-10:] if num(row[i]) is not None]
-        print(f"  bfs: {len(out)} counties from {url}")
+                out[n] = [[y, int(num(row[i]))] for i, y in yrs if i < len(row) and num(row[i]) is not None][-10:]
+        print(f"  bfs: {len(out)} counties, years {yrs[0][1] if yrs else '?'}-{yrs[-1][1] if yrs else '?'} (sheet {ws.title})")
         if out:
-            return out, url
-    print("  bfs: not reachable")
+            return out, BFS
+    print("  bfs: no county table found in the workbook")
     return {}, None
 
 
