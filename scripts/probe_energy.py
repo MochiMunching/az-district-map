@@ -1,45 +1,46 @@
-import io, json, re, zipfile, requests
+import io, csv, json, re, zipfile, requests, openpyxl
 S = requests.Session(); S.headers.update({"User-Agent": "az-district-map (github.com/MochiMunching/az-district-map)"})
-def show(label, url, n=600, z=False):
-    try:
-        r = S.get(url, timeout=180)
-        print(f"\n=== {label}: {r.status_code} {len(r.content)} bytes {r.headers.get('content-type')}")
-        if r.status_code != 200: print(r.text[:300]); return None
-        if z:
-            zf = zipfile.ZipFile(io.BytesIO(r.content)); print([ (i.filename, i.file_size) for i in zf.infolist()][:60]); return zf
-        print(r.text[:n]); return r
-    except Exception as e:
-        print(f"\n=== {label}: ERROR {e}")
-q = "/query?where=state%3D%27AZ%27&outFields=*&returnGeometry=false&f=json"
-for lbl, base in [("nasa hifld", "https://maps.nccs.nasa.gov/mapping/rest/services/hifld_open/energy/FeatureServer/26"),
-                  ("services6", "https://services6.arcgis.com/tboeqGwETr5ppr5Q/ArcGIS/rest/services/Electric_Retail_Service_Territories/FeatureServer/0"),
-                  ("pnnl", "https://eedgis.pnnl.gov/arcgis/rest/services/Hosted/Electric_Service_Territories/FeatureServer/0"),
-                  ("services1", "https://services1.arcgis.com/Hp6G80Pky0om7QvQ/ArcGIS/rest/services/Retail_Service_Territories/FeatureServer/0")]:
-    r = show(lbl, base + q, 200)
-    if r:
-        try:
-            j = r.json(); fs = j.get("features", [])
-            print(len(fs), "features"); 
-            for f in fs[:40]: a = f["attributes"]; print({k: a.get(k) for k in a if k.lower() in ("id","name","type","customers","retail_mwh","source","sourcedate","year","holding_co","regulated","cntrl_area","plan_area","val_date")})
-        except Exception as e: print("json err", e)
-for y in (2025, 2024):
-    zf = show(f"eia861 {y}", f"https://www.eia.gov/electricity/data/eia861/zip/f861{y}.zip", z=True)
-    if zf: break
-for y in (2025, 2024):
-    zf = show(f"eia860 {y}", f"https://www.eia.gov/electricity/data/eia860/xls/eia860{y}.zip", z=True)
-    if zf: break
-for y in (2025, 2024):
-    zf = show(f"eia923 {y}", f"https://www.eia.gov/electricity/data/eia923/xls/f923_{y}.zip", z=True)
-zf = show("lead AZ", "https://data.openei.org/files/6219/AZ-2022-LEAD-data.zip", z=True)
-if zf:
-    for i in zf.infolist()[:3]:
-        print(i.filename, zf.read(i)[:700])
-show("gazetteer tracts", "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_tracts_04.txt", 300)
-show("ghg facility 2023", "https://data.epa.gov/efservice/PUB_DIM_FACILITY/STATE/=/AZ/YEAR/=/2023/ROWS/0:2/JSON", 1500)
-show("ghg facility 2024", "https://data.epa.gov/efservice/PUB_DIM_FACILITY/STATE/=/AZ/YEAR/=/2024/ROWS/0:1/JSON", 400)
-show("ghg sector 2023", "https://data.epa.gov/efservice/PUB_FACTS_SECTOR_GHG_EMISSION/YEAR/=/2023/ROWS/0:3/JSON", 900)
-show("ghg sector dim", "https://data.epa.gov/efservice/PUB_DIM_SECTOR/JSON", 1500)
-r = show("adwr collection", "https://infoshare.azwater.gov/docushare/dsweb/View/Collection-23506", 300)
+def get(u):
+    try: r = S.get(u, timeout=240); print(f"\n=== {u}: {r.status_code} {len(r.content)} {r.headers.get('content-type')}"); return r if r.status_code == 200 else None
+    except Exception as e: print(f"\n=== {u}: ERROR {e}")
+# ADWR GIS server catalog
+r = get("https://azwatermaps.azwater.gov/arcgis/rest/services?f=json")
 if r:
-    for m in re.finditer(r'href="([^"]+)"[^>]*>([^<]{3,120})<', r.text):
-        if "Document" in m.group(1) or "Get" in m.group(1): print(m.group(1), "|", m.group(2).strip())
+    j = r.json(); print(j.get("folders")); print([s["name"] for s in j.get("services", [])])
+    for fo in j.get("folders", []):
+        r2 = get(f"https://azwatermaps.azwater.gov/arcgis/rest/services/{fo}?f=json")
+        if r2: print([ (s["name"], s["type"]) for s in r2.json().get("services", [])])
+get("https://www.azwater.gov/sites/default/files/2022-07/03_2022OD_Dashboard_Data_2.xlsx")
+r = get("https://water.usgs.gov/watuse/data/2015/usco2015v2.0.csv")
+if r: print(r.text[:600])
+def head(zurl, members, rows=8):
+    r = get(zurl); zf = zipfile.ZipFile(io.BytesIO(r.content))
+    for m in members:
+        name = next(n for n in zf.namelist() if m in n)
+        wb = openpyxl.load_workbook(io.BytesIO(zf.read(name)), read_only=True, data_only=True)
+        for ws in wb.worksheets[:3]:
+            print(f"--- {name} / {ws.title}")
+            for i, row in enumerate(ws.iter_rows(values_only=True)):
+                print([c for c in row][:40]);
+                if i >= rows: break
+        if "Sales_Ult" in name:
+            ws = wb.worksheets[0]
+            for row in ws.iter_rows(values_only=True):
+                if row and "AZ" in [str(c) for c in row[:8]]: print("AZ:", row[:30])
+head("https://www.eia.gov/electricity/data/eia861/zip/f8612025.zip", ["Sales_Ult_Cust_2025", "Utility_Data", "Service_Territory"], 4)
+head("https://www.eia.gov/electricity/data/eia860/xls/eia8602025.zip", ["2___Plant", "4___Owner", "3_1_Generator"], 3)
+head("https://www.eia.gov/electricity/data/eia923/xls/f923_2025.zip", ["Schedules_2_3_4_5"], 7)
+r = get("https://data.openei.org/files/6219/AZ-2022-LEAD-data.zip")
+zf = zipfile.ZipFile(io.BytesIO(r.content))
+rd = csv.DictReader(io.TextIOWrapper(zf.open("AZ AMI Census Tracts 2022.csv"), encoding="utf-8"))
+tot = {}; n = 0
+for row in rd:
+    if n < 3: print(row)
+    n += 1
+    t = tot.setdefault(row["FIP"], [0,0,0,0,0])
+    def f(k):
+        try: return float(row[k] or 0)
+        except: return 0
+    t[0]+=f("UNITS"); t[1]+=f("ELEP*UNITS"); t[2]+=f("ELEP UNITS"); t[3]+=f("HINCP*UNITS"); t[4]+=f("GASP*UNITS")
+print(n, "rows", len(tot), "tracts")
+for k in list(tot)[:5]: t = tot[k]; print(k, t, "elec avg", t[1]/max(t[2],1), "inc avg", t[3]/max(t[0],1))
