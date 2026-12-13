@@ -327,7 +327,10 @@ function build() {
     onEachFeature: (f, l) => l.on("click", e => clickThrough(e)).bindTooltip(`<b>${esc(f.properties.name)}</b><br>${fmt(f.properties.sqmi)} sq mi in Arizona`, { sticky: true }) });
   S.layers.fac = L.layerGroup(D.econ.facilities.map(f => L.marker([f.lat, f.lon], { pane: "facp", icon: L.divIcon({ className: "", html: `<div class="fpin" title="${esc(f.n)}"></div>`, iconSize: [16, 16], iconAnchor: [8, 8] }) })
     .bindPopup(`<b>${esc(f.n)}</b><br>${esc(f.k)} · ${esc(f.o)}<br>${esc(f.fact)}<br><span style="color:var(--mut)">LD ${esc(f.ld)} · CD ${esc(f.cd)}</span>`)));
-  S.hi = L.geoJSON(null, { renderer: R.hi, interactive: false, style: { color: "#b5541f", weight: 4, fill: false } }).addTo(map);
+  S.hi = L.geoJSON(null, { renderer: R.hi, interactive: false, style: f => f.properties.district != null ? { color: "#b5541f", weight: 4, fill: false }
+    // a city: tint its area and draw a thinner edge, so its own limits (and the county islands cut out of them)
+    // don't read as extra district or county lines on top of the map
+    : { color: "#b5541f", weight: 2, opacity: .9, fill: true, fillColor: "#b5541f", fillOpacity: .22 } }).addTo(map);
   const cl = document.querySelector("#layers input[data-l=counties]"); cl.checked = store("azmap-colines") === "on";
   cl.addEventListener("change", () => store("azmap-colines", cl.checked ? "on" : "off"));
   document.querySelectorAll("#layers input").forEach(i => i.addEventListener("change", applyLayers));
@@ -852,11 +855,26 @@ function cityHearings(c) {
   return out.sort((a, b) => a.date.localeCompare(b.date));
 }
 function cityMeetings(c) { const t = AZDAY(); return c.cm ? c.cm.meetings.filter(m => m.date >= t) : []; }
+// City limits from the State Land Dept carry hairline spikes and slivers (zero-width strips where two
+// edges run back on themselves). Drawn as a highlight they look like stray district or county lines, so drop them.
+function cleanShape(f) {
+  const ring = r => { let p = r.slice(0, -1), again = true;
+    while (again && p.length > 3) { again = false;
+      for (let i = 0; i < p.length; i++) { const a = p[(i + p.length - 1) % p.length], b = p[i], c = p[(i + 1) % p.length];
+        const x1 = b[0] - a[0], y1 = b[1] - a[1], x2 = c[0] - b[0], y2 = c[1] - b[1], l = Math.hypot(x1, y1) * Math.hypot(x2, y2);
+        if (!l || (x1 * x2 + y1 * y2) / l < -0.98) { p.splice(i, 1); again = true; break; } } }
+    if (p.length < 3) return null;
+    let A = 0, P = 0; for (let i = 0; i < p.length; i++) { const u = p[i], v = p[(i + 1) % p.length]; A += u[0] * v[1] - v[0] * u[1]; P += Math.hypot(v[0] - u[0], v[1] - u[1]); }
+    return Math.abs(A) / 2 / (P * P) < 0.01 ? null : [...p, p[0]]; };
+  const g = f.geometry, polys = (g.type === "Polygon" ? [g.coordinates] : g.coordinates)
+    .map(poly => { const o = ring(poly[0]); return o && [o, ...poly.slice(1).map(ring).filter(Boolean)]; }).filter(Boolean);
+  return { type: "Feature", properties: f.properties, geometry: { type: "MultiPolygon", coordinates: polys } };
+}
 function openCity(name, zoom, at) {
   const c = cityData(name); if (!c) return;
   if (S.city !== name) S.ecoSel = "C000";
   S.sel = null; S.city = name;
-  S.hi.clearLayers().addData(c.f); restyle(); setHash(); panel();
+  S.hi.clearLayers().addData(cleanShape(c.f)); restyle(); setHash(); panel();
   const D = c.idx, p = c.p, cp = cityPop(c), lds = D.ld.map(x => `LD ${x.d}${D.ld.length > 1 ? ` <span class="mut">(${pctArea(x.share)})</span>` : ""}`).join(", ");
   const nh = cityHearings(c).filter(h => !h.cancelled)[0], nm = cityMeetings(c).filter(m => !m.cancelled)[0];
   const html = `<div class="ic"><div class="ic-h">${esc(name)}</div>
