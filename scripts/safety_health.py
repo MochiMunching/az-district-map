@@ -97,13 +97,28 @@ def locate(pt, regs, tree):
 
 # ---------- fatal crashes ----------
 def fars_year(y):
-    r = get(FARS.format(y=y))
+    r = None
+    for url in (FARS.format(y=y), FARS.format(y=y).replace("NationalCSV", "NationalCSV_v2")):
+        try:
+            r = S.get(url, timeout=300)
+        except requests.RequestException as e:
+            print(f"  ! fars {y}: {e}"); r = None
+        if r is not None and r.status_code == 200:
+            break
+        print(f"  fars {y}: {url} -> {getattr(r, 'status_code', 'error')}")
+        r = None
     if not r:
         return None
     z = zipfile.ZipFile(io.BytesIO(r.content))
-    name = next((n for n in z.namelist() if n.lower().endswith("accident.csv")), None)
+    names = z.namelist()
+    name = next((n for n in names if n.lower().endswith("accident.csv")), None)
+    if not name:   # some years nest the tables in a second zip
+        inner = next((n for n in names if n.lower().endswith(".zip")), None)
+        if inner:
+            z = zipfile.ZipFile(io.BytesIO(z.read(inner))); names = z.namelist()
+            name = next((n for n in names if n.lower().endswith("accident.csv")), None)
     if not name:
-        return None
+        print(f"  fars {y}: no accident.csv in {names[:12]}"); return None
     rows = csv.DictReader(io.StringIO(z.read(name).decode("latin-1")))
     out = []
     for row in rows:
@@ -129,8 +144,11 @@ def crashes(regs, tree):
         if rows:
             years[y] = rows
             print(f"  fars {y}: {len(rows)} fatal crashes in Arizona")
-            if len(years) == 5:
-                break
+        elif years:
+            print(f"  fars {y}: missing, so the run of years stops at {min(years)}")
+            break
+        if len(years) == 5:
+            break
     if not years:
         print("  fars: not reachable"); return None
     agg = {lv: defaultdict(lambda: {"crashes": 0, "deaths": 0, "ped_crashes": 0, "night": 0, "by_year": defaultdict(int)}) for lv in ("ld", "cd", "co", "cities", "state")}
