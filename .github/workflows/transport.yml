@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests openpyxl shapely
+      - run: pip install requests openpyxl shapely pypdf cryptography
       - name: Download transportation data
         run: python scripts/transport.py
       - name: Route schedules (GTFS)
