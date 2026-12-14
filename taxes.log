@@ -6,7 +6,7 @@ residents in ZIPs the IRS didn't publish: 210,485
 ZIP 2023: 298 ZIPs, 99.3% of returns placed -> 30 LDs, 9 CDs, 84 cities
 abstract 2026: 16 average rates, 15 counties, 91 cities, 226 school districts
 Maricopa levy sections: {'COUNTYWIDE': 4, 'COLLEGE': 1, 'CITY': 25, 'E': 49, 'H': 8, 'FIRE': 224, 'OTHER': 1522} ['Phoenix #1', 'Riverside #2', 'Tempe #3', 'Mesa #4 (Unified)', 'Isaac #5', 'Washington #6', 'Wilson #7', 'Osborn #8']
-Maricopa 2026 levies: 8 countywide items, 25 cities, E 49, H 8, U 0, 170 fire districts
+Maricopa 2026 levies: 8 countywide items, 25 cities, E 35, H 8, U 14, 170 fire districts
 collections: FY [2021, 2022, 2023, 2024, 2025, 2026, 2027], 91 cities; last full year FY2026; restaurants 72, hotels 49
 ADOR 12012026: 4665 rows, 149 regions
 sales tax: 15 counties, 91 cities matched; unmatched ADOR names: ['UNINCORPORATED AREAS OF PIMA COUNTY', 'SPECIAL TAX DISTRICT PHOENIX', 'SPECIAL TAXING DISTRICT QUEEN CREEK', 'SAN TAN VALLEY']
