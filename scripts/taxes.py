@@ -155,17 +155,18 @@ def main():
     print(f"{len(blocks)} populated blocks")
     if len(blocks) < 50000: sys.exit("too few blocks; keeping the last good file")
     A = areas()
-    zpop = defaultdict(float); share = {lv: defaultdict(lambda: defaultdict(float)) for lv in A}
+    zpop = defaultdict(float); share = {lv: defaultdict(lambda: defaultdict(float)) for lv in A}; apop = {lv: defaultdict(float) for lv in A}
     for b in blocks:
         a = b["attributes"]
         try: y, x = float(a.get("CENTLAT") or a["INTPTLAT"]), float(a.get("CENTLON") or a["INTPTLON"])
         except (TypeError, ValueError, KeyError): continue
         p = Point(x, y); z = locate(ztree, p); pop = float(a["POP100"])
-        if not z: continue
-        zpop[z] += pop
         for lv, t in A.items():
             k = locate(t, p)
-            if k is not None: share[lv][z][k] += pop
+            if k is None: continue
+            apop[lv][k] += pop
+            if z: share[lv][z][k] += pop
+        if z: zpop[z] += pop
     zips = defaultdict(lambda: defaultdict(float))
     for r in zrow:
         z = str(r.get("zipcode") or r.get("ZIPCODE")).zfill(5)
@@ -185,14 +186,18 @@ def main():
                 for kk in KEEP: acc[kk] += v[kk] * w
                 b = acc.setdefault("b", [0] * 6)
                 for i in range(6): b[i] += v["b"][i] * w
-    for lv in A: out[lv] = {k: pack(v) for k, v in agg[lv].items()}
+    for lv in A:
+        out[lv] = {k: pack(v) for k, v in agg[lv].items()}
+        # share of each area's 2020 residents who live in a ZIP code the IRS published figures for
+        cov = defaultdict(float)
+        for z, d in share[lv].items():
+            if z in zips:
+                for k, pop in d.items(): cov[k] += pop
+        for k, v in out[lv].items(): v["cov"] = round(cov[k] / apop[lv][k], 3) if apop[lv][k] else None
     out["zip_coverage"] = round(placed / total, 4) if total else None
-    nozcta = sorted((z, v["N1"]) for z, v in zips.items() if zpop.get(z, 0) <= 0)
-    print("IRS ZIPs with no populated ZCTA:", nozcta[:40])
-    big = sorted(((z, p) for z, p in zpop.items() if z not in zips and z.startswith(("85", "86")) and p > 500), key=lambda x: -x[1])
-    print("populated ZCTAs with no IRS row:", big[:40])
-    for nm in ("San Luis", "Page", "Hayden", "Jerome", "Quartzsite", "Colorado City", "Tusayan"):
-        print(" ", nm, {z: round(v.get(nm, 0)) for z, v in share["city"].items() if v.get(nm)})
+    print("IRS ZIPs with no 2020 ZCTA (left out):", sorted((z, v["N1"]) for z, v in zips.items() if zpop.get(z, 0) <= 0))
+    miss = sum(p for z, p in zpop.items() if z not in zips and z.startswith(("85", "86")))
+    print(f"residents in ZIPs the IRS didn't publish: {miss:,.0f}")
     print(f"ZIP {zyear}: {len(zips)} ZIPs, {placed/total:.1%} of returns placed -> {len(out['ld'])} LDs, {len(out['cd'])} CDs, {len(out['city'])} cities")
     # --- sales tax
     try:
