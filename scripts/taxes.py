@@ -341,7 +341,11 @@ def pima_rates():
 
 def cpi():
     """CPI-U, U.S. city average, annual averages (BLS public API, no key)."""
-    y = datetime.now().year; r = S.get(f"https://api.bls.gov/publicAPI/v1/timeseries/data/CUUR0000SA0?startyear={y - 9}&endyear={y}", timeout=60).json()
+    y = datetime.now().year; data = []
+    for a in range(y - 9, y + 1, 3):   # the keyless API returns at most three years per request
+        r = S.get(f"https://api.bls.gov/publicAPI/v1/timeseries/data/CUUR0000SA0?startyear={a}&endyear={min(a + 2, y)}", timeout=60).json()
+        data += r["Results"]["series"][0]["data"]; time.sleep(1)
+    r = {"Results": {"series": [{"data": data}]}}
     out = {}
     def f(v):
         try: return float(v)
