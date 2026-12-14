@@ -1648,7 +1648,8 @@ function summaryHTML() {
   return h + `<p class="pv-src">Boundaries and 2020 population: Arizona Independent Redistricting Commission (2022 maps). Legislators: azleg.gov. Elections and turnout: ${esc(S.data.elections.meta.source)}. Federal officeholders: this site's hand-kept list. Income and taxes: IRS Statistics of Income.</p>`;
 }
 function printProfile(mode) {
-  need("turnout"); need("taxes"); need("local_districts");
+  const want = ["turnout", "taxes", "local_districts"].filter(n => !S.data[n]);   // the fact sheet waits for these small files
+  if (want.length) { want.forEach(n => need(n)); toast("Preparing the page…"); Promise.all(want.map(n => lazy[n])).then(() => printProfile(mode)); return; }
   const P = $("panel"), city = S.city, f = city ? cityData(city).f : feat(S.sel[0], S.sel[1]);
   const title = city ? city : dname(S.sel[0], f.properties);
   const sub = (P.querySelector("h2 + .meta") || {}).textContent || "";
