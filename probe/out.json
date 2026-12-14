@@ -1,662 +1,1668 @@
 {
- "vm": {
-  "status": 200,
-  "len": 7210122,
-  "files": [
-   "trips.txt",
-   "agency.txt",
-   "areas.txt",
-   "calendar_dates.txt",
-   "directions.txt",
-   "feed_info.txt",
-   "frequencies.txt",
-   "routes.txt",
-   "shapes.txt",
-   "stop_areas.txt",
-   "stop_times.txt",
-   "stops.txt",
-   "transfers.txt"
-  ],
-  "routes.txt": [
-   "route_id,agency_id,route_short_name,route_long_name,route_desc,route_type,route_url,route_color,route_text_color,route_division,alt_route_type",
-   "0,1,0,\"Central Ave\",,3,,591769,FFFFFF,PHNS,704",
-   "1,1,1,\"Washington St\",,3,,591769,FFFFFF,PHNS,704",
-   "3,1,3,\"Van Buren St\",,3,,591769,FFFFFF,PHW,704",
-   "7,1,7,\"7th St\",,3,,591769,FFFFFF,PHNS,704",
-   "7s,1,7s,\"7th St\",,3,,591769,FFFFFF,PHNS,704"
-  ],
-  "feed_info.txt": [
-   "feed_publisher_name,feed_publisher_url,feed_lang,feed_start_date,feed_end_date,feed_version,feed_contact_email,feed_contact_url",
-   "City of Phoenix,https://www.phoenix.gov/publictransit,en,20261026,20270124,GTFS_v4.5_20260914,pubtrans@phoenix.gov,https://www.phoenix.gov/publictransit/contactus"
-  ],
-  "agency.txt": [
-   "agency_id,agency_name,agency_url,agency_timezone,agency_lang,agency_phone,agency_email",
-   "1,Valley Metro,https://www.valleymetro.org/,America/Phoenix,en,602-253-5000,csr@valleymetro.org",
-   "10,Phoenix Sky Harbor International Airport,https://www.skyharbor.com,America/Phoenix,en,602-273-3300,skyharbor@phoenix.gov"
-  ],
-  "trips_head": [
-   "route_id,service_id,trip_id,trip_headsign,direction_id,block_id,shape_id,short_trip_no",
-   "A,A_Saturday_30_2610-VMR_0000010,24693855,\"Gilbert Rd/Main St\",0,,A0022,54030",
-   "A,A_Saturday_30_2610-VMR_0000010,24693856,\"Gilbert Rd/Main St\",0,,A0023,54032"
-  ],
-  "st_head": [
-   "trip_id,arrival_time,departure_time,stop_id,stop_sequence,pickup_type,drop_off_type,timepoint,early_allowed",
-   "24395600,05:00:00,05:00:00,SKTR1,1,0,0,1,",
-   "24395600,05:03:00,05:03:20,SKTR2,2,0,0,1,"
-  ]
- },
- "st": {
-  "status": 404,
-  "len": 169217
- },
- "s:\"Supervisor Districts\" Maricopa": [
-  [
-   "Maricopa County Supervisor Districts (2012-2023)",
-   "MaricopaElectionsGIS",
-   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Supervisor_Districts_(2012-2023)/FeatureServer",
-   1768589434000
-  ],
-  [
-   "Maricopa County Supervisor Districts (2002-2011)",
-   "MaricopaElectionsGIS",
-   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Supervisor_Districts_(2002-2011)/FeatureServer",
-   1768589412000
-  ],
-  [
-   "Maricopa County Supervisor Districts (2023-)",
-   "MaricopaElectionsGIS",
-   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Supervisor_Districts_(2024-)/FeatureServer",
-   1768589453000
-  ],
-  [
-   "Maricopa County Voting Precincts (2022-2025)",
-   "MaricopaElectionsGIS",
-   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Voting_Precincts_(2022-)/FeatureServer",
-   1768589721000
-  ],
-  [
-   "Maricopa County Voting Precincts (2026-)",
-   "MaricopaElectionsGIS",
-   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Voting_Precincts_(2026_)/FeatureServer",
-   1768589792000
-  ],
-  [
-   "Maricopa_Voting_Precincts_MWS_fa",
-   "mamostaf_asu",
-   "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/maricopa_voting_precincts_mws_fa/FeatureServer",
-   1795021525000
-  ],
-  [
-   "Maricopa_County_Voting_Precincts",
-   "mcmartinezaz",
-   "https://services6.arcgis.com/XXIBGXjuX5ynzm1i/arcgis/rest/services/Maricopa_County_Voting_Precincts/FeatureServer",
-   1758752320000
-  ],
-  [
-   "SupervisorDistricts2022",
-   "ENV_LopezA",
-   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/SupervisorDistricts2022/FeatureServer",
-   1659470598000
-  ],
-  [
-   "Maricopa Supervisorial Districts",
-   "GIO_DamianD",
-   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Supervisor_Districts/FeatureServer",
-   1597946541000
-  ],
-  [
-   "Maricopa County Voting Precints (2022-)___KLL",
-   "kleightn_asu",
-   "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/maricopa_county_voting_precincts_(2022-)_py_KLL/FeatureServer",
-   1780821089000
-  ],
-  [
-   "Maricopa Voting Precincts",
-   "jkrom_asu",
-   "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/Maricopa_Precincts_Krom_v2/FeatureServer",
-   1780098383000
-  ],
-  [
-   "SupervisorDistrict",
-   "William.McConahey@Maricopa.gov_Maricopa",
-   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/SupervisorDistrict/FeatureServer",
-   1790869999000
-  ],
-  [
-   "Maricopa County Voting Precints___CJM",
-   "cjmcclu4_asu",
-   "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/Maricopa_County_Voting_Precincts_(2022-)_-5891854110106741735/FeatureServer",
-   1780283093000
-  ],
-  [
-   "Maricopa County Voting Precincts 2022___SKH",
-   "sharman5_asu",
-   "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/Maricopa_County_Voting_Precincts_2022_v2/FeatureServer",
-   1757730796000
-  ],
-  [
-   "Maricopa_County_Voting_Precincts_(2022_)__5891854110106741735",
-   "aschmi85_asu",
-   "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/Maricopa_County_Voting_Precincts_(2022_)__5891854110106741735/FeatureServer",
-   1780512601000
-  ]
+ "mc_sup_fields": [
+  "OBJECTID",
+  "bos",
+  "BdName"
  ],
- "s:\"Supervisor Districts\" Pima": [
-  [
-   "Pima_County_Board_of_Supervisors_Districts_2020_Election",
-   "nogara_uagis",
-   "https://services1.arcgis.com/Ezk9fcjSUkeadg6u/arcgis/rest/services/Pima_County_Board_of_Supervisors_Districts_2020_Election/FeatureServer",
-   1601585896000
-  ],
-  [
-   "Pima County Supervisor Districts",
-   "City_Of_Tucson",
-   "https://mapdata.tucsonaz.gov/arcgis/rest/services/IT/ZoomTucson/MapServer/12",
-   1701735913000
-  ],
-  [
-   "pc_ball_fields",
-   "AGONRPRpblsh",
-   "https://services2.arcgis.com/UTBp78iglGpbqp1B/arcgis/rest/services/pc_ball_fields/FeatureServer",
-   1715112071000
-  ],
-  [
-   "County Supervisor Districts - HFL",
-   "Daniel.Jackson_Reeves4@tucsonaz.gov_cotgis",
-   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/CountySupDist_HFL/FeatureServer",
-   1794344902000
-  ],
-  [
-   "EELS_Map_09_25_WFL1",
-   "chad.barnett@pima.gov_Pima",
-   "https://services2.arcgis.com/UTBp78iglGpbqp1B/arcgis/rest/services/EELS_Map_09_25_WFL1/FeatureServer",
-   1746057730000
-  ],
-  [
-   "EELS_Map_09_19_WFL1",
-   "chad.barnett@pima.gov_Pima",
-   "https://services2.arcgis.com/UTBp78iglGpbqp1B/arcgis/rest/services/EELS_Map_09_19_WFL1/FeatureServer",
-   1746057728000
-  ],
-  [
-   "2027_Proposed_Bonds_Nov12_Version view",
-   "olga.constantino@pima.gov_Pima",
-   "https://services2.arcgis.com/UTBp78iglGpbqp1B/arcgis/rest/services/2027_Proposed_Bonds_Nov12_Version_view/FeatureServer",
-   1796941609000
-  ],
-  [
-   "CPO_dist_BOS",
-   "julia.jones@pima.gov_Pima",
-   "https://services2.arcgis.com/UTBp78iglGpbqp1B/arcgis/rest/services/CPO_dist_BOS/FeatureServer",
-   1782919741000
-  ],
-  [
-   "Election Day Vote Centers",
-   "julia.jones@pima.gov_Pima",
-   "https://services2.arcgis.com/UTBp78iglGpbqp1B/arcgis/rest/services/Primary_2024_Vote_Centers/FeatureServer",
-   1782919569000
-  ],
-  [
-   "Pima County Supervisor Districts",
-   "AGO103881",
-   "https://utility.arcgis.com/usrsvcs/servers/f4e2c00e61d04170bc3f6edd04a4665f/rest/services/Boundaries/Districts/MapServer/8",
-   1504027961000
-  ],
-  [
-   "Board of Supervisor Districts - Pima County",
-   "City_Of_Tucson",
-   "https://utility.arcgis.com/usrsvcs/servers/94d6ec0fedbc49d7a5452aab2ca8d679/rest/services/PublicMaps/Boundaries/MapServer/11",
-   1788537451000
-  ]
+ "mc_sup_name": "SupervisorDistricts2024",
+ "mc_sup_rows": [
+  {
+   "OBJECTID": 6,
+   "bos": 1,
+   "BdName": "Supervisorial District 1"
+  },
+  {
+   "OBJECTID": 7,
+   "bos": 2,
+   "BdName": "Supervisorial District 2"
+  },
+  {
+   "OBJECTID": 8,
+   "bos": 3,
+   "BdName": "Supervisorial District 3"
+  },
+  {
+   "OBJECTID": 9,
+   "bos": 4,
+   "BdName": "Supervisorial District 4"
+  },
+  {
+   "OBJECTID": 10,
+   "bos": 5,
+   "BdName": "Supervisorial District 5"
+  }
  ],
- "s:\"Supervisorial Districts\" Arizona": [
-  [
-   "Maricopa County Supervisor Districts (2023-)",
-   "MaricopaElectionsGIS",
-   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Supervisor_Districts_(2024-)/FeatureServer",
-   1768589453000
-  ],
-  [
-   "Maricopa County Supervisor Districts (2002-2011)",
-   "MaricopaElectionsGIS",
-   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Supervisor_Districts_(2002-2011)/FeatureServer",
-   1768589412000
-  ],
-  [
-   "Maricopa County Supervisor Districts (2012-2023)",
-   "MaricopaElectionsGIS",
-   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Supervisor_Districts_(2012-2023)/FeatureServer",
-   1768589434000
-  ],
-  [
-   "Maricopa Supervisorial Districts",
-   "GIO_DamianD",
-   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Supervisor_Districts/FeatureServer",
-   1597946541000
-  ],
-  [
-   "Supervisor District Pre Redistrict",
-   "OET_SutterJ",
-   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Supervisor_District_Pre_Redistrict/FeatureServer",
-   1735849711000
-  ],
-  [
-   "SupervisorDistricts2022",
-   "ENV_LopezA",
-   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/SupervisorDistricts2022/FeatureServer",
-   1659470598000
-  ],
-  [
-   "Az Maricopa County Supervisor Districts (2023-)",
-   "Chelsea.George@trulieve.com_Trulieve",
-   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Supervisor_Districts_(2024-)/FeatureServer",
-   1792191736000
-  ],
-  [
-   "TSP 2040 Data",
-   "mike.huff@burgessniple.com",
-   "https://services2.arcgis.com/jCPZmQjF0kIPAohC/arcgis/rest/services/TSP_2040_Data/FeatureServer",
-   1773248819000
-  ]
+ "mc_cc_fields": [
+  "OBJECTID",
+  "Juris",
+  "LglLabel",
+  "Ward",
+  "BdName"
  ],
- "s:\"Council Districts\" Phoenix": [
-  [
-   "Council_Districts",
-   "City_of_Phoenix",
-   "https://services.arcgis.com/cfKakmeHE95cgeEK/arcgis/rest/services/Council_Districts/FeatureServer",
-   1792681727000
-  ],
-  [
-   "Council_Districts_OLD",
-   "City_of_Phoenix",
-   "https://services.arcgis.com/cfKakmeHE95cgeEK/arcgis/rest/services/Council_Districts_PF/FeatureServer",
-   1792681723000
-  ],
-  [
-   "Eviction Filings by Council Districts",
-   "City_of_Phoenix",
-   "https://maps.phoenix.gov/pub/rest/services/Public/Eviction_Filings_HSD/MapServer/1",
-   1792681695000
-  ],
-  [
-   "Council District",
-   "City_of_Phoenix",
-   "https://maps.phoenix.gov/pub/rest/services/Public/Council_Districts/MapServer/0",
-   1758821136000
-  ],
-  [
-   "Council_Districts_and_Members",
-   "lewatkin_asu",
-   "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/Council_Districts_and_Members/FeatureServer",
-   1634059579000
-  ],
-  [
-   "Maricopa County High School Wards",
-   "MaricopaElectionsGIS",
-   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_High_School_Wards/FeatureServer",
-   1768588901000
-  ],
-  [
-   "Maricopa County City Council Districts",
-   "MaricopaElectionsGIS",
-   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_City_Council_Districts/FeatureServer",
-   1768586782000
-  ],
-  [
-   "Eviction Filings",
-   "City_of_Phoenix",
-   "https://maps.phoenix.gov/pub/rest/services/Public/Eviction_Filings_HSD/MapServer/0",
-   1792681683000
-  ],
-  [
-   "Fataloverdosesbycouncildistrict_Phoenix",
-   "William.McConahey@Maricopa.gov_Maricopa",
-   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Fataloverdosesbycouncildistrict_Phoenix/FeatureServer",
-   1790869752000
-  ],
-  [
-   "Nonfataloverdosesbycouncildistrict_Phoenix",
-   "William.McConahey@Maricopa.gov_Maricopa",
-   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Nonfataloverdosesbycouncildistrict_Phoenix/FeatureServer",
-   1790870193000
-  ],
-  [
-   "Phoenix Council Districts",
-   "michael.schwartz",
-   "https://maps.phoenix.gov/pub/rest/services/Public/CD/MapServer/0",
-   1739487714000
-  ],
-  [
-   "ArtsNCulture",
-   "City_of_Phoenix",
-   "https://services.arcgis.com/cfKakmeHE95cgeEK/arcgis/rest/services/ArtsNCulture/FeatureServer",
-   1790259912000
-  ],
-  [
-   "Maricopa County High School Wards",
-   "joe.evans.aist",
-   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_High_School_Wards/FeatureServer",
-   1772066383000
-  ],
-  [
-   "Phoenix City Council Districts",
-   "grs_asu",
-   "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/Phoenix_City_Council_Districts/FeatureServer",
-   1698693232000
-  ],
-  [
-   "AZ_Phoenix_Council_District",
-   "skitche4_asu",
-   "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/AZ_Phoenix_Council_District/FeatureServer",
-   1679506282000
-  ]
+ "mc_cc_name": "CityCouncilDistricts",
+ "mc_cc_rows": [
+  {
+   "OBJECTID": 1,
+   "Juris": "BUCKEYE",
+   "LglLabel": "City of Buckeye",
+   "Ward": "1",
+   "BdName": "BUCKEYE DIST 1"
+  },
+  {
+   "OBJECTID": 2,
+   "Juris": "BUCKEYE",
+   "LglLabel": "City of Buckeye",
+   "Ward": "2",
+   "BdName": "BUCKEYE DIST 2"
+  },
+  {
+   "OBJECTID": 3,
+   "Juris": "BUCKEYE",
+   "LglLabel": "City of Buckeye",
+   "Ward": "3",
+   "BdName": "BUCKEYE DIST 3"
+  },
+  {
+   "OBJECTID": 4,
+   "Juris": "BUCKEYE",
+   "LglLabel": "City of Buckeye",
+   "Ward": "4",
+   "BdName": "BUCKEYE DIST 4"
+  },
+  {
+   "OBJECTID": 5,
+   "Juris": "BUCKEYE",
+   "LglLabel": "City of Buckeye",
+   "Ward": "5",
+   "BdName": "BUCKEYE DIST 5"
+  },
+  {
+   "OBJECTID": 6,
+   "Juris": "BUCKEYE",
+   "LglLabel": "City of Buckeye",
+   "Ward": "6",
+   "BdName": "BUCKEYE DIST 6"
+  },
+  {
+   "OBJECTID": 7,
+   "Juris": "GLENDALE",
+   "LglLabel": "City of Glendale",
+   "Ward": "BARREL",
+   "BdName": "GLENDALE DIST 3 - BARREL"
+  },
+  {
+   "OBJECTID": 8,
+   "Juris": "GLENDALE",
+   "LglLabel": "City of Glendale",
+   "Ward": "CACTUS",
+   "BdName": "GLENDALE DIST 5 - CACTUS"
+  },
+  {
+   "OBJECTID": 9,
+   "Juris": "GLENDALE",
+   "LglLabel": "City of Glendale",
+   "Ward": "CHOLLA",
+   "BdName": "GLENDALE DIST 1 - CHOLLA"
+  },
+  {
+   "OBJECTID": 10,
+   "Juris": "GLENDALE",
+   "LglLabel": "City of Glendale",
+   "Ward": "OCOTILLO",
+   "BdName": "GLENDALE DIST 4 - OCOTILLO"
+  },
+  {
+   "OBJECTID": 11,
+   "Juris": "GLENDALE",
+   "LglLabel": "City of Glendale",
+   "Ward": "SAHUARO",
+   "BdName": "GLENDALE DIST 2 - SAHUARO"
+  },
+  {
+   "OBJECTID": 12,
+   "Juris": "GLENDALE",
+   "LglLabel": "City of Glendale",
+   "Ward": "YUCCA",
+   "BdName": "GLENDALE DIST 6 - YUCCA"
+  },
+  {
+   "OBJECTID": 13,
+   "Juris": "MESA",
+   "LglLabel": "City of Mesa",
+   "Ward": "1",
+   "BdName": "MESA DIST 1"
+  },
+  {
+   "OBJECTID": 14,
+   "Juris": "MESA",
+   "LglLabel": "City of Mesa",
+   "Ward": "2",
+   "BdName": "MESA DIST 2"
+  },
+  {
+   "OBJECTID": 15,
+   "Juris": "MESA",
+   "LglLabel": "City of Mesa",
+   "Ward": "3",
+   "BdName": "MESA DIST 3"
+  },
+  {
+   "OBJECTID": 16,
+   "Juris": "MESA",
+   "LglLabel": "City of Mesa",
+   "Ward": "4",
+   "BdName": "MESA DIST 4"
+  },
+  {
+   "OBJECTID": 17,
+   "Juris": "MESA",
+   "LglLabel": "City of Mesa",
+   "Ward": "5",
+   "BdName": "MESA DIST 5"
+  },
+  {
+   "OBJECTID": 18,
+   "Juris": "MESA",
+   "LglLabel": "City of Mesa",
+   "Ward": "6",
+   "BdName": "MESA DIST 6"
+  },
+  {
+   "OBJECTID": 19,
+   "Juris": "PEORIA",
+   "LglLabel": "City of Peoria",
+   "Ward": "ACACIA",
+   "BdName": "PEORIA DIST 5 - ACACIA"
+  },
+  {
+   "OBJECTID": 20,
+   "Juris": "PEORIA",
+   "LglLabel": "City of Peoria",
+   "Ward": "IRONWOOD",
+   "BdName": "PEORIA DIST 2 - IRONWOOD"
+  },
+  {
+   "OBJECTID": 21,
+   "Juris": "PEORIA",
+   "LglLabel": "City of Peoria",
+   "Ward": "MESQUITE",
+   "BdName": "PEORIA DIST 1 - MESQUITE"
+  },
+  {
+   "OBJECTID": 22,
+   "Juris": "PEORIA",
+   "LglLabel": "City of Peoria",
+   "Ward": "PALO VERDE",
+   "BdName": "PEORIA DIST 3 - PALO VERDE"
+  },
+  {
+   "OBJECTID": 23,
+   "Juris": "PEORIA",
+   "LglLabel": "City of Peoria",
+   "Ward": "PINE",
+   "BdName": "PEORIA DIST 6 - PINE"
+  },
+  {
+   "OBJECTID": 24,
+   "Juris": "PEORIA",
+   "LglLabel": "City of Peoria",
+   "Ward": "WILLOW",
+   "BdName": "PEORIA DIST 4 - WILLOW"
+  },
+  {
+   "OBJECTID": 25,
+   "Juris": "PHOENIX",
+   "LglLabel": "City of Phoenix",
+   "Ward": "1",
+   "BdName": "PHOENIX DIST 1"
+  },
+  {
+   "OBJECTID": 26,
+   "Juris": "PHOENIX",
+   "LglLabel": "City of Phoenix",
+   "Ward": "2",
+   "BdName": "PHOENIX DIST 2"
+  },
+  {
+   "OBJECTID": 27,
+   "Juris": "PHOENIX",
+   "LglLabel": "City of Phoenix",
+   "Ward": "3",
+   "BdName": "PHOENIX DIST 3"
+  },
+  {
+   "OBJECTID": 28,
+   "Juris": "PHOENIX",
+   "LglLabel": "City of Phoenix",
+   "Ward": "4",
+   "BdName": "PHOENIX DIST 4"
+  },
+  {
+   "OBJECTID": 29,
+   "Juris": "PHOENIX",
+   "LglLabel": "City of Phoenix",
+   "Ward": "5",
+   "BdName": "PHOENIX DIST 5"
+  },
+  {
+   "OBJECTID": 30,
+   "Juris": "PHOENIX",
+   "LglLabel": "City of Phoenix",
+   "Ward": "6",
+   "BdName": "PHOENIX DIST 6"
+  },
+  {
+   "OBJECTID": 31,
+   "Juris": "PHOENIX",
+   "LglLabel": "City of Phoenix",
+   "Ward": "7",
+   "BdName": "PHOENIX DIST 7"
+  },
+  {
+   "OBJECTID": 32,
+   "Juris": "PHOENIX",
+   "LglLabel": "City of Phoenix",
+   "Ward": "8",
+   "BdName": "PHOENIX DIST 8"
+  },
+  {
+   "OBJECTID": 33,
+   "Juris": "SURPRISE",
+   "LglLabel": "City of Surprise",
+   "Ward": "ACACIA",
+   "BdName": "SURPRISE DIST 1 - ACACIA"
+  },
+  {
+   "OBJECTID": 34,
+   "Juris": "SURPRISE",
+   "LglLabel": "City of Surprise",
+   "Ward": "COTTONWOOD",
+   "BdName": "SURPRISE DIST 2 - COTTONWOOD"
+  },
+  {
+   "OBJECTID": 35,
+   "Juris": "SURPRISE",
+   "LglLabel": "City of Surprise",
+   "Ward": "MESQUITE",
+   "BdName": "SURPRISE DIST 3 - MESQUITE"
+  },
+  {
+   "OBJECTID": 36,
+   "Juris": "SURPRISE",
+   "LglLabel": "City of Surprise",
+   "Ward": "MULBERRY",
+   "BdName": "SURPRISE DIST 4 - MULBERRY"
+  },
+  {
+   "OBJECTID": 37,
+   "Juris": "SURPRISE",
+   "LglLabel": "City of Surprise",
+   "Ward": "PALM",
+   "BdName": "SURPRISE DIST 5 - PALM"
+  },
+  {
+   "OBJECTID": 38,
+   "Juris": "SURPRISE",
+   "LglLabel": "City of Surprise",
+   "Ward": "PALO VERDE",
+   "BdName": "SURPRISE DIST 6 - PALO VERDE"
+  },
+  {
+   "OBJECTID": 39,
+   "Juris": "BUCKEYE",
+   "LglLabel": "City of Buckeye",
+   "Ward": "1",
+   "BdName": "BUCKEYE DIST 1"
+  },
+  {
+   "OBJECTID": 40,
+   "Juris": "BUCKEYE",
+   "LglLabel": "City of Buckeye",
+   "Ward": "2",
+   "BdName": "BUCKEYE DIST 2"
+  },
+  {
+   "OBJECTID": 41,
+   "Juris": "BUCKEYE",
+   "LglLabel": "City of Buckeye",
+   "Ward": "3",
+   "BdName": "BUCKEYE DIST 3"
+  },
+  {
+   "OBJECTID": 42,
+   "Juris": "BUCKEYE",
+   "LglLabel": "City of Buckeye",
+   "Ward": "4",
+   "BdName": "BUCKEYE DIST 4"
+  },
+  {
+   "OBJECTID": 43,
+   "Juris": "BUCKEYE",
+   "LglLabel": "City of Buckeye",
+   "Ward": "5",
+   "BdName": "BUCKEYE DIST 5"
+  },
+  {
+   "OBJECTID": 44,
+   "Juris": "BUCKEYE",
+   "LglLabel": "City of Buckeye",
+   "Ward": "6",
+   "BdName": "BUCKEYE DIST 6"
+  },
+  {
+   "OBJECTID": 45,
+   "Juris": "GLENDALE",
+   "LglLabel": "City of Glendale",
+   "Ward": "BARREL",
+   "BdName": "GLENDALE DIST 3 - BARREL"
+  },
+  {
+   "OBJECTID": 46,
+   "Juris": "GLENDALE",
+   "LglLabel": "City of Glendale",
+   "Ward": "CACTUS",
+   "BdName": "GLENDALE DIST 5 - CACTUS"
+  },
+  {
+   "OBJECTID": 47,
+   "Juris": "GLENDALE",
+   "LglLabel": "City of Glendale",
+   "Ward": "CHOLLA",
+   "BdName": "GLENDALE DIST 1 - CHOLLA"
+  },
+  {
+   "OBJECTID": 48,
+   "Juris": "GLENDALE",
+   "LglLabel": "City of Glendale",
+   "Ward": "OCOTILLO",
+   "BdName": "GLENDALE DIST 4 - OCOTILLO"
+  },
+  {
+   "OBJECTID": 49,
+   "Juris": "GLENDALE",
+   "LglLabel": "City of Glendale",
+   "Ward": "SAHUARO",
+   "BdName": "GLENDALE DIST 2 - SAHUARO"
+  },
+  {
+   "OBJECTID": 50,
+   "Juris": "GLENDALE",
+   "LglLabel": "City of Glendale",
+   "Ward": "YUCCA",
+   "BdName": "GLENDALE DIST 6 - YUCCA"
+  },
+  {
+   "OBJECTID": 51,
+   "Juris": "MESA",
+   "LglLabel": "City of Mesa",
+   "Ward": "1",
+   "BdName": "MESA DIST 1"
+  },
+  {
+   "OBJECTID": 52,
+   "Juris": "MESA",
+   "LglLabel": "City of Mesa",
+   "Ward": "2",
+   "BdName": "MESA DIST 2"
+  },
+  {
+   "OBJECTID": 53,
+   "Juris": "MESA",
+   "LglLabel": "City of Mesa",
+   "Ward": "3",
+   "BdName": "MESA DIST 3"
+  },
+  {
+   "OBJECTID": 54,
+   "Juris": "MESA",
+   "LglLabel": "City of Mesa",
+   "Ward": "4",
+   "BdName": "MESA DIST 4"
+  },
+  {
+   "OBJECTID": 55,
+   "Juris": "MESA",
+   "LglLabel": "City of Mesa",
+   "Ward": "5",
+   "BdName": "MESA DIST 5"
+  },
+  {
+   "OBJECTID": 56,
+   "Juris": "MESA",
+   "LglLabel": "City of Mesa",
+   "Ward": "6",
+   "BdName": "MESA DIST 6"
+  },
+  {
+   "OBJECTID": 57,
+   "Juris": "PEORIA",
+   "LglLabel": "City of Peoria",
+   "Ward": "ACACIA",
+   "BdName": "PEORIA DIST 5 - ACACIA"
+  },
+  {
+   "OBJECTID": 58,
+   "Juris": "PEORIA",
+   "LglLabel": "City of Peoria",
+   "Ward": "IRONWOOD",
+   "BdName": "PEORIA DIST 2 - IRONWOOD"
+  },
+  {
+   "OBJECTID": 59,
+   "Juris": "PEORIA",
+   "LglLabel": "City of Peoria",
+   "Ward": "MESQUITE",
+   "BdName": "PEORIA DIST 1 - MESQUITE"
+  },
+  {
+   "OBJECTID": 60,
+   "Juris": "PEORIA",
+   "LglLabel": "City of Peoria",
+   "Ward": "PALO VERDE",
+   "BdName": "PEORIA DIST 3 - PALO VERDE"
+  }
  ],
- "s:Tucson Wards": [
-  [
-   "Tucson Equity Priority Index (TEPI): Ward 3 Census Block Groups",
-   "lsharp1_cotgis",
-   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/TEPI_Ward3BlkGrps_20250131/FeatureServer",
-   1796673655000
-  ],
-  [
-   "Tucson Equity Priority Index (TEPI): Ward 2 Census Block Groups",
-   "lsharp1_cotgis",
-   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/TEPI_Ward2BlkGrps_20250131/FeatureServer",
-   1796673663000
-  ],
-  [
-   "Tucson Equity Priority Index (TEPI): Ward 6 Census Block Groups",
-   "lsharp1_cotgis",
-   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/TEPI_Ward6BlkGrps_20250203/FeatureServer",
-   1796761482000
-  ],
-  [
-   "Tucson Equity Priority Index (TEPI): Ward 4 Census Block Groups",
-   "lsharp1_cotgis",
-   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/TEPI_Ward4BlkGrps_20250203/FeatureServer",
-   1796673647000
-  ],
-  [
-   "Tucson Equity Priority Index (TEPI): Ward 1 Census Block Groups",
-   "lsharp1_cotgis",
-   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/TEPI_Ward1BlkGrps_20250130/FeatureServer",
-   1796673668000
-  ],
-  [
-   "Tucson Equity Priority Index (TEPI): Ward 5 Census Tracts",
-   "lsharp1_cotgis",
-   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/Ward5_CensusTracts_20250506/FeatureServer",
-   1746651700000
-  ],
-  [
-   "Tucson Equity Priority Index (TEPI): Ward 4 Census Tracts",
-   "lsharp1_cotgis",
-   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/Ward4_CensusTracts_20250506/FeatureServer",
-   1746651302000
-  ],
-  [
-   "Tucson Equity Priority Index (TEPI): Ward 2 Census Tracts",
-   "lsharp1_cotgis",
-   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/Ward2_TEPI_CensusTracts_20250506/FeatureServer",
-   1746650890000
-  ],
-  [
-   "Tucson Equity Priority Index (TEPI): Ward 6 Census Tracts",
-   "lsharp1_cotgis",
-   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/Ward6_CensusTracts_20250506/FeatureServer",
-   1746652051000
-  ],
-  [
-   "Tucson Equity Priority Index (TEPI): Ward 1 Census Tracts",
-   "lsharp1_cotgis",
-   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/Ward1_TEPI_CensusTracts_20250506/FeatureServer",
-   1746649919000
-  ],
-  [
-   "Tucson Equity Priority Index (TEPI): Ward 3 Census Tracts",
-   "lsharp1_cotgis",
-   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/Ward3_CensusTracts_20250506/FeatureServer",
-   1746650740000
-  ],
-  [
-   "Wards - City of Tucson",
-   "AGOopendata",
-   "https://gisdata.pima.gov/arcgis1/rest/services/GISOpenData/Boundaries2/MapServer/3",
-   1614185894000
-  ],
-  [
-   "Ward Boundaries 2000",
-   "lsharp1_cotgis",
-   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/Ward_Boundaries_2000/FeatureServer",
-   1670948048000
-  ],
-  [
-   "City of Tucson Ward Boundaries",
-   "tucsondata_cotgis",
-   "https://utility.arcgis.com/usrsvcs/servers/62f3e831a85e448aa17d1fbfb6710514/rest/services/PublicMaps/Boundaries/MapServer/15",
-   1791569077000
-  ],
-  [
-   "Wards_SubsidizedHousing",
-   "lsharp1_cotgis",
-   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/Wards_SubsidizedHousing/FeatureServer",
-   1601593204000
-  ]
+ "tuc_wards": "Expecting value: line 2 column 1 (char 1)",
+ "mohave_fields": [
+  "OBJECTID",
+  "Shape",
+  "ID",
+  "AREA",
+  "DATA",
+  "MEMBERS",
+  "LOCKED",
+  "NAME",
+  "POPULATION",
+  "HISPANIC_O",
+  "NH_WHT",
+  "NH_DOJ_BLK",
+  "NH_DOJ_IND",
+  "NH_DOJ_ASN",
+  "NH_DOJ_HWN",
+  "NH_DOJ_OTH",
+  "NH_DOJ_OT1",
+  "F18_POP",
+  "H18_POP",
+  "NH18_WHT",
+  "NH18_DOJ_B",
+  "NH18_DOJ_I",
+  "NH18_DOJ_A",
+  "NH18_DOJ_H",
+  "NH18_DOJ_O",
+  "NH18_DOJ_1",
+  "IDEAL_VALU",
+  "DEVIATION",
+  "F_DEVIATIO",
+  "F_HISPANIC",
+  "F_NH_WHT",
+  "F_NH_DOJ_B",
+  "F_NH_DOJ_I",
+  "F_NH_DOJ_A",
+  "F_NH_DOJ_H",
+  "F_NH_DOJ_O",
+  "F_NH_DOJ_1",
+  "F_18_POP",
+  "F_H18_POP",
+  "F_NH18_WHT",
+  "F_NH18_DOJ",
+  "F_NH18_DO1",
+  "F_NH18_DO2",
+  "F_NH18_DO3",
+  "F_NH18_DO4",
+  "F_NH18_DO5",
+  "APRVD_DIST",
+  "Appr_Dist_Lbl",
+  "Shape_STArea__",
+  "Shape_STLength__",
+  "Shape_Length",
+  "Shape_Area"
  ],
- "s:\"Council Districts\" Mesa": [
-  [
-   "MESA COUNCIL DISTRICTS",
-   "mcmartinezaz",
-   "https://services6.arcgis.com/XXIBGXjuX5ynzm1i/arcgis/rest/services/MESA_COUNCIL_DISTRICTS/FeatureServer",
-   1738343046000
-  ],
-  [
-   "CouncilDistrict",
-   "ITDGIS",
-   "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/CouncilDistrict/FeatureServer",
-   1792499304000
-  ],
-  [
-   "Explore Mesa",
-   "MesaAz",
-   "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/Explore_Mesa/FeatureServer",
-   1793119301000
-  ],
-  [
-   "Maricopa County City Council Districts",
-   "MaricopaElectionsGIS",
-   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_City_Council_Districts/FeatureServer",
-   1768586782000
-  ],
-  [
-   "MesaCouncilDistricts",
-   "MesaAz",
-   "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/MesaCouncilDistricts/FeatureServer",
-   1574200648000
-  ],
-  [
-   "Addresses",
-   "ITDGIS",
-   "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/Address/FeatureServer",
-   1792498696000
-  ],
-  [
-   "Mesa AZ iTree Inventory_WFL1",
-   "MesaAz",
-   "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/Mesa_AZ_iTree_Inventory_WFL1/FeatureServer",
-   1746035921000
-  ],
-  [
-   "Mesa AZ iTree Canopy Cover 2025_WFL1",
-   "MesaAz",
-   "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/Mesa_AZ_iTree_Canopy_Cover_2025_WFL1/FeatureServer",
-   1746035801000
-  ],
-  [
-   "West_Mesa_Heat_Action_Landbase_Data",
-   "nsmilovs_asu",
-   "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/West_Mesa_Heat_Action_Landbase_Data/FeatureServer",
-   1649707543000
-  ],
-  [
-   "WestMesaRiverCommunityHeatProject_WFL1",
-   "nsmilovs_asu",
-   "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/WestMesaRiverCommunityHeatProject_WFL1/FeatureServer",
-   1582659971000
-  ],
-  [
-   "Mesa_Neighborhoods_HOAs",
-   "ITDGIS",
-   "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/Mesa_Neighborhoods_HOAs/FeatureServer",
-   1792499513000
-  ],
-  [
-   "Address_1424300337393713068",
-   "ksadash1_asu",
-   "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/Address_1424300337393713068/FeatureServer",
-   1712087307000
-  ],
-  [
-   "City of Mesa - Key Facts by Council District",
-   "Joseph_Peters@esri.com_government",
-   "https://services7.arcgis.com/33Tmvrm3G2UZLFK9/arcgis/rest/services/Joseph_Peters_esri_com_government_BA_f5d5bad9d4e74ff1/FeatureServer",
-   1668108600000
-  ],
-  [
-   "International District Vacant Lots - Vacant_Lots_NMCDC_copy",
-   "EMcRae_NMCDC",
-   "https://services.arcgis.com/LGtNQDlIZBdntoA9/arcgis/rest/services/Vacant_Lots_NMCDC_copy/FeatureServer",
-   1701402406000
-  ],
-  [
-   "International District Abandoned Propertied - Abandoned_Properties_NMCDC_copy",
-   "EMcRae_NMCDC",
-   "https://services.arcgis.com/LGtNQDlIZBdntoA9/arcgis/rest/services/Abandoned_Properties_NMCDC_copy/FeatureServer",
-   1701402406000
-  ]
+ "mohave_name": "Board of Supervisors Districts",
+ "mohave_rows": [
+  {
+   "OBJECTID": 1,
+   "ID": 110489,
+   "AREA": null,
+   "DATA": 6,
+   "MEMBERS": 1,
+   "LOCKED": " ",
+   "NAME": " ",
+   "POPULATION": 40208,
+   "HISPANIC_O": 5037,
+   "NH_WHT": 31843,
+   "NH_DOJ_BLK": 400,
+   "NH_DOJ_IND": 2200,
+   "NH_DOJ_ASN": 482,
+   "NH_DOJ_HWN": 122,
+   "NH_DOJ_OTH": 46,
+   "NH_DOJ_OT1": 78,
+   "F18_POP": 28108,
+   "H18_POP": 3014,
+   "NH18_WHT": 22908,
+   "NH18_DOJ_B": 230,
+   "NH18_DOJ_I": 1437,
+   "NH18_DOJ_A": 365,
+   "NH18_DOJ_H": 85,
+   "NH18_DOJ_O": 28,
+   "NH18_DOJ_1": 41,
+   "IDEAL_VALU": 40037,
+   "DEVIATION": 171,
+   "F_DEVIATIO": 0.004271,
+   "F_HISPANIC": 0.125274,
+   "F_NH_WHT": 0.791957,
+   "F_NH_DOJ_B": 0.009948,
+   "F_NH_DOJ_I": 0.054715,
+   "F_NH_DOJ_A": 0.011988,
+   "F_NH_DOJ_H": 0.003034,
+   "F_NH_DOJ_O": 0.001144,
+   "F_NH_DOJ_1": 0.00194,
+   "F_18_POP": 0.699065,
+   "F_H18_POP": 0.107229,
+   "F_NH18_WHT": 0.814999,
+   "F_NH18_DOJ": 0.008183,
+   "F_NH18_DO1": 0.051124,
+   "F_NH18_DO2": 0.012986,
+   "F_NH18_DO3": 0.003024,
+   "F_NH18_DO4": 0.000996,
+   "F_NH18_DO5": 0.001459,
+   "APRVD_DIST": "1",
+   "Appr_Dist_Lbl": "BOS DIST - 1",
+   "Shape_STArea__": 234636641867.2638,
+   "Shape_STLength__": 3480926.8070544153,
+   "Shape_Length": 1310719.484870573,
+   "Shape_Area": 33387269171.750793
+  },
+  {
+   "OBJECTID": 2,
+   "ID": 57830,
+   "AREA": null,
+   "DATA": 4,
+   "MEMBERS": 1,
+   "LOCKED": " ",
+   "NAME": " ",
+   "POPULATION": 40132,
+   "HISPANIC_O": 9505,
+   "NH_WHT": 28555,
+   "NH_DOJ_BLK": 632,
+   "NH_DOJ_IND": 519,
+   "NH_DOJ_ASN": 679,
+   "NH_DOJ_HWN": 81,
+   "NH_DOJ_OTH": 64,
+   "NH_DOJ_OT1": 97,
+   "F18_POP": 32198,
+   "H18_POP": 6078,
+   "NH18_WHT": 24579,
+   "NH18_DOJ_B": 412,
+   "NH18_DOJ_I": 412,
+   "NH18_DOJ_A": 550,
+   "NH18_DOJ_H": 58,
+   "NH18_DOJ_O": 45,
+   "NH18_DOJ_1": 64,
+   "IDEAL_VALU": 40037,
+   "DEVIATION": 95,
+   "F_DEVIATIO": 0.002373,
+   "F_HISPANIC": 0.236843,
+   "F_NH_WHT": 0.711527,
+   "F_NH_DOJ_B": 0.015748,
+   "F_NH_DOJ_I": 0.012932,
+   "F_NH_DOJ_A": 0.016919,
+   "F_NH_DOJ_H": 0.002018,
+   "F_NH_DOJ_O": 0.001595,
+   "F_NH_DOJ_1": 0.002417,
+   "F_18_POP": 0.802302,
+   "F_H18_POP": 0.188769,
+   "F_NH18_WHT": 0.76337,
+   "F_NH18_DOJ": 0.012796,
+   "F_NH18_DO1": 0.012796,
+   "F_NH18_DO2": 0.017082,
+   "F_NH18_DO3": 0.001801,
+   "F_NH18_DO4": 0.001398,
+   "F_NH18_DO5": 0.001988,
+   "APRVD_DIST": "2",
+   "Appr_Dist_Lbl": "BOS DIST - 2",
+   "Shape_STArea__": 8486934847.888687,
+   "Shape_STLength__": 497235.60144224664,
+   "Shape_Length": 185889.41763491533,
+   "Shape_Area": 1185475539.2887738
+  },
+  {
+   "OBJECTID": 3,
+   "ID": 57898,
+   "AREA": null,
+   "DATA": 3,
+   "MEMBERS": 1,
+   "LOCKED": " ",
+   "NAME": " ",
+   "POPULATION": 39532,
+   "HISPANIC_O": 4638,
+   "NH_WHT": 33299,
+   "NH_DOJ_BLK": 338,
+   "NH_DOJ_IND": 541,
+   "NH_DOJ_ASN": 540,
+   "NH_DOJ_HWN": 69,
+   "NH_DOJ_OTH": 53,
+   "NH_DOJ_OT1": 54,
+   "F18_POP": 32343,
+   "H18_POP": 2922,
+   "NH18_WHT": 28277,
+   "NH18_DOJ_B": 213,
+   "NH18_DOJ_I": 425,
+   "NH18_DOJ_A": 384,
+   "NH18_DOJ_H": 48,
+   "NH18_DOJ_O": 36,
+   "NH18_DOJ_1": 38,
+   "IDEAL_VALU": 40037,
+   "DEVIATION": -505,
+   "F_DEVIATIO": -0.012613,
+   "F_HISPANIC": 0.117323,
+   "F_NH_WHT": 0.84233,
+   "F_NH_DOJ_B": 0.00855,
+   "F_NH_DOJ_I": 0.013685,
+   "F_NH_DOJ_A": 0.01366,
+   "F_NH_DOJ_H": 0.001745,
+   "F_NH_DOJ_O": 0.001341,
+   "F_NH_DOJ_1": 0.001366,
+   "F_18_POP": 0.818147,
+   "F_H18_POP": 0.090344,
+   "F_NH18_WHT": 0.874285,
+   "F_NH18_DOJ": 0.006586,
+   "F_NH18_DO1": 0.01314,
+   "F_NH18_DO2": 0.011873,
+   "F_NH18_DO3": 0.001484,
+   "F_NH18_DO4": 0.001113,
+   "F_NH18_DO5": 0.001175,
+   "APRVD_DIST": "3",
+   "Appr_Dist_Lbl": "BOS DIST - 3",
+   "Shape_STArea__": 20388199566.9663,
+   "Shape_STLength__": 746841.8879660835,
+   "Shape_Length": 276170.6952702258,
+   "Shape_Area": 2789633264.993021
+  },
+  {
+   "OBJECTID": 4,
+   "ID": 57983,
+   "AREA": null,
+   "DATA": 2,
+   "MEMBERS": 1,
+   "LOCKED": " ",
+   "NAME": " ",
+   "POPULATION": 40563,
+   "HISPANIC_O": 5885,
+   "NH_WHT": 32574,
+   "NH_DOJ_BLK": 345,
+   "NH_DOJ_IND": 1052,
+   "NH_DOJ_ASN": 477,
+   "NH_DOJ_HWN": 74,
+   "NH_DOJ_OTH": 36,
+   "NH_DOJ_OT1": 120,
+   "F18_POP": 33223,
+   "H18_POP": 3708,
+   "NH18_WHT": 28034,
+   "NH18_DOJ_B": 222,
+   "NH18_DOJ_I": 742,
+   "NH18_DOJ_A": 367,
+   "NH18_DOJ_H": 56,
+   "NH18_DOJ_O": 26,
+   "NH18_DOJ_1": 68,
+   "IDEAL_VALU": 40037,
+   "DEVIATION": 526,
+   "F_DEVIATIO": 0.013138,
+   "F_HISPANIC": 0.145083,
+   "F_NH_WHT": 0.803047,
+   "F_NH_DOJ_B": 0.008505,
+   "F_NH_DOJ_I": 0.025935,
+   "F_NH_DOJ_A": 0.011759,
+   "F_NH_DOJ_H": 0.001824,
+   "F_NH_DOJ_O": 0.000888,
+   "F_NH_DOJ_1": 0.002958,
+   "F_18_POP": 0.819047,
+   "F_H18_POP": 0.111609,
+   "F_NH18_WHT": 0.843813,
+   "F_NH18_DOJ": 0.006682,
+   "F_NH18_DO1": 0.022334,
+   "F_NH18_DO2": 0.011047,
+   "F_NH18_DO3": 0.001686,
+   "F_NH18_DO4": 0.000783,
+   "F_NH18_DO5": 0.002047,
+   "APRVD_DIST": "5",
+   "Appr_Dist_Lbl": "BOS DIST - 5",
+   "Shape_STArea__": 30010651210.22493,
+   "Shape_STLength__": 1110761.8233852743,
+   "Shape_Length": 412879.71248440293,
+   "Shape_Area": 4140950794.982353
+  },
+  {
+   "OBJECTID": 5,
+   "ID": 58063,
+   "AREA": null,
+   "DATA": 5,
+   "MEMBERS": 1,
+   "LOCKED": " ",
+   "NAME": " ",
+   "POPULATION": 39751,
+   "HISPANIC_O": 4504,
+   "NH_WHT": 33107,
+   "NH_DOJ_BLK": 564,
+   "NH_DOJ_IND": 833,
+   "NH_DOJ_ASN": 503,
+   "NH_DOJ_HWN": 98,
+   "NH_DOJ_OTH": 42,
+   "NH_DOJ_OT1": 100,
+   "F18_POP": 33049,
+   "H18_POP": 3264,
+   "NH18_WHT": 28092,
+   "NH18_DOJ_B": 441,
+   "NH18_DOJ_I": 691,
+   "NH18_DOJ_A": 393,
+   "NH18_DOJ_H": 67,
+   "NH18_DOJ_O": 32,
+   "NH18_DOJ_1": 69,
+   "IDEAL_VALU": 40037,
+   "DEVIATION": -286,
+   "F_DEVIATIO": -0.007143,
+   "F_HISPANIC": 0.113305,
+   "F_NH_WHT": 0.83286,
+   "F_NH_DOJ_B": 0.014188,
+   "F_NH_DOJ_I": 0.020955,
+   "F_NH_DOJ_A": 0.012654,
+   "F_NH_DOJ_H": 0.002465,
+   "F_NH_DOJ_O": 0.001057,
+   "F_NH_DOJ_1": 0.002516,
+   "F_18_POP": 0.8314,
+   "F_H18_POP": 0.098762,
+   "F_NH18_WHT": 0.850011,
+   "F_NH18_DOJ": 0.013344,
+   "F_NH18_DO1": 0.020908,
+   "F_NH18_DO2": 0.011891,
+   "F_NH18_DO3": 0.002027,
+   "F_NH18_DO4": 0.000968,
+   "F_NH18_DO5": 0.002088,
+   "APRVD_DIST": "4",
+   "Appr_Dist_Lbl": "BOS DIST - 4",
+   "Shape_STArea__": 81701424312.30054,
+   "Shape_STLength__": 2170114.1782374894,
+   "Shape_Length": 813949.124278128,
+   "Shape_Area": 11494363581.111572
+  }
  ],
- "s:\"Board of Supervisors\" districts Arizona county": [
+ "navajo_fields": [
+  "Type",
+  "Name",
+  "Code",
+  "OBJECTID",
+  "GlobalID",
+  "TypeName",
+  "Shape__Area",
+  "Shape__Length"
+ ],
+ "navajo_name": "ElectionDistricts",
+ "navajo_rows": [
+  {
+   "Type": "BS",
+   "Name": "Supervisor District #1",
+   "Code": "BS01",
+   "OBJECTID": 1,
+   "GlobalID": "5b259a87-1a19-4aa3-86cd-893996719042",
+   "TypeName": "Supervisor",
+   "Shape__Area": 0.8218143845570012,
+   "Shape__Length": 7.849208321311476
+  },
+  {
+   "Type": "BS",
+   "Name": "Supervisor District #2",
+   "Code": "BS02",
+   "OBJECTID": 2,
+   "GlobalID": "1e19ab1d-a57f-4478-8854-57e29062cbdf",
+   "TypeName": "Supervisor",
+   "Shape__Area": 0.8288905827687358,
+   "Shape__Length": 7.036343562188138
+  },
+  {
+   "Type": "BS",
+   "Name": "Supervisor District #3",
+   "Code": "BS03",
+   "OBJECTID": 3,
+   "GlobalID": "d112be86-10fb-4c7c-9081-8ee89041ccf5",
+   "TypeName": "Supervisor",
+   "Shape__Area": 0.5280713258002834,
+   "Shape__Length": 3.780898320016379
+  },
+  {
+   "Type": "BS",
+   "Name": "Supervisor District #4",
+   "Code": "BS04",
+   "OBJECTID": 4,
+   "GlobalID": "3f0e962c-5985-4757-a9fa-1218565a80de",
+   "TypeName": "Supervisor",
+   "Shape__Area": 0.11003273732853813,
+   "Shape__Length": 3.0159797988240595
+  },
+  {
+   "Type": "BS",
+   "Name": "Supervisor District #5",
+   "Code": "BS05",
+   "OBJECTID": 5,
+   "GlobalID": "4565ea39-b990-4ff5-990b-585710b83459",
+   "TypeName": "Supervisor",
+   "Shape__Area": 0.27066062781364053,
+   "Shape__Length": 3.5900189631806727
+  },
+  {
+   "Type": "CC",
+   "Name": "NPC District #1",
+   "Code": "CC01",
+   "OBJECTID": 6,
+   "GlobalID": "60d3ebe2-2b1d-4b8f-aeed-0d1a02f8ed10",
+   "TypeName": "Community College",
+   "Shape__Area": 0.8218143845570012,
+   "Shape__Length": 7.849208321311476
+  },
+  {
+   "Type": "CC",
+   "Name": "NPC District #2",
+   "Code": "CC02",
+   "OBJECTID": 7,
+   "GlobalID": "d5d319db-5e1e-4085-8654-e34b3e00a769",
+   "TypeName": "Community College",
+   "Shape__Area": 0.8288905827687358,
+   "Shape__Length": 7.036343562188138
+  },
+  {
+   "Type": "CC",
+   "Name": "NPC District #3",
+   "Code": "CC03",
+   "OBJECTID": 8,
+   "GlobalID": "68bbc1f1-257d-4a0e-8f62-bc14609e1401",
+   "TypeName": "Community College",
+   "Shape__Area": 0.5280713258002834,
+   "Shape__Length": 3.780898320016379
+  },
+  {
+   "Type": "CC",
+   "Name": "NPC District #4",
+   "Code": "CC04",
+   "OBJECTID": 9,
+   "GlobalID": "cbb7f2ee-789b-49a9-a830-5b28d0c932ac",
+   "TypeName": "Community College",
+   "Shape__Area": 0.11003273732853813,
+   "Shape__Length": 3.0159797988240595
+  },
+  {
+   "Type": "CC",
+   "Name": "NPC District #5",
+   "Code": "CC05",
+   "OBJECTID": 10,
+   "GlobalID": "75e45a1b-bd26-47f0-abb0-f9775da93770",
+   "TypeName": "Community College",
+   "Shape__Area": 0.27066062781364053,
+   "Shape__Length": 3.5900189631806727
+  },
+  {
+   "Type": "CG",
+   "Name": "Congressional District #2",
+   "Code": "CG02",
+   "OBJECTID": 11,
+   "GlobalID": "644fb064-ed76-4243-b6e9-3d2f5b3d2a36",
+   "TypeName": "Congressional",
+   "Shape__Area": 2.559558629823414,
+   "Shape__Length": 8.74866729956082
+  },
+  {
+   "Type": "CT",
+   "Name": "City of Holbrook",
+   "Code": "CT01",
+   "OBJECTID": 12,
+   "GlobalID": "5fddcc1d-969f-4a9d-86f3-35069cdc7be2",
+   "TypeName": "City",
+   "Shape__Area": 0.004280469686136712,
+   "Shape__Length": 0.46860578284760995
+  },
+  {
+   "Type": "CT",
+   "Name": "City of Show Low",
+   "Code": "CT02",
+   "OBJECTID": 13,
+   "GlobalID": "84d100e5-55e5-409e-83fd-00277dc28388",
+   "TypeName": "City",
+   "Shape__Area": 0.015869364100353778,
+   "Shape__Length": 1.1275314290641618
+  },
+  {
+   "Type": "CT",
+   "Name": "Town of Snowflake",
+   "Code": "CT03",
+   "OBJECTID": 14,
+   "GlobalID": "deff0ce7-9666-4ce9-944a-4a6491db137e",
+   "TypeName": "City",
+   "Shape__Area": 0.008663742230510252,
+   "Shape__Length": 0.7266515332932073
+  },
+  {
+   "Type": "CT",
+   "Name": "Town of Taylor",
+   "Code": "CT04",
+   "OBJECTID": 15,
+   "GlobalID": "e7684f7b-4177-4238-8456-a015e901e775",
+   "TypeName": "City",
+   "Shape__Area": 0.008047224009487763,
+   "Shape__Length": 0.9644727374159346
+  },
+  {
+   "Type": "CT",
+   "Name": "City of Winslow",
+   "Code": "CT05",
+   "OBJECTID": 16,
+   "GlobalID": "f8c22395-0bcf-4741-a598-59a8660040f3",
+   "TypeName": "City",
+   "Shape__Area": 0.003264537171617121,
+   "Shape__Length": 0.43519537553306176
+  },
+  {
+   "Type": "CT",
+   "Name": "Town of Pinetop-Lakeside",
+   "Code": "CT06",
+   "OBJECTID": 17,
+   "GlobalID": "514db53d-1905-4922-a7ac-3bc0a7a27ac7",
+   "TypeName": "City",
+   "Shape__Area": 0.0031168532416359085,
+   "Shape__Length": 0.6525175400684624
+  },
+  {
+   "Type": "FC",
+   "Name": "Silver Creek Flood Control",
+   "Code": "FC01",
+   "OBJECTID": 18,
+   "GlobalID": "e2e87559-47ff-4752-a8a8-3c092b669185",
+   "TypeName": "Flood Control",
+   "Shape__Area": 0.014179787375041997,
+   "Shape__Length": 1.4884794326792905
+  },
+  {
+   "Type": "FD",
+   "Name": "Joseph City Fire District",
+   "Code": "FD02",
+   "OBJECTID": 19,
+   "GlobalID": "206cc335-4420-4264-8c0d-5b1bc9660968",
+   "TypeName": "Fire",
+   "Shape__Area": 0.0014425388380914228,
+   "Shape__Length": 0.29901490563741606
+  },
+  {
+   "Type": "FD",
+   "Name": "Clay Springs Fire District",
+   "Code": "FD03",
+   "OBJECTID": 20,
+   "GlobalID": "6e27e166-78d0-46c7-9069-343a2b8c7feb",
+   "TypeName": "Fire",
+   "Shape__Area": 0.017697032599926388,
+   "Shape__Length": 0.9170412301645771
+  },
+  {
+   "Type": "FD",
+   "Name": "Heber-Overgard Fire District",
+   "Code": "FD04",
+   "OBJECTID": 21,
+   "GlobalID": "754661ac-f833-4695-b462-25d135f078f8",
+   "TypeName": "Fire",
+   "Shape__Area": 0.026045268424468304,
+   "Shape__Length": 1.2653558302920818
+  },
+  {
+   "Type": "FD",
+   "Name": "Timber Mesa Fire District",
+   "Code": "FD05",
+   "OBJECTID": 22,
+   "GlobalID": "4e380948-c9f7-4273-a5ae-bf524ddab610",
+   "TypeName": "Fire",
+   "Shape__Area": 0.05507316596799683,
+   "Shape__Length": 3.099678150175402
+  },
+  {
+   "Type": "FD",
+   "Name": "Woodruff Fire District",
+   "Code": "FD06",
+   "OBJECTID": 23,
+   "GlobalID": "96b126ad-30a8-424a-ac62-b3fd217a8c95",
+   "TypeName": "Fire",
+   "Shape__Area": 0.0003570954215774691,
+   "Shape__Length": 0.08019161809775176
+  },
+  {
+   "Type": "FD",
+   "Name": "Sun Valley Fire District",
+   "Code": "FD07",
+   "OBJECTID": 24,
+   "GlobalID": "dbd9092b-e8ee-43bc-8ff7-ae607ee71e1c",
+   "TypeName": "Fire",
+   "Shape__Area": 0.005811557517063193,
+   "Shape__Length": 0.4325514761642354
+  },
+  {
+   "Type": "FD",
+   "Name": "Pinetop Fire District",
+   "Code": "FD11",
+   "OBJECTID": 25,
+   "GlobalID": "48ff62c0-b785-48e6-ae5a-8a2fd9dcceab",
+   "TypeName": "Fire",
+   "Shape__Area": 0.0029695732089294324,
+   "Shape__Length": 0.8367926517211394
+  },
+  {
+   "Type": "HD",
+   "Name": "Navapache Hospital District",
+   "Code": "HD01",
+   "OBJECTID": 27,
+   "GlobalID": "e2fc131a-27f9-47e0-8bc2-6698f35fdb3b",
+   "TypeName": "Hospital",
+   "Shape__Area": 0.2960293207158884,
+   "Shape__Length": 6.610940435439642
+  },
+  {
+   "Type": "ID",
+   "Name": "Woodruff Irrigation District",
+   "Code": "ID01",
+   "OBJECTID": 28,
+   "GlobalID": "0934e094-0173-4aa0-a1da-7e665d0147db",
+   "TypeName": "Improvement",
+   "Shape__Area": 0.0003570954215774691,
+   "Shape__Length": 0.08019161809775176
+  },
+  {
+   "Type": "JP",
+   "Name": "Justice of the Peace District #2 - Winslow",
+   "Code": "JP02",
+   "OBJECTID": 30,
+   "GlobalID": "2b7402d7-f48b-42d4-b23b-51f17de635a6",
+   "TypeName": "Justice",
+   "Shape__Area": 0.5143231052488773,
+   "Shape__Length": 4.407586933776231
+  },
+  {
+   "Type": "JP",
+   "Name": "Justice of the Peace District #3 - Snowflake",
+   "Code": "JP03",
+   "OBJECTID": 31,
+   "GlobalID": "7954ab5a-1b0c-4615-9810-e807ac7176f1",
+   "TypeName": "Justice",
+   "Shape__Area": 0.3427486019218122,
+   "Shape__Length": 3.741687982237958
+  },
+  {
+   "Type": "JP",
+   "Name": "Justice of the Peace District #4 - Kayenta",
+   "Code": "JP04",
+   "OBJECTID": 32,
+   "GlobalID": "fcd4cbfd-37f4-492a-9944-eb0f0c5abc15",
+   "TypeName": "Justice",
+   "Shape__Area": 0.7593126404087798,
+   "Shape__Length": 3.967899232798948
+  },
+  {
+   "Type": "JP",
+   "Name": "Justice of the Peace District #5 - Show Low",
+   "Code": "JP05",
+   "OBJECTID": 33,
+   "GlobalID": "6719852a-5cea-4701-b708-dd9e502eb1db",
+   "TypeName": "Justice",
+   "Shape__Area": 0.11566643198830207,
+   "Shape__Length": 2.1096439685566115
+  },
+  {
+   "Type": "JP",
+   "Name": "Justice of the Peace District #6 - Pinetop",
+   "Code": "JP06",
+   "OBJECTID": 34,
+   "GlobalID": "e30a805a-d477-4197-9799-db2f1b47dcd0",
+   "TypeName": "Justice",
+   "Shape__Area": 0.27863946251000016,
+   "Shape__Length": 3.5828909581142696
+  },
+  {
+   "Type": "JT",
+   "Name": "NAVIT #3 -  Holbrook",
+   "Code": "JT03",
+   "OBJECTID": 35,
+   "GlobalID": "4c5268ab-bc68-4108-a98d-e05e60a90fab",
+   "TypeName": "Joint Technical",
+   "Shape__Area": 0.40280004009491677,
+   "Shape__Length": 3.25556533271709
+  },
+  {
+   "Type": "JT",
+   "Name": "NAVIT #4 - Pinon",
+   "Code": "JT04",
+   "OBJECTID": 36,
+   "GlobalID": "0b7428f8-355d-4e47-a810-4ec31f14326d",
+   "TypeName": "Joint Technical",
+   "Shape__Area": 0.2439559996148546,
+   "Shape__Length": 2.398428439981043
+  },
+  {
+   "Type": "JT",
+   "Name": "NAVIT #5 - Snowflake",
+   "Code": "JT05",
+   "OBJECTID": 37,
+   "GlobalID": "e494b650-ba38-4d01-8c62-587db91c583f",
+   "TypeName": "Joint Technical",
+   "Shape__Area": 0.14945185444048548,
+   "Shape__Length": 1.8877744994807288
+  },
+  {
+   "Type": "JT",
+   "Name": "NAVIT #6 - Heber",
+   "Code": "JT06",
+   "OBJECTID": 38,
+   "GlobalID": "32c6c287-15bc-445d-8f42-e563b254467a",
+   "TypeName": "Joint Technical",
+   "Shape__Area": 0.14738493265917896,
+   "Shape__Length": 1.900482791705814
+  },
+  {
+   "Type": "JT",
+   "Name": "NAVIT #10 - Show Low",
+   "Code": "JT10",
+   "OBJECTID": 39,
+   "GlobalID": "688a900c-524f-405f-9d81-b9e48b7146b6",
+   "TypeName": "Joint Technical",
+   "Shape__Area": 0.08965848932143672,
+   "Shape__Length": 1.5723058175399212
+  },
+  {
+   "Type": "JT",
+   "Name": "NAVIT #20 - Whiteriver",
+   "Code": "JT20",
+   "OBJECTID": 40,
+   "GlobalID": "7fed62be-b736-4814-8bc4-691c38549ffd",
+   "TypeName": "Joint Technical",
+   "Shape__Area": 0.25870791071110943,
+   "Shape__Length": 3.3487329820441327
+  },
+  {
+   "Type": "JT",
+   "Name": "NAVIT #27 - Kayenta",
+   "Code": "JT27",
+   "OBJECTID": 41,
+   "GlobalID": "daedd0b1-a65b-43de-86d6-ac0e4255d6f8",
+   "TypeName": "Joint Technical",
+   "Shape__Area": 0.5260396669016245,
+   "Shape__Length": 2.908484724503974
+  },
+  {
+   "Type": "JT",
+   "Name": "NAVIT #32 - Blue Ridge",
+   "Code": "JT32",
+   "OBJECTID": 42,
+   "GlobalID": "e253117a-01df-4a15-9a9a-51e61a0c59b4",
+   "TypeName": "Joint Technical",
+   "Shape__Area": 0.019504318026292822,
+   "Shape__Length": 0.6195074088821882
+  },
+  {
+   "Type": "RC",
+   "Name": "White Mountain Lake Recreation District",
+   "Code": "RC01",
+   "OBJECTID": 45,
+   "GlobalID": "e435e4ba-0ad9-40ed-badb-692f87592869",
+   "TypeName": "Recreation",
+   "Shape__Area": 0.0012009233605567715,
+   "Shape__Length": 0.36344944350189423
+  },
+  {
+   "Type": "RI",
+   "Name": "White Mountain Lake Road District #2",
+   "Code": "RI02",
+   "OBJECTID": 46,
+   "GlobalID": "51d9b376-bc5f-4bc9-9eb6-95a9835f0211",
+   "TypeName": "Road Improvement",
+   "Shape__Area": 0.0002870243583856791,
+   "Shape__Length": 0.16214094357144043
+  },
+  {
+   "Type": "RI",
+   "Name": "Timberland Acres Road District #1",
+   "Code": "RI01",
+   "OBJECTID": 47,
+   "GlobalID": "eb625a67-9c5a-409b-8bec-8448babcb3b8",
+   "TypeName": "Road Improvement",
+   "Shape__Area": 0.000243617901332982,
+   "Shape__Length": 0.06760108131852646
+  },
+  {
+   "Type": "SA",
+   "Name": "Joseph City Sanitary District",
+   "Code": "SA01",
+   "OBJECTID": 48,
+   "GlobalID": "250b77bb-4842-4eb9-ae98-294f13889a05",
+   "TypeName": "Sanitary",
+   "Shape__Area": 0.001119762773214461,
+   "Shape__Length": 0.23154247891767463
+  },
+  {
+   "Type": "SA",
+   "Name": "Pinetop-Lakeside Sanitary District",
+   "Code": "SA02",
+   "OBJECTID": 49,
+   "GlobalID": "23fab503-28ab-40b5-8b2b-6e936f4ef275",
+   "TypeName": "Sanitary",
+   "Shape__Area": 0.0038105489315967134,
+   "Shape__Length": 1.2585386065943793
+  },
+  {
+   "Type": "SA",
+   "Name": "Heber-Overgaard Sanitary District",
+   "Code": "SA03",
+   "OBJECTID": 50,
+   "GlobalID": "fa2abd2f-c482-4369-8572-8f9587cbce28",
+   "TypeName": "Sanitary",
+   "Shape__Area": 0.026045268424468304,
+   "Shape__Length": 1.2653558302920818
+  },
+  {
+   "Type": "SD",
+   "Name": "Winslow Unified School District #1",
+   "Code": "SD01",
+   "OBJECTID": 51,
+   "GlobalID": "1de0da5b-6a48-418e-ae87-9d643b01c9a8",
+   "TypeName": "School",
+   "Shape__Area": 0.25691047073360096,
+   "Shape__Length": 2.3913046818035895
+  },
+  {
+   "Type": "SD",
+   "Name": "Joseph City Unified School District #2",
+   "Code": "SD02",
+   "OBJECTID": 52,
+   "GlobalID": "60a61ec0-7b1d-4f63-b619-78e0c181ae16",
+   "TypeName": "School",
+   "Shape__Area": 0.12087182025584298,
+   "Shape__Length": 1.7682704681902026
+  },
+  {
+   "Type": "SD",
+   "Name": "Holbrook Unified School District #3",
+   "Code": "SD03",
+   "OBJECTID": 53,
+   "GlobalID": "c759f557-38ce-48ff-8fcc-d96605ca75a1",
+   "TypeName": "School",
+   "Shape__Area": 0.40280004009491677,
+   "Shape__Length": 3.25556533271709
+  },
+  {
+   "Type": "SD",
+   "Name": "Pinon Unified School District #4",
+   "Code": "SD04",
+   "OBJECTID": 54,
+   "GlobalID": "cff3b365-d64c-47a2-8d1d-32db7bb4e5ec",
+   "TypeName": "School",
+   "Shape__Area": 0.2439559996148546,
+   "Shape__Length": 2.398428439981043
+  },
+  {
+   "Type": "SD",
+   "Name": "Snowflake Unified School District #5",
+   "Code": "SD05",
+   "OBJECTID": 55,
+   "GlobalID": "b93d7a1a-0cca-4b54-9d8b-21093614d047",
+   "TypeName": "School",
+   "Shape__Area": 0.14945185444048548,
+   "Shape__Length": 1.8877744994807288
+  },
+  {
+   "Type": "SD",
+   "Name": "Heber Unified School District #6",
+   "Code": "SD06",
+   "OBJECTID": 56,
+   "GlobalID": "b3820b5f-65ae-4164-9e38-47f7a774408d",
+   "TypeName": "School",
+   "Shape__Area": 0.14738493265917896,
+   "Shape__Length": 1.900482791705814
+  },
+  {
+   "Type": "SD",
+   "Name": "Show Low Unified School District #10",
+   "Code": "SD10",
+   "OBJECTID": 57,
+   "GlobalID": "1351d444-bb5b-42d9-a091-c36548ec4902",
+   "TypeName": "School",
+   "Shape__Area": 0.08965848932143672,
+   "Shape__Length": 1.5723058175399212
+  },
+  {
+   "Type": "SD",
+   "Name": "White River Unified School District #20",
+   "Code": "SD20",
+   "OBJECTID": 58,
+   "GlobalID": "0d4aa874-d39f-496e-9129-b5e35cbb0374",
+   "TypeName": "School",
+   "Shape__Area": 0.25870791071110943,
+   "Shape__Length": 3.3487329820441327
+  },
+  {
+   "Type": "SD",
+   "Name": "Cedar Unified School District #25",
+   "Code": "SD25",
+   "OBJECTID": 59,
+   "GlobalID": "f57dcab0-68ba-4a78-adbe-2b24cc61f4a8",
+   "TypeName": "School",
+   "Shape__Area": 0.31947782109295986,
+   "Shape__Length": 2.834020452298533
+  },
+  {
+   "Type": "SD",
+   "Name": "Kayenta Unified School District #27",
+   "Code": "SD27",
+   "OBJECTID": 60,
+   "GlobalID": "fa4b03de-bd1a-4203-9be0-e3324adfaeda",
+   "TypeName": "School",
+   "Shape__Area": 0.5260396669016245,
+   "Shape__Length": 2.908484724503974
+  },
+  {
+   "Type": "SD",
+   "Name": "Blue Ridge Unified School District #32",
+   "Code": "SD32",
+   "OBJECTID": 61,
+   "GlobalID": "47fe73de-590e-4cc5-aa60-9212e3220d48",
+   "TypeName": "School",
+   "Shape__Area": 0.019504318026292822,
+   "Shape__Length": 0.6195074088821882
+  },
+  {
+   "Type": "WD",
+   "Name": "Timberland Acres Domestic Water Improvement District #1",
+   "Code": "WD01",
+   "OBJECTID": 67,
+   "GlobalID": "d9ed483c-bfbe-470d-8b9a-16fc9f3a0203",
+   "TypeName": "Water",
+   "Shape__Area": 0.000243617901332982,
+   "Shape__Length": 0.06760108131852646
+  },
+  {
+   "Type": "WD",
+   "Name": "Pinedale Domestic Water Improvement ",
+   "Code": "WD02",
+   "OBJECTID": 68,
+   "GlobalID": "c5bfca99-a0d1-4fa0-bbd3-71fbe4488506",
+   "TypeName": "Water",
+   "Shape__Area": 0.00020729473135361332,
+   "Shape__Length": 0.09116464095843362
+  },
+  {
+   "Type": "WD",
+   "Name": "White Mountain Summer Homes Domestic Water Improvement ",
+   "Code": "WD03",
+   "OBJECTID": 69,
+   "GlobalID": "bf0a0ceb-b04d-4cad-b39a-074d30413a2a",
+   "TypeName": "Water",
+   "Shape__Area": 0.0002540473499266227,
+   "Shape__Length": 0.0955534662276149
+  }
+ ],
+ "pinal_ua_fields": [
+  "FID",
+  "DISTRICT",
+  "NAME",
+  "GlobalID",
+  "Shape__Area",
+  "Shape__Length"
+ ],
+ "pinal_ua_name": "SupervisorDistricts",
+ "pinal_ua_rows": [
+  {
+   "FID": 1,
+   "DISTRICT": 2,
+   "NAME": "MIKE GOODMAN",
+   "GlobalID": "{BA80F7AC-A540-4405-B919-3259A82CECDE}",
+   "Shape__Area": 396888855.8359375,
+   "Shape__Length": 103134.29850430813
+  },
+  {
+   "FID": 2,
+   "DISTRICT": 5,
+   "NAME": "JEFF SERDY",
+   "GlobalID": "{D89D0AC6-4526-4DB2-B5A2-3D20F00CBF3A}",
+   "Shape__Area": 6322510005.3828125,
+   "Shape__Length": 498726.67277285457
+  },
+  {
+   "FID": 3,
+   "DISTRICT": 3,
+   "NAME": "STEPHEN MILLER",
+   "GlobalID": "{70370AC7-97C1-48A9-BA90-E4870DD3ECF0}",
+   "Shape__Area": 3202370861.8515625,
+   "Shape__Length": 473409.02864737035
+  },
+  {
+   "FID": 4,
+   "DISTRICT": 4,
+   "NAME": "JEFFREY MCCLURE",
+   "GlobalID": "{09A64D5C-6F23-441C-9590-1118EA11A6F3}",
+   "Shape__Area": 6754679230.8203125,
+   "Shape__Length": 586852.360008412
+  },
+  {
+   "FID": 5,
+   "DISTRICT": 1,
+   "NAME": "RICH VITIELLO",
+   "GlobalID": "{E0411FBA-38ED-450A-9F30-1DDB1102DA23}",
+   "Shape__Area": 3125186659.2226562,
+   "Shape__Length": 421212.9230190591
+  }
+ ],
+ "https://gisdata.pima.gov/arcgis1/rest/services/GISOpenData/Boundaries2/MapServer?f=json": "Expecting value: line 2 column 1 (char 1)",
+ "https://gisdata.pima.gov/arcgis1/rest/services/GISOpenData/Boundaries/MapServer?f=json": "Expecting value: line 2 column 1 (char 1)",
+ "https://www.suntran.com/": [
+  200,
+  "https://www.suntran.com/wp-content/uploads/SunTranGTFS.zip"
+ ],
+ "https://www.suntran.com/developers/": [
+  404,
+  "https://www.suntran.com/wp-content/uploads/SunTranGTFS.zip"
+ ],
+ "https://www.suntran.com/gtfs/": [
+  404,
+  "https://www.suntran.com/wp-content/uploads/SunTranGTFS.zip"
+ ],
+ "search": [
   [
-   "BOS_District_4",
+   "BOS_District_1",
    "teeben70",
-   "https://services7.arcgis.com/lmLFfg1NId9XINIK/arcgis/rest/services/BOS_District_4/FeatureServer",
-   1729630215000
+   "https://services7.arcgis.com/lmLFfg1NId9XINIK/arcgis/rest/services/BOS_District_1/FeatureServer"
   ],
   [
    "BOS_District_3",
    "teeben70",
-   "https://services7.arcgis.com/lmLFfg1NId9XINIK/arcgis/rest/services/BOS_District_3/FeatureServer",
-   1679936273000
-  ],
-  [
-   "BOS_District_2",
-   "teeben70",
-   "https://services7.arcgis.com/lmLFfg1NId9XINIK/arcgis/rest/services/BOS_District_2/FeatureServer",
-   1679937583000
+   "https://services7.arcgis.com/lmLFfg1NId9XINIK/arcgis/rest/services/BOS_District_3/FeatureServer"
   ],
   [
    "BOS_District_5",
    "teeben70",
-   "https://services7.arcgis.com/lmLFfg1NId9XINIK/arcgis/rest/services/BOS_District_5/FeatureServer",
-   1729630214000
+   "https://services7.arcgis.com/lmLFfg1NId9XINIK/arcgis/rest/services/BOS_District_5/FeatureServer"
   ],
   [
-   "BOS_District_1",
+   "BOS_District_2",
    "teeben70",
-   "https://services7.arcgis.com/lmLFfg1NId9XINIK/arcgis/rest/services/BOS_District_1/FeatureServer",
-   1729630216000
+   "https://services7.arcgis.com/lmLFfg1NId9XINIK/arcgis/rest/services/BOS_District_2/FeatureServer"
+  ],
+  [
+   "BOS_District_4",
+   "teeben70",
+   "https://services7.arcgis.com/lmLFfg1NId9XINIK/arcgis/rest/services/BOS_District_4/FeatureServer"
+  ],
+  [
+   "Subdivisions",
+   "NavajoCounty",
+   "https://services.arcgis.com/cghC2lEIpJ2TRrs5/arcgis/rest/services/Subdivisions/FeatureServer"
   ],
   [
    "Cochise County Election Precincts (2022)",
    "TerryCouchenour",
-   "https://services6.arcgis.com/Yxem0VOcqSy8T6TE/arcgis/rest/services/Ele_Precinct2022/FeatureServer",
-   1765218056000
+   "https://services6.arcgis.com/Yxem0VOcqSy8T6TE/arcgis/rest/services/Ele_Precinct2022/FeatureServer"
   ],
   [
    "Board of Supervisors/Community College Districts",
    "teeben70",
-   "https://mcgis.mohave.gov/arcgis/rest/services/BOUNDARIES/MapServer/0",
-   1776708169000
+   "https://mcgis.mohave.gov/arcgis/rest/services/BOUNDARIES/MapServer/0"
   ],
   [
-   "Maricopa County Voting Precincts (2026-)",
-   "MaricopaElectionsGIS",
-   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Voting_Precincts_(2026_)/FeatureServer",
-   1768589792000
-  ],
-  [
-   "Maricopa County Supervisor Districts (2012-2023)",
-   "MaricopaElectionsGIS",
-   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Supervisor_Districts_(2012-2023)/FeatureServer",
-   1768589434000
+   "BOS_Accidents_USHighway93_Point_HFL",
+   "yavgis_developers",
+   "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/BOS_Accidents_USHighway93_Dashboard_WebMap/FeatureServer"
   ],
   [
    "Maricopa County Supervisor Districts (2023-)",
    "MaricopaElectionsGIS",
-   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Supervisor_Districts_(2024-)/FeatureServer",
-   1768589453000
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Supervisor_Districts_(2024-)/FeatureServer"
+  ],
+  [
+   "Maricopa County Supervisor Districts (2012-2023)",
+   "MaricopaElectionsGIS",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Supervisor_Districts_(2012-2023)/FeatureServer"
   ],
   [
    "Maricopa County Supervisor Districts (2002-2011)",
    "MaricopaElectionsGIS",
-   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Supervisor_Districts_(2002-2011)/FeatureServer",
-   1768589412000
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Supervisor_Districts_(2002-2011)/FeatureServer"
   ],
   [
-   "Election Districts",
-   "NavajoCounty",
-   "https://services.arcgis.com/cghC2lEIpJ2TRrs5/arcgis/rest/services/ElectionDistricts/FeatureServer",
-   1776185393000
+   "Arizona_National_Scenic_Trail_Feature_Layers_view",
+   "AZTrail",
+   "https://services3.arcgis.com/IKBBLZOXy58PXgpl/arcgis/rest/services/Arizona_National_Scenic_Trail_Feature_Layers_view/FeatureServer"
   ],
   [
-   "Maricopa_County_Voting_Precincts",
-   "mcmartinezaz",
-   "https://services6.arcgis.com/XXIBGXjuX5ynzm1i/arcgis/rest/services/Maricopa_County_Voting_Precincts/FeatureServer",
-   1758752320000
+   "Arizona_National_Scenic_Trail_Feature_Layers_view",
+   "AzTrailsAssn_official_azgeo",
+   "https://services3.arcgis.com/IKBBLZOXy58PXgpl/arcgis/rest/services/Arizona_National_Scenic_Trail_Feature_Layers_view/FeatureServer"
   ],
   [
-   "Arizona",
-   "GarrettHerrin",
-   "https://services3.arcgis.com/Qne39nIcvgvt6Enm/arcgis/rest/services/Arizona/FeatureServer",
-   1668272237000
+   "Arizona Schools",
+   "jrhoward",
+   "https://services1.arcgis.com/MdyCMZnX1raZ7TS3/arcgis/rest/services/Schools_gdb/FeatureServer"
   ],
   [
-   "Yavapai County Election Precincts OpenData",
-   "yavgis_developers",
-   "https://services1.arcgis.com/BajuNXbtZNiBKFkx/ArcGIS/rest/services/Election_Districts_2024_WFL1/FeatureServer/0",
-   1782928980000
-  ]
- ],
- "s:\"Supervisor Districts\" Pinal": [
-  [
-   "SupervisorDistricts",
-   "drodriguez1_uagis",
-   "https://services1.arcgis.com/Ezk9fcjSUkeadg6u/arcgis/rest/services/SupervisorDistricts/FeatureServer",
-   1772142266000
+   "Arizona Game and Fish Regions",
+   "AZGFD_GIS",
+   "https://services2.arcgis.com/os1CphwIyxBDDUGn/arcgis/rest/services/Regions/FeatureServer"
   ],
   [
-   "fy25_fy26_gdb",
-   "Benjamin.Coker_Pinal",
-   "https://services6.arcgis.com/0Fva1mQQBFB0bwvx/arcgis/rest/services/fy25_fy26_gdb/FeatureServer",
-   1744922464000
+   "Arizona Counties",
+   "Central_Arizona_Project",
+   "https://services1.arcgis.com/osPHyJW29upTLmlM/arcgis/rest/services/Arizona_Counties/FeatureServer"
   ],
   [
-   "Land_Ownership",
-   "Steven.Sifferman@mbakerintl.com_Baker",
-   "https://services1.arcgis.com/q8sarOko6mCDwiGm/arcgis/rest/services/Land_Ownership/FeatureServer",
-   1796411201000
+   "Arizona Libraries",
+   "AZ_DeptHealthServices_GIS",
+   "https://services1.arcgis.com/mpVYz37anSdrK4d8/arcgis/rest/services/Arizona_Libraries/FeatureServer"
   ],
   [
-   "Webmap_WFL1",
-   "Steven.Sifferman@mbakerintl.com_Baker",
-   "https://services1.arcgis.com/q8sarOko6mCDwiGm/arcgis/rest/services/Webmap_WFL1/FeatureServer",
-   1796411297000
+   "Arizona NG911 Fire Boundary",
+   "data_azgeo",
+   "https://server.azgeo.az.gov/arcgis/rest/services/az911/Arizona_NG911_Fire_Boundary/FeatureServer"
   ],
   [
-   "Apache_Junction_Landfill",
-   "Steven.Sifferman@mbakerintl.com_Baker",
-   "https://services1.arcgis.com/q8sarOko6mCDwiGm/arcgis/rest/services/Apache_Junction_Landfill/FeatureServer",
-   1796411171000
+   "Arizona Game and Fish Range Check-In Locations",
+   "deaton_azgfd",
+   "https://services2.arcgis.com/os1CphwIyxBDDUGn/arcgis/rest/services/BASF_Check_in_locations/FeatureServer"
+  ],
+  [
+   "Maricopa County Justice Precincts (2022-2025)",
+   "MaricopaElectionsGIS",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Justice_Precincts_(2022-)/FeatureServer"
+  ],
+  [
+   "Arizona Census 2020 Redistricting Blocks",
+   "esri_demographics",
+   "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/Arizona_Census_2020_Redistricting_Blocks/FeatureServer"
+  ],
+  [
+   "Arizona Game and Fish Offices",
+   "kjones_azgfd",
+   "https://services2.arcgis.com/os1CphwIyxBDDUGn/arcgis/rest/services/Offices/FeatureServer"
+  ],
+  [
+   "Arizona NG911 EMS Boundary",
+   "data_azgeo",
+   "https://server.azgeo.az.gov/arcgis/rest/services/az911/Arizona_NG911_EMS_Boundary/FeatureServer"
+  ],
+  [
+   "Maricopa County Voting Precincts (2026-)",
+   "MaricopaElectionsGIS",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Voting_Precincts_(2026_)/FeatureServer"
+  ],
+  [
+   "Arizona NG911 Law Boundary",
+   "data_azgeo",
+   "https://server.azgeo.az.gov/arcgis/rest/services/az911/Arizona_NG911_Law_Boundary/FeatureServer"
+  ],
+  [
+   "Arizona State Parks and Trails Freedom 250",
+   "rluu@blm.gov_BLM_EGIS",
+   "https://services1.arcgis.com/KbxwQRRfWyEYLgp4/arcgis/rest/services/Arizona_State_Parks_and_Trails_Freedom_250/FeatureServer"
+  ],
+  [
+   "2020 Arizona Census Urban Areas",
+   "AZ_DeptHealthServices_GIS",
+   "https://services1.arcgis.com/mpVYz37anSdrK4d8/arcgis/rest/services/2020_Arizona_Census_Urban_Areas/FeatureServer"
+  ],
+  [
+   "County Boundaries - Arizona",
+   "mapgeohub",
+   "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/County_Boundaries_Arizona/FeatureServer"
+  ],
+  [
+   "Arizona GFD Regions Contact Info",
+   "AZGFD_GIS",
+   "https://services2.arcgis.com/os1CphwIyxBDDUGn/arcgis/rest/services/Regions/FeatureServer"
+  ],
+  [
+   "State of Arizona Legislative Districts (2022-)",
+   "MaricopaElectionsGIS",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/State_of_Arizona_Legislative_Districts_(2022-)/FeatureServer"
+  ],
+  [
+   "State of Arizona Congressional Districts (2022-)",
+   "MaricopaElectionsGIS",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/State_of_Arizona_Congressional_Districts_(2022)/FeatureServer"
+  ],
+  [
+   "Arizona Game and Fish Regions and Wildlife Areas",
+   "kjones_azgfd",
+   "https://services2.arcgis.com/os1CphwIyxBDDUGn/arcgis/rest/services/Regions_WildlifeAreas/FeatureServer"
+  ],
+  [
+   "Arizona National Scenic Trail Scenic Resources view",
+   "AZTrail",
+   "https://services3.arcgis.com/IKBBLZOXy58PXgpl/arcgis/rest/services/Scenic_Resources_AGOL_view/FeatureServer"
+  ],
+  [
+   "Maricopa County Justice Precincts (2012-2021)",
+   "MaricopaElectionsGIS",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Justice_Precincts_(2012-2021)/FeatureServer"
+  ],
+  [
+   "Arizona National Scenic Trail",
+   "USFSRegion03",
+   "https://apps.fs.usda.gov/fsgisx02/rest/services/r03/r03_Arizona_Trail_Alignment/FeatureServer"
+  ],
+  [
+   "BLM Arizona Freedom 250 Routes",
+   "rluu@blm.gov_BLM_EGIS",
+   "https://services1.arcgis.com/KbxwQRRfWyEYLgp4/arcgis/rest/services/BLM_Arizona_Freedom_250_Routes/FeatureServer"
+  ],
+  [
+   "Arizona Parks",
+   "AZ_DeptHealthServices_GIS",
+   "https://services1.arcgis.com/mpVYz37anSdrK4d8/arcgis/rest/services/ArizonaParks_pts/FeatureServer"
+  ],
+  [
+   "Arizona_NON_SRP",
+   "CartoOwner",
+   "https://services2.arcgis.com/ICaY8VX3lsUsMBRl/arcgis/rest/services/Arizona_NON_SRP/FeatureServer"
+  ],
+  [
+   "Arizona National Scenic Trail Feature Layers view for OSM",
+   "AZTrail",
+   "https://services3.arcgis.com/IKBBLZOXy58PXgpl/arcgis/rest/services/Arizona_National_Scenic_Trail_Feature_Layers_view_for_OSM/FeatureServer"
   ]
  ]
 }
