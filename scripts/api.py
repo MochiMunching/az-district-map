@@ -351,6 +351,13 @@ if (DATA / "taxes.json").exists():
                       "counties": (TX.get("sales") or {}).get("co"), "cities": {k: sales(k, v) for k, v in sorted(((TX.get("sales") or {}).get("city") or {}).items())}}})
 
 # bus stops (BTS National Transit Map): [lat, lon, name, agency index]
+if (DATA / "schedules.json").exists():
+    write("transit_schedules.json", json.loads((DATA / "schedules.json").read_text()))
+if (DATA / "local_districts.json").exists():
+    LDD = json.loads((DATA / "local_districts.json").read_text())
+    write("geo/local_districts.json", {"type": "FeatureCollection", "updated": LDD.get("updated"), "sources": LDD.get("sources"),
+        "features": [{"type": "Feature", "properties": {k: d[k] for k in ("county", "kind", "city", "n")},
+                      "geometry": {"type": "MultiPolygon", "coordinates": d["r"] if isinstance(d["r"][0][0][0], list) else [[r] for r in d["r"]]}} for d in LDD["d"]]})
 if (DATA / "stops.json").exists():
     BS = load("stops")
     write("bus_stops.json", {"source": BS.get("source"), "updated": BS.get("updated"), "fields": ["lat", "lon", "name", "agency (index into agencies; NTD ids)"], "agencies": BS["agencies"], "stops": BS["stops"]})
@@ -370,7 +377,7 @@ write("index.json", {
         "legislative_districts": f"{BASE}/legislative/index.json", "legislative_district": f"{BASE}/legislative/{{1-30}}.json",
         "congressional_districts": f"{BASE}/congressional/index.json", "congressional_district": f"{BASE}/congressional/{{1-9}}.json",
         "counties": f"{BASE}/counties/index.json", "county": f"{BASE}/counties/{{slug}}.json",
-        "legislators": f"{BASE}/legislators.json", "bills_and_votes": f"{BASE}/bills/index.json", "transportation": f"{BASE}/transportation.json", "broadband": f"{BASE}/broadband.json", "heat": f"{BASE}/heat.json", "commute": f"{BASE}/commute.json", "taxes": f"{BASE}/taxes.json", "bus_stops": f"{BASE}/bus_stops.json", "capitol_hearings": f"{BASE}/hearings.json", "city_trends": f"{BASE}/city_trends.json", "city_economy": f"{BASE}/city_economy.json", "housing": f"{BASE}/housing.json", "county_economy": f"{BASE}/county_economy.json", "water": f"{BASE}/water.json", "safety_health": f"{BASE}/safety_health.json", "schools": f"{BASE}/schools.json", "energy": f"{BASE}/energy.json", "water_use": f"{BASE}/water_use.json", "boundaries_electric_utilities": f"{BASE}/geo/utility_territories.json", "boundaries_groundwater_areas": f"{BASE}/geo/groundwater_areas.json", "news": f"{BASE}/news.json", "local_government": f"{BASE}/local_government.json", "cities": f"{BASE}/cities.json", "elections": f"{BASE}/elections.json", "economy": f"{BASE}/economy.json",
+        "legislators": f"{BASE}/legislators.json", "bills_and_votes": f"{BASE}/bills/index.json", "transportation": f"{BASE}/transportation.json", "broadband": f"{BASE}/broadband.json", "heat": f"{BASE}/heat.json", "commute": f"{BASE}/commute.json", "taxes": f"{BASE}/taxes.json", "bus_stops": f"{BASE}/bus_stops.json", "transit_schedules": f"{BASE}/transit_schedules.json", "boundaries_supervisor_and_council_districts": f"{BASE}/geo/local_districts.json", "capitol_hearings": f"{BASE}/hearings.json", "city_trends": f"{BASE}/city_trends.json", "city_economy": f"{BASE}/city_economy.json", "housing": f"{BASE}/housing.json", "county_economy": f"{BASE}/county_economy.json", "water": f"{BASE}/water.json", "safety_health": f"{BASE}/safety_health.json", "schools": f"{BASE}/schools.json", "energy": f"{BASE}/energy.json", "water_use": f"{BASE}/water_use.json", "boundaries_electric_utilities": f"{BASE}/geo/utility_territories.json", "boundaries_groundwater_areas": f"{BASE}/geo/groundwater_areas.json", "news": f"{BASE}/news.json", "local_government": f"{BASE}/local_government.json", "cities": f"{BASE}/cities.json", "elections": f"{BASE}/elections.json", "economy": f"{BASE}/economy.json",
         "boundaries_legislative": f"{BASE}/geo/legislative.json", "boundaries_congressional": f"{BASE}/geo/congressional.json", "boundaries_counties": f"{BASE}/geo/counties.json"},
     "county_slugs": sorted(CO_SLUG.values()),
     "data_dates": {"legislators_retrieved": meta["legislators"]["retrieved"], "members_elect_status": meta["members_elect"]["status"]},

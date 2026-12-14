@@ -72,6 +72,17 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   ADOT average daily traffic on state highways and busy roads, and every bus stop (BTS National Transit Map) for the
   address card. Writes `data/transport.json`, `data/traffic.json` and `data/stops.json` (the traffic and stops files
   load only when needed). The bus stops also draw as a map layer once you zoom to street level.
+  The same workflow runs `scripts/schedules.py`, which reads the Valley Metro and Sun Tran / Sun Link GTFS schedule feeds
+  and writes `data/schedules.json`: for each route, trips on a typical weekday, Saturday and Sunday, the first and last
+  departure, and the usual wait between trips at rush hour, midday and evening. Route cards and the route picker show it.
+  It also runs `scripts/local_districts.py`, which downloads county supervisor districts (Maricopa, Pima, Pinal, Navajo,
+  Mohave, Yavapai, Coconino, Cochise) and city council districts (Phoenix, Mesa, Glendale, Peoria, Buckeye and Tucson's
+  wards) from each county's or city's own map service into `data/local_districts.json`. The address card names the
+  supervisor and council district for the address; counties or cities without a published map are labeled as such.
+- **Address card extras (no data files):** "Where to vote" links to the official polling place lookups (Maricopa County,
+  Pima County and the Secretary of State's statewide tool). "Save this place" keeps an address in this browser only;
+  saved places appear when you click the search box, with "Compare saved places" to open up to four side by side.
+  The layer menu has a "Find a layer" box and a "Turn all off" link in each group.
 - **Broadband:** `.github/workflows/broadband.yml` runs `scripts/broadband.py` monthly. It reads the Arizona state
   broadband map (ConnectAllAZ): every home and business classed as served (100/20 Mbps+), underserved or unserved,
   as hexagons for the map and added up by district, county and city; FCC technology mix by census tract; and BEAD
@@ -170,6 +181,8 @@ Turn on **Street basemap** in the layer row to see the streets. District fills t
 | `scripts/city_economy.py` | Builds `data/city_economy.json`: jobs by industry and job hubs (runs on GitHub) |
 | `scripts/bills.py` | Bills, sponsors and floor votes for each legislator from Open States (runs on GitHub) |
 | `scripts/transport.py` | Airports, transit, rail, Amtrak and traffic volumes (runs on GitHub) |
+| `scripts/schedules.py` | Route schedule summaries from the Valley Metro and Sun Tran GTFS feeds (runs on GitHub) |
+| `scripts/local_districts.py` | County supervisor and city council district boundaries (runs on GitHub) |
 | `scripts/broadband.py` | Broadband coverage by area and district (runs on GitHub) |
 | `scripts/heat.py` | Heat deaths, ER visits, heat-wave risk and cooling centers (runs on GitHub) |
 | `scripts/commute.py` | Commuting mode and travel time by area (runs on GitHub) |
