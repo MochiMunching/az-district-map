@@ -65,6 +65,9 @@ ul.cr{margin:4px 0;padding-left:18px;font-size:13.5px;line-height:1.4}ul.cr li{m
 .hflag{font-size:11px;font-weight:600}
 .leaflet-tooltip.firelbl{background:light-dark(rgba(255,255,255,.88),rgba(24,28,34,.85));border:0;box-shadow:0 0 0 1px rgba(226,88,34,.5);color:light-dark(#8a2b0a,#ffb08a);font-size:11px;padding:0 4px;border-radius:3px}
 .leaflet-tooltip.firelbl:before{display:none}.leaflet-tooltip.firelbl.big{font-size:12.5px}
+.mbar{display:flex;height:10px;border-radius:3px;overflow:hidden;margin-top:4px}.mbar i{display:block;height:100%}
+.mleg{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:11.5px;color:var(--mut);margin-top:3px}.mleg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.bigu i{display:block;transform:translate(-50%,-50%) rotate(45deg);background:#444;border:1.5px solid #fff;box-shadow:0 0 0 1px #444;opacity:.85}
 .lg{display:inline-block;min-width:18px;text-align:center;border-radius:4px;font-weight:700;font-size:12px;color:#13202b;padding:0 3px}
 .gbar{display:flex;height:8px;border-radius:3px;overflow:hidden;margin-top:3px;max-width:240px}.gbar i{display:block;height:100%}
 .alerts{display:grid;gap:6px;margin-bottom:10px}.alert{border:1px solid var(--line);border-left:4px solid #e0c000;border-radius:6px;padding:6px 10px;background:var(--bg)}
@@ -164,6 +167,9 @@ details.alld>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0
   <label id="coLines"><input type="checkbox" data-l="counties"><span class="sw" style="border:2px solid var(--lbl)"></span>County lines</label>
   <label><input type="checkbox" data-l="cities"><span class="sw" style="background:color-mix(in srgb,var(--lbl) 20%,transparent);border:1px solid var(--lbl)"></span>Cities &amp; towns</label>
   <label><input type="checkbox" data-l="water"><span class="sw" style="background:#2f6fb033;border:1px dashed #2f6fb0"></span>Groundwater areas</label>
+  <label><input type="checkbox" data-l="utilities"><span class="sw" style="background:linear-gradient(90deg,#c0622b55 33%,#2f6fb055 33% 66%,#3d8b5a55 66%);border:1px solid #888"></span>Electric utilities <span class="mut" style="margin-left:4px">private · public · co-op</span></label>
+  <label><input type="checkbox" data-l="plants"><span class="sw" style="width:9px;height:9px;border-radius:50%;background:#e08a3c;border:1px solid #fff;box-shadow:0 0 0 1px #888"></span>Power plants</label>
+  <label><input type="checkbox" data-l="bigusers"><span class="sw" style="width:8px;height:8px;background:#444;border:1px solid #fff;box-shadow:0 0 0 1px #444;transform:rotate(45deg)"></span>Large energy users</label>
   <label><input type="checkbox" data-l="fires"><span class="sw" style="width:9px;height:9px;border-radius:50%;background:#e25822;border:1px solid #fff;box-shadow:0 0 0 1px #e25822"></span>Active wildfires <span class="mut" id="fireCnt" style="margin-left:4px">live</span></label>
   <label><input type="checkbox" data-l="schools"><span class="sw" style="width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid #1f5f8b"></span>Schools</label>
   <label><input type="checkbox" data-l="crashes"><span class="sw" style="width:8px;height:8px;border-radius:50%;background:#c0392b;border:1px solid #fff;box-shadow:0 0 0 1px #c0392b"></span>Fatal crashes<span class="mut" id="crashYr" style="margin-left:4px"></span></label>
@@ -397,6 +403,7 @@ function applyLayers() {
   if (CR && CR.points && !S.layers.crashes) { $("crashYr").textContent = CR.points_year;
     S.layers.crashes = L.layerGroup(CR.points.map(([la, lo, n, ped]) => L.circleMarker([la, lo], { renderer: R.road, interactive: false, radius: 2.5 + n, color: "#fff", weight: .8, fillColor: ped ? "#7a1f12" : "#c0392b", fillOpacity: .85 }))); }
   if (S.layers.crashes) on("crashes") ? S.layers.crashes.addTo(map) : S.layers.crashes.remove();
+  energyLayers(map);
   if (on("schools")) { needSchools(); const sl = schoolLayer(); if (sl) sl.addTo(map); } else if (S.layers.schools) S.layers.schools.remove();
   if (on("fires")) fireLayer().then(l => { if (on("fires")) l.addTo(map); }); else if (S.layers.fires) S.layers.fires.remove();
   if (on("tiles") && !tiles) {
@@ -570,6 +577,7 @@ function panel() {
     ["housing", "Housing", "home values & rents", districtHousing(lv, d, i, p)],
     ["water", "Water", "groundwater & drought", waterPanel(lv, d, i, p)],
     ["health", "Health & safety", "crashes & health", healthPanel(lv, d, i, p)],
+    ["energy", "Energy", "utilities, power & use", energyPanel(lv, lv === "co" ? p.name : String(d), dname(lv, p))],
     ["schools", "Schools", "districts, schools & grades", schoolsPanel(lv, lv === "co" ? p.name : String(d), dname(lv, p))],
     ["env", "Environment", "air, heat & fires · live", envShell("envBox")],
     ["news", "Local news", news.length ? `${news.length} headline${news.length > 1 ? "s" : ""}` : "no recent news", newsPanel(lv, co ? p.name : d, dname(lv, p))],
@@ -875,6 +883,99 @@ function schoolLayer() {
   if (!S.layers.schools) S.layers.schools = L.layerGroup(D.schools.map(s => L.circleMarker([s.lat, s.lon], { renderer: R.road, radius: s.enr > 1500 ? 6 : s.enr > 600 ? 5 : 4, color: s.ch ? "#6b4fa0" : "#1f5f8b", weight: 1.2, fillColor: s.g ? GCOL[s.g] : "#fff", fillOpacity: .95 })
     .bindTooltip(`<b>${esc(s.n)}</b><br>${esc(s.lvl)}${s.ch ? " · charter" : ""} · ${fmt(s.enr)} students${s.g ? ` · grade ${s.g}` : ""}`)));
   return S.layers.schools;
+}
+
+// ---------- energy: electric utilities (public or private), where their power comes from, use and costs ----------
+// data/energy.json and data/water_use.json load in the background the first time they're needed.
+const lazy = {};
+function need(name, layer) {
+  if (S.data[name]) return true;
+  if (!lazy[name]) lazy[name] = load(name).then(d => { S.data[name] = d; }).catch(() => { S.data[name] = {}; }).finally(() => { if (S.sel || S.city) panel(); applyLayers(); });
+  return false;
+}
+const FCOL = { Nuclear: "#8e6bbf", Coal: "#5b4636", "Natural gas": "#e08a3c", Solar: "#f2c12e", Wind: "#4fa8a8", Hydro: "#2f6fb0", Geothermal: "#b5541f", Oil: "#7a7a7a", Biomass: "#6a9f3a", "Battery storage": "#c94f7c", Other: "#b0b0b0" };
+const KIND = { private: ["Private", "#c0622b", "Owned by investors, regulated by the Arizona Corporation Commission"], public: ["Public", "#2f6fb0", "Owned by a government or public district; board elected or appointed locally"], coop: ["Co-op", "#3d8b5a", "Owned by its customers (members), who elect its board"], unknown: ["–", "#999", ""] };
+const kindTag = k => { const [l, c, t] = KIND[k] || KIND.unknown; return `<span class="tag" style="border-color:${c};color:${c}" title="${esc(t)}">${l}</span>`; };
+const mwhTxt = v => v >= 1e6 ? (v / 1e6).toFixed(v >= 1e7 ? 0 : 1) + " million MWh" : fmt(Math.round(v)) + " MWh";
+function mixBar(mix, label) {
+  const tot = Object.values(mix || {}).reduce((a, b) => a + Math.max(0, b), 0); if (!tot) return "";
+  const parts = Object.entries(mix).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+  return `<span class="mbar" role="img" aria-label="${esc(label || "Fuel mix")}: ${parts.map(([f, v]) => `${f} ${Math.round(100 * v / tot)}%`).join(", ")}">${parts.map(([f, v]) => `<i style="width:${(100 * v / tot).toFixed(2)}%;background:${FCOL[f] || FCOL.Other}" title="${esc(f)}: ${Math.round(100 * v / tot)}%"></i>`).join("")}</span>
+    <span class="mleg">${parts.filter(([, v]) => v / tot >= .02).map(([f, v]) => `<span><i style="background:${FCOL[f] || FCOL.Other}"></i>${esc(f)} ${Math.round(100 * v / tot)}%</span>`).join("")}</span>`;
+}
+function utilityCard(E, uid, share, what) {
+  const u = E.utilities[uid]; if (!u) return "";
+  const st = E.state || {}, pr = u.price || {};
+  const vs = pr.res && st.price?.res ? (pr.res > st.price.res * 1.03 ? "above" : pr.res < st.price.res * .97 ? "below" : "near") : null;
+  const plants = (u.plants || []).map(([pc, sh]) => [E.plants[pc], sh]).filter(([p]) => p).slice(0, 5);
+  return `<div class="gw"><div class="gwh"><b>${esc(u.name)}</b> ${kindTag(u.kind)}<span class="gws">${share >= .995 ? "all" : Math.round(share * 100) + "%"} of this ${what}</span></div>
+    <div class="ibar"><i style="width:${Math.min(100, share * 100).toFixed(1)}%;background:${(KIND[u.kind] || KIND.unknown)[1]}"></i></div>
+    <div class="meta" style="font-size:13px">${esc(u.own)}${u.cust?.tot ? ` · ${fmt(u.cust.tot)} customers in Arizona` : ""}${u.mwh?.tot ? ` · sold ${mwhTxt(u.mwh.tot)} in ${E.years.sales}` : ""}${pr.res ? ` · homes pay ${pr.res}¢ per kWh${vs ? ` (${vs} the ${st.price.res}¢ state average)` : ""}` : ""}</div>
+    ${Object.keys(u.mix || {}).length ? `<div style="font-size:12.5px;margin-top:6px;color:var(--mut)">Electricity from the power plants it owns (${E.years.generation})</div>${mixBar(u.mix, u.short + " owned generation")}
+      ${u.self != null ? `<div class="meta" style="font-size:12.5px">${u.self >= .95 ? "Its own plants made about as much electricity as it sold" : `Its own plants made ${Math.round(u.self * 100)}% as much electricity as it sold; it buys the rest on contract or the wholesale market`}.</div>` : ""}
+      ${plants.length ? `<details class="ev"><summary>Plants it owns</summary><ul class="l">${plants.map(([p, sh]) => `<li><span><b>${esc(p.n)}</b><span class="meta" style="display:block">${esc(p.fuel)} · ${esc(p.st)}${sh < .995 ? ` · owns ${Math.round(sh * 100)}%` : ""}</span></span><span>${fmt(Math.round(p.mw))} MW</span></li>`).join("")}</ul></details>` : ""}`
+    : `<div class="meta" style="font-size:12.5px;margin-top:4px">Owns no power plants listed by EIA; it buys its electricity${/cooperative/i.test(u.own) ? ", mostly from Arizona Electric Power Cooperative and federal hydropower" : ""}.</div>`}</div>`;
+}
+function energyPanel(lv, key, label) {
+  if (!need("energy")) return `<h3>Energy</h3><p class="meta">Loading energy data…</p>`;
+  const E = S.data.energy; if (!E.utilities) return `<h3>Energy</h3><p class="meta">Energy data hasn't been collected yet.</p>`;
+  const what = lv === "cities" ? "city" : unit(lv);
+  const hits = ((E.overlaps || {})[lv] || {})[key] || [];
+  let h = `<h3>Energy</h3><div style="font-weight:600;font-size:14px;margin-top:4px">Who supplies electricity here</div>`;
+  if (hits.length) {
+    const by = {}; hits.forEach(([u, sh]) => { const k = (E.utilities[u] || {}).kind || "unknown"; by[k] = Math.max(by[k] || 0, sh); });
+    h += `<div class="kpi" style="margin-top:6px">${["public", "private", "coop"].filter(k => by[k]).map(k => `<div><b>${Math.round(by[k] * 100)}%</b><span>of the area is served by a ${KIND[k][0].toLowerCase()}${k === "coop" ? "" : "ly owned"} utility</span></div>`).join("")}</div>`;
+    h += hits.slice(0, 6).map(([u, sh]) => utilityCard(E, u, sh, what)).join("");
+    if (hits.length > 6) h += `<details class="ev"><summary>${hits.length - 6} more utilities</summary>${hits.slice(6).map(([u, sh]) => utilityCard(E, u, sh, what)).join("")}</details>`;
+    h += `<p class="note" style="margin:4px 0">Private: investor-owned and regulated by the Arizona Corporation Commission. Public: run by a city, a public power district such as SRP, a tribal authority or the federal government. Co-op: owned by its customers. Service areas come from federal maps that often outline utilities by town or county, so they overlap and are approximate; check the utility's own map for an address. Each utility's fuel mix counts only plants it owns, by its ownership share.</p>`;
+  } else h += `<p class="meta">No utility service area mapped here.</p>`;
+  // household energy spending
+  const HH = E.household || {}, hh = (HH[lv] || {})[key], sa = HH.state;
+  if (hh) h += `<div style="font-weight:600;font-size:14px;margin-top:16px">What households spend on energy</div><div class="kpi" style="margin-top:6px">
+      <div><b>$${fmt(hh.elec)}</b><span>a year on electricity, average household${sa ? ` (state: $${fmt(sa.elec)})` : ""}</span></div>
+      <div><b>$${fmt(hh.gas + hh.other)}</b><span>a year on gas and other fuels${sa ? ` (state: $${fmt(sa.gas + sa.other)})` : ""}</span></div>
+      <div><b>${hh.burden}%</b><span>of household income goes to energy${sa ? ` (state: ${sa.burden}%)` : ""}</span></div>
+      <div><b>${fmt(hh.hh)}</b><span>households</span></div></div>
+      <p class="note" style="margin:4px 0">Averages from the Department of Energy's LEAD tool, built from Census surveys for 2018–2022. Above 6% of income is generally considered a high energy burden.</p>`;
+  // power plants located here
+  const pin = (((E.plants_in || {})[lv] || {})[key] || []).map(pc => E.plants[pc]).filter(Boolean).sort((a, b) => b.mw - a.mw);
+  if (pin.length) { const mix = {}; pin.forEach(p => Object.entries(p.gen || {}).forEach(([f, v]) => mix[f] = (mix[f] || 0) + v));
+    const row = p => `<li><span><b>${esc(p.n)}</b><span class="meta" style="display:block">${esc(p.fuel)} · ${esc(p.op)}</span></span><span>${fmt(Math.round(p.mw))} MW${p.mwh > 0 ? `<span class="meta" style="display:block;text-align:right">${mwhTxt(p.mwh)}</span>` : ""}</span></li>`;
+    h += `<div style="font-weight:600;font-size:14px;margin-top:16px">Power plants located here · ${pin.length}</div>${Object.keys(mix).length ? `<div style="font-size:12.5px;margin-top:4px;color:var(--mut)">What they generated in ${E.years.generation}</div>${mixBar(mix, "Generation here")}` : ""}
+      <ul class="l">${pin.slice(0, 6).map(row).join("")}</ul>${pin.length > 6 ? `<details class="ev"><summary>All ${pin.length} plants</summary><ul class="l">${pin.slice(6).map(row).join("")}</ul></details>` : ""}`; }
+  // largest on-site energy users
+  const F = E.facilities || {}, fin = (((F.in || {})[lv] || {})[key] || []).map(j => F.list[j]);
+  h += `<div style="font-weight:600;font-size:14px;margin-top:16px">Largest energy users located here</div>`;
+  if (fin.length) h += `<ul class="l">${fin.slice(0, 8).map(f => `<li><span><b>${esc(f.n)}</b><span class="meta" style="display:block">${esc(f.sector)}${f.city ? " · " + esc(f.city) : ""}${f.parent ? " · " + esc(f.parent.replace(/\s*\(\d+(\.\d+)?%\)/g, "")) : ""}</span></span><span>${fmt(f.t)} t</span></li>`).join("")}</ul>`;
+  else h += `<p class="meta" style="margin:4px 0">No facilities here report to EPA's greenhouse gas program.</p>`;
+  h += `<p class="note" style="margin:4px 0">Ranked by tons of greenhouse gases (CO₂-equivalent) reported to EPA for ${F.year || ""}; for power plants, factories, mines and landfills this mostly reflects the fuel they burn. Only sites over 25,000 tons a year report. Nobody publishes electricity use for individual properties: utilities keep customer meter data private, and Arizona has no law requiring buildings to report energy use, so large electricity users such as data centers and chip plants don't appear here unless they burn fuel on site.</p>`;
+  const AZ = E.state || {};
+  if (E.az_mix) h += `<div style="font-weight:600;font-size:14px;margin-top:16px">Arizona as a whole</div><div style="font-size:12.5px;margin-top:4px;color:var(--mut)">Electricity generated in Arizona, ${E.years.generation}</div>${mixBar(E.az_mix, "Arizona generation")}
+    ${AZ.mwh ? `<div class="meta" style="font-size:12.5px;margin-top:4px">Arizona customers used ${mwhTxt(AZ.mwh.tot)} in ${E.years.sales}: ${Math.round(100 * AZ.mwh.res / AZ.mwh.tot)}% homes, ${Math.round(100 * AZ.mwh.com / AZ.mwh.tot)}% businesses, ${Math.round(100 * AZ.mwh.ind / AZ.mwh.tot)}% industry. Average price for homes: ${AZ.price.res}¢ per kWh.</div>` : ""}`;
+  const src = E.sources || {};
+  return h + `<p class="note" style="margin:8px 0 10px">Sources: ${Object.values(src).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(", ")}. Turn on "Electric utilities", "Power plants" or "Large energy users" under Map layers to see them. Updated ${esc(E.updated)}.</p>`;
+}
+let terrLoading = null;
+function energyLayers(map) {
+  const E = S.data.energy;
+  if (on("utilities")) {
+    if (!S.layers.utilities && !terrLoading) terrLoading = load("utility_territories").then(g => {
+      S.layers.utilities = L.geoJSON(g, { renderer: R.trib, style: f => ({ color: (KIND[f.properties.kind] || KIND.unknown)[1], weight: 1.2, fillColor: (KIND[f.properties.kind] || KIND.unknown)[1], fillOpacity: .12 }),
+        onEachFeature: (f, l) => l.bindTooltip(`<b>${esc(f.properties.name)}</b><br>${(KIND[f.properties.kind] || KIND.unknown)[0]} utility`, { sticky: true }) });
+      applyLayers(); }).catch(() => {});
+    if (S.layers.utilities) S.layers.utilities.addTo(map);
+  } else if (S.layers.utilities) S.layers.utilities.remove();
+  if (on("plants") || on("bigusers")) need("energy");
+  if (on("plants") && E && E.plants) {
+    if (!S.layers.plants) S.layers.plants = L.layerGroup(Object.values(E.plants).filter(p => p.st === "AZ" && p.mw >= 1).sort((a, b) => b.mw - a.mw).map(p => L.circleMarker([p.lat, p.lon], { renderer: R.road, radius: 3 + Math.min(13, Math.sqrt(p.mw) / 3.2), color: "#fff", weight: 1, fillColor: FCOL[p.fuel] || FCOL.Other, fillOpacity: .9 })
+      .bindTooltip(`<b>${esc(p.n)}</b><br>${esc(p.fuel)} · ${fmt(Math.round(p.mw))} MW${p.mwh > 0 ? ` · ${mwhTxt(p.mwh)} in ${E.years.generation}` : ""}<br>${esc(p.op)}`)));
+    S.layers.plants.addTo(map);
+  } else if (S.layers.plants) S.layers.plants.remove();
+  if (on("bigusers") && E && E.facilities) {
+    if (!S.layers.bigusers) S.layers.bigusers = L.layerGroup(E.facilities.list.map(f => L.marker([f.lat, f.lon], { icon: L.divIcon({ className: "bigu", html: `<i style="width:${(8 + Math.min(16, Math.sqrt(f.t) / 70)).toFixed(0)}px;height:${(8 + Math.min(16, Math.sqrt(f.t) / 70)).toFixed(0)}px"></i>`, iconSize: [0, 0] }) })
+      .bindTooltip(`<b>${esc(f.n)}</b><br>${esc(f.sector)} · ${fmt(f.t)} tons CO₂e (${E.facilities.year})`)));
+    S.layers.bigusers.addTo(map);
+  } else if (S.layers.bigusers) S.layers.bigusers.remove();
 }
 
 // ---------- health and safety: fatal crashes (NHTSA FARS) and CDC PLACES health measures ----------
@@ -1319,6 +1420,7 @@ function cityPanel(name) {
   h += cityHousing(name);
   h += cityWater(name);
   h += cityHealth(name);
+  h += energyPanel("cities", name, name);
   h += schoolsPanel("cities", name, name);
   h += envShell("envCity");
   const order = m => (m.chamber === "S" ? 0 : 1);

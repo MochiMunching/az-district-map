@@ -300,7 +300,9 @@ def household(regs, tree):
     for y in (TODAY.year, TODAY.year - 1, 2024, 2023):
         g = get(GAZ.format(y=y))
         if g:
-            lines = g.text.splitlines(); hd = [h.strip().upper() for h in lines[0].split("\t")]
+            lines = g.text.splitlines(); hd = [h.strip().upper().lstrip("\ufeff") for h in lines[0].split("\t")]
+            if not {"GEOID", "INTPTLAT", "INTPTLONG"} <= set(hd):
+                print(f"  gazetteer {y}: unexpected header {lines[0][:120]!r}"); continue
             gi, la, lo = hd.index("GEOID"), hd.index("INTPTLAT"), hd.index("INTPTLONG")
             for line in lines[1:]:
                 c = line.split("\t")
