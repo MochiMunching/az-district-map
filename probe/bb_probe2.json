@@ -1,0 +1,2589 @@
+{
+ "az_geog": {
+  "name": "GEOG_SUMMARIES",
+  "geom": "esriGeometryPolygon",
+  "fields": [
+   [
+    "OBJECTID",
+    "OBJECTID",
+    "esriFieldTypeOID"
+   ],
+   [
+    "name",
+    "Name",
+    "esriFieldTypeString"
+   ],
+   [
+    "total_locations",
+    "Total Locations",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "served",
+    "Served",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "underserved",
+    "Underserved",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "unserved",
+    "Unserved",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "percent_served",
+    "Percent Served",
+    "esriFieldTypeDouble"
+   ],
+   [
+    "geog_type",
+    "Geography Type",
+    "esriFieldTypeString"
+   ],
+   [
+    "sort_name",
+    "Sort Name",
+    "esriFieldTypeString"
+   ],
+   [
+    "GlobalID",
+    "GlobalID",
+    "esriFieldTypeGlobalID"
+   ],
+   [
+    "Shape__Area",
+    "Shape__Area",
+    "esriFieldTypeDouble"
+   ],
+   [
+    "Shape__Length",
+    "Shape__Length",
+    "esriFieldTypeDouble"
+   ]
+  ],
+  "editInfo": {
+   "lastEditDate": 1786546887188,
+   "schemaLastEditDate": 1786546887188,
+   "dataLastEditDate": 1786546882231
+  },
+  "desc": "",
+  "count": 54,
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "name": "Apache County",
+    "total_locations": 28036,
+    "served": 8204,
+    "underserved": 12585,
+    "unserved": 7247,
+    "percent_served": 29.262376943929237,
+    "geog_type": "County",
+    "sort_name": "Apache County",
+    "GlobalID": "9bafe903-6b32-4d2f-91b6-a51f5914f012",
+    "Shape__Area": 43844419747.59766,
+    "Shape__Length": 1216627.3743867683
+   },
+   {
+    "OBJECTID": 2,
+    "name": "Cochise County",
+    "total_locations": 55919,
+    "served": 44644,
+    "underserved": 5242,
+    "unserved": 6033,
+    "percent_served": 79.83690695470233,
+    "geog_type": "County",
+    "sort_name": "Cochise County",
+    "GlobalID": "803829f9-b8ef-472a-aaba-fc304a632610",
+    "Shape__Area": 22396555190.378906,
+    "Shape__Length": 602195.4118554562
+   },
+   {
+    "OBJECTID": 3,
+    "name": "Coconino County",
+    "total_locations": 60576,
+    "served": 47458,
+    "underserved": 6077,
+    "unserved": 7041,
+    "percent_served": 78.344558901215,
+    "geog_type": "County",
+    "sort_name": "Coconino County",
+    "GlobalID": "ce350bd1-c677-475c-a80d-f2f1678d05ac",
+    "Shape__Area": 73716283868.36719,
+    "Shape__Length": 1565865.1727666655
+   }
+  ],
+  "all": [
+   {
+    "OBJECTID": 1,
+    "name": "Apache County",
+    "total_locations": 28036,
+    "served": 8204,
+    "underserved": 12585,
+    "unserved": 7247,
+    "percent_served": 29.262376943929237,
+    "geog_type": "County",
+    "sort_name": "Apache County",
+    "GlobalID": "9bafe903-6b32-4d2f-91b6-a51f5914f012",
+    "Shape__Area": 43844419747.59766,
+    "Shape__Length": 1216627.3743867683
+   },
+   {
+    "OBJECTID": 2,
+    "name": "Cochise County",
+    "total_locations": 55919,
+    "served": 44644,
+    "underserved": 5242,
+    "unserved": 6033,
+    "percent_served": 79.83690695470233,
+    "geog_type": "County",
+    "sort_name": "Cochise County",
+    "GlobalID": "803829f9-b8ef-472a-aaba-fc304a632610",
+    "Shape__Area": 22396555190.378906,
+    "Shape__Length": 602195.4118554562
+   },
+   {
+    "OBJECTID": 3,
+    "name": "Coconino County",
+    "total_locations": 60576,
+    "served": 47458,
+    "underserved": 6077,
+    "unserved": 7041,
+    "percent_served": 78.344558901215,
+    "geog_type": "County",
+    "sort_name": "Coconino County",
+    "GlobalID": "ce350bd1-c677-475c-a80d-f2f1678d05ac",
+    "Shape__Area": 73716283868.36719,
+    "Shape__Length": 1565865.1727666655
+   },
+   {
+    "OBJECTID": 4,
+    "name": "Gila County",
+    "total_locations": 31807,
+    "served": 26319,
+    "underserved": 1876,
+    "unserved": 3612,
+    "percent_served": 82.74593642908795,
+    "geog_type": "County",
+    "sort_name": "Gila County",
+    "GlobalID": "f1ed612a-c798-4797-a047-98b26ef6ef6d",
+    "Shape__Area": 18030908946.57422,
+    "Shape__Length": 1032839.687123647
+   },
+   {
+    "OBJECTID": 5,
+    "name": "Graham County",
+    "total_locations": 13973,
+    "served": 12177,
+    "underserved": 754,
+    "unserved": 1042,
+    "percent_served": 87.14663994847204,
+    "geog_type": "County",
+    "sort_name": "Graham County",
+    "GlobalID": "46f057d1-a454-4d76-b7f0-bfdad944b013",
+    "Shape__Area": 17108275702.871094,
+    "Shape__Length": 667613.1388230652
+   },
+   {
+    "OBJECTID": 6,
+    "name": "Greenlee County",
+    "total_locations": 4627,
+    "served": 3754,
+    "underserved": 473,
+    "unserved": 400,
+    "percent_served": 81.13248325048627,
+    "geog_type": "County",
+    "sort_name": "Greenlee County",
+    "GlobalID": "8498ab02-3ec7-4d76-adc3-e635a116561b",
+    "Shape__Area": 6855030879.972656,
+    "Shape__Length": 439801.30043901945
+   },
+   {
+    "OBJECTID": 7,
+    "name": "La Paz County",
+    "total_locations": 13687,
+    "served": 10735,
+    "underserved": 212,
+    "unserved": 2740,
+    "percent_served": 78.43208884342808,
+    "geog_type": "County",
+    "sort_name": "La Paz County",
+    "GlobalID": "fe16a33b-576f-4700-a74f-930944e50535",
+    "Shape__Area": 16934752789.5,
+    "Shape__Length": 706977.7693049692
+   },
+   {
+    "OBJECTID": 8,
+    "name": "Maricopa County",
+    "total_locations": 1537933,
+    "served": 1506500,
+    "underserved": 16164,
+    "unserved": 15269,
+    "percent_served": 97.95615283630691,
+    "geog_type": "County",
+    "sort_name": "Maricopa County",
+    "GlobalID": "778d4a8e-91fa-433f-a98b-96bc3cf04466",
+    "Shape__Area": 34338284649.82422,
+    "Shape__Length": 979615.4400524936
+   },
+   {
+    "OBJECTID": 9,
+    "name": "Mohave County",
+    "total_locations": 126683,
+    "served": 117975,
+    "underserved": 834,
+    "unserved": 7874,
+    "percent_served": 93.12614952282469,
+    "geog_type": "County",
+    "sort_name": "Mohave County",
+    "GlobalID": "d2d1260b-4db8-4ad6-a190-49daf7482426",
+    "Shape__Area": 52999123849.37891,
+    "Shape__Length": 1333943.0497570343
+   },
+   {
+    "OBJECTID": 10,
+    "name": "Navajo County",
+    "total_locations": 59129,
+    "served": 40086,
+    "underserved": 8998,
+    "unserved": 10045,
+    "percent_served": 67.79414500498909,
+    "geog_type": "County",
+    "sort_name": "Navajo County",
+    "GlobalID": "6daa29df-5f0d-4e32-994f-e024bb566c43",
+    "Shape__Area": 38919525957.15234,
+    "Shape__Length": 1146774.1800684538
+   },
+   {
+    "OBJECTID": 11,
+    "name": "Pima County",
+    "total_locations": 391406,
+    "served": 371791,
+    "underserved": 10274,
+    "unserved": 9341,
+    "percent_served": 94.98857963342412,
+    "geog_type": "County",
+    "sort_name": "Pima County",
+    "GlobalID": "aa881619-384c-4e8f-b1f6-7a8e05b17b46",
+    "Shape__Area": 33266971575.70703,
+    "Shape__Length": 863230.5146272727
+   },
+   {
+    "OBJECTID": 12,
+    "name": "Pinal County",
+    "total_locations": 208089,
+    "served": 201697,
+    "underserved": 1959,
+    "unserved": 4433,
+    "percent_served": 96.92823743686596,
+    "geog_type": "County",
+    "sort_name": "Pinal County",
+    "GlobalID": "79ba9d0e-a174-487b-96a5-bdefec475cfa",
+    "Shape__Area": 19803347924.429688,
+    "Shape__Length": 716118.6264715787
+   },
+   {
+    "OBJECTID": 13,
+    "name": "Santa Cruz County",
+    "total_locations": 17504,
+    "served": 12941,
+    "underserved": 1745,
+    "unserved": 2818,
+    "percent_served": 73.93167276051187,
+    "geog_type": "County",
+    "sort_name": "Santa Cruz County",
+    "GlobalID": "6dae3923-8b9e-4d15-86c0-291019a71ae9",
+    "Shape__Area": 4424384676.75,
+    "Shape__Length": 297944.6895394974
+   },
+   {
+    "OBJECTID": 14,
+    "name": "Yavapai County",
+    "total_locations": 124285,
+    "served": 115840,
+    "underserved": 2059,
+    "unserved": 6386,
+    "percent_served": 93.20513336283543,
+    "geog_type": "County",
+    "sort_name": "Yavapai County",
+    "GlobalID": "4f4f2312-98ab-4f0f-96ac-af662828f02d",
+    "Shape__Area": 31143551566.835938,
+    "Shape__Length": 899432.3180749877
+   },
+   {
+    "OBJECTID": 15,
+    "name": "Yuma County",
+    "total_locations": 81687,
+    "served": 78691,
+    "underserved": 1436,
+    "unserved": 1560,
+    "percent_served": 96.33234174348428,
+    "geog_type": "County",
+    "sort_name": "Yuma County",
+    "GlobalID": "5119da67-1eee-4b67-b327-526022465fd5",
+    "Shape__Area": 20274278791.65625,
+    "Shape__Length": 670412.422847796
+   },
+   {
+    "OBJECTID": 16,
+    "name": "Congressional District 4",
+    "total_locations": 254460,
+    "served": 251598,
+    "underserved": 1167,
+    "unserved": 1695,
+    "percent_served": 98.87526526762555,
+    "geog_type": "Congressional",
+    "sort_name": "Congressional District 04",
+    "GlobalID": "fbc7bd3a-9e66-4053-bc31-bbb3a30c085c",
+    "Shape__Area": 669559657.984375,
+    "Shape__Length": 198790.43249702494
+   },
+   {
+    "OBJECTID": 17,
+    "name": "Congressional District 5",
+    "total_locations": 319276,
+    "served": 315786,
+    "underserved": 2212,
+    "unserved": 1278,
+    "percent_served": 98.90690186547063,
+    "geog_type": "Congressional",
+    "sort_name": "Congressional District 05",
+    "GlobalID": "9630f857-4023-4179-80dc-c374b16e9865",
+    "Shape__Area": 1508141083.90625,
+    "Shape__Length": 245876.88206430437
+   },
+   {
+    "OBJECTID": 18,
+    "name": "Congressional District 6",
+    "total_locations": 333851,
+    "served": 309543,
+    "underserved": 11799,
+    "unserved": 12509,
+    "percent_served": 92.71890753659567,
+    "geog_type": "Congressional",
+    "sort_name": "Congressional District 06",
+    "GlobalID": "dfb20384-b75a-469c-8c60-b1851d40a08c",
+    "Shape__Area": 49935855563.19141,
+    "Shape__Length": 1672982.4453178556
+   },
+   {
+    "OBJECTID": 19,
+    "name": "Congressional District 7",
+    "total_locations": 267150,
+    "served": 247922,
+    "underserved": 8286,
+    "unserved": 10942,
+    "percent_served": 92.80254538648698,
+    "geog_type": "Congressional",
+    "sort_name": "Congressional District 07",
+    "GlobalID": "b5fb1d7e-e6cc-471a-b044-19126323e42f",
+    "Shape__Area": 56031304140.13281,
+    "Shape__Length": 1985153.2918393328
+   },
+   {
+    "OBJECTID": 20,
+    "name": "Congressional District 8",
+    "total_locations": 294254,
+    "served": 288480,
+    "underserved": 3839,
+    "unserved": 1935,
+    "percent_served": 98.03774969923943,
+    "geog_type": "Congressional",
+    "sort_name": "Congressional District 08",
+    "GlobalID": "14ddb7f9-08e7-4285-9978-9a2402add9b9",
+    "Shape__Area": 2175936313.8007812,
+    "Shape__Length": 293562.68965527625
+   },
+   {
+    "OBJECTID": 21,
+    "name": "Congressional District 9",
+    "total_locations": 382385,
+    "served": 356627,
+    "underserved": 7032,
+    "unserved": 18726,
+    "percent_served": 93.26385710736561,
+    "geog_type": "Congressional",
+    "sort_name": "Congressional District 09",
+    "GlobalID": "20f001ae-f965-4f8d-8545-50f537b26687",
+    "Shape__Area": 89790019404.52344,
+    "Shape__Length": 2498873.9878254393
+   },
+   {
+    "OBJECTID": 22,
+    "name": "Congressional District 1",
+    "total_locations": 303969,
+    "served": 298529,
+    "underserved": 3362,
+    "unserved": 2078,
+    "percent_served": 98.21034381795512,
+    "geog_type": "Congressional",
+    "sort_name": "Congressional District 01",
+    "GlobalID": "3d53153c-d500-4c58-ac60-164010f21629",
+    "Shape__Area": 6056390396.7578125,
+    "Shape__Length": 450867.3067790669
+   },
+   {
+    "OBJECTID": 23,
+    "name": "Congressional District 2",
+    "total_locations": 392765,
+    "served": 324567,
+    "underserved": 32554,
+    "unserved": 35644,
+    "percent_served": 82.63643654602625,
+    "geog_type": "Congressional",
+    "sort_name": "Congressional District 02",
+    "GlobalID": "7680398d-1dc3-471f-882a-b589beab9462",
+    "Shape__Area": 227119047535.72266,
+    "Shape__Length": 3077167.8969112253
+   },
+   {
+    "OBJECTID": 24,
+    "name": "Congressional District 3",
+    "total_locations": 207231,
+    "served": 205760,
+    "underserved": 437,
+    "unserved": 1034,
+    "percent_served": 99.29016411637255,
+    "geog_type": "Congressional",
+    "sort_name": "Congressional District 03",
+    "GlobalID": "8cce4a2c-3f62-4dd5-9303-1973607631b4",
+    "Shape__Area": 769747958.28125,
+    "Shape__Length": 157248.6289886791
+   },
+   {
+    "OBJECTID": 25,
+    "name": "State House District 9",
+    "total_locations": 382385,
+    "served": 356627,
+    "underserved": 7032,
+    "unserved": 18726,
+    "percent_served": 93.26385710736561,
+    "geog_type": "Legislative",
+    "sort_name": "State House District 009",
+    "GlobalID": "9dc86077-676a-47bb-af9f-43864d2d95e5",
+    "Shape__Area": 146453600.1328125,
+    "Shape__Length": 58567.25978053384
+   },
+   {
+    "OBJECTID": 26,
+    "name": "State House District 1",
+    "total_locations": 303969,
+    "served": 298529,
+    "underserved": 3362,
+    "unserved": 2078,
+    "percent_served": 98.21034381795512,
+    "geog_type": "Legislative",
+    "sort_name": "State House District 001",
+    "GlobalID": "20de72c8-30c3-4079-84fc-18681f483e07",
+    "Shape__Area": 31141770856.164062,
+    "Shape__Length": 953664.3733014644
+   },
+   {
+    "OBJECTID": 27,
+    "name": "State House District 2",
+    "total_locations": 392765,
+    "served": 324567,
+    "underserved": 32554,
+    "unserved": 35644,
+    "percent_served": 82.63643654602625,
+    "geog_type": "Legislative",
+    "sort_name": "State House District 002",
+    "GlobalID": "74261a32-f28e-4d17-8fdf-eddea7dd5570",
+    "Shape__Area": 292183000.01953125,
+    "Shape__Length": 87240.67720150723
+   },
+   {
+    "OBJECTID": 28,
+    "name": "State House District 3",
+    "total_locations": 207231,
+    "served": 205760,
+    "underserved": 437,
+    "unserved": 1034,
+    "percent_served": 99.29016411637255,
+    "geog_type": "Legislative",
+    "sort_name": "State House District 003",
+    "GlobalID": "67002917-4d11-4ae5-bc86-0152ac7df955",
+    "Shape__Area": 5594398251.066406,
+    "Shape__Length": 437962.3545988429
+   },
+   {
+    "OBJECTID": 29,
+    "name": "State House District 4",
+    "total_locations": 254460,
+    "served": 251598,
+    "underserved": 1167,
+    "unserved": 1695,
+    "percent_served": 98.87526526762555,
+    "geog_type": "Legislative",
+    "sort_name": "State House District 004",
+    "GlobalID": "ce9b88ed-941d-4565-b609-4a931e08e449",
+    "Shape__Area": 378285717.85546875,
+    "Shape__Length": 98593.7232664041
+   },
+   {
+    "OBJECTID": 30,
+    "name": "State House District 5",
+    "total_locations": 319276,
+    "served": 315786,
+    "underserved": 2212,
+    "unserved": 1278,
+    "percent_served": 98.90690186547063,
+    "geog_type": "Legislative",
+    "sort_name": "State House District 005",
+    "GlobalID": "a101c055-4233-465f-b9af-0e25e4a4bba1",
+    "Shape__Area": 170341433.734375,
+    "Shape__Length": 80295.72206088815
+   },
+   {
+    "OBJECTID": 31,
+    "name": "State House District 6",
+    "total_locations": 333851,
+    "served": 309543,
+    "underserved": 11799,
+    "unserved": 12509,
+    "percent_served": 92.71890753659567,
+    "geog_type": "Legislative",
+    "sort_name": "State House District 006",
+    "GlobalID": "b01c6d54-b072-4eda-afa3-40d6cddbbd14",
+    "Shape__Area": 151544976724.96875,
+    "Shape__Length": 2911532.9286437486
+   },
+   {
+    "OBJECTID": 32,
+    "name": "State House District 7",
+    "total_locations": 267150,
+    "served": 247922,
+    "underserved": 8286,
+    "unserved": 10942,
+    "percent_served": 92.80254538648698,
+    "geog_type": "Legislative",
+    "sort_name": "State House District 007",
+    "GlobalID": "fd59de63-bcb6-4b8e-b319-626394de6959",
+    "Shape__Area": 40963560646.671875,
+    "Shape__Length": 1839707.3497182506
+   },
+   {
+    "OBJECTID": 33,
+    "name": "State House District 8",
+    "total_locations": 294254,
+    "served": 288480,
+    "underserved": 3839,
+    "unserved": 1935,
+    "percent_served": 98.03774969923943,
+    "geog_type": "Legislative",
+    "sort_name": "State House District 008",
+    "GlobalID": "9453970e-8071-42d3-83cd-35bebe33f819",
+    "Shape__Area": 508507206.35546875,
+    "Shape__Length": 143351.34580569455
+   },
+   {
+    "OBJECTID": 34,
+    "name": "Hopi Reservation",
+    "total_locations": 2478,
+    "served": 24,
+    "underserved": 875,
+    "unserved": 1579,
+    "percent_served": 0.9685230024213075,
+    "geog_type": "Tribal",
+    "sort_name": "Hopi Reservation",
+    "GlobalID": "9bec9f7f-956c-4d7a-8585-271a46773fe0",
+    "Shape__Area": 10022530237.804688,
+    "Shape__Length": 829636.3293560164
+   },
+   {
+    "OBJECTID": 35,
+    "name": "Fort Apache Reservation",
+    "total_locations": 3654,
+    "served": 56,
+    "underserved": 1034,
+    "unserved": 2564,
+    "percent_served": 1.532567049808429,
+    "geog_type": "Tribal",
+    "sort_name": "Fort Apache Reservation",
+    "GlobalID": "4d4fc46e-bcaa-4336-8daf-d54878ffbaae",
+    "Shape__Area": 9924111267.851562,
+    "Shape__Length": 660102.4793078258
+   },
+   {
+    "OBJECTID": 36,
+    "name": "Tohono O'odham Nation Reservation",
+    "total_locations": 4027,
+    "served": 3783,
+    "underserved": 3,
+    "unserved": 241,
+    "percent_served": 93.94089893220759,
+    "geog_type": "Tribal",
+    "sort_name": "Tohono O'odham Nation Reservation",
+    "GlobalID": "f6b74012-134c-4afd-a578-2afea515b733",
+    "Shape__Area": 16140880250.085938,
+    "Shape__Length": 833921.9215272256
+   },
+   {
+    "OBJECTID": 37,
+    "name": "Tonto Apache Reservation",
+    "total_locations": 61,
+    "served": 60,
+    "underserved": 0,
+    "unserved": 1,
+    "percent_served": 98.36065573770492,
+    "geog_type": "Tribal",
+    "sort_name": "Tonto Apache Reservation",
+    "GlobalID": "ba54866f-bb1d-484e-92d2-2c8e70a02d2b",
+    "Shape__Area": 2202519.32421875,
+    "Shape__Length": 7570.485260012071
+   },
+   {
+    "OBJECTID": 38,
+    "name": "San Carlos Reservation",
+    "total_locations": 2572,
+    "served": 1369,
+    "underserved": 810,
+    "unserved": 393,
+    "percent_served": 53.22706065318818,
+    "geog_type": "Tribal",
+    "sort_name": "San Carlos Reservation",
+    "GlobalID": "88295a18-ae8f-4491-9a68-2330129181e7",
+    "Shape__Area": 10887087136.640625,
+    "Shape__Length": 739439.0913520568
+   },
+   {
+    "OBJECTID": 39,
+    "name": "Kaibab Indian Reservation",
+    "total_locations": 109,
+    "served": 1,
+    "underserved": 99,
+    "unserved": 9,
+    "percent_served": 0.9174311926605505,
+    "geog_type": "Tribal",
+    "sort_name": "Kaibab Indian Reservation",
+    "GlobalID": "8d029866-e337-416c-9421-b51ad475fd45",
+    "Shape__Area": 766858092.90625,
+    "Shape__Length": 133762.17132472416
+   },
+   {
+    "OBJECTID": 40,
+    "name": "Fort Mojave Reservation",
+    "total_locations": 480,
+    "served": 480,
+    "underserved": 0,
+    "unserved": 0,
+    "percent_served": 100,
+    "geog_type": "Tribal",
+    "sort_name": "Fort Mojave Reservation",
+    "GlobalID": "dcb8e654-3b2a-4f84-a03e-a3cdf0f8d8f1",
+    "Shape__Area": 142267352.90234375,
+    "Shape__Length": 253507.21315574762
+   },
+   {
+    "OBJECTID": 41,
+    "name": "Fort Yuma Indian Reservation",
+    "total_locations": 9,
+    "served": 1,
+    "underserved": 6,
+    "unserved": 2,
+    "percent_served": 11.11111111111111,
+    "geog_type": "Tribal",
+    "sort_name": "Fort Yuma Indian Reservation",
+    "GlobalID": "d77c907a-e49f-4b26-9646-17cef9c454c1",
+    "Shape__Area": 11783546.50390625,
+    "Shape__Length": 31756.394220865208
+   },
+   {
+    "OBJECTID": 42,
+    "name": "Cocopah Reservation",
+    "total_locations": 467,
+    "served": 387,
+    "underserved": 1,
+    "unserved": 79,
+    "percent_served": 82.86937901498929,
+    "geog_type": "Tribal",
+    "sort_name": "Cocopah Reservation",
+    "GlobalID": "4de9ac01-12ce-4eac-bb24-8de18c67fb8e",
+    "Shape__Area": 36624878.63671875,
+    "Shape__Length": 70511.4915380558
+   },
+   {
+    "OBJECTID": 43,
+    "name": "Pascua Pueblo Yaqui Reservation",
+    "total_locations": 1037,
+    "served": 1030,
+    "underserved": 3,
+    "unserved": 4,
+    "percent_served": 99.32497589199615,
+    "geog_type": "Tribal",
+    "sort_name": "Pascua Pueblo Yaqui Reservation",
+    "GlobalID": "fedb67e3-242a-499c-a2b0-0a02f8adb600",
+    "Shape__Area": 13103234.44140625,
+    "Shape__Length": 28327.58240067515
+   },
+   {
+    "OBJECTID": 44,
+    "name": "Navajo Nation Reservation",
+    "total_locations": 32319,
+    "served": 13136,
+    "underserved": 16049,
+    "unserved": 3134,
+    "percent_served": 40.64482193137164,
+    "geog_type": "Tribal",
+    "sort_name": "Navajo Nation Reservation",
+    "GlobalID": "664acda6-78fb-477c-9cd5-386291b68377",
+    "Shape__Area": 64309701263.4375,
+    "Shape__Length": 2657368.64620877
+   },
+   {
+    "OBJECTID": 45,
+    "name": "Colorado River Indian Reservation",
+    "total_locations": 3022,
+    "served": 2094,
+    "underserved": 11,
+    "unserved": 917,
+    "percent_served": 69.29185969556585,
+    "geog_type": "Tribal",
+    "sort_name": "Colorado River Indian Reservation",
+    "GlobalID": "05197cb2-595b-4022-9194-1c8e08bafd0e",
+    "Shape__Area": 1465621940.265625,
+    "Shape__Length": 214722.2650440996
+   },
+   {
+    "OBJECTID": 46,
+    "name": "Gila River Indian Reservation",
+    "total_locations": 4041,
+    "served": 4016,
+    "underserved": 2,
+    "unserved": 23,
+    "percent_served": 99.3813412521653,
+    "geog_type": "Tribal",
+    "sort_name": "Gila River Indian Reservation",
+    "GlobalID": "a13b4dcf-6bc8-414a-9772-0a6b3cf6ec69",
+    "Shape__Area": 2162964311.6875,
+    "Shape__Length": 309035.49009967863
+   },
+   {
+    "OBJECTID": 47,
+    "name": "Havasupai Reservation",
+    "total_locations": 128,
+    "served": 0,
+    "underserved": 0,
+    "unserved": 128,
+    "percent_served": 0,
+    "geog_type": "Tribal",
+    "sort_name": "Havasupai Reservation",
+    "GlobalID": "3b47a9e9-6368-4eb6-9001-4ff9572d36d3",
+    "Shape__Area": 1098227393.484375,
+    "Shape__Length": 255025.78178548045
+   },
+   {
+    "OBJECTID": 48,
+    "name": "Yavapai-Apache Nation Reservation",
+    "total_locations": 386,
+    "served": 375,
+    "underserved": 1,
+    "unserved": 10,
+    "percent_served": 97.15025906735751,
+    "geog_type": "Tribal",
+    "sort_name": "Yavapai-Apache Nation Reservation",
+    "GlobalID": "6638c36d-27cb-4229-ab42-3aeca67a87e4",
+    "Shape__Area": 11011539.3359375,
+    "Shape__Length": 36846.565690507254
+   },
+   {
+    "OBJECTID": 49,
+    "name": "Hualapai Indian Reservation",
+    "total_locations": 504,
+    "served": 362,
+    "underserved": 41,
+    "unserved": 101,
+    "percent_served": 71.82539682539682,
+    "geog_type": "Tribal",
+    "sort_name": "Hualapai Indian Reservation",
+    "GlobalID": "c2f059b8-a944-439f-9444-de178f548aa0",
+    "Shape__Area": 6338993606.9921875,
+    "Shape__Length": 587512.0913515156
+   },
+   {
+    "OBJECTID": 50,
+    "name": "Maricopa (Ak Chin) Indian Reservation",
+    "total_locations": 430,
+    "served": 404,
+    "underserved": 0,
+    "unserved": 26,
+    "percent_served": 93.95348837209302,
+    "geog_type": "Tribal",
+    "sort_name": "Maricopa (Ak Chin) Indian Reservation",
+    "GlobalID": "4e55c73a-64ba-4c64-aace-daf7ced4d918",
+    "Shape__Area": 127124705.53125,
+    "Shape__Length": 88543.44411101003
+   },
+   {
+    "OBJECTID": 51,
+    "name": "Yavapai-Prescott Reservation",
+    "total_locations": 97,
+    "served": 94,
+    "underserved": 1,
+    "unserved": 2,
+    "percent_served": 96.90721649484536,
+    "geog_type": "Tribal",
+    "sort_name": "Yavapai-Prescott Reservation",
+    "GlobalID": "19f2141d-eead-4a5c-b764-0f940168f157",
+    "Shape__Area": 8281081.20703125,
+    "Shape__Length": 17230.63761595335
+   },
+   {
+    "OBJECTID": 52,
+    "name": "Salt River Reservation",
+    "total_locations": 2304,
+    "served": 2173,
+    "underserved": 5,
+    "unserved": 126,
+    "percent_served": 94.31423611111111,
+    "geog_type": "Tribal",
+    "sort_name": "Salt River Reservation",
+    "GlobalID": "0c1294d0-ed91-49e4-87df-2e02cd416837",
+    "Shape__Area": 318508217.3125,
+    "Shape__Length": 107666.06599487287
+   },
+   {
+    "OBJECTID": 53,
+    "name": "Fort McDowell Yavapai Nation Reservation",
+    "total_locations": 376,
+    "served": 24,
+    "underserved": 183,
+    "unserved": 169,
+    "percent_served": 6.382978723404255,
+    "geog_type": "Tribal",
+    "sort_name": "Fort McDowell Yavapai Nation Reservation",
+    "GlobalID": "61f3d99e-425e-425d-9f7e-6a0220ba6981",
+    "Shape__Area": 145882517.05859375,
+    "Shape__Length": 54829.87472685495
+   },
+   {
+    "OBJECTID": 54,
+    "name": "Zuni Reservation",
+    "total_locations": 1,
+    "served": 0,
+    "underserved": 0,
+    "unserved": 1,
+    "percent_served": 0,
+    "geog_type": "Tribal",
+    "sort_name": "Zuni Reservation",
+    "GlobalID": "8e540c39-9689-4c27-ab0d-66c4b8220875",
+    "Shape__Area": 78953133.8984375,
+    "Shape__Length": 158165.67304099863
+   }
+  ]
+ },
+ "az_h3_6": {
+  "name": "H3_RES_6",
+  "geom": "esriGeometryPolygon",
+  "fields": [
+   [
+    "OBJECTID",
+    "OBJECTID",
+    "esriFieldTypeOID"
+   ],
+   [
+    "h3_id",
+    "h3 Unique Identifier",
+    "esriFieldTypeString"
+   ],
+   [
+    "served",
+    "Served",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "underserved",
+    "Underserved",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "unserved",
+    "Unserved",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "GlobalID",
+    "GlobalID",
+    "esriFieldTypeGlobalID"
+   ],
+   [
+    "Shape__Area",
+    "Shape__Area",
+    "esriFieldTypeDouble"
+   ],
+   [
+    "Shape__Length",
+    "Shape__Length",
+    "esriFieldTypeDouble"
+   ]
+  ],
+  "editInfo": {
+   "lastEditDate": 1786546887188,
+   "schemaLastEditDate": 1786546887188,
+   "dataLastEditDate": 1786546882231
+  },
+  "desc": "",
+  "count": 4058,
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "h3_id": "8648e872fffffff",
+    "served": 1004,
+    "underserved": 5,
+    "unserved": 13,
+    "GlobalID": "dd5b486d-00e9-4e48-84d3-811fca0f7807",
+    "Shape__Area": 59437472.33203125,
+    "Shape__Length": 28698.88121970711
+   },
+   {
+    "OBJECTID": 2,
+    "h3_id": "8648e8567ffffff",
+    "served": 19451,
+    "underserved": 33,
+    "unserved": 207,
+    "GlobalID": "19588662-c16d-451a-933f-6019c1faf9e8",
+    "Shape__Area": 59195844.40625,
+    "Shape__Length": 28640.39229213913
+   },
+   {
+    "OBJECTID": 3,
+    "h3_id": "8629b6cb7ffffff",
+    "served": 6041,
+    "underserved": 16,
+    "unserved": 18,
+    "GlobalID": "342f3399-2228-4914-b6da-4aed2c43abbb",
+    "Shape__Area": 60424145.01953125,
+    "Shape__Length": 28936.616968846232
+   }
+  ]
+ },
+ "az_h3_7": {
+  "name": "H3_RES_7",
+  "geom": "esriGeometryPolygon",
+  "fields": [
+   [
+    "OBJECTID",
+    "OBJECTID",
+    "esriFieldTypeOID"
+   ],
+   [
+    "h3_id",
+    "h3 Unique Identifier",
+    "esriFieldTypeString"
+   ],
+   [
+    "served",
+    "Served",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "underserved",
+    "Underserved",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "unserved",
+    "Unserved",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "GlobalID",
+    "GlobalID",
+    "esriFieldTypeGlobalID"
+   ],
+   [
+    "Shape__Area",
+    "Shape__Area",
+    "esriFieldTypeDouble"
+   ],
+   [
+    "Shape__Length",
+    "Shape__Length",
+    "esriFieldTypeDouble"
+   ]
+  ],
+  "editInfo": {
+   "lastEditDate": 1786546887188,
+   "schemaLastEditDate": 1786546887188,
+   "dataLastEditDate": 1786546882231
+  },
+  "desc": "",
+  "count": 13207,
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "h3_id": "8729b68b3ffffff",
+    "served": 4087,
+    "underserved": 0,
+    "unserved": 0,
+    "GlobalID": "151c3a4c-0898-4a89-a681-2a3fbff226f8",
+    "Shape__Area": 8613304.96875,
+    "Shape__Length": 10925.171322682796
+   },
+   {
+    "OBJECTID": 2,
+    "h3_id": "8729b6c26ffffff",
+    "served": 3009,
+    "underserved": 0,
+    "unserved": 0,
+    "GlobalID": "6bf9d0ca-9e94-4141-9c83-c463c42ee3a1",
+    "Shape__Area": 8613967.95703125,
+    "Shape__Length": 10925.567237333988
+   },
+   {
+    "OBJECTID": 3,
+    "h3_id": "8748e96c1ffffff",
+    "served": 4350,
+    "underserved": 0,
+    "unserved": 0,
+    "GlobalID": "03765609-7822-4015-906f-f14d52aa7ea1",
+    "Shape__Area": 8588657.6953125,
+    "Shape__Length": 10909.485147915351
+   }
+  ]
+ },
+ "az_fabric": {
+  "name": "AZ_FABRIC",
+  "geom": "esriGeometryPoint",
+  "fields": [
+   [
+    "OBJECTID",
+    "OBJECTID",
+    "esriFieldTypeOID"
+   ],
+   [
+    "joiner",
+    "Joiner",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "address_primary",
+    "Address",
+    "esriFieldTypeString"
+   ],
+   [
+    "city",
+    "City",
+    "esriFieldTypeString"
+   ],
+   [
+    "state",
+    "State",
+    "esriFieldTypeString"
+   ],
+   [
+    "zip",
+    "ZIP",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "block_geoid",
+    "Block GEOID",
+    "esriFieldTypeString"
+   ],
+   [
+    "offerings",
+    "offerings",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "max_st",
+    "Fastest Total Speed Tier",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "rel_st",
+    "Fastest Reliable Speed Tier",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "max_advertised_download_speed",
+    "Max Advertised Download Speed (mbps)",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "max_advertised_upload_speed",
+    "Max Advertised Upload Speed (mbps)",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "enforceable_commitment",
+    "Enforceable Commitment",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "GlobalID",
+    "GlobalID",
+    "esriFieldTypeGlobalID"
+   ]
+  ],
+  "editInfo": {
+   "lastEditDate": 1786546887188,
+   "schemaLastEditDate": 1786546887188,
+   "dataLastEditDate": 1786546882231
+  },
+  "desc": "",
+  "count": 2787690,
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "joiner": 1,
+    "address_primary": "4276 W BUGLE ST",
+    "city": "YUMA",
+    "state": "AZ",
+    "zip": 85364,
+    "block_geoid": "040270004022015",
+    "offerings": 9,
+    "max_st": 2,
+    "rel_st": 2,
+    "max_advertised_download_speed": 1000,
+    "max_advertised_upload_speed": 35,
+    "enforceable_commitment": null,
+    "GlobalID": "e762eee3-308d-4d7a-ac3d-8724904016d8"
+   },
+   {
+    "OBJECTID": 2,
+    "joiner": 2,
+    "address_primary": "540 HAUL RD",
+    "city": "PAGE",
+    "state": "AZ",
+    "zip": 86040,
+    "block_geoid": "040050021023031",
+    "offerings": 9,
+    "max_st": 2,
+    "rel_st": 2,
+    "max_advertised_download_speed": 1000,
+    "max_advertised_upload_speed": 1000,
+    "enforceable_commitment": null,
+    "GlobalID": "2061451c-40af-4cd1-abc8-b3f2b2c71eab"
+   },
+   {
+    "OBJECTID": 3,
+    "joiner": 3,
+    "address_primary": "8140 N 107TH AVE BLDG 4",
+    "city": "PEORIA",
+    "state": "AZ",
+    "zip": 85345,
+    "block_geoid": "040130927231020",
+    "offerings": 11,
+    "max_st": 2,
+    "rel_st": 2,
+    "max_advertised_download_speed": 2000,
+    "max_advertised_upload_speed": 400,
+    "enforceable_commitment": null,
+    "GlobalID": "16ac9d05-ae93-4bb2-beac-0a4629009837"
+   }
+  ],
+  "by_max_st": [
+   {
+    "attributes": {
+     "n": 43924,
+     "max_st": 0
+    }
+   },
+   {
+    "attributes": {
+     "n": 2743766,
+     "max_st": 2
+    }
+   }
+  ],
+  "by_rel_st": [
+   {
+    "attributes": {
+     "n": 127596,
+     "rel_st": 0
+    }
+   },
+   {
+    "attributes": {
+     "n": 70294,
+     "rel_st": 1
+    }
+   },
+   {
+    "attributes": {
+     "n": 2589800,
+     "rel_st": 2
+    }
+   }
+  ]
+ },
+ "esri_county": {
+  "name": "Counties",
+  "geom": "esriGeometryPolygon",
+  "fields": [
+   [
+    "OBJECTID",
+    "Object ID",
+    "esriFieldTypeOID"
+   ],
+   [
+    "GEOID",
+    "County GEOID",
+    "esriFieldTypeString"
+   ],
+   [
+    "CountyName",
+    "County Name",
+    "esriFieldTypeString"
+   ],
+   [
+    "StateName",
+    "State Name",
+    "esriFieldTypeString"
+   ],
+   [
+    "StateAbbr",
+    "State Abbreviation",
+    "esriFieldTypeString"
+   ],
+   [
+    "StateGEOID",
+    "State GEOID",
+    "esriFieldTypeString"
+   ],
+   [
+    "TotalPop",
+    "Total Population",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "TotalBSLs",
+    "Total Broadband Serviceable Locations",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnservedBSLs",
+    "Unserved BSLs",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnderservedBSLs",
+    "Underserved BSLs",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLs",
+    "Served BSLs",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnservedBSLsCopper",
+    "Unserved BSLs by Copper",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnderservedBSLsCopper",
+    "Underserved BSLs by Copper",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsCopper",
+    "Served BSLs by Copper",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnservedBSLsCable",
+    "Unserved BSLs by Cable",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnderservedBSLsCable",
+    "Underserved BSLs by Cable",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsCable",
+    "Served BSLs by Cable",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnservedBSLsFiber",
+    "Unserved BSLs by Fiber",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnderservedBSLsFiber",
+    "Underserved BSLs by Fiber",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsFiber",
+    "Served BSLs by Fiber",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnservedBSLsLTFW",
+    "Unserved BSLs - Licensed Terrestrial Fixed Wireless",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnderservedBSLsLTFW",
+    "Underserved BSLs - Licensed Terrestrial Fixed Wireless",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsLTFW",
+    "Served BSLs - Licensed Terrestrial Fixed Wireless",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnservedBSLsLBRTFW",
+    "Unserved BSLs - Licensed-by-Rule Terrestrial Fixed Wireless",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnderservedBSLsLBRTFW",
+    "Underserved BSLs - Licensed-by-Rule Terrestrial Fixed Wireless",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsLBRTFW",
+    "Served BSLs - Licensed-by-Rule Terrestrial Fixed Wireless",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnservedBSLs_6monthPrevious",
+    "Unserved BSLs - 6 Months Previous",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnderservedBSLs_6monthPrevious",
+    "Underserved BSLs - 6 Months Previous",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLs_6monthPrevious",
+    "Served BSLs - 6 Months Previous",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsCopper_6monthPrevious",
+    "Served BSLs - Copper - 6 Months Previous",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsCable_6monthPrevious",
+    "Served BSLs - Cable - 6 Months Previous",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsFiber_6monthPrevious",
+    "Served BSLs - Fiber - 6 Months Previous",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsLTFW_6monthPrevious",
+    "Served BSLs - Licensed Terrestrial Fixed Wireless - 6 Months Previous",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsLBRTFW_6monthPrevious",
+    "Served BSLs - Licensed-by-Rule Terrestrial Fixed Wireless - 6 Months Previous",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnservedBSLs_12monthPrevious",
+    "Unserved BSLs - 12 Months Previous",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnderservedBSLs_12monthPrevious",
+    "Underserved BSLs - 12 Months Previous",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLs_12monthPrevious",
+    "Served BSLs - 12 Months Previous",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsCopper_12monthPrevious",
+    "Served BSLs - Copper - 12 Months Previous",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsCable_12monthPrevious",
+    "Served BSLs - Cable - 12 Months Previous",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsFiber_12monthPrevious",
+    "Served BSLs - Fiber - 12 Months Previous",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsLTFW_12monthPrevious",
+    "Served BSLs, LTFW, 12 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsLBRTFW_12monthPrevious",
+    "Served BSLs, LBRTFW, 12 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "Perc_Change_UnservedBSLs_6monthPrevious",
+    "Percent Change in Unserved BSLs, 6 Months Prior",
+    "esriFieldTypeDouble"
+   ],
+   [
+    "Perc_Change_UnservedBSLs_12monthPrevious",
+    "Percent Change in Unserved BSLs, 12 Months Prior",
+    "esriFieldTypeDouble"
+   ],
+   [
+    "Perc_Change_UnderservedBSLs_6monthPrevious",
+    "Percent Change in Underserved BSLs, 6 Months Prior",
+    "esriFieldTypeDouble"
+   ],
+   [
+    "Perc_Change_UnderservedBSLs_12monthPrevious",
+    "Percent Change in Underserved BSLs, 12 Months Prior",
+    "esriFieldTypeDouble"
+   ],
+   [
+    "Perc_Change_ServedBSLs_6monthPrevious",
+    "Percent Change in Served BSLs, 6 Months Prior",
+    "esriFieldTypeDouble"
+   ],
+   [
+    "Perc_Change_ServedBSLs_12monthPrevious",
+    "Percent Change in Served BSLs, 12 Months Prior",
+    "esriFieldTypeDouble"
+   ],
+   [
+    "UniqueProviders",
+    "Unique Providers (Any Technology)",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UniqueProvidersCopper",
+    "Unique Copper Providers",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UniqueProvidersCable",
+    "Unique Cable Providers",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UniqueProvidersFiber",
+    "Unique Fiber Providers",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UniqueProvidersLTFW",
+    "Unique Licensed Terrestrial Fixed Wireless Providers",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UniqueProvidersLBRTFW",
+    "Unique Licensed-by-Rule Terrestrial Fixed Wireless Providers",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "Shape__Area",
+    "Shape Area",
+    "esriFieldTypeDouble"
+   ],
+   [
+    "Shape__Length",
+    "Shape Length",
+    "esriFieldTypeDouble"
+   ]
+  ],
+  "editInfo": {
+   "lastEditDate": 1796084664317,
+   "schemaLastEditDate": 1796084664317,
+   "dataLastEditDate": 1736194543789
+  },
+  "desc": "",
+  "count": 30,
+  "sample": [
+   {
+    "OBJECTID": 98,
+    "GEOID": "04001",
+    "CountyName": "Apache County",
+    "StateName": "Arizona",
+    "StateAbbr": "AZ",
+    "StateGEOID": "04",
+    "TotalPop": 65623,
+    "TotalBSLs": 27827,
+    "UnservedBSLs": 10547,
+    "UnderservedBSLs": 13862,
+    "ServedBSLs": 3418,
+    "UnservedBSLsCopper": 26899,
+    "UnderservedBSLsCopper": 848,
+    "ServedBSLsCopper": 80,
+    "UnservedBSLsCable": 27827,
+    "UnderservedBSLsCable": 0,
+    "ServedBSLsCable": 0,
+    "UnservedBSLsFiber": 26203,
+    "UnderservedBSLsFiber": 0,
+    "ServedBSLsFiber": 1624,
+    "UnservedBSLsLTFW": 12953,
+    "UnderservedBSLsLTFW": 13636,
+    "ServedBSLsLTFW": 1238,
+    "UnservedBSLsLBRTFW": 26661,
+    "UnderservedBSLsLBRTFW": 0,
+    "ServedBSLsLBRTFW": 1166,
+    "UnservedBSLs_6monthPrevious": 11806,
+    "UnderservedBSLs_6monthPrevious": 13997,
+    "ServedBSLs_6monthPrevious": 2589,
+    "ServedBSLsCopper_6monthPrevious": 81,
+    "ServedBSLsCable_6monthPrevious": 0,
+    "ServedBSLsFiber_6monthPrevious": 61,
+    "ServedBSLsLTFW_6monthPrevious": 2447,
+    "ServedBSLsLBRTFW_6monthPrevious": 0,
+    "UnservedBSLs_12monthPrevious": 13839,
+    "UnderservedBSLs_12monthPrevious": 13318,
+    "ServedBSLs_12monthPrevious": 1438,
+    "ServedBSLsCopper_12monthPrevious": 81,
+    "ServedBSLsCable_12monthPrevious": 0,
+    "ServedBSLsFiber_12monthPrevious": 61,
+    "ServedBSLsLTFW_12monthPrevious": 1296,
+    "ServedBSLsLBRTFW_12monthPrevious": 0,
+    "Perc_Change_UnservedBSLs_6monthPrevious": -10.664069117397933,
+    "Perc_Change_UnservedBSLs_12monthPrevious": -23.787845942625914,
+    "Perc_Change_UnderservedBSLs_6monthPrevious": -0.9644923912266914,
+    "Perc_Change_UnderservedBSLs_12monthPrevious": 4.084697402012314,
+    "Perc_Change_ServedBSLs_6monthPrevious": 32.020084974893784,
+    "Perc_Change_ServedBSLs_12monthPrevious": 137.6912378303199,
+    "UniqueProviders": 15,
+    "UniqueProvidersCopper": 2,
+    "UniqueProvidersCable": 0,
+    "UniqueProvidersFiber": 3,
+    "UniqueProvidersLTFW": 7,
+    "UniqueProvidersLBRTFW": 1,
+    "Shape__Area": 43844427232,
+    "Shape__Length": 1216684.7919447897
+   },
+   {
+    "OBJECTID": 99,
+    "GEOID": "04003",
+    "CountyName": "Cochise County",
+    "StateName": "Arizona",
+    "StateAbbr": "AZ",
+    "StateGEOID": "04",
+    "TotalPop": 126050,
+    "TotalBSLs": 55272,
+    "UnservedBSLs": 11983,
+    "UnderservedBSLs": 3756,
+    "ServedBSLs": 39533,
+    "UnservedBSLsCopper": 47978,
+    "UnderservedBSLsCopper": 7287,
+    "ServedBSLsCopper": 7,
+    "UnservedBSLsCable": 22189,
+    "UnderservedBSLsCable": 11,
+    "ServedBSLsCable": 33072,
+    "UnservedBSLsFiber": 51472,
+    "UnderservedBSLsFiber": 0,
+    "ServedBSLsFiber": 3800,
+    "UnservedBSLsLTFW": 33954,
+    "UnderservedBSLsLTFW": 10714,
+    "ServedBSLsLTFW": 10604,
+    "UnservedBSLsLBRTFW": 55272,
+    "UnderservedBSLsLBRTFW": 0,
+    "ServedBSLsLBRTFW": 0,
+    "UnservedBSLs_6monthPrevious": 14494,
+    "UnderservedBSLs_6monthPrevious": 7550,
+    "ServedBSLs_6monthPrevious": 33257,
+    "ServedBSLsCopper_6monthPrevious": 6,
+    "ServedBSLsCable_6monthPrevious": 27613,
+    "ServedBSLsFiber_6monthPrevious": 4663,
+    "ServedBSLsLTFW_6monthPrevious": 4626,
+    "ServedBSLsLBRTFW_6monthPrevious": 0,
+    "UnservedBSLs_12monthPrevious": 14699,
+    "UnderservedBSLs_12monthPrevious": 7488,
+    "ServedBSLs_12monthPrevious": 33237,
+    "ServedBSLsCopper_12monthPrevious": 6,
+    "ServedBSLsCable_12monthPrevious": 27651,
+    "ServedBSLsFiber_12monthPrevious": 4537,
+    "ServedBSLsLTFW_12monthPrevious": 4433,
+    "ServedBSLsLBRTFW_12monthPrevious": 0,
+    "Perc_Change_UnservedBSLs_6monthPrevious": -17.32441010073134,
+    "Perc_Change_UnservedBSLs_12monthPrevious": -18.47744744540445,
+    "Perc_Change_UnderservedBSLs_6monthPrevious": -50.251655629139066,
+    "Perc_Change_UnderservedBSLs_12monthPrevious": -49.83974358974359,
+    "Perc_Change_ServedBSLs_6monthPrevious": 18.871215082539013,
+    "Perc_Change_ServedBSLs_12monthPrevious": 18.942744531696604,
+    "UniqueProviders": 20,
+    "UniqueProvidersCopper": 5,
+    "UniqueProvidersCable": 2,
+    "UniqueProvidersFiber": 7,
+    "UniqueProvidersLTFW": 3,
+    "UniqueProvidersLBRTFW": 0,
+    "Shape__Area": 22396612030,
+    "Shape__Length": 602197.5508542146
+   },
+   {
+    "OBJECTID": 100,
+    "GEOID": "04005",
+    "CountyName": "Coconino County",
+    "StateName": "Arizona",
+    "StateAbbr": "AZ",
+    "StateGEOID": "04",
+    "TotalPop": 145052,
+    "TotalBSLs": 58749,
+    "UnservedBSLs": 6898,
+    "UnderservedBSLs": 10208,
+    "ServedBSLs": 41643,
+    "UnservedBSLsCopper": 45845,
+    "UnderservedBSLsCopper": 12176,
+    "ServedBSLsCopper": 728,
+    "UnservedBSLsCable": 26383,
+    "UnderservedBSLsCable": 0,
+    "ServedBSLsCable": 32366,
+    "UnservedBSLsFiber": 55731,
+    "UnderservedBSLsFiber": 3,
+    "ServedBSLsFiber": 3015,
+    "UnservedBSLsLTFW": 23792,
+    "UnderservedBSLsLTFW": 15635,
+    "ServedBSLsLTFW": 19322,
+    "UnservedBSLsLBRTFW": 31329,
+    "UnderservedBSLsLBRTFW": 1141,
+    "ServedBSLsLBRTFW": 26279,
+    "UnservedBSLs_6monthPrevious": 9658,
+    "UnderservedBSLs_6monthPrevious": 12386,
+    "ServedBSLs_6monthPrevious": 36712,
+    "ServedBSLsCopper_6monthPrevious": 721,
+    "ServedBSLsCable_6monthPrevious": 30248,
+    "ServedBSLsFiber_6monthPrevious": 2988,
+    "ServedBSLsLTFW_6monthPrevious": 12554,
+    "ServedBSLsLBRTFW_6monthPrevious": 0,
+    "UnservedBSLs_12monthPrevious": 7727,
+    "UnderservedBSLs_12monthPrevious": 14447,
+    "ServedBSLs_12monthPrevious": 37198,
+    "ServedBSLsCopper_12monthPrevious": 719,
+    "ServedBSLsCable_12monthPrevious": 30280,
+    "ServedBSLsFiber_12monthPrevious": 2420,
+    "ServedBSLsLTFW_12monthPrevious": 5146,
+    "ServedBSLsLBRTFW_12monthPrevious": 20336,
+    "Perc_Change_UnservedBSLs_6monthPrevious": -28.5773452060468,
+    "Perc_Change_UnservedBSLs_12monthPrevious": -10.728613951080627,
+    "Perc_Change_UnderservedBSLs_6monthPrevious": -17.584369449378332,
+    "Perc_Change_UnderservedBSLs_12monthPrevious": -29.341731847442375,
+    "Perc_Change_ServedBSLs_6monthPrevious": 13.431575506646329,
+    "Perc_Change_ServedBSLs_12monthPrevious": 11.949567181031238,
+    "UniqueProviders": 25,
+    "UniqueProvidersCopper": 7,
+    "UniqueProvidersCable": 3,
+    "UniqueProvidersFiber": 5,
+    "UniqueProvidersLTFW": 6,
+    "UniqueProvidersLBRTFW": 3,
+    "Shape__Area": 73716290738,
+    "Shape__Length": 1566175.966178045
+   }
+  ]
+ },
+ "esri_tract": {
+  "name": "Tracts",
+  "geom": "esriGeometryPolygon",
+  "fields": [
+   [
+    "OBJECTID",
+    "Object ID",
+    "esriFieldTypeOID"
+   ],
+   [
+    "GEOID",
+    "Census Tract GEOID",
+    "esriFieldTypeString"
+   ],
+   [
+    "CountyName",
+    "County Name",
+    "esriFieldTypeString"
+   ],
+   [
+    "StateName",
+    "State Name",
+    "esriFieldTypeString"
+   ],
+   [
+    "StateAbbr",
+    "State Abbreviation",
+    "esriFieldTypeString"
+   ],
+   [
+    "CountyGEOID",
+    "County GEOID",
+    "esriFieldTypeString"
+   ],
+   [
+    "StateGEOID",
+    "State GEOID",
+    "esriFieldTypeString"
+   ],
+   [
+    "TotalPop",
+    "Total Population",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "TotalBSLs",
+    "Total Broadband Serviceable Locations",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnservedBSLs",
+    "Unserved BSLs",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnderservedBSLs",
+    "Underserved BSLs",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLs",
+    "Served BSLs",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnservedBSLsCopper",
+    "Unserved BSLs by Copper",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnderservedBSLsCopper",
+    "Underserved BSLs by Copper",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsCopper",
+    "Served BSLs by Copper",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnservedBSLsCable",
+    "Unserved BSLs by Cable",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnderservedBSLsCable",
+    "Underserved BSLs by Cable",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsCable",
+    "Served BSLs by Cable",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnservedBSLsFiber",
+    "Unserved BSLs by Fiber",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnderservedBSLsFiber",
+    "Underserved BSLs by Fiber",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsFiber",
+    "Fiber-Served BSLs",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnservedBSLsLTFW",
+    "Licensed Terrestrial Fixed Wireless Unserved BSLs",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnderservedBSLsLTFW",
+    "Licensed Terrestrial Fixed Wireless Underserved BSLs",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsLTFW",
+    "Licensed Terrestrial Fixed Wireless Served BSLs",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnservedBSLsLBRTFW",
+    "Licensed-by-Rule Fixed Wireless Unserved BSLs",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnderservedBSLsLBRTFW",
+    "Licensed-by-Rule Fixed Wireless Underserved BSLs",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsLBRTFW",
+    "Licensed-by-Rule Fixed Wireless Served BSLs",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnservedBSLs_6monthPrevious",
+    "Unserved BSLs, 6 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnderservedBSLs_6monthPrevious",
+    "Underserved BSLs, 6 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLs_6monthPrevious",
+    "Served BSLs, 6 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsCopper_6monthPrevious",
+    "Copper-Served BSLs, 6 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsCable_6monthPrevious",
+    "Cable-Served BSLs, 6 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsFiber_6monthPrevious",
+    "Fiber-Served BSLs, 6 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsLTFW_6monthPrevious",
+    "Licensed Terrestrial Fixed Wireless Served BSLs, 6 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsLBRTFW_6monthPrevious",
+    "Licensed-by-Rule Fixed Wireless Served BSLs, 6 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnservedBSLs_12monthPrevious",
+    "Unserved BSLs, 12 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnderservedBSLs_12monthPrevious",
+    "Underserved BSLs, 12 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLs_12monthPrevious",
+    "Served BSLs, 12 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsCopper_12monthPrevious",
+    "Copper-Served BSLs, 12 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsCable_12monthPrevious",
+    "Cable-Served BSLs, 12 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsFiber_12monthPrevious",
+    "Served BSLs Fiber (12 Months Previous)",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsLTFW_12monthPrevious",
+    "Served BSLs Licensed Terrestrial Fixed Wireless (12 Months Previous)",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsLBRTFW_12monthPrevious",
+    "Served BSLs Licensed-by-Rule Terrestrial Fixed Wireless (12 Months Previous)",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "Perc_Change_UnservedBSLs_6monthPrevious",
+    "Percent Change in Unserved BSLs (6 Months Previous)",
+    "esriFieldTypeDouble"
+   ],
+   [
+    "Perc_Change_UnservedBSLs_12monthPrevious",
+    "Percent Change in Unserved BSLs (12 Months Previous)",
+    "esriFieldTypeDouble"
+   ],
+   [
+    "Perc_Change_UnderservedBSLs_6monthPrevious",
+    "Percent Change in Underserved BSLs (6 Months Previous)",
+    "esriFieldTypeDouble"
+   ],
+   [
+    "Perc_Change_UnderservedBSLs_12monthPrevious",
+    "Percent Change in Underserved BSLs (12 Months Previous)",
+    "esriFieldTypeDouble"
+   ],
+   [
+    "Perc_Change_ServedBSLs_6monthPrevious",
+    "Percent Change in Served BSLs (6 Months Previous)",
+    "esriFieldTypeDouble"
+   ],
+   [
+    "Perc_Change_ServedBSLs_12monthPrevious",
+    "Percent Change in Served BSLs (12 Months Previous)",
+    "esriFieldTypeDouble"
+   ],
+   [
+    "UniqueProviders",
+    "Unique Providers (Any Technology)",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UniqueProvidersCopper",
+    "Unique Providers Offering Copper",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UniqueProvidersCable",
+    "Unique Providers Offering Cable",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UniqueProvidersFiber",
+    "Unique Providers Offering Fiber",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UniqueProvidersLTFW",
+    "Unique Providers Offering Licensed Terrestrial Fixed Wireless",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UniqueProvidersLBRTFW",
+    "Unique Providers Offering Licensed-by-Rule Terrestrial Fixed Wireless",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "Shape__Area",
+    "Shape Area",
+    "esriFieldTypeDouble"
+   ],
+   [
+    "Shape__Length",
+    "Shape Length",
+    "esriFieldTypeDouble"
+   ]
+  ],
+  "editInfo": {
+   "lastEditDate": 1796084664317,
+   "schemaLastEditDate": 1796084664317,
+   "dataLastEditDate": 1736194543789
+  },
+  "desc": "",
+  "count": 1820,
+  "sample": [
+   {
+    "OBJECTID": 1615,
+    "GEOID": "04001942600",
+    "CountyName": "Apache County",
+    "StateName": "Arizona",
+    "StateAbbr": "AZ",
+    "CountyGEOID": "04001",
+    "StateGEOID": "04",
+    "TotalPop": 1549,
+    "TotalBSLs": 480,
+    "UnservedBSLs": 77,
+    "UnderservedBSLs": 403,
+    "ServedBSLs": 0,
+    "UnservedBSLsCopper": 480,
+    "UnderservedBSLsCopper": 0,
+    "ServedBSLsCopper": 0,
+    "UnservedBSLsCable": 480,
+    "UnderservedBSLsCable": 0,
+    "ServedBSLsCable": 0,
+    "UnservedBSLsFiber": 480,
+    "UnderservedBSLsFiber": 0,
+    "ServedBSLsFiber": 0,
+    "UnservedBSLsLTFW": 77,
+    "UnderservedBSLsLTFW": 403,
+    "ServedBSLsLTFW": 0,
+    "UnservedBSLsLBRTFW": 480,
+    "UnderservedBSLsLBRTFW": 0,
+    "ServedBSLsLBRTFW": 0,
+    "UnservedBSLs_6monthPrevious": 112,
+    "UnderservedBSLs_6monthPrevious": 413,
+    "ServedBSLs_6monthPrevious": 0,
+    "ServedBSLsCopper_6monthPrevious": 0,
+    "ServedBSLsCable_6monthPrevious": 0,
+    "ServedBSLsFiber_6monthPrevious": 0,
+    "ServedBSLsLTFW_6monthPrevious": 0,
+    "ServedBSLsLBRTFW_6monthPrevious": 0,
+    "UnservedBSLs_12monthPrevious": 117,
+    "UnderservedBSLs_12monthPrevious": 410,
+    "ServedBSLs_12monthPrevious": 0,
+    "ServedBSLsCopper_12monthPrevious": 0,
+    "ServedBSLsCable_12monthPrevious": 0,
+    "ServedBSLsFiber_12monthPrevious": 0,
+    "ServedBSLsLTFW_12monthPrevious": 0,
+    "ServedBSLsLBRTFW_12monthPrevious": 0,
+    "Perc_Change_UnservedBSLs_6monthPrevious": -31.25,
+    "Perc_Change_UnservedBSLs_12monthPrevious": -34.18803418803419,
+    "Perc_Change_UnderservedBSLs_6monthPrevious": -2.4213075060532687,
+    "Perc_Change_UnderservedBSLs_12monthPrevious": -1.707317073170732,
+    "Perc_Change_ServedBSLs_6monthPrevious": null,
+    "Perc_Change_ServedBSLs_12monthPrevious": null,
+    "UniqueProviders": 4,
+    "UniqueProvidersCopper": 0,
+    "UniqueProvidersCable": 0,
+    "UniqueProvidersFiber": 0,
+    "UniqueProvidersLTFW": 1,
+    "UniqueProvidersLBRTFW": 0,
+    "Shape__Area": 2380477103,
+    "Shape__Length": 290406.0484310152
+   },
+   {
+    "OBJECTID": 1616,
+    "GEOID": "04001942700",
+    "CountyName": "Apache County",
+    "StateName": "Arizona",
+    "StateAbbr": "AZ",
+    "CountyGEOID": "04001",
+    "StateGEOID": "04",
+    "TotalPop": 4491,
+    "TotalBSLs": 1846,
+    "UnservedBSLs": 431,
+    "UnderservedBSLs": 1414,
+    "ServedBSLs": 1,
+    "UnservedBSLsCopper": 1846,
+    "UnderservedBSLsCopper": 0,
+    "ServedBSLsCopper": 0,
+    "UnservedBSLsCable": 1846,
+    "UnderservedBSLsCable": 0,
+    "ServedBSLsCable": 0,
+    "UnservedBSLsFiber": 1846,
+    "UnderservedBSLsFiber": 0,
+    "ServedBSLsFiber": 0,
+    "UnservedBSLsLTFW": 431,
+    "UnderservedBSLsLTFW": 1414,
+    "ServedBSLsLTFW": 1,
+    "UnservedBSLsLBRTFW": 1846,
+    "UnderservedBSLsLBRTFW": 0,
+    "ServedBSLsLBRTFW": 0,
+    "UnservedBSLs_6monthPrevious": 519,
+    "UnderservedBSLs_6monthPrevious": 1403,
+    "ServedBSLs_6monthPrevious": 1,
+    "ServedBSLsCopper_6monthPrevious": 0,
+    "ServedBSLsCable_6monthPrevious": 0,
+    "ServedBSLsFiber_6monthPrevious": 0,
+    "ServedBSLsLTFW_6monthPrevious": 1,
+    "ServedBSLsLBRTFW_6monthPrevious": 0,
+    "UnservedBSLs_12monthPrevious": 563,
+    "UnderservedBSLs_12monthPrevious": 1367,
+    "ServedBSLs_12monthPrevious": 0,
+    "ServedBSLsCopper_12monthPrevious": 0,
+    "ServedBSLsCable_12monthPrevious": 0,
+    "ServedBSLsFiber_12monthPrevious": 0,
+    "ServedBSLsLTFW_12monthPrevious": 0,
+    "ServedBSLsLBRTFW_12monthPrevious": 0,
+    "Perc_Change_UnservedBSLs_6monthPrevious": -16.955684007707127,
+    "Perc_Change_UnservedBSLs_12monthPrevious": -23.44582593250444,
+    "Perc_Change_UnderservedBSLs_6monthPrevious": 0.7840342124019958,
+    "Perc_Change_UnderservedBSLs_12monthPrevious": 3.4381858083394294,
+    "Perc_Change_ServedBSLs_6monthPrevious": 0,
+    "Perc_Change_ServedBSLs_12monthPrevious": null,
+    "UniqueProviders": 6,
+    "UniqueProvidersCopper": 1,
+    "UniqueProvidersCable": 0,
+    "UniqueProvidersFiber": 0,
+    "UniqueProvidersLTFW": 2,
+    "UniqueProvidersLBRTFW": 0,
+    "Shape__Area": 4670217072.5,
+    "Shape__Length": 616108.9934618548
+   },
+   {
+    "OBJECTID": 1617,
+    "GEOID": "04001944000",
+    "CountyName": "Apache County",
+    "StateName": "Arizona",
+    "StateAbbr": "AZ",
+    "CountyGEOID": "04001",
+    "StateGEOID": "04",
+    "TotalPop": 5281,
+    "TotalBSLs": 1982,
+    "UnservedBSLs": 70,
+    "UnderservedBSLs": 1909,
+    "ServedBSLs": 3,
+    "UnservedBSLsCopper": 1979,
+    "UnderservedBSLsCopper": 3,
+    "ServedBSLsCopper": 0,
+    "UnservedBSLsCable": 1982,
+    "UnderservedBSLsCable": 0,
+    "ServedBSLsCable": 0,
+    "UnservedBSLsFiber": 1982,
+    "UnderservedBSLsFiber": 0,
+    "ServedBSLsFiber": 0,
+    "UnservedBSLsLTFW": 70,
+    "UnderservedBSLsLTFW": 1909,
+    "ServedBSLsLTFW": 3,
+    "UnservedBSLsLBRTFW": 1982,
+    "UnderservedBSLsLBRTFW": 0,
+    "ServedBSLsLBRTFW": 0,
+    "UnservedBSLs_6monthPrevious": 74,
+    "UnderservedBSLs_6monthPrevious": 1910,
+    "ServedBSLs_6monthPrevious": 3,
+    "ServedBSLsCopper_6monthPrevious": 0,
+    "ServedBSLsCable_6monthPrevious": 0,
+    "ServedBSLsFiber_6monthPrevious": 0,
+    "ServedBSLsLTFW_6monthPrevious": 3,
+    "ServedBSLsLBRTFW_6monthPrevious": 0,
+    "UnservedBSLs_12monthPrevious": 97,
+    "UnderservedBSLs_12monthPrevious": 1906,
+    "ServedBSLs_12monthPrevious": 0,
+    "ServedBSLsCopper_12monthPrevious": 0,
+    "ServedBSLsCable_12monthPrevious": 0,
+    "ServedBSLsFiber_12monthPrevious": 0,
+    "ServedBSLsLTFW_12monthPrevious": 0,
+    "ServedBSLsLBRTFW_12monthPrevious": 0,
+    "Perc_Change_UnservedBSLs_6monthPrevious": -5.405405405405405,
+    "Perc_Change_UnservedBSLs_12monthPrevious": -27.835051546391753,
+    "Perc_Change_UnderservedBSLs_6monthPrevious": -0.052356020942408384,
+    "Perc_Change_UnderservedBSLs_12monthPrevious": 0.15739769150052466,
+    "Perc_Change_ServedBSLs_6monthPrevious": 0,
+    "Perc_Change_ServedBSLs_12monthPrevious": null,
+    "UniqueProviders": 8,
+    "UniqueProvidersCopper": 1,
+    "UniqueProvidersCable": 0,
+    "UniqueProvidersFiber": 0,
+    "UniqueProvidersLTFW": 4,
+    "UniqueProvidersLBRTFW": 0,
+    "Shape__Area": 1211321089.5,
+    "Shape__Length": 233744.86534160483
+   }
+  ]
+ },
+ "esri_h3": {
+  "name": "H3 Resolution 8",
+  "geom": "esriGeometryPolygon",
+  "fields": [
+   [
+    "OBJECTID",
+    "Object ID",
+    "esriFieldTypeOID"
+   ],
+   [
+    "GEOID",
+    "H3 Cell ID",
+    "esriFieldTypeString"
+   ],
+   [
+    "TotalBSLs",
+    "Total BSLs",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnservedBSLs",
+    "Unserved BSLs",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnderservedBSLs",
+    "Underserved BSLs",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLs",
+    "Served BSLs",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnservedBSLsCopper",
+    "Unserved BSLs - Copper",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnderservedBSLsCopper",
+    "Underserved BSLs - Copper",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsCopper",
+    "Served BSLs - Copper",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnservedBSLsCable",
+    "Unserved BSLs - Cable",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnderservedBSLsCable",
+    "Underserved BSLs - Cable",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsCable",
+    "Served BSLs - Cable",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnservedBSLsFiber",
+    "Unserved BSLs - Fiber",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnderservedBSLsFiber",
+    "Underserved BSLs - Fiber",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsFiber",
+    "Served BSLs - Fiber",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnservedBSLsLTFW",
+    "Unserved BSLs - Licensed Terrestrial Fixed Wireless",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnderservedBSLsLTFW",
+    "Underserved BSLs - Licensed Terrestrial Fixed Wireless",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsLTFW",
+    "Served BSLs - Licensed Terrestrial Fixed Wireless",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnservedBSLsLBRTFW",
+    "Unserved BSLs - Licensed-by-Rule Terrestrial Fixed Wireless",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnderservedBSLsLBRTFW",
+    "Underserved BSLs - Licensed-by-Rule Terrestrial Fixed Wireless",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsLBRTFW",
+    "Served BSLs by Licensed-by-Rule Terrestrial Fixed Wireless",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnservedBSLs_6monthPrevious",
+    "Unserved BSLs, 6 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnderservedBSLs_6monthPrevious",
+    "Underserved BSLs, 6 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLs_6monthPrevious",
+    "Served BSLs, 6 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsCopper_6monthPrevious",
+    "Served BSLs by Copper, 6 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsCable_6monthPrevious",
+    "Served BSLs by Cable, 6 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsFiber_6monthPrevious",
+    "Served BSLs by Fiber, 6 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsLTFW_6monthPrevious",
+    "Served BSLs by Licensed Terrestrial Fixed Wireless, 6 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsLBRTFW_6monthPrevious",
+    "Served BSLs by Licensed-by-Rule Terrestrial Fixed Wireless, 6 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnservedBSLs_12monthPrevious",
+    "Unserved BSLs, 12 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UnderservedBSLs_12monthPrevious",
+    "Underserved BSLs, 12 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLs_12monthPrevious",
+    "Served BSLs, 12 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsCopper_12monthPrevious",
+    "Served BSLs by Copper, 12 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsCable_12monthPrevious",
+    "Served BSLs by Cable, 12 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsFiber_12monthPrevious",
+    "Served BSLs by Fiber, 12 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsLTFW_12monthPrevious",
+    "Served BSLs by Licensed Terrestrial Fixed Wireless, 12 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "ServedBSLsLBRTFW_12monthPrevious",
+    "Served BSLs by Licensed-by-Rule Terrestrial Fixed Wireless, 12 Months Prior",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "Perc_Change_UnservedBSLs_6monthPrevious",
+    "Percent Change in Unserved BSLs, 6 Months Prior",
+    "esriFieldTypeDouble"
+   ],
+   [
+    "Perc_Change_UnservedBSLs_12monthPrevious",
+    "Percent Change in Unserved BSLs, 12 Months Prior",
+    "esriFieldTypeDouble"
+   ],
+   [
+    "Perc_Change_UnderservedBSLs_6monthPrevious",
+    "Percent Change in Underserved BSLs, 6 Months Prior",
+    "esriFieldTypeDouble"
+   ],
+   [
+    "Perc_Change_UnderservedBSLs_12monthPrevious",
+    "Percent Change in Underserved BSLs (12-Month Previous)",
+    "esriFieldTypeDouble"
+   ],
+   [
+    "Perc_Change_ServedBSLs_6monthPrevious",
+    "Percent Change in Served BSLs (6-Month Previous)",
+    "esriFieldTypeDouble"
+   ],
+   [
+    "Perc_Change_ServedBSLs_12monthPrevious",
+    "Percent Change in Served BSLs (12-Month Previous)",
+    "esriFieldTypeDouble"
+   ],
+   [
+    "UniqueProviders",
+    "Unique Providers (All Technologies)",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UniqueProvidersCopper",
+    "Unique Providers (Copper)",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UniqueProvidersCable",
+    "Unique Providers (Cable)",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UniqueProvidersFiber",
+    "Unique Providers (Fiber)",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UniqueProvidersLTFW",
+    "Unique Providers (Licensed Terrestrial Fixed Wireless)",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "UniqueProvidersLBRTFW",
+    "Unique Providers (Licensed-by-Rule Terrestrial Fixed Wireless)",
+    "esriFieldTypeInteger"
+   ],
+   [
+    "Shape__Area",
+    "Shape Area",
+    "esriFieldTypeDouble"
+   ],
+   [
+    "Shape__Length",
+    "Shape Length",
+    "esriFieldTypeDouble"
+   ]
+  ],
+  "editInfo": {
+   "lastEditDate": 1796084664317,
+   "schemaLastEditDate": 1796084664317,
+   "dataLastEditDate": 1736194543789
+  },
+  "desc": "",
+  "count": 39108,
+  "sample": [
+   {
+    "OBJECTID": 11,
+    "GEOID": "8848ea8e59fffff",
+    "TotalBSLs": 1,
+    "UnservedBSLs": 1,
+    "UnderservedBSLs": 0,
+    "ServedBSLs": 0,
+    "UnservedBSLsCopper": 1,
+    "UnderservedBSLsCopper": 0,
+    "ServedBSLsCopper": 0,
+    "UnservedBSLsCable": 1,
+    "UnderservedBSLsCable": 0,
+    "ServedBSLsCable": 0,
+    "UnservedBSLsFiber": 1,
+    "UnderservedBSLsFiber": 0,
+    "ServedBSLsFiber": 0,
+    "UnservedBSLsLTFW": 1,
+    "UnderservedBSLsLTFW": 0,
+    "ServedBSLsLTFW": 0,
+    "UnservedBSLsLBRTFW": 1,
+    "UnderservedBSLsLBRTFW": 0,
+    "ServedBSLsLBRTFW": 0,
+    "UnservedBSLs_6monthPrevious": 1,
+    "UnderservedBSLs_6monthPrevious": 0,
+    "ServedBSLs_6monthPrevious": 0,
+    "ServedBSLsCopper_6monthPrevious": 0,
+    "ServedBSLsCable_6monthPrevious": 0,
+    "ServedBSLsFiber_6monthPrevious": 0,
+    "ServedBSLsLTFW_6monthPrevious": 0,
+    "ServedBSLsLBRTFW_6monthPrevious": 0,
+    "UnservedBSLs_12monthPrevious": 1,
+    "UnderservedBSLs_12monthPrevious": 0,
+    "ServedBSLs_12monthPrevious": 0,
+    "ServedBSLsCopper_12monthPrevious": 0,
+    "ServedBSLsCable_12monthPrevious": 0,
+    "ServedBSLsFiber_12monthPrevious": 0,
+    "ServedBSLsLTFW_12monthPrevious": 0,
+    "ServedBSLsLBRTFW_12monthPrevious": 0,
+    "Perc_Change_UnservedBSLs_6monthPrevious": 0,
+    "Perc_Change_UnservedBSLs_12monthPrevious": 0,
+    "Perc_Change_UnderservedBSLs_6monthPrevious": null,
+    "Perc_Change_UnderservedBSLs_12monthPrevious": null,
+    "Perc_Change_ServedBSLs_6monthPrevious": null,
+    "Perc_Change_ServedBSLs_12monthPrevious": null,
+    "UniqueProviders": 3,
+    "UniqueProvidersCopper": 0,
+    "UniqueProvidersCable": 0,
+    "UniqueProvidersFiber": 0,
+    "UniqueProvidersLTFW": 0,
+    "UniqueProvidersLBRTFW": 0,
+    "Shape__Area": 1214930,
+    "Shape__Length": 4103.070872959295
+   },
+   {
+    "OBJECTID": 97,
+    "GEOID": "8848c84103fffff",
+    "TotalBSLs": 1,
+    "UnservedBSLs": 1,
+    "UnderservedBSLs": 0,
+    "ServedBSLs": 0,
+    "UnservedBSLsCopper": 1,
+    "UnderservedBSLsCopper": 0,
+    "ServedBSLsCopper": 0,
+    "UnservedBSLsCable": 1,
+    "UnderservedBSLsCable": 0,
+    "ServedBSLsCable": 0,
+    "UnservedBSLsFiber": 1,
+    "UnderservedBSLsFiber": 0,
+    "ServedBSLsFiber": 0,
+    "UnservedBSLsLTFW": 1,
+    "UnderservedBSLsLTFW": 0,
+    "ServedBSLsLTFW": 0,
+    "UnservedBSLsLBRTFW": 1,
+    "UnderservedBSLsLBRTFW": 0,
+    "ServedBSLsLBRTFW": 0,
+    "UnservedBSLs_6monthPrevious": 1,
+    "UnderservedBSLs_6monthPrevious": 0,
+    "ServedBSLs_6monthPrevious": 0,
+    "ServedBSLsCopper_6monthPrevious": 0,
+    "ServedBSLsCable_6monthPrevious": 0,
+    "ServedBSLsFiber_6monthPrevious": 0,
+    "ServedBSLsLTFW_6monthPrevious": 0,
+    "ServedBSLsLBRTFW_6monthPrevious": 0,
+    "UnservedBSLs_12monthPrevious": 1,
+    "UnderservedBSLs_12monthPrevious": 0,
+    "ServedBSLs_12monthPrevious": 0,
+    "ServedBSLsCopper_12monthPrevious": 0,
+    "ServedBSLsCable_12monthPrevious": 0,
+    "ServedBSLsFiber_12monthPrevious": 0,
+    "ServedBSLsLTFW_12monthPrevious": 0,
+    "ServedBSLsLBRTFW_12monthPrevious": 0,
+    "Perc_Change_UnservedBSLs_6monthPrevious": 0,
+    "Perc_Change_UnservedBSLs_12monthPrevious": 0,
+    "Perc_Change_UnderservedBSLs_6monthPrevious": null,
+    "Perc_Change_UnderservedBSLs_12monthPrevious": null,
+    "Perc_Change_ServedBSLs_6monthPrevious": null,
+    "Perc_Change_ServedBSLs_12monthPrevious": null,
+    "UniqueProviders": 3,
+    "UniqueProvidersCopper": 0,
+    "UniqueProvidersCable": 0,
+    "UniqueProvidersFiber": 0,
+    "UniqueProvidersLTFW": 0,
+    "UniqueProvidersLBRTFW": 0,
+    "Shape__Area": 1265971.5,
+    "Shape__Length": 4188.533252939113
+   },
+   {
+    "OBJECTID": 120,
+    "GEOID": "8829b55099fffff",
+    "TotalBSLs": 1,
+    "UnservedBSLs": 1,
+    "UnderservedBSLs": 0,
+    "ServedBSLs": 0,
+    "UnservedBSLsCopper": 1,
+    "UnderservedBSLsCopper": 0,
+    "ServedBSLsCopper": 0,
+    "UnservedBSLsCable": 1,
+    "UnderservedBSLsCable": 0,
+    "ServedBSLsCable": 0,
+    "UnservedBSLsFiber": 1,
+    "UnderservedBSLsFiber": 0,
+    "ServedBSLsFiber": 0,
+    "UnservedBSLsLTFW": 1,
+    "UnderservedBSLsLTFW": 0,
+    "ServedBSLsLTFW": 0,
+    "UnservedBSLsLBRTFW": 1,
+    "UnderservedBSLsLBRTFW": 0,
+    "ServedBSLsLBRTFW": 0,
+    "UnservedBSLs_6monthPrevious": 1,
+    "UnderservedBSLs_6monthPrevious": 0,
+    "ServedBSLs_6monthPrevious": 0,
+    "ServedBSLsCopper_6monthPrevious": 0,
+    "ServedBSLsCable_6monthPrevious": 0,
+    "ServedBSLsFiber_6monthPrevious": 0,
+    "ServedBSLsLTFW_6monthPrevious": 0,
+    "ServedBSLsLBRTFW_6monthPrevious": 0,
+    "UnservedBSLs_12monthPrevious": 1,
+    "UnderservedBSLs_12monthPrevious": 0,
+    "ServedBSLs_12monthPrevious": 0,
+    "ServedBSLsCopper_12monthPrevious": 0,
+    "ServedBSLsCable_12monthPrevious": 0,
+    "ServedBSLsFiber_12monthPrevious": 0,
+    "ServedBSLsLTFW_12monthPrevious": 0,
+    "ServedBSLsLBRTFW_12monthPrevious": 0,
+    "Perc_Change_UnservedBSLs_6monthPrevious": 0,
+    "Perc_Change_UnservedBSLs_12monthPrevious": 0,
+    "Perc_Change_UnderservedBSLs_6monthPrevious": null,
+    "Perc_Change_UnderservedBSLs_12monthPrevious": null,
+    "Perc_Change_ServedBSLs_6monthPrevious": null,
+    "Perc_Change_ServedBSLs_12monthPrevious": null,
+    "UniqueProviders": 3,
+    "UniqueProvidersCopper": 0,
+    "UniqueProvidersCable": 0,
+    "UniqueProvidersFiber": 0,
+    "UniqueProvidersLTFW": 0,
+    "UniqueProvidersLBRTFW": 0,
+    "Shape__Area": 1227052,
+    "Shape__Length": 4123.682145217917
+   }
+  ]
+ }
+}
