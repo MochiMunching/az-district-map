@@ -1,0 +1,3717 @@
+{
+ "ACS Commuting Boundaries owner:esri_demographics": [
+  {
+   "title": "2010-2014 ACS Transportation to Work Variables - Boundaries",
+   "owner": "esri_demographics",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_10_14_Means_of_Transportation_to_Work_Boundaries/FeatureServer",
+   "snippet": "This layer contains 2010-2014 data from the American Community Survey (ACS) about workers' place of residence by mode of commute. These are 5-year estimates by "
+  },
+  {
+   "title": "2010-2014 ACS Travel Time To Work Variables - Boundaries",
+   "owner": "esri_demographics",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_10_14_Travel_Time_to_Work_Boundaries/FeatureServer",
+   "snippet": "This layer contains 2010-2014 data from the American Community Survey (ACS) about workers' place of residence by commute length. These are 5-year estimates by t"
+  },
+  {
+   "title": "ACS Travel Time To Work (Latest)",
+   "owner": "esri_demographics",
+   "type": "Feature Service",
+   "url": "https://P3ePLMYs2RVChkJx.svcs.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Travel_Time_To_Work_View_Boundaries/FeatureServer",
+   "snippet": "This layer contains the most current release of data from the American Community Survey (ACS) about workers' place of residence by commute length. These are 5-y"
+  },
+  {
+   "title": "ACS Transportation to Work (Latest)",
+   "owner": "esri_demographics",
+   "type": "Feature Service",
+   "url": "https://P3ePLMYs2RVChkJx.svcs.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Transportation_to_Work_View_Boundaries/FeatureServer",
+   "snippet": "This layer contains the most current release of data from the American Community Survey (ACS) about workers' place of residence by mode of commute. These are 5-"
+  },
+  {
+   "title": "ACS Travel Time To Work Centroids (Latest)",
+   "owner": "esri_demographics",
+   "type": "Feature Service",
+   "url": "https://P3ePLMYs2RVChkJx.svcs.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Travel_Time_To_Work_View_Centroids/FeatureServer",
+   "snippet": "This layer contains the most current release of data from the American Community Survey (ACS) about workers' place of residence by commute length. These are 5-y"
+  },
+  {
+   "title": "ACS Transportation to Work Centroids (Latest)",
+   "owner": "esri_demographics",
+   "type": "Feature Service",
+   "url": "https://P3ePLMYs2RVChkJx.svcs.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Transportation_to_Work_View_Centroids/FeatureServer",
+   "snippet": "This layer contains the most current release of data from the American Community Survey (ACS) about workers' place of residence by mode of commute. These are 5-"
+  },
+  {
+   "title": "County Health Rankings 2023",
+   "owner": "esri_demographics",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/County_Health_Rankings_2023/FeatureServer",
+   "snippet": "This feature layer contains USA 2023 County Health Rankings data for nation, states, and counties. Includes measures of health factors (e.g., uninsured, childre"
+  },
+  {
+   "title": "County Health Rankings 2025",
+   "owner": "esri_demographics",
+   "type": "Feature Service",
+   "url": "https://P3ePLMYs2RVChkJx.svcs.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/County Health Rankings 2025/FeatureServer",
+   "snippet": "This feature layer contains 2025 County Health Rankings and Roadmaps data for USA counties, states, and the nation. Included are measures of Community Condition"
+  },
+  {
+   "title": "County Health Rankings 2024",
+   "owner": "esri_demographics",
+   "type": "Feature Service",
+   "url": "https://P3ePLMYs2RVChkJx.svcs.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/County Health Rankings 2024/FeatureServer",
+   "snippet": "This feature layer contains 2024 County Health Rankings &amp; Roadmaps data for USA counties, states, and the nation. Included are measures of Health Factors (e"
+  },
+  {
+   "title": "ACS Travel Time To Work Variables - Boundaries",
+   "owner": "esri_demographics",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Travel_Time_to_Work_Boundaries/FeatureServer",
+   "snippet": "This layer contains the 2019-2023 data from the American Community Survey (ACS) about workers' place of residence by commute length. These are 5-year estimates "
+  },
+  {
+   "title": "ACS Transportation to Work Variables - Boundaries",
+   "owner": "esri_demographics",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Means_of_Transportation_to_Work_Boundaries/FeatureServer",
+   "snippet": "This layer contains the 2019-2023 data from the American Community Survey (ACS) about workers' place of residence by mode of commute. These are 5-year estimates"
+  },
+  {
+   "title": "ACS Travel Time To Work Variables - Centroids",
+   "owner": "esri_demographics",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Travel_Time_to_Work_Centroids/FeatureServer",
+   "snippet": "This layer contains the 2019-2023 data from the American Community Survey (ACS) about workers' place of residence by commute length. These are 5-year estimates "
+  }
+ ],
+ "ACS Means of Transportation to Work": [
+  {
+   "title": "Majority Means of Transportation to Work - HMP 2024",
+   "owner": "public_owner",
+   "type": "Feature Service",
+   "url": "https://services1.arcgis.com/8cuieNI8NbqQZQVJ/arcgis/rest/services/Majority_Means_of_Transportation/FeatureServer",
+   "snippet": "Means of transportation to work for workers 16 years and over by census tract."
+  },
+  {
+   "title": "Means of Transportation to Work",
+   "owner": "USDOT_BTS",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Means_of_Transportation_to_Work/FeatureServer",
+   "snippet": "The Means of Transportation to Work tract shapefile can be used within the public, the federal government, rail industry, state DOTs, and academia for routing, "
+  },
+  {
+   "title": "Predominant Means of Transportation to Work - ACS 2016",
+   "owner": "lisa_berry",
+   "type": "Web Map",
+   "url": null,
+   "snippet": "This map shows the predominant means of transportation to work by the working population age 16+ in the United States. This is shown by county and tract centroi"
+  },
+  {
+   "title": "2016 ACS Transportation to Work - Tract",
+   "owner": "lisa_berry",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/ACS_2016_Tract_Transportation/FeatureServer",
+   "snippet": "USA Census Tract centroid points with data from the American Community Survey (ACS) 2016 5-year estimates. Attributes include the count of the population 16+ by"
+  },
+  {
+   "title": "2016 ACS Transportation to Work - County",
+   "owner": "lisa_berry",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/ACS_2016_County_Transportation/FeatureServer",
+   "snippet": "USA County centroid points with data from the American Community Survey (ACS) 2016 5-year estimates. Attributes include the count of the population 16+ by means"
+  },
+  {
+   "title": "Predominant Means of Transportation to Work (excluding driving alone) - ACS 2016",
+   "owner": "lisa_berry",
+   "type": "Web Map",
+   "url": null,
+   "snippet": "This map shows the predominant means of transportation to work by the population age 16+ in the United States (excluding driving alone) - shown by county and tr"
+  },
+  {
+   "title": "2010-2014 ACS Transportation to Work Variables - Boundaries",
+   "owner": "esri_demographics",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_10_14_Means_of_Transportation_to_Work_Boundaries/FeatureServer",
+   "snippet": "This layer contains 2010-2014 data from the American Community Survey (ACS) about workers' place of residence by mode of commute. These are 5-year estimates by "
+  },
+  {
+   "title": "Predominant Means of Transportation to Work - ACS 2016-Copy",
+   "owner": "hubbe045_UMN",
+   "type": "Web Map",
+   "url": null,
+   "snippet": "This map shows the predominant means of transportation to work by the working population age 16+ in the United States. This is shown by county and tract centroi"
+  },
+  {
+   "title": "ACS Transportation to Work (Latest)",
+   "owner": "esri_demographics",
+   "type": "Feature Service",
+   "url": "https://P3ePLMYs2RVChkJx.svcs.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Transportation_to_Work_View_Boundaries/FeatureServer",
+   "snippet": "This layer contains the most current release of data from the American Community Survey (ACS) about workers' place of residence by mode of commute. These are 5-"
+  },
+  {
+   "title": "Predominant Means of Transportation to Work (excluding driving alone)",
+   "owner": "Bonnie521",
+   "type": "Web Map",
+   "url": null,
+   "snippet": "This map shows the predominant means of transportation to work by the population age 16+ in the United States (excluding driving alone) - shown by county and tr"
+  },
+  {
+   "title": "ACS Transportation to Work Centroids (Latest)",
+   "owner": "esri_demographics",
+   "type": "Feature Service",
+   "url": "https://P3ePLMYs2RVChkJx.svcs.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Transportation_to_Work_View_Centroids/FeatureServer",
+   "snippet": "This layer contains the most current release of data from the American Community Survey (ACS) about workers' place of residence by mode of commute. These are 5-"
+  },
+  {
+   "title": "How do Americans Get to Work?",
+   "owner": "lisa_berry",
+   "type": "Web Mapping Application",
+   "url": "https://arcgis-content.maps.arcgis.com/apps/MapJournal/index.html?appid=b879b8f9a48b43b5b5e443d41243fae7",
+   "snippet": "This Story Map shows how the US population gets to work based on the predominant form of transportation."
+  }
+ ],
+ "ACS Travel Time to Work": [
+  {
+   "title": "Travel Time to Work",
+   "owner": "USDOT_BTS",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Travel_Time_to_Work/FeatureServer",
+   "snippet": "The Travel Time to Work tract shapefile can be used within the public, the federal government, rail industry, state DOTs, and academia for routing, mapping and "
+  },
+  {
+   "title": "ACS Travel Time To Work Boundaries",
+   "owner": "bcgisdata_BCGIS",
+   "type": "Feature Service",
+   "url": "https://p3eplmys2rvchkjx.svcs.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Travel_Time_To_Work_View_Boundaries/FeatureServer",
+   "snippet": "American Community Survey commute-time boundaries for U.S. states, counties, and census tracts, including totals, time intervals, percentages, and margins of er"
+  },
+  {
+   "title": "OC ACS 2021 Census Tracts Selected WIC Economic Characteristics",
+   "owner": "ktalexan",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/UXmFoWC7yDHcDN5Q/arcgis/rest/services/OC_ACS_2021_Census_Tracts_Selected_WIC_Economic_Characteristics/FeatureServer",
+   "snippet": "Key economic characteristics of the 2021 American Community Survey (ACS), 5-year estimates for Census Tracts in Orange County, California."
+  },
+  {
+   "title": "Hampton Roads Commuting Data",
+   "owner": "hrpdcgis",
+   "type": "Feature Service",
+   "url": "https://gis.hrpdcva.gov/hosting/rest/services/Hosted/HRCommuting_gdb/FeatureServer",
+   "snippet": "Hampton Roads commuting data found on the Journey to Work website"
+  },
+  {
+   "title": "TRAVEL TIME TO WORK (B08303)",
+   "owner": "Planning_SeattleCityGIS",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/B08303_travel_time_to_work_5YALL/FeatureServer",
+   "snippet": "Table from the American Community Survey (ACS) B08303 travel time to work. These are multiple, nonoverlapping vintages of the 5-year ACS estimates of population"
+  },
+  {
+   "title": "ACS Travel Time To Work (Latest)",
+   "owner": "esri_demographics",
+   "type": "Feature Service",
+   "url": "https://P3ePLMYs2RVChkJx.svcs.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Travel_Time_To_Work_View_Boundaries/FeatureServer",
+   "snippet": "This layer contains the most current release of data from the American Community Survey (ACS) about workers' place of residence by commute length. These are 5-y"
+  },
+  {
+   "title": "OCACS 2018 Economic Characteristics for Congressional Districts of the 116th US Congress",
+   "owner": "ktalexan",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/UXmFoWC7yDHcDN5Q/arcgis/rest/services/OCACS_2018_Economic_Characteristics_for_Congressional_Districts_of_the_116th_US_Congress/FeatureServer",
+   "snippet": "Key economic characteristics of the 2018 American Community Survey (ACS), 5-year estimates for Congressional Districts (116th US Congress) in Orange County,..."
+  },
+  {
+   "title": "OCACS 2021 Economic Characteristics for Cities",
+   "owner": "ktalexan",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/UXmFoWC7yDHcDN5Q/arcgis/rest/services/OCACS_2021_Economic_Characteristics_for_Cities/FeatureServer",
+   "snippet": "Key economic characteristics of the 2021 American Community Survey (ACS), 5-year estimates for Cities/Places in Orange County, California."
+  },
+  {
+   "title": "OCACS 2021 Economic Characteristics for Census Tracts",
+   "owner": "ktalexan",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/UXmFoWC7yDHcDN5Q/arcgis/rest/services/OCACS_2021_Economic_Characteristics_for_Census_Tracts/FeatureServer",
+   "snippet": "Key economic characteristics of the 2021 American Community Survey (ACS), 5-year estimates for Census Tracts in Orange County, California."
+  },
+  {
+   "title": "OCACS 2018 Economic Characteristics for Census Tracts",
+   "owner": "ktalexan",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/UXmFoWC7yDHcDN5Q/arcgis/rest/services/OCACS_2018_Economic_Characteristics_for_Census_Tracts/FeatureServer",
+   "snippet": "Key economic characteristics of the 2018 American Community Survey (ACS), 5-year estimates for Census Tracts in Orange County, California."
+  },
+  {
+   "title": "OCACS 2018 Economic Characteristics for Cities",
+   "owner": "ktalexan",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/UXmFoWC7yDHcDN5Q/arcgis/rest/services/OCACS_2018_Economic_Characteristics_for_Cities_Places/FeatureServer",
+   "snippet": "Key economic characteristics of the 2018 American Community Survey (ACS), 5-year estimates for Cities/Places in Orange County, California."
+  },
+  {
+   "title": "OCACS 2015 Economic Characteristics for Congressional Districts of the 114th US Congress",
+   "owner": "ktalexan",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/UXmFoWC7yDHcDN5Q/arcgis/rest/services/OCACS_2015_Economic_Characteristics_for_Congressional_Districts_of_the_114th_US_Congress/FeatureServer",
+   "snippet": "Key economic characteristics of the 2015 American Community Survey (ACS), 5-year estimates for Congressional Districts (114th US Congress) in Orange County,..."
+  }
+ ],
+ "ACS Commute Characteristics": [
+  {
+   "title": "OC ACS 2021 Census Tracts Selected WIC Economic Characteristics",
+   "owner": "ktalexan",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/UXmFoWC7yDHcDN5Q/arcgis/rest/services/OC_ACS_2021_Census_Tracts_Selected_WIC_Economic_Characteristics/FeatureServer",
+   "snippet": "Key economic characteristics of the 2021 American Community Survey (ACS), 5-year estimates for Census Tracts in Orange County, California."
+  },
+  {
+   "title": "OCACS 2018 Economic Characteristics for Congressional Districts of the 116th US Congress",
+   "owner": "ktalexan",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/UXmFoWC7yDHcDN5Q/arcgis/rest/services/OCACS_2018_Economic_Characteristics_for_Congressional_Districts_of_the_116th_US_Congress/FeatureServer",
+   "snippet": "Key economic characteristics of the 2018 American Community Survey (ACS), 5-year estimates for Congressional Districts (116th US Congress) in Orange County,..."
+  },
+  {
+   "title": "OCACS 2015 Economic Characteristics for Congressional Districts of the 114th US Congress",
+   "owner": "ktalexan",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/UXmFoWC7yDHcDN5Q/arcgis/rest/services/OCACS_2015_Economic_Characteristics_for_Congressional_Districts_of_the_114th_US_Congress/FeatureServer",
+   "snippet": "Key economic characteristics of the 2015 American Community Survey (ACS), 5-year estimates for Congressional Districts (114th US Congress) in Orange County,..."
+  },
+  {
+   "title": "OCACS 2016 Economic Characteristics for Congressional Districts of the 115th US Congress",
+   "owner": "ktalexan",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/UXmFoWC7yDHcDN5Q/arcgis/rest/services/OCACS_2016_Economic_Characteristics_for_Congressional_Districts_of_the_115th_US_Congress/FeatureServer",
+   "snippet": "Key economic characteristics of the 2016 American Community Survey (ACS), 5-year estimates for Congressional Districts (115th US Congress) in Orange County,..."
+  },
+  {
+   "title": "OCACS 2018 Economic Characteristics for Census Tracts",
+   "owner": "ktalexan",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/UXmFoWC7yDHcDN5Q/arcgis/rest/services/OCACS_2018_Economic_Characteristics_for_Census_Tracts/FeatureServer",
+   "snippet": "Key economic characteristics of the 2018 American Community Survey (ACS), 5-year estimates for Census Tracts in Orange County, California."
+  },
+  {
+   "title": "OCACS 2018 Economic Characteristics for Cities",
+   "owner": "ktalexan",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/UXmFoWC7yDHcDN5Q/arcgis/rest/services/OCACS_2018_Economic_Characteristics_for_Cities_Places/FeatureServer",
+   "snippet": "Key economic characteristics of the 2018 American Community Survey (ACS), 5-year estimates for Cities/Places in Orange County, California."
+  },
+  {
+   "title": "OCACS 2021 Economic Characteristics for Census Tracts",
+   "owner": "ktalexan",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/UXmFoWC7yDHcDN5Q/arcgis/rest/services/OCACS_2021_Economic_Characteristics_for_Census_Tracts/FeatureServer",
+   "snippet": "Key economic characteristics of the 2021 American Community Survey (ACS), 5-year estimates for Census Tracts in Orange County, California."
+  },
+  {
+   "title": "OCACS 2021 Economic Characteristics for Cities",
+   "owner": "ktalexan",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/UXmFoWC7yDHcDN5Q/arcgis/rest/services/OCACS_2021_Economic_Characteristics_for_Cities/FeatureServer",
+   "snippet": "Key economic characteristics of the 2021 American Community Survey (ACS), 5-year estimates for Cities/Places in Orange County, California."
+  },
+  {
+   "title": "OCACS 2018 Economic Characteristics for ZIP Code Tabulation Areas",
+   "owner": "ktalexan",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/UXmFoWC7yDHcDN5Q/arcgis/rest/services/OCACS_2018_Economic_Characteristics_for_ZIP_Code_Tabulation_Areas/FeatureServer",
+   "snippet": "Key economic characteristics of the 2018 American Community Survey (ACS), 5-year estimates for ZIP Code Tabulation Areas in Orange County, California."
+  },
+  {
+   "title": "OCACS 2018 Economic Characteristics for Unified School Districts",
+   "owner": "ktalexan",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/UXmFoWC7yDHcDN5Q/arcgis/rest/services/OCACS_2018_Economic_Characteristics_for_Unified_School_Districts/FeatureServer",
+   "snippet": "Key economic characteristics of the 2018 American Community Survey (ACS), 5-year estimates for Unified School Districts in Orange County, California."
+  },
+  {
+   "title": "OCACS 2018 Economic Characteristics for Block Groups",
+   "owner": "ktalexan",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/UXmFoWC7yDHcDN5Q/arcgis/rest/services/OCACS_2018_Economic_Characteristics_for_Block_Groups/FeatureServer",
+   "snippet": "Key economic characteristics of the 2018 American Community Survey (ACS), 5-year estimates for Block Groups in Orange County, California."
+  },
+  {
+   "title": "OCACS 2021 Economic Characteristics for Congressional Districts of the 116th US Congress",
+   "owner": "ktalexan",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/UXmFoWC7yDHcDN5Q/arcgis/rest/services/OCACS_2021_Economic_Characteristics_for_Congressional_Districts_of_the_116th_US_Congress/FeatureServer",
+   "snippet": "Key economic characteristics of the 2021 American Community Survey (ACS), 5-year estimates for Congressional Districts (116th US Congress) in Orange County, Cal"
+  }
+ ],
+ "owner:Esri_US_Federal_Data ACS commuting": [
+  {
+   "title": "Metropolitan Divisions",
+   "owner": "Esri_US_Federal_Data",
+   "type": "OGCFeatureServer",
+   "url": "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/Metropolitan_Divisions/OGCFeatureServer",
+   "snippet": "This Open Geospatial Consortium feature layer, utilizing National Geospatial Data Asset (NGDA) data from the U.S. Census Bureau, displays Metropolitan Divisions"
+  }
+ ],
+ "layers": {
+  "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_10_14_Means_of_Transportation_to_Work_Boundaries/FeatureServer": {
+   "layers": [
+    [
+     0,
+     "State"
+    ],
+    [
+     1,
+     "County"
+    ],
+    [
+     2,
+     "Tract"
+    ]
+   ],
+   "first": {
+    "name": "Tract",
+    "fields": [
+     [
+      "OBJECTID",
+      "Object ID"
+     ],
+     [
+      "GEOID",
+      "Geographic Identifier - FIPS Code"
+     ],
+     [
+      "ALAND",
+      "Area of Land (Square Meters)"
+     ],
+     [
+      "AWATER",
+      "Area of Water (Square Meters)"
+     ],
+     [
+      "NAME",
+      "Name"
+     ],
+     [
+      "State",
+      "State"
+     ],
+     [
+      "County",
+      "County"
+     ],
+     [
+      "B08301_001E",
+      "Total Workers 16 Years and Over"
+     ],
+     [
+      "B08301_001M",
+      "Total Workers 16 Years and Over - Margin of Error"
+     ],
+     [
+      "B08301_002E",
+      "All Workers who commuted by car, truck, or van"
+     ],
+     [
+      "B08301_002M",
+      "All Workers who commuted by car, truck, or van - Margin of Error"
+     ],
+     [
+      "B08301_003E",
+      "Workers who drove alone"
+     ],
+     [
+      "B08301_003M",
+      "Workers who drove alone - Margin of Error"
+     ],
+     [
+      "B08301_004E",
+      "Workers who carpooled"
+     ],
+     [
+      "B08301_004M",
+      "Workers who carpooled - Margin of Error"
+     ],
+     [
+      "B08301_010E",
+      "All Workers who commuted by public transportation (excluding taxicab)"
+     ],
+     [
+      "B08301_010M",
+      "All Workers who commuted by public transportation (excluding taxicab) - Margin of Error"
+     ],
+     [
+      "B08301_011E",
+      "Workers who commuted by bus"
+     ],
+     [
+      "B08301_011M",
+      "Workers who commuted by bus - Margin of Error"
+     ],
+     [
+      "B08301_012E",
+      "Workers who commuted by subway or elevated rail"
+     ],
+     [
+      "B08301_012M",
+      "Workers who commuted by subway or elevated rail - Margin of Error"
+     ],
+     [
+      "B08301_013E",
+      "Workers who commuted by long-distance train or commuter rail"
+     ],
+     [
+      "B08301_013M",
+      "Workers who commuted by long-distance train or commuter rail - Margin of Error"
+     ],
+     [
+      "B08301_014E",
+      "Workers who commuted by light rail, streetcar or trolley (carro p\u00fablico in Puerto Rico)"
+     ],
+     [
+      "B08301_014M",
+      "Workers who commuted by light rail, streetcar or trolley (carro p\u00fablico in Puerto Rico) - Margin of Error"
+     ],
+     [
+      "B08301_015E",
+      "Workers who commuted by ferryboat"
+     ],
+     [
+      "B08301_015M",
+      "Workers who commuted by ferryboat - Margin of Error"
+     ],
+     [
+      "B08301_016E",
+      "Workers who commuted by taxicab"
+     ],
+     [
+      "B08301_016M",
+      "Workers who commuted by taxicab - Margin of Error"
+     ],
+     [
+      "B08301_017E",
+      "Workers who commuted by motorcycle"
+     ],
+     [
+      "B08301_017M",
+      "Workers who commuted by motorcycle - Margin of Error"
+     ],
+     [
+      "B08301_018E",
+      "Workers who commuted by bicycle"
+     ],
+     [
+      "B08301_018M",
+      "Workers who commuted by bicycle - Margin of Error"
+     ],
+     [
+      "B08301_019E",
+      "Workers who commuted by walking"
+     ],
+     [
+      "B08301_019M",
+      "Workers who commuted by walking - Margin of Error"
+     ],
+     [
+      "B08301_020E",
+      "Workers who commuted by other means"
+     ],
+     [
+      "B08301_020M",
+      "Workers who commuted by other means - Margin of Error"
+     ],
+     [
+      "B08301_021E",
+      "Workers who worked at home"
+     ],
+     [
+      "B08301_021M",
+      "Workers who worked at home - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctDroveAloneE",
+      "Percent of workers who commuted by driving alone"
+     ],
+     [
+      "B08301_calc_pctDroveAloneM",
+      "Percent of workers who commuted by driving alone - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctCarpooledE",
+      "Percent of workers who commuted by carpooling"
+     ],
+     [
+      "B08301_calc_pctCarpooledM",
+      "Percent of workers who commuted by carpooling - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctPublicE",
+      "Percent of workers who commuted by public transportation"
+     ],
+     [
+      "B08301_calc_pctPublicM",
+      "Percent of workers who commuted by public transportation - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctBusE",
+      "Percent of workers who commuted by bus"
+     ],
+     [
+      "B08301_calc_pctBusM",
+      "Percent of workers who commuted by bus - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctStreetcarE",
+      "Percent of workers who commuted by light rail, streetcar or trolley"
+     ],
+     [
+      "B08301_calc_pctStreetcarM",
+      "Percent of workers who commuted by light rail, streetcar or trolley - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctSubwayE",
+      "Percent of workers who commuted by subway or elevated rail"
+     ],
+     [
+      "B08301_calc_pctSubwayM",
+      "Percent of workers who commuted by subway or elevated rail - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctRailE",
+      "Percent of workers who commuted by long-distance train or commuter rail"
+     ],
+     [
+      "B08301_calc_pctRailM",
+      "Percent of workers who commuted by long-distance train or commuter rail - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctFerryE",
+      "Percent of workers who commuted by ferryboat"
+     ],
+     [
+      "B08301_calc_pctFerryM",
+      "Percent of workers who commuted by ferryboat - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctTaxiE",
+      "Percent of workers who commuted by taxicab"
+     ],
+     [
+      "B08301_calc_pctTaxiM",
+      "Percent of workers who commuted by taxicab - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctMotorcycleE",
+      "Percent of workers who commuted by motorcycle"
+     ],
+     [
+      "B08301_calc_pctMotorcycleM",
+      "Percent of workers who commuted by motorcycle - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctBicycleE",
+      "Percent of workers who commuted by bicycle"
+     ],
+     [
+      "B08301_calc_pctBicycleM",
+      "Percent of workers who commuted by bicycle - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctWalkE",
+      "Percent of workers who commuted by walking"
+     ],
+     [
+      "B08301_calc_pctWalkM",
+      "Percent of workers who commuted by walking - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctOtherE",
+      "Percent of workers who commuted by other means"
+     ],
+     [
+      "B08301_calc_pctOtherM",
+      "Percent of workers who commuted by other means - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctHomeE",
+      "Percent of workers who worked at home"
+     ],
+     [
+      "B08301_calc_pctHomeM",
+      "Percent of workers who worked at home - Margin of Error"
+     ],
+     [
+      "Shape__Area",
+      "Shape Area"
+     ],
+     [
+      "Shape__Length",
+      "Shape Length"
+     ]
+    ],
+    "desc": "Tract"
+   }
+  },
+  "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_10_14_Travel_Time_to_Work_Boundaries/FeatureServer": {
+   "layers": [
+    [
+     0,
+     "State"
+    ],
+    [
+     1,
+     "County"
+    ],
+    [
+     2,
+     "Tract"
+    ]
+   ],
+   "first": {
+    "name": "Tract",
+    "fields": [
+     [
+      "OBJECTID",
+      "Object ID"
+     ],
+     [
+      "GEOID",
+      "Geographic Identifier - FIPS Code"
+     ],
+     [
+      "ALAND",
+      "Area of Land (Square Meters)"
+     ],
+     [
+      "AWATER",
+      "Area of Water (Square Meters)"
+     ],
+     [
+      "NAME",
+      "Name"
+     ],
+     [
+      "State",
+      "State"
+     ],
+     [
+      "County",
+      "County"
+     ],
+     [
+      "B08303_001E",
+      "Total Commuters (Workers 16 Years and Over Who Did Not Work at Home)"
+     ],
+     [
+      "B08303_001M",
+      "Total Commuters (Workers 16 Years and Over Who Did Not Work at Home) - Margin of Error"
+     ],
+     [
+      "B08303_002E",
+      "Workers whose commute was less than 5 minutes"
+     ],
+     [
+      "B08303_002M",
+      "Workers whose commute was less than 5 minutes - Margin of Error"
+     ],
+     [
+      "B08303_003E",
+      "Workers whose commute was 5 to 9 minutes"
+     ],
+     [
+      "B08303_003M",
+      "Workers whose commute was 5 to 9 minutes - Margin of Error"
+     ],
+     [
+      "B08303_004E",
+      "Workers whose commute was 10 to 14 minutes"
+     ],
+     [
+      "B08303_004M",
+      "Workers whose commute was 10 to 14 minutes - Margin of Error"
+     ],
+     [
+      "B08303_005E",
+      "Workers whose commute was 15 to 19 minutes"
+     ],
+     [
+      "B08303_005M",
+      "Workers whose commute was 15 to 19 minutes - Margin of Error"
+     ],
+     [
+      "B08303_006E",
+      "Workers whose commute was 20 to 24 minutes"
+     ],
+     [
+      "B08303_006M",
+      "Workers whose commute was 20 to 24 minutes - Margin of Error"
+     ],
+     [
+      "B08303_007E",
+      "Workers whose commute was 25 to 29 minutes"
+     ],
+     [
+      "B08303_007M",
+      "Workers whose commute was 25 to 29 minutes - Margin of Error"
+     ],
+     [
+      "B08303_008E",
+      "Workers whose commute was 30 to 34 minutes"
+     ],
+     [
+      "B08303_008M",
+      "Workers whose commute was 30 to 34 minutes - Margin of Error"
+     ],
+     [
+      "B08303_009E",
+      "Workers whose commute was 35 to 39 minutes"
+     ],
+     [
+      "B08303_009M",
+      "Workers whose commute was 35 to 39 minutes - Margin of Error"
+     ],
+     [
+      "B08303_010E",
+      "Workers whose commute was 40 to 44 minutes"
+     ],
+     [
+      "B08303_010M",
+      "Workers whose commute was 40 to 44 minutes - Margin of Error"
+     ],
+     [
+      "B08303_011E",
+      "Workers whose commute was 45 to 59 minutes"
+     ],
+     [
+      "B08303_011M",
+      "Workers whose commute was 45 to 59 minutes - Margin of Error"
+     ],
+     [
+      "B08303_012E",
+      "Workers whose commute was 60 to 89 minutes"
+     ],
+     [
+      "B08303_012M",
+      "Workers whose commute was 60 to 89 minutes - Margin of Error"
+     ],
+     [
+      "B08303_013E",
+      "Workers whose commute was 90 minutes or more"
+     ],
+     [
+      "B08303_013M",
+      "Workers whose commute was 90 minutes or more - Margin of Error"
+     ],
+     [
+      "B08303_calc_pctLE5E",
+      "Percent of workers whose commute was less than 5 minutes"
+     ],
+     [
+      "B08303_calc_pctLE5M",
+      "Percent of workers whose commute was less than 5 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct5to9E",
+      "Percent of workers whose commute was 5 to 9 minutes"
+     ],
+     [
+      "B08303_calc_pct5to9M",
+      "Percent of workers whose commute was 5 to 9 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct10to14E",
+      "Percent of workers whose commute was 10 to 14 minutes"
+     ],
+     [
+      "B08303_calc_pct10to14M",
+      "Percent of workers whose commute was 10 to 14 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct15to19E",
+      "Percent of workers whose commute was 15 to 19 minutes"
+     ],
+     [
+      "B08303_calc_pct15to19M",
+      "Percent of workers whose commute was 15 to 19 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct20to24E",
+      "Percent of workers whose commute was 20 to 24 minutes"
+     ],
+     [
+      "B08303_calc_pct20to24M",
+      "Percent of workers whose commute was 20 to 24 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct25to29E",
+      "Percent of workers whose commute was 25 to 29 minutes"
+     ],
+     [
+      "B08303_calc_pct25to29M",
+      "Percent of workers whose commute was 25 to 29 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct30to34E",
+      "Percent of workers whose commute was 30 to 34 minutes"
+     ],
+     [
+      "B08303_calc_pct30to34M",
+      "Percent of workers whose commute was 30 to 34 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct35to39E",
+      "Percent of workers whose commute was 35 to 39 minutes"
+     ],
+     [
+      "B08303_calc_pct35to39M",
+      "Percent of workers whose commute was 35 to 39 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct40to44E",
+      "Percent of workers whose commute was 40 to 44 minutes"
+     ],
+     [
+      "B08303_calc_pct40to44M",
+      "Percent of workers whose commute was 40 to 44 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct45to59E",
+      "Percent of workers whose commute was 45 to 59 minutes"
+     ],
+     [
+      "B08303_calc_pct45to59M",
+      "Percent of workers whose commute was 45 to 59 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct60to89E",
+      "Percent of workers whose commute was 60 to 89 minutes"
+     ],
+     [
+      "B08303_calc_pct60to89M",
+      "Percent of workers whose commute was 60 to 89 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pctGE90E",
+      "Percent of workers whose commute was 90 minutes or more"
+     ],
+     [
+      "B08303_calc_pctGE90M",
+      "Percent of workers whose commute was 90 minutes or more - Margin of Error"
+     ],
+     [
+      "Shape__Area",
+      "Shape Area"
+     ],
+     [
+      "Shape__Length",
+      "Shape Length"
+     ]
+    ],
+    "desc": "Tract"
+   }
+  },
+  "https://P3ePLMYs2RVChkJx.svcs.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Travel_Time_To_Work_View_Boundaries/FeatureServer": {
+   "layers": [
+    [
+     0,
+     "State"
+    ],
+    [
+     1,
+     "County"
+    ],
+    [
+     2,
+     "Tract"
+    ]
+   ],
+   "first": {
+    "name": "Tract",
+    "fields": [
+     [
+      "OBJECTID",
+      "Object ID"
+     ],
+     [
+      "GEOID",
+      "Geographic Identifier - FIPS Code"
+     ],
+     [
+      "NAME",
+      "Tract Name"
+     ],
+     [
+      "ALAND",
+      "Area of Land (Square Meters)"
+     ],
+     [
+      "AWATER",
+      "Area of Water (Square Meters)"
+     ],
+     [
+      "State",
+      "State Name"
+     ],
+     [
+      "County",
+      "County Name"
+     ],
+     [
+      "B08303_001E",
+      "Total Commuters (Workers 16 Years and Over Who Did Not Work from Home)"
+     ],
+     [
+      "B08303_001M",
+      "Total Commuters (Workers 16 Years and Over Who Did Not Work from Home) - Margin of Error"
+     ],
+     [
+      "B08303_002E",
+      "Workers whose commute was less than 5 minutes"
+     ],
+     [
+      "B08303_002M",
+      "Workers whose commute was less than 5 minutes - Margin of Error"
+     ],
+     [
+      "B08303_003E",
+      "Workers whose commute was 5 to 9 minutes"
+     ],
+     [
+      "B08303_003M",
+      "Workers whose commute was 5 to 9 minutes - Margin of Error"
+     ],
+     [
+      "B08303_004E",
+      "Workers whose commute was 10 to 14 minutes"
+     ],
+     [
+      "B08303_004M",
+      "Workers whose commute was 10 to 14 minutes - Margin of Error"
+     ],
+     [
+      "B08303_005E",
+      "Workers whose commute was 15 to 19 minutes"
+     ],
+     [
+      "B08303_005M",
+      "Workers whose commute was 15 to 19 minutes - Margin of Error"
+     ],
+     [
+      "B08303_006E",
+      "Workers whose commute was 20 to 24 minutes"
+     ],
+     [
+      "B08303_006M",
+      "Workers whose commute was 20 to 24 minutes - Margin of Error"
+     ],
+     [
+      "B08303_007E",
+      "Workers whose commute was 25 to 29 minutes"
+     ],
+     [
+      "B08303_007M",
+      "Workers whose commute was 25 to 29 minutes - Margin of Error"
+     ],
+     [
+      "B08303_008E",
+      "Workers whose commute was 30 to 34 minutes"
+     ],
+     [
+      "B08303_008M",
+      "Workers whose commute was 30 to 34 minutes - Margin of Error"
+     ],
+     [
+      "B08303_009E",
+      "Workers whose commute was 35 to 39 minutes"
+     ],
+     [
+      "B08303_009M",
+      "Workers whose commute was 35 to 39 minutes - Margin of Error"
+     ],
+     [
+      "B08303_010E",
+      "Workers whose commute was 40 to 44 minutes"
+     ],
+     [
+      "B08303_010M",
+      "Workers whose commute was 40 to 44 minutes - Margin of Error"
+     ],
+     [
+      "B08303_011E",
+      "Workers whose commute was 45 to 59 minutes"
+     ],
+     [
+      "B08303_011M",
+      "Workers whose commute was 45 to 59 minutes - Margin of Error"
+     ],
+     [
+      "B08303_012E",
+      "Workers whose commute was 60 to 89 minutes"
+     ],
+     [
+      "B08303_012M",
+      "Workers whose commute was 60 to 89 minutes - Margin of Error"
+     ],
+     [
+      "B08303_013E",
+      "Workers whose commute was 90 minutes or more"
+     ],
+     [
+      "B08303_013M",
+      "Workers whose commute was 90 minutes or more - Margin of Error"
+     ],
+     [
+      "B08303_calc_pctLE5E",
+      "Percent of workers whose commute was less than 5 minutes"
+     ],
+     [
+      "B08303_calc_pctLE5M",
+      "Percent of workers whose commute was less than 5 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct5to9E",
+      "Percent of workers whose commute was 5 to 9 minutes"
+     ],
+     [
+      "B08303_calc_pct5to9M",
+      "Percent of workers whose commute was 5 to 9 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct10to14E",
+      "Percent of workers whose commute was 10 to 14 minutes"
+     ],
+     [
+      "B08303_calc_pct10to14M",
+      "Percent of workers whose commute was 10 to 14 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct15to19E",
+      "Percent of workers whose commute was 15 to 19 minutes"
+     ],
+     [
+      "B08303_calc_pct15to19M",
+      "Percent of workers whose commute was 15 to 19 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct20to24E",
+      "Percent of workers whose commute was 20 to 24 minutes"
+     ],
+     [
+      "B08303_calc_pct20to24M",
+      "Percent of workers whose commute was 20 to 24 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct25to29E",
+      "Percent of workers whose commute was 25 to 29 minutes"
+     ],
+     [
+      "B08303_calc_pct25to29M",
+      "Percent of workers whose commute was 25 to 29 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct30to34E",
+      "Percent of workers whose commute was 30 to 34 minutes"
+     ],
+     [
+      "B08303_calc_pct30to34M",
+      "Percent of workers whose commute was 30 to 34 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct35to39E",
+      "Percent of workers whose commute was 35 to 39 minutes"
+     ],
+     [
+      "B08303_calc_pct35to39M",
+      "Percent of workers whose commute was 35 to 39 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct40to44E",
+      "Percent of workers whose commute was 40 to 44 minutes"
+     ],
+     [
+      "B08303_calc_pct40to44M",
+      "Percent of workers whose commute was 40 to 44 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct45to59E",
+      "Percent of workers whose commute was 45 to 59 minutes"
+     ],
+     [
+      "B08303_calc_pct45to59M",
+      "Percent of workers whose commute was 45 to 59 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct60to89E",
+      "Percent of workers whose commute was 60 to 89 minutes"
+     ],
+     [
+      "B08303_calc_pct60to89M",
+      "Percent of workers whose commute was 60 to 89 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pctGE90E",
+      "Percent of workers whose commute was 90 minutes or more"
+     ],
+     [
+      "B08303_calc_pctGE90M",
+      "Percent of workers whose commute was 90 minutes or more - Margin of Error"
+     ],
+     [
+      "Shape__Area",
+      "Shape Area"
+     ],
+     [
+      "Shape__Length",
+      "Shape Length"
+     ]
+    ],
+    "desc": ""
+   }
+  },
+  "https://P3ePLMYs2RVChkJx.svcs.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Transportation_to_Work_View_Boundaries/FeatureServer": {
+   "layers": [
+    [
+     0,
+     "State"
+    ],
+    [
+     1,
+     "County"
+    ],
+    [
+     2,
+     "Tract"
+    ]
+   ],
+   "first": {
+    "name": "Tract",
+    "fields": [
+     [
+      "OBJECTID",
+      "Object ID"
+     ],
+     [
+      "GEOID",
+      "Geographic Identifier - FIPS Code"
+     ],
+     [
+      "NAME",
+      "Tract Name"
+     ],
+     [
+      "ALAND",
+      "Area of Land (Square Meters)"
+     ],
+     [
+      "AWATER",
+      "Area of Water (Square Meters)"
+     ],
+     [
+      "State",
+      "State Name"
+     ],
+     [
+      "County",
+      "County Name"
+     ],
+     [
+      "B08301_001E",
+      "Total Workers 16 Years and Over"
+     ],
+     [
+      "B08301_001M",
+      "Total Workers 16 Years and Over - Margin of Error"
+     ],
+     [
+      "B08301_002E",
+      "All Workers who commuted by car, truck, or van"
+     ],
+     [
+      "B08301_002M",
+      "All Workers who commuted by car, truck, or van - Margin of Error"
+     ],
+     [
+      "B08301_003E",
+      "Workers who drove alone"
+     ],
+     [
+      "B08301_003M",
+      "Workers who drove alone - Margin of Error"
+     ],
+     [
+      "B08301_004E",
+      "Workers who carpooled"
+     ],
+     [
+      "B08301_004M",
+      "Workers who carpooled - Margin of Error"
+     ],
+     [
+      "B08301_010E",
+      "All Workers who commuted by public transportation (excluding taxicab)"
+     ],
+     [
+      "B08301_010M",
+      "All Workers who commuted by public transportation (excluding taxicab) - Margin of Error"
+     ],
+     [
+      "B08301_011E",
+      "Workers who commuted by bus"
+     ],
+     [
+      "B08301_011M",
+      "Workers who commuted by bus - Margin of Error"
+     ],
+     [
+      "B08301_012E",
+      "Workers who commuted by subway or elevated rail"
+     ],
+     [
+      "B08301_012M",
+      "Workers who commuted by subway or elevated rail - Margin of Error"
+     ],
+     [
+      "B08301_013E",
+      "Workers who commuted by long-distance train or commuter rail"
+     ],
+     [
+      "B08301_013M",
+      "Workers who commuted by long-distance train or commuter rail - Margin of Error"
+     ],
+     [
+      "B08301_014E",
+      "Workers who commuted by light rail, streetcar or trolley (carro p\u00fablico in Puerto Rico)"
+     ],
+     [
+      "B08301_014M",
+      "Workers who commuted by light rail, streetcar or trolley (carro p\u00fablico in Puerto Rico) - Margin of Error"
+     ],
+     [
+      "B08301_015E",
+      "Workers who commuted by ferryboat"
+     ],
+     [
+      "B08301_015M",
+      "Workers who commuted by ferryboat - Margin of Error"
+     ],
+     [
+      "B08301_016E",
+      "Workers who commuted by taxi or ride-hailing services"
+     ],
+     [
+      "B08301_016M",
+      "Workers who commuted by taxi or ride-hailing services - Margin of Error"
+     ],
+     [
+      "B08301_017E",
+      "Workers who commuted by motorcycle"
+     ],
+     [
+      "B08301_017M",
+      "Workers who commuted by motorcycle - Margin of Error"
+     ],
+     [
+      "B08301_018E",
+      "Workers who commuted by bicycle"
+     ],
+     [
+      "B08301_018M",
+      "Workers who commuted by bicycle - Margin of Error"
+     ],
+     [
+      "B08301_019E",
+      "Workers who commuted by walking"
+     ],
+     [
+      "B08301_019M",
+      "Workers who commuted by walking - Margin of Error"
+     ],
+     [
+      "B08301_020E",
+      "Workers who commuted by other means"
+     ],
+     [
+      "B08301_020M",
+      "Workers who commuted by other means - Margin of Error"
+     ],
+     [
+      "B08301_021E",
+      "Workers who worked from home"
+     ],
+     [
+      "B08301_021M",
+      "Workers who worked from home - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctDroveAloneE",
+      "Percent of workers who commuted by driving alone"
+     ],
+     [
+      "B08301_calc_pctDroveAloneM",
+      "Percent of workers who commuted by driving alone - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctCarpooledE",
+      "Percent of workers who commuted by carpooling"
+     ],
+     [
+      "B08301_calc_pctCarpooledM",
+      "Percent of workers who commuted by carpooling - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctPublicE",
+      "Percent of workers who commuted by public transportation"
+     ],
+     [
+      "B08301_calc_pctPublicM",
+      "Percent of workers who commuted by public transportation - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctBusE",
+      "Percent of workers who commuted by bus"
+     ],
+     [
+      "B08301_calc_pctBusM",
+      "Percent of workers who commuted by bus - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctStreetcarE",
+      "Percent of workers who commuted by light rail, streetcar or trolley"
+     ],
+     [
+      "B08301_calc_pctStreetcarM",
+      "Percent of workers who commuted by light rail, streetcar or trolley - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctSubwayE",
+      "Percent of workers who commuted by subway or elevated rail"
+     ],
+     [
+      "B08301_calc_pctSubwayM",
+      "Percent of workers who commuted by subway or elevated rail - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctRailE",
+      "Percent of workers who commuted by long-distance train or commuter rail"
+     ],
+     [
+      "B08301_calc_pctRailM",
+      "Percent of workers who commuted by long-distance train or commuter rail - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctFerryE",
+      "Percent of workers who commuted by ferryboat"
+     ],
+     [
+      "B08301_calc_pctFerryM",
+      "Percent of workers who commuted by ferryboat - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctTaxiE",
+      "Percent of workers who commuted by taxicab"
+     ],
+     [
+      "B08301_calc_pctTaxiM",
+      "Percent of workers who commuted by taxicab - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctMotorcycleE",
+      "Percent of workers who commuted by motorcycle"
+     ],
+     [
+      "B08301_calc_pctMotorcycleM",
+      "Percent of workers who commuted by motorcycle - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctBicycleE",
+      "Percent of workers who commuted by bicycle"
+     ],
+     [
+      "B08301_calc_pctBicycleM",
+      "Percent of workers who commuted by bicycle - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctWalkE",
+      "Percent of workers who commuted by walking"
+     ],
+     [
+      "B08301_calc_pctWalkM",
+      "Percent of workers who commuted by walking - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctOtherE",
+      "Percent of workers who commuted by other means"
+     ],
+     [
+      "B08301_calc_pctOtherM",
+      "Percent of workers who commuted by other means - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctHomeE",
+      "Percent of workers who worked at home"
+     ],
+     [
+      "B08301_calc_pctHomeM",
+      "Percent of workers who worked at home - Margin of Error"
+     ],
+     [
+      "Shape__Area",
+      "Shape Area"
+     ],
+     [
+      "Shape__Length",
+      "Shape Length"
+     ]
+    ],
+    "desc": ""
+   }
+  },
+  "https://P3ePLMYs2RVChkJx.svcs.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Travel_Time_To_Work_View_Centroids/FeatureServer": {
+   "layers": [
+    [
+     0,
+     "State"
+    ],
+    [
+     1,
+     "County"
+    ],
+    [
+     2,
+     "Tract"
+    ]
+   ],
+   "first": {
+    "name": "Tract",
+    "fields": [
+     [
+      "OBJECTID",
+      "OBJECTID"
+     ],
+     [
+      "GEOID",
+      "FIPS Census Tract Code"
+     ],
+     [
+      "ALAND",
+      "Area of Land (square meters)"
+     ],
+     [
+      "AWATER",
+      "Area of Water (square meters)"
+     ],
+     [
+      "NAME",
+      "Tract Name"
+     ],
+     [
+      "State",
+      "State Name"
+     ],
+     [
+      "County",
+      "County Name"
+     ],
+     [
+      "B08303_001E",
+      "Total Commuters (Workers 16 Years and Over Who Did Not Work from Home)"
+     ],
+     [
+      "B08303_001M",
+      "Total Commuters (Workers 16 Years and Over Who Did Not Work from Home) - Margin of Error"
+     ],
+     [
+      "B08303_002E",
+      "Workers whose commute was less than 5 minutes"
+     ],
+     [
+      "B08303_002M",
+      "Workers whose commute was less than 5 minutes - Margin of Error"
+     ],
+     [
+      "B08303_003E",
+      "Workers whose commute was 5 to 9 minutes"
+     ],
+     [
+      "B08303_003M",
+      "Workers whose commute was 5 to 9 minutes - Margin of Error"
+     ],
+     [
+      "B08303_004E",
+      "Workers whose commute was 10 to 14 minutes"
+     ],
+     [
+      "B08303_004M",
+      "Workers whose commute was 10 to 14 minutes - Margin of Error"
+     ],
+     [
+      "B08303_005E",
+      "Workers whose commute was 15 to 19 minutes"
+     ],
+     [
+      "B08303_005M",
+      "Workers whose commute was 15 to 19 minutes - Margin of Error"
+     ],
+     [
+      "B08303_006E",
+      "Workers whose commute was 20 to 24 minutes"
+     ],
+     [
+      "B08303_006M",
+      "Workers whose commute was 20 to 24 minutes - Margin of Error"
+     ],
+     [
+      "B08303_007E",
+      "Workers whose commute was 25 to 29 minutes"
+     ],
+     [
+      "B08303_007M",
+      "Workers whose commute was 25 to 29 minutes - Margin of Error"
+     ],
+     [
+      "B08303_008E",
+      "Workers whose commute was 30 to 34 minutes"
+     ],
+     [
+      "B08303_008M",
+      "Workers whose commute was 30 to 34 minutes - Margin of Error"
+     ],
+     [
+      "B08303_009E",
+      "Workers whose commute was 35 to 39 minutes"
+     ],
+     [
+      "B08303_009M",
+      "Workers whose commute was 35 to 39 minutes - Margin of Error"
+     ],
+     [
+      "B08303_010E",
+      "Workers whose commute was 40 to 44 minutes"
+     ],
+     [
+      "B08303_010M",
+      "Workers whose commute was 40 to 44 minutes - Margin of Error"
+     ],
+     [
+      "B08303_011E",
+      "Workers whose commute was 45 to 59 minutes"
+     ],
+     [
+      "B08303_011M",
+      "Workers whose commute was 45 to 59 minutes - Margin of Error"
+     ],
+     [
+      "B08303_012E",
+      "Workers whose commute was 60 to 89 minutes"
+     ],
+     [
+      "B08303_012M",
+      "Workers whose commute was 60 to 89 minutes - Margin of Error"
+     ],
+     [
+      "B08303_013E",
+      "Workers whose commute was 90 minutes or more"
+     ],
+     [
+      "B08303_013M",
+      "Workers whose commute was 90 minutes or more - Margin of Error"
+     ],
+     [
+      "B08303_calc_pctLE5E",
+      "Percent of workers whose commute was less than 5 minutes"
+     ],
+     [
+      "B08303_calc_pctLE5M",
+      "Percent of workers whose commute was less than 5 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct5to9E",
+      "Percent of workers whose commute was 5 to 9 minutes"
+     ],
+     [
+      "B08303_calc_pct5to9M",
+      "Percent of workers whose commute was 5 to 9 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct10to14E",
+      "Percent of workers whose commute was 10 to 14 minutes"
+     ],
+     [
+      "B08303_calc_pct10to14M",
+      "Percent of workers whose commute was 10 to 14 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct15to19E",
+      "Percent of workers whose commute was 15 to 19 minutes"
+     ],
+     [
+      "B08303_calc_pct15to19M",
+      "Percent of workers whose commute was 15 to 19 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct20to24E",
+      "Percent of workers whose commute was 20 to 24 minutes"
+     ],
+     [
+      "B08303_calc_pct20to24M",
+      "Percent of workers whose commute was 20 to 24 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct25to29E",
+      "Percent of workers whose commute was 25 to 29 minutes"
+     ],
+     [
+      "B08303_calc_pct25to29M",
+      "Percent of workers whose commute was 25 to 29 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct30to34E",
+      "Percent of workers whose commute was 30 to 34 minutes"
+     ],
+     [
+      "B08303_calc_pct30to34M",
+      "Percent of workers whose commute was 30 to 34 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct35to39E",
+      "Percent of workers whose commute was 35 to 39 minutes"
+     ],
+     [
+      "B08303_calc_pct35to39M",
+      "Percent of workers whose commute was 35 to 39 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct40to44E",
+      "Percent of workers whose commute was 40 to 44 minutes"
+     ],
+     [
+      "B08303_calc_pct40to44M",
+      "Percent of workers whose commute was 40 to 44 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct45to59E",
+      "Percent of workers whose commute was 45 to 59 minutes"
+     ],
+     [
+      "B08303_calc_pct45to59M",
+      "Percent of workers whose commute was 45 to 59 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct60to89E",
+      "Percent of workers whose commute was 60 to 89 minutes"
+     ],
+     [
+      "B08303_calc_pct60to89M",
+      "Percent of workers whose commute was 60 to 89 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pctGE90E",
+      "Percent of workers whose commute was 90 minutes or more"
+     ],
+     [
+      "B08303_calc_pctGE90M",
+      "Percent of workers whose commute was 90 minutes or more - Margin of Error"
+     ]
+    ],
+    "desc": ""
+   }
+  },
+  "https://P3ePLMYs2RVChkJx.svcs.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Transportation_to_Work_View_Centroids/FeatureServer": {
+   "layers": [
+    [
+     0,
+     "State"
+    ],
+    [
+     1,
+     "County"
+    ],
+    [
+     2,
+     "Tract"
+    ]
+   ],
+   "first": {
+    "name": "Tract",
+    "fields": [
+     [
+      "OBJECTID",
+      "OBJECTID"
+     ],
+     [
+      "GEOID",
+      "FIPS Census Tract Code"
+     ],
+     [
+      "ALAND",
+      "Area of Land (square meters)"
+     ],
+     [
+      "AWATER",
+      "Area of Water (square meters)"
+     ],
+     [
+      "NAME",
+      "Tract Name"
+     ],
+     [
+      "State",
+      "State Name"
+     ],
+     [
+      "County",
+      "County Name"
+     ],
+     [
+      "B08301_001E",
+      "Total Workers 16 Years and Over"
+     ],
+     [
+      "B08301_001M",
+      "Total Workers 16 Years and Over - Margin of Error"
+     ],
+     [
+      "B08301_002E",
+      "All Workers who commuted by car, truck, or van"
+     ],
+     [
+      "B08301_002M",
+      "All Workers who commuted by car, truck, or van - Margin of Error"
+     ],
+     [
+      "B08301_003E",
+      "Workers who drove alone"
+     ],
+     [
+      "B08301_003M",
+      "Workers who drove alone - Margin of Error"
+     ],
+     [
+      "B08301_004E",
+      "Workers who carpooled"
+     ],
+     [
+      "B08301_004M",
+      "Workers who carpooled - Margin of Error"
+     ],
+     [
+      "B08301_010E",
+      "All Workers who commuted by public transportation (excluding taxicab)"
+     ],
+     [
+      "B08301_010M",
+      "All Workers who commuted by public transportation (excluding taxicab) - Margin of Error"
+     ],
+     [
+      "B08301_011E",
+      "Workers who commuted by bus"
+     ],
+     [
+      "B08301_011M",
+      "Workers who commuted by bus - Margin of Error"
+     ],
+     [
+      "B08301_012E",
+      "Workers who commuted by subway or elevated rail"
+     ],
+     [
+      "B08301_012M",
+      "Workers who commuted by subway or elevated rail - Margin of Error"
+     ],
+     [
+      "B08301_013E",
+      "Workers who commuted by long-distance train or commuter rail"
+     ],
+     [
+      "B08301_013M",
+      "Workers who commuted by long-distance train or commuter rail - Margin of Error"
+     ],
+     [
+      "B08301_014E",
+      "Workers who commuted by light rail, streetcar or trolley (carro p\u00fablico in Puerto Rico)"
+     ],
+     [
+      "B08301_014M",
+      "Workers who commuted by light rail, streetcar or trolley (carro p\u00fablico in Puerto Rico) - Margin of Error"
+     ],
+     [
+      "B08301_015E",
+      "Workers who commuted by ferryboat"
+     ],
+     [
+      "B08301_015M",
+      "Workers who commuted by ferryboat - Margin of Error"
+     ],
+     [
+      "B08301_016E",
+      "Workers who commuted by taxi or ride-hailing services"
+     ],
+     [
+      "B08301_016M",
+      "Workers who commuted by taxi or ride-hailing services - Margin of Error"
+     ],
+     [
+      "B08301_017E",
+      "Workers who commuted by motorcycle"
+     ],
+     [
+      "B08301_017M",
+      "Workers who commuted by motorcycle - Margin of Error"
+     ],
+     [
+      "B08301_018E",
+      "Workers who commuted by bicycle"
+     ],
+     [
+      "B08301_018M",
+      "Workers who commuted by bicycle - Margin of Error"
+     ],
+     [
+      "B08301_019E",
+      "Workers who commuted by walking"
+     ],
+     [
+      "B08301_019M",
+      "Workers who commuted by walking - Margin of Error"
+     ],
+     [
+      "B08301_020E",
+      "Workers who commuted by other means"
+     ],
+     [
+      "B08301_020M",
+      "Workers who commuted by other means - Margin of Error"
+     ],
+     [
+      "B08301_021E",
+      "Workers who worked from home"
+     ],
+     [
+      "B08301_021M",
+      "Workers who worked from home - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctDroveAloneE",
+      "Percent of workers who commuted by driving alone"
+     ],
+     [
+      "B08301_calc_pctDroveAloneM",
+      "Percent of workers who commuted by driving alone - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctCarpooledE",
+      "Percent of workers who commuted by carpooling"
+     ],
+     [
+      "B08301_calc_pctCarpooledM",
+      "Percent of workers who commuted by carpooling - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctPublicE",
+      "Percent of workers who commuted by public transportation"
+     ],
+     [
+      "B08301_calc_pctPublicM",
+      "Percent of workers who commuted by public transportation - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctBusE",
+      "Percent of workers who commuted by bus"
+     ],
+     [
+      "B08301_calc_pctBusM",
+      "Percent of workers who commuted by bus - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctStreetcarE",
+      "Percent of workers who commuted by light rail, streetcar or trolley"
+     ],
+     [
+      "B08301_calc_pctStreetcarM",
+      "Percent of workers who commuted by light rail, streetcar or trolley - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctSubwayE",
+      "Percent of workers who commuted by subway or elevated rail"
+     ],
+     [
+      "B08301_calc_pctSubwayM",
+      "Percent of workers who commuted by subway or elevated rail - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctRailE",
+      "Percent of workers who commuted by long-distance train or commuter rail"
+     ],
+     [
+      "B08301_calc_pctRailM",
+      "Percent of workers who commuted by long-distance train or commuter rail - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctFerryE",
+      "Percent of workers who commuted by ferryboat"
+     ],
+     [
+      "B08301_calc_pctFerryM",
+      "Percent of workers who commuted by ferryboat - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctTaxiE",
+      "Percent of workers who commuted by taxicab"
+     ],
+     [
+      "B08301_calc_pctTaxiM",
+      "Percent of workers who commuted by taxicab - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctMotorcycleE",
+      "Percent of workers who commuted by motorcycle"
+     ],
+     [
+      "B08301_calc_pctMotorcycleM",
+      "Percent of workers who commuted by motorcycle - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctBicycleE",
+      "Percent of workers who commuted by bicycle"
+     ],
+     [
+      "B08301_calc_pctBicycleM",
+      "Percent of workers who commuted by bicycle - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctWalkE",
+      "Percent of workers who commuted by walking"
+     ],
+     [
+      "B08301_calc_pctWalkM",
+      "Percent of workers who commuted by walking - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctOtherE",
+      "Percent of workers who commuted by other means"
+     ],
+     [
+      "B08301_calc_pctOtherM",
+      "Percent of workers who commuted by other means - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctHomeE",
+      "Percent of workers who worked at home"
+     ],
+     [
+      "B08301_calc_pctHomeM",
+      "Percent of workers who worked at home - Margin of Error"
+     ]
+    ],
+    "desc": ""
+   }
+  },
+  "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Travel_Time_to_Work_Boundaries/FeatureServer": {
+   "layers": [
+    [
+     0,
+     "State"
+    ],
+    [
+     1,
+     "County"
+    ],
+    [
+     2,
+     "Tract"
+    ]
+   ],
+   "first": {
+    "name": "Tract",
+    "fields": [
+     [
+      "OBJECTID",
+      "Object ID"
+     ],
+     [
+      "GEOID",
+      "Geographic Identifier - FIPS Code"
+     ],
+     [
+      "ALAND",
+      "Area of Land (Square Meters)"
+     ],
+     [
+      "AWATER",
+      "Area of Water (Square Meters)"
+     ],
+     [
+      "NAME",
+      "Name"
+     ],
+     [
+      "State",
+      "State"
+     ],
+     [
+      "County",
+      "County"
+     ],
+     [
+      "B08303_001E",
+      "Total Commuters (Workers 16 Years and Over Who Did Not Work from Home)"
+     ],
+     [
+      "B08303_001M",
+      "Total Commuters (Workers 16 Years and Over Who Did Not Work from Home) - Margin of Error"
+     ],
+     [
+      "B08303_002E",
+      "Workers whose commute was less than 5 minutes"
+     ],
+     [
+      "B08303_002M",
+      "Workers whose commute was less than 5 minutes - Margin of Error"
+     ],
+     [
+      "B08303_003E",
+      "Workers whose commute was 5 to 9 minutes"
+     ],
+     [
+      "B08303_003M",
+      "Workers whose commute was 5 to 9 minutes - Margin of Error"
+     ],
+     [
+      "B08303_004E",
+      "Workers whose commute was 10 to 14 minutes"
+     ],
+     [
+      "B08303_004M",
+      "Workers whose commute was 10 to 14 minutes - Margin of Error"
+     ],
+     [
+      "B08303_005E",
+      "Workers whose commute was 15 to 19 minutes"
+     ],
+     [
+      "B08303_005M",
+      "Workers whose commute was 15 to 19 minutes - Margin of Error"
+     ],
+     [
+      "B08303_006E",
+      "Workers whose commute was 20 to 24 minutes"
+     ],
+     [
+      "B08303_006M",
+      "Workers whose commute was 20 to 24 minutes - Margin of Error"
+     ],
+     [
+      "B08303_007E",
+      "Workers whose commute was 25 to 29 minutes"
+     ],
+     [
+      "B08303_007M",
+      "Workers whose commute was 25 to 29 minutes - Margin of Error"
+     ],
+     [
+      "B08303_008E",
+      "Workers whose commute was 30 to 34 minutes"
+     ],
+     [
+      "B08303_008M",
+      "Workers whose commute was 30 to 34 minutes - Margin of Error"
+     ],
+     [
+      "B08303_009E",
+      "Workers whose commute was 35 to 39 minutes"
+     ],
+     [
+      "B08303_009M",
+      "Workers whose commute was 35 to 39 minutes - Margin of Error"
+     ],
+     [
+      "B08303_010E",
+      "Workers whose commute was 40 to 44 minutes"
+     ],
+     [
+      "B08303_010M",
+      "Workers whose commute was 40 to 44 minutes - Margin of Error"
+     ],
+     [
+      "B08303_011E",
+      "Workers whose commute was 45 to 59 minutes"
+     ],
+     [
+      "B08303_011M",
+      "Workers whose commute was 45 to 59 minutes - Margin of Error"
+     ],
+     [
+      "B08303_012E",
+      "Workers whose commute was 60 to 89 minutes"
+     ],
+     [
+      "B08303_012M",
+      "Workers whose commute was 60 to 89 minutes - Margin of Error"
+     ],
+     [
+      "B08303_013E",
+      "Workers whose commute was 90 minutes or more"
+     ],
+     [
+      "B08303_013M",
+      "Workers whose commute was 90 minutes or more - Margin of Error"
+     ],
+     [
+      "B08303_calc_pctLE5E",
+      "Percent of workers whose commute was less than 5 minutes"
+     ],
+     [
+      "B08303_calc_pctLE5M",
+      "Percent of workers whose commute was less than 5 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct5to9E",
+      "Percent of workers whose commute was 5 to 9 minutes"
+     ],
+     [
+      "B08303_calc_pct5to9M",
+      "Percent of workers whose commute was 5 to 9 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct10to14E",
+      "Percent of workers whose commute was 10 to 14 minutes"
+     ],
+     [
+      "B08303_calc_pct10to14M",
+      "Percent of workers whose commute was 10 to 14 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct15to19E",
+      "Percent of workers whose commute was 15 to 19 minutes"
+     ],
+     [
+      "B08303_calc_pct15to19M",
+      "Percent of workers whose commute was 15 to 19 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct20to24E",
+      "Percent of workers whose commute was 20 to 24 minutes"
+     ],
+     [
+      "B08303_calc_pct20to24M",
+      "Percent of workers whose commute was 20 to 24 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct25to29E",
+      "Percent of workers whose commute was 25 to 29 minutes"
+     ],
+     [
+      "B08303_calc_pct25to29M",
+      "Percent of workers whose commute was 25 to 29 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct30to34E",
+      "Percent of workers whose commute was 30 to 34 minutes"
+     ],
+     [
+      "B08303_calc_pct30to34M",
+      "Percent of workers whose commute was 30 to 34 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct35to39E",
+      "Percent of workers whose commute was 35 to 39 minutes"
+     ],
+     [
+      "B08303_calc_pct35to39M",
+      "Percent of workers whose commute was 35 to 39 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct40to44E",
+      "Percent of workers whose commute was 40 to 44 minutes"
+     ],
+     [
+      "B08303_calc_pct40to44M",
+      "Percent of workers whose commute was 40 to 44 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct45to59E",
+      "Percent of workers whose commute was 45 to 59 minutes"
+     ],
+     [
+      "B08303_calc_pct45to59M",
+      "Percent of workers whose commute was 45 to 59 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct60to89E",
+      "Percent of workers whose commute was 60 to 89 minutes"
+     ],
+     [
+      "B08303_calc_pct60to89M",
+      "Percent of workers whose commute was 60 to 89 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pctGE90E",
+      "Percent of workers whose commute was 90 minutes or more"
+     ],
+     [
+      "B08303_calc_pctGE90M",
+      "Percent of workers whose commute was 90 minutes or more - Margin of Error"
+     ],
+     [
+      "Shape__Area",
+      "Shape Area"
+     ],
+     [
+      "Shape__Length",
+      "Shape Length"
+     ]
+    ],
+    "desc": "Tract"
+   }
+  },
+  "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Means_of_Transportation_to_Work_Boundaries/FeatureServer": {
+   "layers": [
+    [
+     0,
+     "State"
+    ],
+    [
+     1,
+     "County"
+    ],
+    [
+     2,
+     "Tract"
+    ]
+   ],
+   "first": {
+    "name": "Tract",
+    "fields": [
+     [
+      "OBJECTID",
+      "Object ID"
+     ],
+     [
+      "GEOID",
+      "Geographic Identifier - FIPS Code"
+     ],
+     [
+      "ALAND",
+      "Area of Land (Square Meters)"
+     ],
+     [
+      "AWATER",
+      "Area of Water (Square Meters)"
+     ],
+     [
+      "NAME",
+      "Name"
+     ],
+     [
+      "State",
+      "State"
+     ],
+     [
+      "County",
+      "County"
+     ],
+     [
+      "B08301_001E",
+      "Total Workers 16 Years and Over"
+     ],
+     [
+      "B08301_001M",
+      "Total Workers 16 Years and Over - Margin of Error"
+     ],
+     [
+      "B08301_002E",
+      "All Workers who commuted by car, truck, or van"
+     ],
+     [
+      "B08301_002M",
+      "All Workers who commuted by car, truck, or van - Margin of Error"
+     ],
+     [
+      "B08301_003E",
+      "Workers who drove alone"
+     ],
+     [
+      "B08301_003M",
+      "Workers who drove alone - Margin of Error"
+     ],
+     [
+      "B08301_004E",
+      "Workers who carpooled"
+     ],
+     [
+      "B08301_004M",
+      "Workers who carpooled - Margin of Error"
+     ],
+     [
+      "B08301_010E",
+      "All Workers who commuted by public transportation (excluding taxicab)"
+     ],
+     [
+      "B08301_010M",
+      "All Workers who commuted by public transportation (excluding taxicab) - Margin of Error"
+     ],
+     [
+      "B08301_011E",
+      "Workers who commuted by bus"
+     ],
+     [
+      "B08301_011M",
+      "Workers who commuted by bus - Margin of Error"
+     ],
+     [
+      "B08301_012E",
+      "Workers who commuted by subway or elevated rail"
+     ],
+     [
+      "B08301_012M",
+      "Workers who commuted by subway or elevated rail - Margin of Error"
+     ],
+     [
+      "B08301_013E",
+      "Workers who commuted by long-distance train or commuter rail"
+     ],
+     [
+      "B08301_013M",
+      "Workers who commuted by long-distance train or commuter rail - Margin of Error"
+     ],
+     [
+      "B08301_014E",
+      "Workers who commuted by light rail, streetcar or trolley (carro p\u00fablico in Puerto Rico)"
+     ],
+     [
+      "B08301_014M",
+      "Workers who commuted by light rail, streetcar or trolley (carro p\u00fablico in Puerto Rico) - Margin of Error"
+     ],
+     [
+      "B08301_015E",
+      "Workers who commuted by ferryboat"
+     ],
+     [
+      "B08301_015M",
+      "Workers who commuted by ferryboat - Margin of Error"
+     ],
+     [
+      "B08301_016E",
+      "Workers who commuted by taxicab"
+     ],
+     [
+      "B08301_016M",
+      "Workers who commuted by taxicab - Margin of Error"
+     ],
+     [
+      "B08301_017E",
+      "Workers who commuted by motorcycle"
+     ],
+     [
+      "B08301_017M",
+      "Workers who commuted by motorcycle - Margin of Error"
+     ],
+     [
+      "B08301_018E",
+      "Workers who commuted by bicycle"
+     ],
+     [
+      "B08301_018M",
+      "Workers who commuted by bicycle - Margin of Error"
+     ],
+     [
+      "B08301_019E",
+      "Workers who commuted by walking"
+     ],
+     [
+      "B08301_019M",
+      "Workers who commuted by walking - Margin of Error"
+     ],
+     [
+      "B08301_020E",
+      "Workers who commuted by other means"
+     ],
+     [
+      "B08301_020M",
+      "Workers who commuted by other means - Margin of Error"
+     ],
+     [
+      "B08301_021E",
+      "Workers who worked from home"
+     ],
+     [
+      "B08301_021M",
+      "Workers who worked from home - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctDroveAloneE",
+      "Percent of workers who commuted by driving alone"
+     ],
+     [
+      "B08301_calc_pctDroveAloneM",
+      "Percent of workers who commuted by driving alone - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctCarpooledE",
+      "Percent of workers who commuted by carpooling"
+     ],
+     [
+      "B08301_calc_pctCarpooledM",
+      "Percent of workers who commuted by carpooling - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctPublicE",
+      "Percent of workers who commuted by public transportation"
+     ],
+     [
+      "B08301_calc_pctPublicM",
+      "Percent of workers who commuted by public transportation - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctBusE",
+      "Percent of workers who commuted by bus"
+     ],
+     [
+      "B08301_calc_pctBusM",
+      "Percent of workers who commuted by bus - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctStreetcarE",
+      "Percent of workers who commuted by light rail, streetcar or trolley"
+     ],
+     [
+      "B08301_calc_pctStreetcarM",
+      "Percent of workers who commuted by light rail, streetcar or trolley - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctSubwayE",
+      "Percent of workers who commuted by subway or elevated rail"
+     ],
+     [
+      "B08301_calc_pctSubwayM",
+      "Percent of workers who commuted by subway or elevated rail - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctRailE",
+      "Percent of workers who commuted by long-distance train or commuter rail"
+     ],
+     [
+      "B08301_calc_pctRailM",
+      "Percent of workers who commuted by long-distance train or commuter rail - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctFerryE",
+      "Percent of workers who commuted by ferryboat"
+     ],
+     [
+      "B08301_calc_pctFerryM",
+      "Percent of workers who commuted by ferryboat - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctTaxiE",
+      "Percent of workers who commuted by taxicab"
+     ],
+     [
+      "B08301_calc_pctTaxiM",
+      "Percent of workers who commuted by taxicab - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctMotorcycleE",
+      "Percent of workers who commuted by motorcycle"
+     ],
+     [
+      "B08301_calc_pctMotorcycleM",
+      "Percent of workers who commuted by motorcycle - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctBicycleE",
+      "Percent of workers who commuted by bicycle"
+     ],
+     [
+      "B08301_calc_pctBicycleM",
+      "Percent of workers who commuted by bicycle - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctWalkE",
+      "Percent of workers who commuted by walking"
+     ],
+     [
+      "B08301_calc_pctWalkM",
+      "Percent of workers who commuted by walking - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctOtherE",
+      "Percent of workers who commuted by other means"
+     ],
+     [
+      "B08301_calc_pctOtherM",
+      "Percent of workers who commuted by other means - Margin of Error"
+     ],
+     [
+      "B08301_calc_pctHomeE",
+      "Percent of workers who worked at home"
+     ],
+     [
+      "B08301_calc_pctHomeM",
+      "Percent of workers who worked at home - Margin of Error"
+     ],
+     [
+      "Shape__Area",
+      "Shape Area"
+     ],
+     [
+      "Shape__Length",
+      "Shape Length"
+     ]
+    ],
+    "desc": "Tract"
+   }
+  },
+  "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Travel_Time_to_Work_Centroids/FeatureServer": {
+   "layers": [
+    [
+     0,
+     "State"
+    ],
+    [
+     1,
+     "County"
+    ],
+    [
+     2,
+     "Tract"
+    ]
+   ],
+   "first": {
+    "name": "Tract",
+    "fields": [
+     [
+      "OBJECTID",
+      "Object ID"
+     ],
+     [
+      "GEOID",
+      "Geographic Identifier - FIPS Code"
+     ],
+     [
+      "ALAND",
+      "Area of Land (Square Meters)"
+     ],
+     [
+      "AWATER",
+      "Area of Water (Square Meters)"
+     ],
+     [
+      "NAME",
+      "Name"
+     ],
+     [
+      "State",
+      "State"
+     ],
+     [
+      "County",
+      "County"
+     ],
+     [
+      "B08303_001E",
+      "Total Commuters (Workers 16 Years and Over Who Did Not Work from Home)"
+     ],
+     [
+      "B08303_001M",
+      "Total Commuters (Workers 16 Years and Over Who Did Not Work from Home) - Margin of Error"
+     ],
+     [
+      "B08303_002E",
+      "Workers whose commute was less than 5 minutes"
+     ],
+     [
+      "B08303_002M",
+      "Workers whose commute was less than 5 minutes - Margin of Error"
+     ],
+     [
+      "B08303_003E",
+      "Workers whose commute was 5 to 9 minutes"
+     ],
+     [
+      "B08303_003M",
+      "Workers whose commute was 5 to 9 minutes - Margin of Error"
+     ],
+     [
+      "B08303_004E",
+      "Workers whose commute was 10 to 14 minutes"
+     ],
+     [
+      "B08303_004M",
+      "Workers whose commute was 10 to 14 minutes - Margin of Error"
+     ],
+     [
+      "B08303_005E",
+      "Workers whose commute was 15 to 19 minutes"
+     ],
+     [
+      "B08303_005M",
+      "Workers whose commute was 15 to 19 minutes - Margin of Error"
+     ],
+     [
+      "B08303_006E",
+      "Workers whose commute was 20 to 24 minutes"
+     ],
+     [
+      "B08303_006M",
+      "Workers whose commute was 20 to 24 minutes - Margin of Error"
+     ],
+     [
+      "B08303_007E",
+      "Workers whose commute was 25 to 29 minutes"
+     ],
+     [
+      "B08303_007M",
+      "Workers whose commute was 25 to 29 minutes - Margin of Error"
+     ],
+     [
+      "B08303_008E",
+      "Workers whose commute was 30 to 34 minutes"
+     ],
+     [
+      "B08303_008M",
+      "Workers whose commute was 30 to 34 minutes - Margin of Error"
+     ],
+     [
+      "B08303_009E",
+      "Workers whose commute was 35 to 39 minutes"
+     ],
+     [
+      "B08303_009M",
+      "Workers whose commute was 35 to 39 minutes - Margin of Error"
+     ],
+     [
+      "B08303_010E",
+      "Workers whose commute was 40 to 44 minutes"
+     ],
+     [
+      "B08303_010M",
+      "Workers whose commute was 40 to 44 minutes - Margin of Error"
+     ],
+     [
+      "B08303_011E",
+      "Workers whose commute was 45 to 59 minutes"
+     ],
+     [
+      "B08303_011M",
+      "Workers whose commute was 45 to 59 minutes - Margin of Error"
+     ],
+     [
+      "B08303_012E",
+      "Workers whose commute was 60 to 89 minutes"
+     ],
+     [
+      "B08303_012M",
+      "Workers whose commute was 60 to 89 minutes - Margin of Error"
+     ],
+     [
+      "B08303_013E",
+      "Workers whose commute was 90 minutes or more"
+     ],
+     [
+      "B08303_013M",
+      "Workers whose commute was 90 minutes or more - Margin of Error"
+     ],
+     [
+      "B08303_calc_pctLE5E",
+      "Percent of workers whose commute was less than 5 minutes"
+     ],
+     [
+      "B08303_calc_pctLE5M",
+      "Percent of workers whose commute was less than 5 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct5to9E",
+      "Percent of workers whose commute was 5 to 9 minutes"
+     ],
+     [
+      "B08303_calc_pct5to9M",
+      "Percent of workers whose commute was 5 to 9 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct10to14E",
+      "Percent of workers whose commute was 10 to 14 minutes"
+     ],
+     [
+      "B08303_calc_pct10to14M",
+      "Percent of workers whose commute was 10 to 14 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct15to19E",
+      "Percent of workers whose commute was 15 to 19 minutes"
+     ],
+     [
+      "B08303_calc_pct15to19M",
+      "Percent of workers whose commute was 15 to 19 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct20to24E",
+      "Percent of workers whose commute was 20 to 24 minutes"
+     ],
+     [
+      "B08303_calc_pct20to24M",
+      "Percent of workers whose commute was 20 to 24 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct25to29E",
+      "Percent of workers whose commute was 25 to 29 minutes"
+     ],
+     [
+      "B08303_calc_pct25to29M",
+      "Percent of workers whose commute was 25 to 29 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct30to34E",
+      "Percent of workers whose commute was 30 to 34 minutes"
+     ],
+     [
+      "B08303_calc_pct30to34M",
+      "Percent of workers whose commute was 30 to 34 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct35to39E",
+      "Percent of workers whose commute was 35 to 39 minutes"
+     ],
+     [
+      "B08303_calc_pct35to39M",
+      "Percent of workers whose commute was 35 to 39 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct40to44E",
+      "Percent of workers whose commute was 40 to 44 minutes"
+     ],
+     [
+      "B08303_calc_pct40to44M",
+      "Percent of workers whose commute was 40 to 44 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct45to59E",
+      "Percent of workers whose commute was 45 to 59 minutes"
+     ],
+     [
+      "B08303_calc_pct45to59M",
+      "Percent of workers whose commute was 45 to 59 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct60to89E",
+      "Percent of workers whose commute was 60 to 89 minutes"
+     ],
+     [
+      "B08303_calc_pct60to89M",
+      "Percent of workers whose commute was 60 to 89 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pctGE90E",
+      "Percent of workers whose commute was 90 minutes or more"
+     ],
+     [
+      "B08303_calc_pctGE90M",
+      "Percent of workers whose commute was 90 minutes or more - Margin of Error"
+     ]
+    ],
+    "desc": "Tract_Centroids"
+   }
+  },
+  "https://services1.arcgis.com/8cuieNI8NbqQZQVJ/arcgis/rest/services/Majority_Means_of_Transportation/FeatureServer": {
+   "layers": [
+    [
+     1,
+     "Majority Means of Transportation"
+    ]
+   ],
+   "first": {
+    "name": "Majority Means of Transportation",
+    "fields": [
+     [
+      "OBJECTID",
+      "OBJECTID"
+     ],
+     [
+      "Stfid",
+      "Stfid"
+     ],
+     [
+      "BOROCODE",
+      "Borough"
+     ],
+     [
+      "WORKER16PLUS",
+      "Workers 16 and older"
+     ],
+     [
+      "DRIVE",
+      "Drive to work"
+     ],
+     [
+      "Drive_Alone",
+      "Drive alone"
+     ],
+     [
+      "Carpool",
+      "Car pool"
+     ],
+     [
+      "PUBLIC_TRANSIT",
+      "Use public transportation"
+     ],
+     [
+      "Bus",
+      "Bus"
+     ],
+     [
+      "Streetcar",
+      "Streetcar"
+     ],
+     [
+      "Subway",
+      "Subway"
+     ],
+     [
+      "Rail",
+      "Rail"
+     ],
+     [
+      "Ferry",
+      "Ferry"
+     ],
+     [
+      "BICYCLE",
+      "Bicycle"
+     ],
+     [
+      "WALK",
+      "Walk"
+     ],
+     [
+      "TAXI_MOTOR_OTHER",
+      "Taxi, motorcycle, or other"
+     ],
+     [
+      "TAXI",
+      "Taxi"
+     ],
+     [
+      "MOTORCYCLE",
+      "Motorcycle"
+     ],
+     [
+      "OTHER",
+      "Other"
+     ],
+     [
+      "WORK_AT_HOME",
+      "Worked from home"
+     ],
+     [
+      "MAX_",
+      "Max count"
+     ],
+     [
+      "MAJORITY",
+      "Majority mode"
+     ],
+     [
+      "Shape__Area",
+      "Shape__Area"
+     ],
+     [
+      "Shape__Length",
+      "Shape__Length"
+     ]
+    ],
+    "desc": "<DIV STYLE=\"text-align:Left;\"><DIV><DIV><P><SPAN>Means of transportation to work for workers 16 years and over. Means of transportation include: driving in car, truck, or van; public transportation, including bus, streetcar, subway, rail, or ferry; taxi; motorcycle; bicycle; walk; other; or worked at home. Data is from the 2017-2021 American Community Survey 5-year estimates.</SPAN></P></DIV></DIV></DIV>"
+   }
+  },
+  "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Means_of_Transportation_to_Work/FeatureServer": {
+   "layers": [
+    [
+     0,
+     "Means of Transportation to Work"
+    ]
+   ],
+   "first": {
+    "name": "Means of Transportation to Work",
+    "fields": [
+     [
+      "OBJECTID",
+      "OBJECTID"
+     ],
+     [
+      "GEOID",
+      "GEOID"
+     ],
+     [
+      "ALAND",
+      "ALAND"
+     ],
+     [
+      "AWATER",
+      "AWATER"
+     ],
+     [
+      "STATEFP",
+      "STATEFP"
+     ],
+     [
+      "COUNTYFP",
+      "COUNTYFP"
+     ],
+     [
+      "TRACTCE",
+      "TRACTCE"
+     ],
+     [
+      "TRACTID",
+      "TRACTID"
+     ],
+     [
+      "NAMELSAD",
+      "NAMELSAD"
+     ],
+     [
+      "NAME",
+      "NAME"
+     ],
+     [
+      "TOTAL",
+      "Total workers"
+     ],
+     [
+      "CT",
+      "Workers traveling by car, truck, or van"
+     ],
+     [
+      "CA",
+      "Workers traveling by car, truck, or van - drove alone"
+     ],
+     [
+      "CC",
+      "Workers traveling by car, truck, or van - carpooled"
+     ],
+     [
+      "PT",
+      "Workers traveling by public transportation"
+     ],
+     [
+      "BC",
+      "Workers traveling by bicycle"
+     ],
+     [
+      "WL",
+      "Workers traveling by walking"
+     ],
+     [
+      "OTHER",
+      "Workers traveling by other means"
+     ],
+     [
+      "WFH",
+      "Workers working from home"
+     ],
+     [
+      "CT_P",
+      "% of workers traveling by car, truck, or van"
+     ],
+     [
+      "CA_P",
+      "% of workers traveling by car, truck, or van - drove alone"
+     ],
+     [
+      "CC_P",
+      "% of workers traveling by car, truck, or van - carpooled"
+     ],
+     [
+      "PT_P",
+      "% of workers traveling by public transportation"
+     ],
+     [
+      "BC_P",
+      "% of workers traveling by bicycle"
+     ],
+     [
+      "WL_P",
+      "% of workers traveling by walking"
+     ],
+     [
+      "OTHER_P",
+      "% of workers traveling by other means"
+     ],
+     [
+      "WFH_P",
+      "% of workers working from home"
+     ],
+     [
+      "Shape__Area",
+      "Shape__Area"
+     ],
+     [
+      "Shape__Length",
+      "Shape__Length"
+     ]
+    ],
+    "desc": "The Means of Transportation to Work dataset was compiled using information from December 31, 2024 and updated April 10, 2026 from the Bureau of Transportation Statistics (BTS) and is part of the U.S. Department of Transportation (USDOT)/Bureau of Transportation Statistics (BTS) National Transportation Atlas Database (NTAD). The Means of Transportation to Work table from the 2024 American Community Survey (ACS) 5-year estimates was joined to 2024 tract-level geographies for all 50 States, Distric"
+   }
+  },
+  "https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/ACS_2016_Tract_Transportation/FeatureServer": {
+   "layers": [
+    [
+     0,
+     "Census_Tracts"
+    ]
+   ],
+   "first": {
+    "name": "Census_Tracts",
+    "fields": [
+     [
+      "OBJECTID",
+      "OBJECTID"
+     ],
+     [
+      "ID",
+      "ID"
+     ],
+     [
+      "NAME",
+      "Name"
+     ],
+     [
+      "STATE_NAME",
+      "State Name"
+     ],
+     [
+      "ST_ABBREV",
+      "State Abbreviation"
+     ],
+     [
+      "Geography",
+      "Geography"
+     ],
+     [
+      "Population_16plus",
+      "Estimated Population Age 16+"
+     ],
+     [
+      "MOE_Population_16plus",
+      "MOE - Estimated Population Age 16+"
+     ],
+     [
+      "CarTruckVan_DroveAlone",
+      "Car, Truck, or Van - Drove Alone"
+     ],
+     [
+      "MOE_CarTruckVan_DroveAlone",
+      "MOE - Car, Truck, or Van - Drove Alone"
+     ],
+     [
+      "CarTruckVan_Carpooled",
+      "Car, Truck, or Van - Carpooled"
+     ],
+     [
+      "MOE_CarTruckVan_Carpooled",
+      "MOE - Car, Truck, or Van - Carpooled"
+     ],
+     [
+      "PublicTransportation_exclTaxica",
+      "Public Transportation (excluding Taxicab)"
+     ],
+     [
+      "MOE_PublicTransportation_exclTa",
+      "MOE - Public Transportation (excluding Taxicab)"
+     ],
+     [
+      "Walked",
+      "Walked"
+     ],
+     [
+      "MOE_Walked",
+      "MOE - Walked"
+     ],
+     [
+      "TaxicabMotorcycleBicycleOther",
+      "Taxicab, Motorcycle, Bicycle, or other means"
+     ],
+     [
+      "MOE_TaxicabMotorcycleBicycleOth",
+      "MOE - Taxicab, Motorcycle, Bicycle, or other means"
+     ],
+     [
+      "Worked_at_home",
+      "Worked at home"
+     ],
+     [
+      "MOE_Worked_at_home",
+      "MOE - Worked at home"
+     ]
+    ],
+    "desc": "Census_Tracts"
+   }
+  },
+  "https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/ACS_2016_County_Transportation/FeatureServer": {
+   "layers": [
+    [
+     0,
+     "Counties"
+    ]
+   ],
+   "first": {
+    "name": "Counties",
+    "fields": [
+     [
+      "OBJECTID",
+      "OBJECTID"
+     ],
+     [
+      "ID",
+      "ID"
+     ],
+     [
+      "NAME",
+      "Name"
+     ],
+     [
+      "STATE_NAME",
+      "State Name"
+     ],
+     [
+      "ST_ABBREV",
+      "State Abbreviation"
+     ],
+     [
+      "Id_1",
+      "Id"
+     ],
+     [
+      "Geography",
+      "Geography"
+     ],
+     [
+      "Population_16plus",
+      "Estimated Population Age 16+"
+     ],
+     [
+      "MOE_Population_16plus",
+      "MOE - Estimated Population Age 16+"
+     ],
+     [
+      "CarTruckVan_DroveAlone",
+      "Car, Truck, or Van - Drove Alone"
+     ],
+     [
+      "MOE_CarTruckVan_DroveAlone",
+      "MOE - Car, Truck, or Van - Drove Alone"
+     ],
+     [
+      "CarTruckVan_Carpooled",
+      "Car, Truck, or Van - Carpooled"
+     ],
+     [
+      "MOE_CarTruckVan_Carpooled",
+      "MOE - Car, Truck, or Van - Carpooled"
+     ],
+     [
+      "PublicTransportation_exclTaxica",
+      "Public Transportation (excluding Taxicab)"
+     ],
+     [
+      "MOE_PublicTransportation_exclTa",
+      "MOE - Public Transportation (excluding Taxicab)"
+     ],
+     [
+      "Walked",
+      "Walked"
+     ],
+     [
+      "MOE_Walked",
+      "MOE - Walked"
+     ],
+     [
+      "TaxicabMotorcycleBicycleOther",
+      "Taxicab, Motorcycle, Bicycle, or other means"
+     ],
+     [
+      "MOE_TaxicabMotorcycleBicycleOth",
+      "MOE - Taxicab, Motorcycle, Bicycle, or other means"
+     ],
+     [
+      "Worked_at_home",
+      "Worked at home"
+     ],
+     [
+      "MOE_Worked_at_home",
+      "MOE - Worked at home"
+     ]
+    ],
+    "desc": "Counties"
+   }
+  },
+  "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Travel_Time_to_Work/FeatureServer": {
+   "layers": [
+    [
+     0,
+     "Travel Time to Work"
+    ]
+   ],
+   "first": {
+    "name": "Travel Time to Work",
+    "fields": [
+     [
+      "OBJECTID",
+      "OBJECTID"
+     ],
+     [
+      "GEOID",
+      "GEOID"
+     ],
+     [
+      "ALAND",
+      "ALAND"
+     ],
+     [
+      "AWATER",
+      "AWATER"
+     ],
+     [
+      "STATEFP",
+      "STATEFP"
+     ],
+     [
+      "COUNTYFP",
+      "COUNTYFP"
+     ],
+     [
+      "TRACTCE",
+      "TRACTCE"
+     ],
+     [
+      "TRACTID",
+      "TRACTID"
+     ],
+     [
+      "NAMELSAD",
+      "NAMELSAD"
+     ],
+     [
+      "NAME",
+      "NAME"
+     ],
+     [
+      "TOTAL",
+      "Total workers"
+     ],
+     [
+      "M_00_09",
+      "Workers with commute of 0 to 9 minutes"
+     ],
+     [
+      "M_10_19",
+      "Workers with commute of 10 to 19 minutes"
+     ],
+     [
+      "M_20_29",
+      "Workers with commute of 20 to 29 minutes"
+     ],
+     [
+      "M_30_44",
+      "Workers with commute of 30 to 44 minutes"
+     ],
+     [
+      "M_45_59",
+      "Workers with commute of 45 to 59 minutes"
+     ],
+     [
+      "M_60_89",
+      "Workers with commute of 60 to 89 minutes"
+     ],
+     [
+      "M_90_UP",
+      "Workers with commute of 90 or more minutes"
+     ],
+     [
+      "M_00_09_P",
+      "% of workers with commute of 0 to 9 minutes"
+     ],
+     [
+      "M_10_19_P",
+      "% of workers with commute of 10 to 19 minutes"
+     ],
+     [
+      "M_20_29_P",
+      "% of workers with commute of 20 to 29 minutes"
+     ],
+     [
+      "M_30_44_P",
+      "% of workers with commute of 30 to 44 minutes"
+     ],
+     [
+      "M_45_59_P",
+      "% of workers with commute of 45 to 59 minutes"
+     ],
+     [
+      "M_60_89_P",
+      "% of workers with commute of 60 to 89 minutes"
+     ],
+     [
+      "M_90_UP_P",
+      "% of workers with commute of 90 or more minutes"
+     ],
+     [
+      "Shape__Area",
+      "Shape__Area"
+     ],
+     [
+      "Shape__Length",
+      "Shape__Length"
+     ]
+    ],
+    "desc": "The Travel Time to Work dataset was compiled using information from December 31, 2024 and updated April 10, 2026 from the Bureau of Transportation Statistics (BTS) and is part of the U.S. Department of Transportation (USDOT)/Bureau of Transportation Statistics (BTS) National Transportation Atlas Database (NTAD). The Travel Time to Work table from the 2023 American Community Survey (ACS) 5-year estimates was joined to 2024 tract-level geographies for all 50 States, District of Columbia and Puerto"
+   }
+  },
+  "https://p3eplmys2rvchkjx.svcs.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Travel_Time_To_Work_View_Boundaries/FeatureServer": {
+   "layers": [
+    [
+     0,
+     "State"
+    ],
+    [
+     1,
+     "County"
+    ],
+    [
+     2,
+     "Tract"
+    ]
+   ],
+   "first": {
+    "name": "Tract",
+    "fields": [
+     [
+      "OBJECTID",
+      "Object ID"
+     ],
+     [
+      "GEOID",
+      "Geographic Identifier - FIPS Code"
+     ],
+     [
+      "NAME",
+      "Tract Name"
+     ],
+     [
+      "ALAND",
+      "Area of Land (Square Meters)"
+     ],
+     [
+      "AWATER",
+      "Area of Water (Square Meters)"
+     ],
+     [
+      "State",
+      "State Name"
+     ],
+     [
+      "County",
+      "County Name"
+     ],
+     [
+      "B08303_001E",
+      "Total Commuters (Workers 16 Years and Over Who Did Not Work from Home)"
+     ],
+     [
+      "B08303_001M",
+      "Total Commuters (Workers 16 Years and Over Who Did Not Work from Home) - Margin of Error"
+     ],
+     [
+      "B08303_002E",
+      "Workers whose commute was less than 5 minutes"
+     ],
+     [
+      "B08303_002M",
+      "Workers whose commute was less than 5 minutes - Margin of Error"
+     ],
+     [
+      "B08303_003E",
+      "Workers whose commute was 5 to 9 minutes"
+     ],
+     [
+      "B08303_003M",
+      "Workers whose commute was 5 to 9 minutes - Margin of Error"
+     ],
+     [
+      "B08303_004E",
+      "Workers whose commute was 10 to 14 minutes"
+     ],
+     [
+      "B08303_004M",
+      "Workers whose commute was 10 to 14 minutes - Margin of Error"
+     ],
+     [
+      "B08303_005E",
+      "Workers whose commute was 15 to 19 minutes"
+     ],
+     [
+      "B08303_005M",
+      "Workers whose commute was 15 to 19 minutes - Margin of Error"
+     ],
+     [
+      "B08303_006E",
+      "Workers whose commute was 20 to 24 minutes"
+     ],
+     [
+      "B08303_006M",
+      "Workers whose commute was 20 to 24 minutes - Margin of Error"
+     ],
+     [
+      "B08303_007E",
+      "Workers whose commute was 25 to 29 minutes"
+     ],
+     [
+      "B08303_007M",
+      "Workers whose commute was 25 to 29 minutes - Margin of Error"
+     ],
+     [
+      "B08303_008E",
+      "Workers whose commute was 30 to 34 minutes"
+     ],
+     [
+      "B08303_008M",
+      "Workers whose commute was 30 to 34 minutes - Margin of Error"
+     ],
+     [
+      "B08303_009E",
+      "Workers whose commute was 35 to 39 minutes"
+     ],
+     [
+      "B08303_009M",
+      "Workers whose commute was 35 to 39 minutes - Margin of Error"
+     ],
+     [
+      "B08303_010E",
+      "Workers whose commute was 40 to 44 minutes"
+     ],
+     [
+      "B08303_010M",
+      "Workers whose commute was 40 to 44 minutes - Margin of Error"
+     ],
+     [
+      "B08303_011E",
+      "Workers whose commute was 45 to 59 minutes"
+     ],
+     [
+      "B08303_011M",
+      "Workers whose commute was 45 to 59 minutes - Margin of Error"
+     ],
+     [
+      "B08303_012E",
+      "Workers whose commute was 60 to 89 minutes"
+     ],
+     [
+      "B08303_012M",
+      "Workers whose commute was 60 to 89 minutes - Margin of Error"
+     ],
+     [
+      "B08303_013E",
+      "Workers whose commute was 90 minutes or more"
+     ],
+     [
+      "B08303_013M",
+      "Workers whose commute was 90 minutes or more - Margin of Error"
+     ],
+     [
+      "B08303_calc_pctLE5E",
+      "Percent of workers whose commute was less than 5 minutes"
+     ],
+     [
+      "B08303_calc_pctLE5M",
+      "Percent of workers whose commute was less than 5 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct5to9E",
+      "Percent of workers whose commute was 5 to 9 minutes"
+     ],
+     [
+      "B08303_calc_pct5to9M",
+      "Percent of workers whose commute was 5 to 9 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct10to14E",
+      "Percent of workers whose commute was 10 to 14 minutes"
+     ],
+     [
+      "B08303_calc_pct10to14M",
+      "Percent of workers whose commute was 10 to 14 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct15to19E",
+      "Percent of workers whose commute was 15 to 19 minutes"
+     ],
+     [
+      "B08303_calc_pct15to19M",
+      "Percent of workers whose commute was 15 to 19 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct20to24E",
+      "Percent of workers whose commute was 20 to 24 minutes"
+     ],
+     [
+      "B08303_calc_pct20to24M",
+      "Percent of workers whose commute was 20 to 24 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct25to29E",
+      "Percent of workers whose commute was 25 to 29 minutes"
+     ],
+     [
+      "B08303_calc_pct25to29M",
+      "Percent of workers whose commute was 25 to 29 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct30to34E",
+      "Percent of workers whose commute was 30 to 34 minutes"
+     ],
+     [
+      "B08303_calc_pct30to34M",
+      "Percent of workers whose commute was 30 to 34 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct35to39E",
+      "Percent of workers whose commute was 35 to 39 minutes"
+     ],
+     [
+      "B08303_calc_pct35to39M",
+      "Percent of workers whose commute was 35 to 39 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct40to44E",
+      "Percent of workers whose commute was 40 to 44 minutes"
+     ],
+     [
+      "B08303_calc_pct40to44M",
+      "Percent of workers whose commute was 40 to 44 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct45to59E",
+      "Percent of workers whose commute was 45 to 59 minutes"
+     ],
+     [
+      "B08303_calc_pct45to59M",
+      "Percent of workers whose commute was 45 to 59 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pct60to89E",
+      "Percent of workers whose commute was 60 to 89 minutes"
+     ],
+     [
+      "B08303_calc_pct60to89M",
+      "Percent of workers whose commute was 60 to 89 minutes - Margin of Error"
+     ],
+     [
+      "B08303_calc_pctGE90E",
+      "Percent of workers whose commute was 90 minutes or more"
+     ],
+     [
+      "B08303_calc_pctGE90M",
+      "Percent of workers whose commute was 90 minutes or more - Margin of Error"
+     ],
+     [
+      "Shape__Area",
+      "Shape Area"
+     ],
+     [
+      "Shape__Length",
+      "Shape Length"
+     ]
+    ],
+    "desc": ""
+   }
+  },
+  "https://gis.hrpdcva.gov/hosting/rest/services/Hosted/HRCommuting_gdb/FeatureServer": {
+   "layers": [
+    [
+     0,
+     "acs_agg_travel_time"
+    ],
+    [
+     1,
+     "acs_commuting_means"
+    ],
+    [
+     2,
+     "acs_mean_travel_time"
+    ],
+    [
+     3,
+     "acs_vehicles_avail"
+    ],
+    [
+     4,
+     "acs_work_outside_tract"
+    ],
+    [
+     5,
+     "jtw_within"
+    ],
+    [
+     6,
+     "jtw_incoming"
+    ],
+    [
+     7,
+     "jtw_outgoing"
+    ]
+   ],
+   "first": {
+    "name": "jtw_outgoing",
+    "fields": [
+     [
+      "objectid",
+      "OID"
+     ],
+     [
+      "group_name",
+      "group_name"
+     ],
+     [
+      "res_countyname",
+      "res_countyname"
+     ],
+     [
+      "work_countyname",
+      "work_countyname"
+     ],
+     [
+      "flow_type",
+      "flow_type"
+     ],
+     [
+      "workers",
+      "workers"
+     ],
+     [
+      "start_x",
+      "Start_X"
+     ],
+     [
+      "start_y",
+      "Start_Y"
+     ],
+     [
+      "end_x",
+      "End_X"
+     ],
+     [
+      "end_y",
+      "End_Y"
+     ],
+     [
+      "orig_fid",
+      "ORIG_FID"
+     ],
+     [
+      "SHAPE__Length",
+      "SHAPE__Length"
+     ]
+    ],
+    "desc": "Number of outgoing commuters from a locality"
+   }
+  }
+ }
+}
