@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: pip install requests
+      - run: pip install requests openpyxl
       - run: python probe/transport_probe.py
       - run: |
           git config user.name "MochiMunching"
