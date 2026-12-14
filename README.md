@@ -130,6 +130,19 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   turnout 2024, turnout change 2022→2026 and the 2024→2026 shift; "Shift since 2024" is also a colour option.
 - **Fact sheet:** the one-page printed summary of a district or county now adds the 2024→2026 shift, turnout by year,
   U.S. House member and senators (and supervisors for counties), and IRS income and tax figures.
+- **Site in Spanish:** the "Español" button in the header switches the site's controls (header, colour menu, layer menu,
+  profile tabs, legend, search suggestions) and the address and representatives cards to Spanish, remembered on this
+  device. Profile text stays in English. Phrases live in `ES_EXACT`, `ES_SUB` and `ES_PH` in index.html.
+- **Voter registration by party:** `scripts/registration.py` reads the Secretary of State's newest state voter
+  registration report (its CSV) into `data/registration.json`: active voters by party for every county, legislative and
+  congressional district. Profiles, the printed fact sheet, a "Voter registration by party" colour and four Rank measures
+  use it.
+- **Every 2026 race and the 2024 shift by precinct:** `scripts/precinct_results.py` now also carries State Treasurer,
+  Superintendent, Mine Inspector, Corporation Commission, all eight propositions (Yes/No), and the 2024 presidential
+  result matched by precinct name, so the precinct layer can colour by any of them or by the shift since 2024 (left grey
+  where the precinct's registered voters changed by more than a third, a sign its boundary changed).
+- **Rank summary:** "Copy summary" in the Rank table copies a short written summary (top three, bottom three, middle
+  value) with a link to that ranking.
 - **Representatives in Spanish, and for all saved places:** the representatives card has an Español / English switch
   (remembered on this device), legislators' azleg.gov profiles, county and city website links, and a county board agenda
   search. "Who represents my saved places" (in the search box list) prints one page for every saved place.
