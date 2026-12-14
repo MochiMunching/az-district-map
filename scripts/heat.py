@@ -179,12 +179,27 @@ KIND = {"cooling_center": "Cooling center", "cooling center": "Cooling center", 
         "respite_center": "Respite center", "respite center": "Respite center"}
 def hours(a):
     if str(a.get("Open24seven") or "").lower() in ("yes", "true", "1"): return "Open 24/7"
-    if a.get("Hours"): return a["Hours"]
+    if a.get("Hours"): return tidy_hours(a["Hours"])
     parts = []
     for short, day in DAYS:
         o, c = a.get(f"{day}Open"), a.get(f"{day}Close")
         if o and c: parts.append(f"{short} {o}–{c}")
-    return "; ".join(parts) or None
+    return tidy_hours("; ".join(parts)) or None
+DAYNAME = {"Mo": "Mon", "Tu": "Tue", "We": "Wed", "Th": "Thu", "Fr": "Fri", "Sa": "Sat", "Su": "Sun"}
+def tidy_hours(txt):
+    """'Mo 8_00_AM–5_00_PM; Tu 8_00_AM–5_00_PM; ...' -> 'Mon–Fri 8am–5pm'. Anything else passes through with times cleaned."""
+    if not txt: return txt
+    t = re.sub(r"(\d{1,2})[_:](\d\d)[_ ]?([AP]M)", lambda m: m.group(1) + ("" if m.group(2) == "00" else ":" + m.group(2)) + m.group(3).lower(), txt)
+    segs = [re.match(r"^(Mo|Tu|We|Th|Fr|Sa|Su)\s+(.+)$", x.strip()) for x in t.split(";")]
+    if not all(segs):   # free text like "Mo-Fr 8am-4:30pm"
+        t = re.sub(r"\b(Mo|Tu|We|Th|Fr|Sa|Su)\b", lambda m: DAYNAME[m.group(1)], t)
+        return re.sub(r"([a-z\d])\s*-\s*(?=[A-Z\d])", r"\1–", t)
+    order = list(DAYNAME); runs = []
+    for m in segs:
+        d, h = m.group(1), m.group(2).strip()
+        if runs and runs[-1][2] == h and order.index(d) == order.index(runs[-1][1]) + 1: runs[-1][1] = d
+        else: runs.append([d, d, h])
+    return "; ".join((DAYNAME[a] if a == b else f"{DAYNAME[a]}–{DAYNAME[b]}") + " " + h for a, b, h in runs)
 def norm_addr(s): return re.sub(r"[^a-z0-9]", "", (s or "").lower())[:24]
 def cooling():
     sites, seen = [], set()

@@ -1866,6 +1866,18 @@ function schedHTML({ e, F }) {
     ${trRow("Saturday", e.sat ? fmt(e.sat) + " trips" : "no service")}${trRow("Sunday", e.sun ? fmt(e.sun) + " trips" : "no service")}
     <p class="meta" style="font-size:11px;margin:4px 0 0">${esc(F.name)} published schedule${F.feed_end ? `, valid through ${day(F.feed_end)}` : ""}. Times are when trips leave their first stop; gaps are the usual wait in the busier direction.</p>`;
 }
+// opening hours: "Mo 8_00_AM–5_00_PM; Tu 8_00_AM–5_00_PM; …" -> "Mon–Fri 8am–5pm" (same rule as scripts/heat.py)
+function fmtHours(txt) {
+  if (!txt) return txt;
+  const t = String(txt).replace(/(\d{1,2})[_:](\d\d)[_ ]?([AP]M)/g, (m, h, mi, ap) => h + (mi === "00" ? "" : ":" + mi) + ap.toLowerCase());
+  const D = { Mo: "Mon", Tu: "Tue", We: "Wed", Th: "Thu", Fr: "Fri", Sa: "Sat", Su: "Sun" }, order = Object.keys(D);
+  const segs = t.split(";").map(x => x.trim().match(/^(Mo|Tu|We|Th|Fr|Sa|Su)\s+(.+)$/));
+  if (!segs.every(Boolean)) return t.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su)\b/g, d => D[d]).replace(/([a-z\d])\s*-\s*(?=[A-Z\d])/g, "$1–");   // free text like "Mo-Fr 8am-4:30pm"
+  const runs = [];
+  for (const [, d, h] of segs) { const r = runs[runs.length - 1];
+    if (r && r[2] === h.trim() && order.indexOf(d) === order.indexOf(r[1]) + 1) r[1] = d; else runs.push([d, d, h.trim()]); }
+  return runs.map(([a, b, h]) => (a === b ? D[a] : `${D[a]}–${D[b]}`) + " " + h).join("; ");
+}
 // ---------- bus stops (BTS National Transit Map), drawn only at street zoom ----------
 const BS_ZOOM = 14;
 function busStopLayer() {
@@ -2202,7 +2214,7 @@ async function nearAt(lat, lon, el) {
   const routes = ((T.transit || {}).routes || []).map(r => { let m = 1e9; for (const ln of r.g) for (let j = 1; j < ln.length; j++) { const v = segMi(lat, lon, ln[j - 1], ln[j]); if (v < m) m = v; } return [r, m]; }).filter(x => x[1] <= .5).sort((a, b) => a[1] - b[1]);
   const ag = T.transit && T.transit.agencies || {};
   let h = "";
-  if (cool.length) h += `<div class="ic-l">Nearest cooling centers and water stations</div>${cool.map(([c, m]) => `<div class="adx-r"><span>${esc(c.n)}<small>${esc(c.kind || "")}${c.hours ? " · " + esc(c.hours.replace(/(\d{1,2})_(\d\d)_([AP]M)/g, (m, h, mi, ap) => `${h}${mi === "00" ? "" : ":" + mi}${ap.toLowerCase()}`)) : ""}</small></span><b>${d(m)}</b></div>`).join("")}${H.cooling && cool[0] && cool[0][0].season ? `<p class="meta" style="font-size:11px;margin:2px 0 0">Open in heat season (${esc(cool[0][0].season)}); call ahead.</p>` : ""}`;
+  if (cool.length) h += `<div class="ic-l">Nearest cooling centers and water stations</div>${cool.map(([c, m]) => `<div class="adx-r"><span>${esc(c.n)}<small>${esc(c.kind || "")}${c.hours ? " · " + esc(fmtHours(c.hours)) : ""}</small></span><b>${d(m)}</b></div>`).join("")}${H.cooling && cool[0] && cool[0][0].season ? `<p class="meta" style="font-size:11px;margin:2px 0 0">Open in heat season (${esc(cool[0][0].season)}); call ahead.</p>` : ""}`;
   h += `<div class="ic-l">Transit nearby</div>`;
   h += routes.length ? `<div class="ic-t">${routes.slice(0, 6).map(([r, m]) => `<span class="trt" style="border-color:${esc(r.c || "#888")}">${esc(r.s || r.l)}</span>`).join(" ")}${routes.length > 6 ? ` +${routes.length - 6} more` : ""} <span class="mut">within ½ mile${routes[0] ? ` (${esc((ag[routes[0][0].a] || {}).n || "")})` : ""}</span></div>` : `<div class="ic-t mut">No transit routes within ½ mile.</div>`;
   if (!S.data.stops) { need("stops"); await lazy.stops; }
@@ -2577,7 +2589,7 @@ function heatTab(lv, key, label, p) {
   if (comm.length) { const top = [...comm].filter(c => c.rate != null).sort((a, b) => b.rate - a.rate).slice(0, 8);
     h += `<h3>Communities with the most heat illness</h3>` + top.map(c => `<div class="ebar"><span class="en">${esc(c.n)}</span><span class="et"><i style="width:${(100 * c.rate / top[0].rate).toFixed(1)}%;background:#c0622b"></i></span><span class="ev2">${c.rate.toFixed(0)} per 100k · ${fmt(c.visits)}</span></div>`).join("")
       + `<p class="note" style="margin:4px 0 10px">Heat-related illness ER visits in ADHS community health areas whose centre is in this ${co ? "county" : "district"}, per 100,000 residents. Turn on <b>Map layers → Heat illness by community</b> to see them.</p>`; }
-  if (sites.length) h += `<h3>Cooling centers and water stations · ${sites.length}</h3>` + sites.slice(0, 10).map(c => `<div class="hr"><div><b>${esc(c.n)}</b> <span class="tag">${esc(c.kind)}</span></div><div class="meta">${esc(c.addr || "")}${c.hours ? " · " + esc(c.hours) : ""}${c.phone ? " · " + esc(c.phone) : ""}${c.year && c.year < Math.max(...H.cooling.map(x => x.year || 0)) ? ` · <i>last listed for the ${c.year} season</i>` : ""}</div></div>`).join("")
+  if (sites.length) h += `<h3>Cooling centers and water stations · ${sites.length}</h3>` + sites.slice(0, 10).map(c => `<div class="hr"><div><b>${esc(c.n)}</b> <span class="tag">${esc(c.kind)}</span></div><div class="meta">${esc(c.addr || "")}${c.hours ? " · " + esc(fmtHours(c.hours)) : ""}${c.phone ? " · " + esc(c.phone) : ""}${c.year && c.year < Math.max(...H.cooling.map(x => x.year || 0)) ? ` · <i>last listed for the ${c.year} season</i>` : ""}</div></div>`).join("")
     + (sites.length > 10 ? `<p class="meta">And ${sites.length - 10} more; turn on <b>Map layers → Cooling centers &amp; water</b>.</p>` : "");
   else h += `<p class="meta">No cooling centers or water stations are listed inside this ${co ? "county" : "district"} for the current season.</p>`;
   const sy = Object.keys(D.by_year || {}), ry = Object.keys(E.by_year || {});
@@ -2605,7 +2617,7 @@ function heatLayers() {
     S.layers.cooling = L.layerGroup(H.cooling.map(c => L.circleMarker([c.lat, c.lon], { pane: "trpt", renderer: S.trtR, radius: 5.5, color: "#fff", weight: 1.5, fillColor: col(c.kind), fillOpacity: 1 })
       .bindTooltip(`<b>${esc(c.n)}</b><br>${esc(c.kind)}`).on("click", e => { L.DomEvent.stopPropagation(e);
         trCard(e.latlng, `<div class="ic-h">${esc(c.n)}</div><div class="ic-sub">${esc(c.kind)}${c.org && c.org !== c.n ? " · " + esc(c.org) : ""}</div>
-          ${trRow("Address", esc(c.addr || "–"))}${trRow("Hours", esc(c.hours || "Call ahead"))}${trRow("Season", esc(c.season || ""))}${trRow("Phone", c.phone ? `<a href="tel:${esc(c.phone.replace(/[^\d+]/g, ""))}">${esc(c.phone)}</a>` : "")}
+          ${trRow("Address", esc(c.addr || "–"))}${trRow("Hours", esc(fmtHours(c.hours) || "Call ahead"))}${trRow("Season", esc(c.season || ""))}${trRow("Phone", c.phone ? `<a href="tel:${esc(c.phone.replace(/[^\d+]/g, ""))}">${esc(c.phone)}</a>` : "")}
           ${trRow("Pets", esc(c.pets || ""))}${trRow("Accessible", esc(c.ada || ""))}
           ${trDistricts(c.lat, c.lon)}<p class="meta" style="font-size:11px;margin:6px 0 0">${esc(c.src)}, ${esc(String(c.year || ""))} season. Hours change; call ahead.</p>`); })));
   }
