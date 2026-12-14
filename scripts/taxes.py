@@ -290,7 +290,7 @@ def maricopa_levies():
     col = next((j for j in J if j["sec"] == "COLLEGE"), None)
     out = {"tax_year": yr, "source": url, "countywide": cw, "college": tot(col) if col else None,
            "cities": {re.sub(r",\s*(City|Town) of$", "", j["name"]).strip(): tot(j) | {"nav": j["nav"]} for j in J if j["sec"] == "CITY"},
-           "schools": {t: {j["name"]: tot(j) | {"nav": j["nav"]} for j in J if j["sec"] == t} for t in ("E", "H", "U")},
+           "schools": {t: {re.sub(r"\(\s*", "(", j["name"]): tot(j) | {"nav": j["nav"]} for j in J if (("U" if re.search(r"\(\s*Unified\)", j["name"], re.I) else j["sec"]) == t and j["sec"] in ("E", "H", "U"))} for t in ("E", "H", "U")},
            "fire": {j["name"]: j["items"][0][1] for j in J if j["sec"] == "FIRE"}}
     print(f"Maricopa {yr} levies: {len(cw)} countywide items, {len(out['cities'])} cities, " + ", ".join(f"{k} {len(v)}" for k, v in out["schools"].items()) + f", {len(out['fire'])} fire districts")
     return out
