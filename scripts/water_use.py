@@ -90,11 +90,11 @@ def huc12s():
 def sb_file(queries, pattern):
     """Download URL of the first ScienceBase file whose name matches pattern."""
     for q in queries:
-        r = get(SB, params={"q": q, "format": "json", "fields": "title,files", "max": 20})
+        r = get(SB, params={"q": q, "format": "json", "fields": "title,files,distributionLinks,webLinks", "max": 20})
         for it in (r.json().get("items", []) if r else []):
             for f in it.get("files") or []:
                 if re.search(pattern, f.get("name", ""), re.I):
-                    print(f"  found {f['name']} ({f.get('size')} bytes) in '{it['title'][:80]}': {f.get('url')} | {f.get('downloadUri')}")
+                    print(f"  found {f['name']} ({f.get('size')} bytes) in '{it['title'][:80]}': {json.dumps(f)[:900]}")
                     url = f.get("url") if "/catalog/file/get/" in (f.get("url") or "") else f"https://www.sciencebase.gov/catalog/file/get/{it['id']}?name={requests.utils.quote(f['name'])}"
                     return url, f["name"]
     print(f"  ! no ScienceBase file matching {pattern}")
@@ -103,11 +103,10 @@ def sb_file(queries, pattern):
 
 def huc_table(url, name, keep):
     """Read a HUC12 x year table (wide or long) for the watersheds in keep -> {huc12: {year: value}}, unit note."""
-    r = get(url, stream=True)
+    r = get(url)
     if not r:
         return {}, None
-    r.raw.decode_content = True
-    rows = csv.reader(io.TextIOWrapper(r.raw, encoding="utf-8", errors="replace"))
+    rows = csv.reader(io.TextIOWrapper(io.BytesIO(r.content), encoding="utf-8", errors="replace"))
     head = next(rows); low = [h.lower() for h in head]
     if head and head[0].lstrip().startswith("<"):
         print(f"  ! {name}: got a web page instead of the file ({url})"); return {}, None

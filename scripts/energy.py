@@ -250,12 +250,13 @@ def territories(az):
     r = get(TERR, params=params)
     if not r or "error" in r.text[:200]:
         print(f"  ! territories: {r.text[:300] if r else 'no response'}"); return []
-    out = []
-    for f in r.json().get("features", []):
+    out = []; fs = r.json().get("features", [])
+    print(f"  territories: {len(fs)} returned; fields {sorted((fs[0]['properties'] if fs else {}).keys())}")
+    for f in fs:
         try:
             g = geom(f).intersection(az)
-        except Exception:
-            continue
+        except Exception as e:
+            print(f"  ! territory {f['properties'].get('name')}: {e}"); continue
         p = f["properties"]
         if g.is_empty or EQ(g).area < (1e-5 if str(p.get("state") or p.get("STATE") or "") == "AZ" else 2e-3):   # other states' utilities: only real Arizona service areas
             continue; out.append((int(num(p["id"])), p["name"], g, p.get("year"), p.get("type")))
