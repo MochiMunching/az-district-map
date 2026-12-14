@@ -99,6 +99,13 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   Auditor General's page doesn't link a newer one. Fire district rates for unincorporated Maricopa County addresses are
   matched to the Arizona Department of Forestry and Fire Management's fire service areas, looked up live. CPI-U annual
   averages (BLS) adjust dollar trends for inflation. Writes `data/taxes.json`.
+- **Hand-entered property tax rates:** counties that publish no machine-readable rate list (Pinal, Yavapai and the
+  rest) and Pima County fire districts can be filled in from the county's own rate sheet in
+  `data/property_rates_extra.csv`, one row per rate: `county,kind,name,primary,secondary,tax_year,source`, where
+  `kind` is `countywide`, `college`, `city`, `school` or `fire` and rates are per $100 of assessed value. School and
+  fire names only need to match the Census school district name or the state fire district name loosely (for example
+  `Florence Unified` or `Golder Ranch Fire District`). The next run of the Taxes workflow picks them up, and addresses
+  in that county then get the exact combined rate.
 - **Local news:** `.github/workflows/news.yml` runs `scripts/news.py` three times a day. For each legislative district
   (its legislators), congressional district (its representative) and county, it searches Google News and GDELT and
   matches Arizona newsroom RSS feeds by name, keeping headlines, outlets, dates and links in `data/news.json`.

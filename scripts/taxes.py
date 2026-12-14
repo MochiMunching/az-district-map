@@ -339,6 +339,28 @@ def pima_rates():
     if not ok: raise RuntimeError("Pima rates didn't parse")
     return out
 
+def extra_rates():
+    """Rates typed in by hand from a county's own tax-rate sheet, for counties (or fire districts) with no published
+    machine-readable list: data/property_rates_extra.csv with columns county, kind (countywide | college | city |
+    school | fire), name, primary, secondary, tax_year, source. Rates are per $100 of assessed value."""
+    f = DATA / "property_rates_extra.csv"; out = {}
+    if not f.exists(): return out
+    for r in csv.DictReader(io.StringIO(f.read_text(encoding="utf-8-sig"))):
+        try: p, s_ = float(r.get("primary") or 0), float(r.get("secondary") or 0)
+        except ValueError: print("extra rates: bad row", r); continue
+        c = (r.get("county") or "").strip().title(); k = (r.get("kind") or "").strip().lower(); nm = (r.get("name") or "").strip()
+        if not c or k not in ("countywide", "college", "city", "school", "fire"): print("extra rates: skipped", r); continue
+        C = out.setdefault(c, {"countywide": [], "college": None, "cities": {}, "schools": {}, "fire": {}, "tax_year": None, "source": []})
+        if k == "countywide": C["countywide"].append([nm, round(p + s_, 4)])
+        elif k == "college": C["college"] = round(p + s_, 4)
+        elif k == "city": C["cities"][nm] = round(p + s_, 4)
+        elif k == "school": C["schools"][nm] = {"p": p, "s": s_}
+        else: C["fire"][nm] = round(p + s_, 4)
+        if r.get("tax_year"): C["tax_year"] = int(r["tax_year"])
+        if r.get("source") and r["source"] not in C["source"]: C["source"].append(r["source"])
+    print("extra rates:", {c: {k: len(v) if isinstance(v, (list, dict)) else v for k, v in C.items()} for c, C in out.items()})
+    return out
+
 def cpi():
     """CPI-U, U.S. city average, annual averages (BLS public API, no key)."""
     y = datetime.now().year; data = []
@@ -512,6 +534,7 @@ def main():
     except Exception as e: print("maricopa levies failed:", e); out["property"]["maricopa"] = (old.get("property") or {}).get("maricopa")
     try: out["property"]["pima"] = pima_rates()
     except Exception as e: print("pima rates failed:", e); out["property"]["pima"] = (old.get("property") or {}).get("pima")
+    out["property"]["extra"] = extra_rates()
     try: out["cpi"] = cpi()
     except Exception as e: print("cpi failed:", e); out["cpi"] = old.get("cpi")
     try: out["collections"] = collections(cnames)
