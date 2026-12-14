@@ -1,141 +1,364 @@
 {
- "s:Pinal County Voting Precincts": [
+ "graham": [
   [
-   "EPL_Public_Testing_Service",
-   "Rstanley_SanTan",
-   "https://services7.arcgis.com/taxrXv3wELVrPFY3/arcgis/rest/services/EPL_Public_Testing_Service/FeatureServer",
-   1796874348000
-  ]
- ],
- "s:Pinal Election Precincts": [
-  [
-   "EPL_Public_Testing_Service",
-   "Rstanley_SanTan",
-   "https://services7.arcgis.com/taxrXv3wELVrPFY3/arcgis/rest/services/EPL_Public_Testing_Service/FeatureServer",
-   1796874348000
-  ]
- ],
- "s:Yuma County Voting Precincts": [],
- "s:Yuma Precincts": [
-  [
-   "Yuma Super Chase Precincts",
-   "TPActionGIS",
-   "https://services7.arcgis.com/tvkbivUX6bVxRsJi/arcgis/rest/services/Yuma_Super_Chase_Precincts/FeatureServer",
-   1770828650000
-  ]
- ],
- "s:Gila County Precincts": [
-  [
-   "GilaPrecincts_2022_12",
-   "thoman999",
-   "https://services1.arcgis.com/PEZ16KoOWXoETFQ5/arcgis/rest/services/GilaPrecincts_2022_12/FeatureServer",
-   1750365298000
-  ]
- ],
- "s:Graham County Voting Precincts": [
-  [
-   "Voting_WFL1",
-   "GC_Manager",
-   "https://services.arcgis.com/rr5PkYU3R3HXxyDH/arcgis/rest/services/Voting_WFL1/FeatureServer",
-   1788895815000
+   8,
+   "County Boundary",
+   "esriGeometryPolygon"
   ],
   [
-   "Election_Data_2023_11",
-   "LoudounCounty",
-   "https://services1.arcgis.com/MxjRokvPm7bjslyR/arcgis/rest/services/Election_Data_2023_11/FeatureServer",
-   1701272473000
+   0,
+   "Voting Center",
+   "esriGeometryPoint"
+  ],
+  [
+   1,
+   "Polling Places",
+   "esriGeometryPoint"
+  ],
+  [
+   7,
+   "Legislative Districts",
+   "esriGeometryPolygon"
+  ],
+  [
+   6,
+   "Congressional Districts",
+   "esriGeometryPolygon"
+  ],
+  [
+   2,
+   "JP Districts",
+   "esriGeometryPolygon"
+  ],
+  [
+   3,
+   "Voting Precinct",
+   "esriGeometryPolygon"
   ]
  ],
- "s:Greenlee County Precincts": [
+ "graham_url": "https://services.arcgis.com/rr5PkYU3R3HXxyDH/arcgis/rest/services/Voting_WFL1/FeatureServer/8",
+ "graham_f": [
+  "OBJECTID",
+  "sde_SDE_Voting_AREA",
+  "US_Senate1",
+  "US_Senate2",
+  "Legislative_StateHouseRep1",
+  "Legislative_StateHouseRep2",
+  "Congressional_USHouseRep1",
+  "State_Senator",
+  "SQ_Miles",
+  "State_Senator2",
+  "CreationDate",
+  "Creator",
+  "EditDate",
+  "Editor",
+  "GlobalID",
+  "Shape__Area",
+  "Shape__Length"
+ ],
+ "graham_cors": "*",
+ "graham_r": [
+  {
+   "OBJECTID": 1,
+   "sde_SDE_Voting_AREA": 0,
+   "US_Senate1": "Jeff Flake - Republican",
+   "US_Senate2": "John McCain - Republican",
+   "Legislative_StateHouseRep1": "Wenona Benally - Democrat",
+   "Legislative_StateHouseRep2": "Drew John - Republican",
+   "Congressional_USHouseRep1": "Tom O'Halleran - Democrat",
+   "State_Senator": "Jamescita Peshlakai - Democrat",
+   "SQ_Miles": 4640.36299262,
+   "State_Senator2": "Gail Griffin - Republican",
+   "CreationDate": 1781712574951,
+   "Creator": "GC_Manager",
+   "EditDate": 1781712574951,
+   "Editor": "GC_Manager"
+  }
+ ],
+ "graham_n": {
+  "count": 1
+ },
+ "greenlee": [
   [
-   "PRCT_04011_202254_VOTERPRECINCT",
-   "GreenleeUser1",
-   "https://services3.arcgis.com/RUEfB1MgvBVnXMHq/arcgis/rest/services/PRCT_04011_202254_VOTERPRECINCT/FeatureServer",
-   1651871172000
-  ],
-  [
-   "Voter_Precinct",
-   "GreenleeUser1",
-   "https://services3.arcgis.com/RUEfB1MgvBVnXMHq/arcgis/rest/services/Voter_Precinct/FeatureServer",
-   1646593763000
-  ],
-  [
-   "PRCT_04011_20240228_VOTERPRECINCT",
-   "GreenleeUser1",
-   "https://services3.arcgis.com/RUEfB1MgvBVnXMHq/arcgis/rest/services/PRCT_04011_20240228_VOTERPRECINCT/FeatureServer",
-   1709133836000
-  ],
-  [
+   0,
    "VoterPrecinct2282024",
-   "GreenleeUser1",
-   "https://services3.arcgis.com/RUEfB1MgvBVnXMHq/arcgis/rest/services/VoterPrecinct2282024/FeatureServer",
-   1709849422000
-  ],
-  [
-   "Voter Precincts",
-   "aadams_greenleeco",
-   "https://services3.arcgis.com/RUEfB1MgvBVnXMHq/arcgis/rest/services/VoterPrecinct2282024/FeatureServer",
-   1783960926000
-  ],
-  [
-   "GreenleeAppFinal",
-   "GreenleeUser1",
-   "https://services3.arcgis.com/RUEfB1MgvBVnXMHq/arcgis/rest/services/GreenleeAppFinal/FeatureServer",
-   1639505615000
+   "esriGeometryPolygon"
   ]
  ],
- "s:La Paz County Precincts": [],
- "s:Santa Cruz County Arizona Precincts": [],
- "s:Apache County Precincts": [],
- "s:Arizona voting precincts statewide": [],
- "s:Arizona precincts 2024": [
+ "greenlee_url": "https://services3.arcgis.com/RUEfB1MgvBVnXMHq/arcgis/rest/services/VoterPrecinct2282024/FeatureServer/0",
+ "greenlee_f": [
+  "FID",
+  "PPartName",
+  "County",
+  "District",
+  "Supervisor",
+  "Shape__Area",
+  "Shape__Length"
+ ],
+ "greenlee_cors": "*",
+ "greenlee_r": [
+  {
+   "FID": 1,
+   "PPartName": "5.2",
+   "County": "04011",
+   "District": "York/Sheldon",
+   "Supervisor": "Supervisor District 1"
+  },
+  {
+   "FID": 2,
+   "PPartName": "5.4",
+   "County": "04011",
+   "District": "York/Sheldon",
+   "Supervisor": "Supervisor District 3"
+  },
+  {
+   "FID": 3,
+   "PPartName": "5.3",
+   "County": "04011",
+   "District": "York/Sheldon",
+   "Supervisor": "Supervisor District 3"
+  }
+ ],
+ "greenlee_n": {
+  "count": 14
+ },
+ "gila": [
   [
-   "Maricopa County Justice Precincts (2022-2025)",
-   "MaricopaElectionsGIS",
-   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Justice_Precincts_(2022-)/FeatureServer",
-   1768589071000
-  ],
-  [
-   "Polling Places 2024",
-   "teeben70",
-   "https://mcgis.mohave.gov/arcgis/rest/services/ELECTIONS/MapServer/20",
-   1718718989000
-  ],
-  [
-   "Arizona2024 Precincts_WFL1",
-   "joe.wolf",
-   "https://services1.arcgis.com/T03ISdFS7lr4t2aJ/arcgis/rest/services/Arizona2024_Precincts_WFL1/FeatureServer",
-   1792521808000
-  ],
-  [
-   "2024 Arizona Primary D",
-   "austinjp@stanford.edu_Stanford",
-   "https://services.arcgis.com/7CRlmWNEbeCqEJ6a/arcgis/rest/services/2024_Arizona_Primary_D/FeatureServer",
-   1715050581000
-  ],
-  [
-   "2024 Arizona Primary R",
-   "austinjp@stanford.edu_Stanford",
-   "https://services.arcgis.com/7CRlmWNEbeCqEJ6a/arcgis/rest/services/2024_Arizona_Primary_R/FeatureServer",
-   1715053694000
-  ],
-  [
-   "Arizona2024_WFL1",
-   "joe.wolf",
-   "https://services1.arcgis.com/T03ISdFS7lr4t2aJ/arcgis/rest/services/Arizona2024_WFL1/FeatureServer",
-   1792521788000
-  ],
-  [
-   "Arizona 2024 Pres Results",
-   "TPActionGIS",
-   "https://services7.arcgis.com/tvkbivUX6bVxRsJi/arcgis/rest/services/Arizona_2024_Pres_Results/FeatureServer",
-   1794259227000
-  ],
-  [
-   "*ARCHIVED* Voter Registration Precinct Parts 2024 AVID",
-   "teeben70",
-   "https://mcgis.mohave.gov/arcgis/rest/services/ELECTIONS/MapServer/18",
-   1776373635000
+   0,
+   "GilaPrecincts_2022_12",
+   "esriGeometryPolygon"
   ]
- ]
+ ],
+ "gila_url": "https://services1.arcgis.com/PEZ16KoOWXoETFQ5/arcgis/rest/services/GilaPrecincts_2022_12/FeatureServer/0",
+ "gila_f": [
+  "FID",
+  "COUNTYFP10",
+  "NAME20",
+  "STATEFP10",
+  "VTDI10",
+  "VTDST10",
+  "JPCourt",
+  "Supervisor",
+  "CCDist",
+  "TOTPOP",
+  "WHITE",
+  "HISP",
+  "BLACK",
+  "INDIAN",
+  "OTHER",
+  "VOTEAGE",
+  "VOTEWHITE",
+  "VOTEHISP",
+  "VOTEBLACK",
+  "VOTEINDIAN",
+  "VOTEOTHER",
+  "Shape__Area",
+  "Shape__Length",
+  "AZLEG",
+  "AZCON",
+  "PrecinctNum"
+ ],
+ "gila_cors": "*",
+ "gila_r": [
+  {
+   "FID": 1,
+   "COUNTYFP10": "007",
+   "NAME20": "Zane Grey",
+   "STATEFP10": "04",
+   "VTDI10": "A",
+   "VTDST10": "36",
+   "JPCourt": "Payson",
+   "Supervisor": 3,
+   "CCDist": 3,
+   "TOTPOP": 676,
+   "WHITE": 601,
+   "HISP": 48,
+   "BLACK": 2,
+   "INDIAN": 2,
+   "OTHER": 23,
+   "VOTEAGE": 597,
+   "VOTEWHITE": 532,
+   "VOTEHISP": 40,
+   "VOTEBLACK": 2,
+   "VOTEINDIAN": 2,
+   "VOTEOTHER": 21,
+   "AZLEG": 7,
+   "AZCON": 2,
+   "PrecinctNum": 345
+  },
+  {
+   "FID": 2,
+   "COUNTYFP10": "007",
+   "NAME20": "Whispering Pines",
+   "STATEFP10": "04",
+   "VTDI10": "A",
+   "VTDST10": "35",
+   "JPCourt": "Payson",
+   "Supervisor": 3,
+   "CCDist": 2,
+   "TOTPOP": 320,
+   "WHITE": 285,
+   "HISP": 22,
+   "BLACK": 0,
+   "INDIAN": 2,
+   "OTHER": 11,
+   "VOTEAGE": 291,
+   "VOTEWHITE": 262,
+   "VOTEHISP": 16,
+   "VOTEBLACK": 0,
+   "VOTEINDIAN": 2,
+   "VOTEOTHER": 11,
+   "AZLEG": 7,
+   "AZCON": 2,
+   "PrecinctNum": 335
+  },
+  {
+   "FID": 3,
+   "COUNTYFP10": "007",
+   "NAME20": "Payson #4",
+   "STATEFP10": "04",
+   "VTDI10": "A",
+   "VTDST10": "29",
+   "JPCourt": "Payson",
+   "Supervisor": 1,
+   "CCDist": 1,
+   "TOTPOP": 1696,
+   "WHITE": 1428,
+   "HISP": 165,
+   "BLACK": 7,
+   "INDIAN": 19,
+   "OTHER": 77,
+   "VOTEAGE": 1418,
+   "VOTEWHITE": 1219,
+   "VOTEHISP": 125,
+   "VOTEBLACK": 4,
+   "VOTEINDIAN": 13,
+   "VOTEOTHER": 57,
+   "AZLEG": 7,
+   "AZCON": 2,
+   "PrecinctNum": 215
+  }
+ ],
+ "gila_n": {
+  "count": 39
+ },
+ "tucw": [
+  [
+   6,
+   "WARD_COT",
+   "esriGeometryPolygon"
+  ]
+ ],
+ "tucw_url": "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/COTWards_HFL/FeatureServer/6",
+ "tucw_f": [
+  "OBJECTID",
+  "WARD",
+  "NAME",
+  "PHONE",
+  "URL",
+  "ADDRESS",
+  "KEYID",
+  "UNIT",
+  "DATASOURCE",
+  "City",
+  "State",
+  "Zipcode",
+  "Label",
+  "GlobalID",
+  "created_user",
+  "created_date",
+  "last_edited_user",
+  "last_edited_date",
+  "Shape__Area",
+  "Shape__Length"
+ ],
+ "tucw_cors": "*",
+ "tucw_r": [
+  {
+   "OBJECTID": 1,
+   "WARD": "3",
+   "NAME": "Kevin Dahl",
+   "PHONE": "520-791-4711",
+   "URL": "http://www.tucsonaz.gov/ward-3",
+   "ADDRESS": "1510 E. Grant RD",
+   "KEYID": 3,
+   "UNIT": 3,
+   "DATASOURCE": "WARD_COT",
+   "City": "Tucson",
+   "State": "AZ",
+   "Zipcode": "85719",
+   "Label": "Ward 3"
+  },
+  {
+   "OBJECTID": 2,
+   "WARD": "6",
+   "NAME": "Miranda Schubert",
+   "PHONE": "520-791-4601",
+   "URL": "http://www.tucsonaz.gov/ward-6",
+   "ADDRESS": "3202 E. 1st ST",
+   "KEYID": 6,
+   "UNIT": 6,
+   "DATASOURCE": "WARD_COT",
+   "City": "Tucson",
+   "State": "AZ",
+   "Zipcode": "85716",
+   "Label": "Ward 6"
+  },
+  {
+   "OBJECTID": 3,
+   "WARD": "1",
+   "NAME": "Lane Santa Cruz",
+   "PHONE": "520-791-4040",
+   "URL": "http://www.tucsonaz.gov/ward-1",
+   "ADDRESS": "940 W. Alameda ST",
+   "KEYID": 1,
+   "UNIT": 1,
+   "DATASOURCE": "WARD_COT",
+   "City": "Tucson",
+   "State": "AZ",
+   "Zipcode": "85745",
+   "Label": "Ward 1"
+  }
+ ],
+ "tucw_n": {
+  "count": 6
+ },
+ "navp_url": "https://services.arcgis.com/cghC2lEIpJ2TRrs5/arcgis/rest/services/VotePrecincts/FeatureServer/10",
+ "navp_f": [
+  "PrecinctNumber",
+  "PrecinctName",
+  "MapPath",
+  "ToDate",
+  "OBJECTID",
+  "GlobalID",
+  "Shape__Area",
+  "Shape__Length"
+ ],
+ "navp_cors": "*",
+ "navp_r": [
+  {
+   "PrecinctNumber": 4,
+   "PrecinctName": "Hubbell",
+   "MapPath": null,
+   "ToDate": null,
+   "OBJECTID": 1713
+  },
+  {
+   "PrecinctNumber": 1,
+   "PrecinctName": "Red Butte",
+   "MapPath": null,
+   "ToDate": null,
+   "OBJECTID": 1714
+  },
+  {
+   "PrecinctNumber": 9,
+   "PrecinctName": "Wild Horse",
+   "MapPath": null,
+   "ToDate": null,
+   "OBJECTID": 1715
+  }
+ ],
+ "navp_n": {
+  "count": 19
+ }
 }
