@@ -12,6 +12,22 @@ FEEDS = {
            "https://phoenixopendata.com/dataset/3eae9a4a-98b9-40c8-8df7-8c00c1756235/resource/28ccc0a5-49c8-495c-b91f-193de5ce2cb7/download/googletransit.zip"),
     "st": ("90033", "Sun Tran / Sun Link", "https://www.suntran.com/wp-content/uploads/SunTranGTFS.zip"),
 }
+MDB = "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/{}.zip?alt=media"
+SMALL = {  # Mobility Database mirror of each agency's own feed
+    "yuma": ("90233", "Yuma County Area Transit", "us-arizona-yuma-county-intergovernmental-public-transportation-authority-ycipta-gtfs-17"),
+    "flag": ("90219", "Mountain Line (Flagstaff)", "us-arizona-mountain-line-transit-gtfs-1979"),
+    "bull": ("91037", "Bullhead Area Transit", "us-arizona-bullhead-area-transit-system-gtfs-109"),
+    "cott": ("91010", "Cottonwood Area Transit", "us-arizona-cottonwood-area-transit-cat-gtfs-158"),
+    "bens": ("91114", "Benson Area Transit", "us-arizona-benson-area-transit-gtfs-229"),
+    "king": ("91075", "Kingman Area Regional Transit", "us-arizona-kingman-kingman-area-re-gtfs-2855"),
+    "cool": ("91096", "Cotton Express / CART (Coolidge)", "us-arizona-coolidge-city-of-coolidg-gtfs-2856"),
+    "bisb": ("91121", "Bisbee Bus", "us-arizona-bisbee-bisbee-bus-gtfs-2857"),
+    "sedo": ("99455", "Sedona Shuttle", "us-arizona-sedona-sedona-shuttle-gtfs-2858"),
+    "copp": ("99286", "Copper Mountain Transit", "us-arizona-town-of-miami-copper-mountain-gtfs-2860"),
+    "show": ("91001", "Show Low transit", "us-arizona-show-low-city-of-show-lo-gtfs-2863"),
+    "doug": ("91052", "Douglas transit", "us-arizona-douglas-city-of-douglas-gtfs-2864"),
+}
+FEEDS.update({k: (a, n, MDB.format(f)) for k, (a, n, f) in SMALL.items()})
 UA = {"User-Agent": "Mozilla/5.0 (az-district-map; github.com/MochiMunching/az-district-map)"}
 
 
@@ -72,7 +88,8 @@ def feed(key):
     r = requests.get(url, headers=UA, timeout=300); r.raise_for_status()
     z = zipfile.ZipFile(io.BytesIO(r.content))
     info = next(iter(rows(z, "feed_info.txt")), {}) or {}
-    routes = {x["route_id"]: (x.get("route_short_name") or x.get("route_long_name") or x["route_id"]).strip() for x in rows(z, "routes.txt")}
+    rmeta = {x["route_id"]: ((x.get("route_short_name") or "").strip(), (x.get("route_long_name") or "").strip()) for x in rows(z, "routes.txt")}
+    routes = {k: (s or l or k) for k, (s, l) in rmeta.items()}
     trips = {x["trip_id"]: (x["route_id"], x["service_id"], x.get("direction_id") or "0") for x in rows(z, "trips.txt")}
     first = {}
     for x in rows(z, "stop_times.txt"):
@@ -107,7 +124,8 @@ def feed(key):
                 e["mid"] = gap(main, 10 * 3600, 14 * 3600)
                 e["eve"] = gap(main, 19 * 3600, 22 * 3600)
         res[short] = e
-    return {"agency": agency, "name": name, "source": url, "feed_version": info.get("feed_version"),
+    for rid, (sn, ln) in rmeta.items():   # also findable by long name, for agencies whose routes have no number
+        if ln and routes[rid] in res: res.setdefault("L:" + ln.lower(), res[routes[rid]])    return {"agency": agency, "name": name, "source": url, "feed_version": info.get("feed_version"),
             "feed_start": info.get("feed_start_date"), "feed_end": info.get("feed_end_date"),
             "days": days, "routes": res}
 
@@ -116,7 +134,7 @@ def main():
     out = {"updated": dt.date.today().isoformat(), "feeds": {}}
     for k in FEEDS:
         try:
-            out["feeds"][k] = feed(k); print(k, len(out["feeds"][k]["routes"]), "routes", out["feeds"][k]["days"])
+            out["feeds"][k] = feed(k); print(k, len(out["feeds"][k]["routes"]), "routes", out["feeds"][k]["days"], sorted(out["feeds"][k]["routes"])[:14])
         except Exception as e:
             print("feed failed", k, e, file=sys.stderr)
     if not out["feeds"]: sys.exit("no feeds")
