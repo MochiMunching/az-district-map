@@ -1,0 +1,19 @@
+name: HeatRisk probe (temporary)
+on:
+  push:
+    branches: [heatrisk-test]
+    paths: [probe/*.py, .github/workflows/hr-test.yml]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - run: python probe/hr_probe.py
+      - run: |
+          git config user.name "MochiMunching"
+          git config user.email "96800094+MochiMunching@users.noreply.github.com"
+          git add -A probe; git commit -m "Probe results" && git push
