@@ -1,31 +1,26 @@
-"""One-time probe: find broadband coverage datasets. Writes probe/bb_probe.json."""
-import json, requests
+"""Probe round 2. Writes probe/bb_probe2.json."""
+import json, requests, collections
 S = requests.Session(); S.headers["User-Agent"] = "Mozilla/5.0 (az-district-map probe)"
 ENV = {"geometry": "-114.82,31.33,-109.04,37.01", "geometryType": "esriGeometryEnvelope", "inSR": 4326, "spatialRel": "esriSpatialRelIntersects"}
+AZ = "https://services7.arcgis.com/qC17rByPyj7HLuIV/arcgis/rest/services/AZ_Broadband_G_Dev_View/FeatureServer"
+ES = "https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/FCC_Broadband_Data_Collection_June_2022/FeatureServer"
 out = {}
-def items(q):
-    r = S.get("https://www.arcgis.com/sharing/rest/search", params={"q": q, "f": "json", "num": 12, "sortField": "modified", "sortOrder": "desc"}, timeout=60).json()
-    return [{"title": i["title"], "owner": i["owner"], "type": i["type"], "url": i.get("url"), "modified": i.get("modified"), "snippet": (i.get("snippet") or "")[:160]} for i in r.get("results", [])]
-def layer(url):
+for k, url in {"az_geog": AZ + "/1", "az_h3_6": AZ + "/2", "az_h3_7": AZ + "/3", "az_fabric": AZ + "/0", "esri_county": ES + "/1", "esri_tract": ES + "/2", "esri_h3": ES + "/5"}.items():
     try:
         m = S.get(url, params={"f": "json"}, timeout=60).json()
-        if "layers" in m and m["layers"]:
-            return {"service_layers": [(l["id"], l["name"]) for l in m["layers"]][:20], "first": layer(url.rstrip("/") + "/" + str(m["layers"][0]["id"]))}
-        info = {"name": m.get("name"), "geometryType": m.get("geometryType"), "fields": [(f["name"], f.get("alias")) for f in m.get("fields", [])][:90], "error": m.get("error")}
-        c = S.get(url + "/query", params={**ENV, "where": "1=1", "returnCountOnly": "true", "f": "json"}, timeout=90).json(); info["az_count"] = c.get("count", c)
-        smp = S.get(url + "/query", params={**ENV, "where": "1=1", "outFields": "*", "returnGeometry": "false", "resultRecordCount": 2, "f": "json"}, timeout=90).json()
+        info = {"name": m.get("name"), "geom": m.get("geometryType"), "fields": [(f["name"], f.get("alias"), f.get("type")) for f in m.get("fields", [])], "editInfo": m.get("editingInfo"), "desc": (m.get("description") or "")[:600]}
+        info["count"] = S.get(url + "/query", params={**({} if k.startswith("az") else ENV), "where": "1=1", "returnCountOnly": "true", "f": "json"}, timeout=120).json().get("count")
+        smp = S.get(url + "/query", params={**({} if k.startswith("az") else ENV), "where": "1=1", "outFields": "*", "returnGeometry": "false", "resultRecordCount": 3, "f": "json"}, timeout=120).json()
         info["sample"] = [f["attributes"] for f in smp.get("features", [])]
-        return info
-    except Exception as e: return {"error": str(e)[:200]}
-for q in ['FCC broadband availability county', 'FCC National Broadband Map', 'FCC Broadband Data Collection', 'broadband availability census tract FCC',
-          'Arizona broadband map', 'Arizona broadband unserved underserved', 'BEAD Arizona eligible locations', 'ACS internet access broadband subscription county',
-          'ACS Internet Access tract', 'broadband subscription census tract Living Atlas']:
-    res = items(q); out[q] = {"items": res, "layers": {}}
-    for it in [i for i in res if i["type"] in ("Feature Service", "Map Service") and i["url"]][:4]:
-        out[q]["layers"][it["url"]] = layer(it["url"])
-    print(q, len(res))
-for u in ["https://broadbandmap.fcc.gov/api/public/map/listAsOfDates", "https://broadbandmap.fcc.gov/nbm/map/api/published/filing",
-          "https://broadbandmap.fcc.gov/nbm/map/api/national_map_process/nbm_get_data_download/2025-06-30"]:
-    try: r = S.get(u, timeout=60); out[u] = {"status": r.status_code, "body": r.text[:600]}
-    except Exception as e: out[u] = str(e)[:200]
-json.dump(out, open("probe/bb_probe.json", "w"), indent=1, default=str)
+        if k == "az_geog":
+            allr = S.get(url + "/query", params={"where": "1=1", "outFields": "*", "returnGeometry": "false", "f": "json", "resultRecordCount": 2000}, timeout=120).json().get("features", [])
+            info["all"] = [f["attributes"] for f in allr][:400]
+        if k == "az_fabric":
+            st = S.get(url + "/query", params={"where": "1=1", "groupByFieldsForStatistics": "max_st", "outStatistics": json.dumps([{"statisticType": "count", "onStatisticField": "OBJECTID", "outStatisticFieldName": "n"}]), "f": "json"}, timeout=180).json()
+            info["by_max_st"] = st.get("features", st)
+            st = S.get(url + "/query", params={"where": "1=1", "groupByFieldsForStatistics": "rel_st", "outStatistics": json.dumps([{"statisticType": "count", "onStatisticField": "OBJECTID", "outStatisticFieldName": "n"}]), "f": "json"}, timeout=180).json()
+            info["by_rel_st"] = st.get("features", st)
+        out[k] = info
+    except Exception as e: out[k] = {"error": str(e)[:300]}
+    print(k)
+json.dump(out, open("probe/bb_probe2.json", "w"), indent=1, default=str)
