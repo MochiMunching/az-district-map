@@ -194,6 +194,12 @@ def rail():
 def route_name(rid):
     """ADOT route IDs: "I 010" -> I-10, "U 060" -> US 60, "S 087" -> SR 87, "07 BROADWAY RD" -> Broadway Rd."""
     r = re.sub(r"\s+", " ", (rid or "").strip())
+    m = re.match(r"^(I|U|US|S|SR)\s*(\d{4,6})[A-Z]\d?$", r)   # ramps: route + milepost + ramp letter ("I 010153G1")
+    if m:
+        d = m.group(2); k = len(d) - 3; kind = {"I": "I-", "U": "US ", "US": "US ", "S": "SR ", "SR": "SR "}[m.group(1)]
+        n = int(d[:k]); return f"{'Loop ' if n in (101, 202, 303) else kind}{n} ramp near milepost {int(d[k:])}"
+    m = re.match(r"^S([AB])0*(\d+)", r)   # ADOT "SA089" = SR 89A, "SB040" = Business 40
+    if m: return f"SR {m.group(2)}A" if m.group(1) == "A" else f"Business {m.group(2)}"
     m = re.match(r"^(I|U|US|S|SR|B|L)\s*0*(\d+)\s*([A-Z]?)\b", r)
     if m:
         kind = {"I": "I-", "U": "US ", "US": "US ", "S": "SR ", "SR": "SR ", "B": "Business ", "L": "Loop "}[m.group(1)]
@@ -205,7 +211,7 @@ def route_name(rid):
     r = re.sub(r"\bMc(\w)", lambda m: "Mc" + m.group(1).upper(), r)
     r = re.sub(r"\b(Nb|Sb|Eb|Wb)$", lambda m: m.group(1).upper(), r)
     return "Unnamed road" if r.lower() in ("unknown", "") else r
-STATE_ROUTE = re.compile(r"^(I|U|US|S|SR|B|L)\s*0*\d")
+STATE_ROUTE = re.compile(r"^(I|U|US|S|SR|B|L|SA|SB)\s*0*\d")
 def traffic():
     year, fs = None, []
     for y in range(datetime.now().year, datetime.now().year - 4, -1):

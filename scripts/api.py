@@ -293,6 +293,29 @@ if (DATA / "broadband.json").exists():
         "counties": {k: row(v) for k, v in sorted(BB["areas"]["co"].items())}, "cities": {k: row(v) for k, v in sorted(BB["areas"]["city"].items())},
         "bead_project_areas": [b["id"] for b in BB.get("bead", [])]})
 
+# heat: deaths and ER visits by county, FEMA heat-wave risk by district, cooling centers
+if (DATA / "heat.json").exists():
+    HT = load("heat")
+    write("heat.json", {"updated": HT.get("updated"), "sources": HT.get("sources"), "fema_version": HT.get("fema_version"),
+        "deaths_by_year": HT.get("deaths", {}).get("by_year"), "deaths_by_county": {k: HT.get("deaths", {}).get(k) for k in ("related_by_county", "caused_by_county", "residence")},
+        "er_by_year": HT.get("er", {}).get("by_year"), "er_by_county": {k: HT.get("er", {}).get(k) for k in ("ed", "ed_rate", "ip", "ip_rate")},
+        "note": "Deaths: [heat-caused, heat-related] by year. County tables list values by year (null = suppressed 1-5). fema: heat waves per year and risk score (0-100), population-weighted by census tract.",
+        "fema": HT.get("fema"), "communities": [{k: v for k, v in c.items() if k != "g"} for c in HT.get("communities", [])], "cooling_sites": HT.get("cooling", [])})
+
+# commuting: means of transportation and travel time to work (ACS)
+if (DATA / "commute.json").exists():
+    CM = load("commute"); mids = [2.5, 7, 12, 17, 22, 27, 32, 37, 42, 52, 75, 105]
+    def cm(r):
+        m, t = r["m"], r["t"]; W = m.get("total") or 1; T = t[0] or 1
+        return {"workers": m.get("total"), "counts": m, "travel_time_bands": dict(zip(["commuters"] + [f"{a}-{b or 'up'}" for a, b in CM["bands"]], t)),
+                "pct_drove_alone": round(100 * m.get("alone", 0) / W, 1), "pct_transit": round(100 * m.get("transit", 0) / W, 1),
+                "pct_work_from_home": round(100 * m.get("home", 0) / W, 1), "avg_minutes_estimated": round(sum(v * mids[i] for i, v in enumerate(t[1:])) / T, 1)}
+    write("commute.json", {"vintage": CM.get("vintage"), "source": CM.get("source"), "note": "Districts and cities are added up from census tracts by tract centre.",
+                           "arizona": cm(CM["state"]["Arizona"]), "counties": {k: cm(v) for k, v in sorted(CM["co"].items())},
+                           "legislative": {k: cm(v) for k, v in sorted(CM["ld"].items(), key=lambda kv: int(kv[0]))},
+                           "congressional": {k: cm(v) for k, v in sorted(CM["cd"].items(), key=lambda kv: int(kv[0]))},
+                           "cities": {k: cm(v) for k, v in sorted(CM["city"].items())}})
+
 # boundaries as GeoJSON with clean properties
 def geo(fc, props):
     return {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": props(f["properties"]), "geometry": f["geometry"]} for f in fc["features"]]}
@@ -308,7 +331,7 @@ write("index.json", {
         "legislative_districts": f"{BASE}/legislative/index.json", "legislative_district": f"{BASE}/legislative/{{1-30}}.json",
         "congressional_districts": f"{BASE}/congressional/index.json", "congressional_district": f"{BASE}/congressional/{{1-9}}.json",
         "counties": f"{BASE}/counties/index.json", "county": f"{BASE}/counties/{{slug}}.json",
-        "legislators": f"{BASE}/legislators.json", "bills_and_votes": f"{BASE}/bills/index.json", "transportation": f"{BASE}/transportation.json", "broadband": f"{BASE}/broadband.json", "capitol_hearings": f"{BASE}/hearings.json", "city_trends": f"{BASE}/city_trends.json", "city_economy": f"{BASE}/city_economy.json", "housing": f"{BASE}/housing.json", "county_economy": f"{BASE}/county_economy.json", "water": f"{BASE}/water.json", "safety_health": f"{BASE}/safety_health.json", "schools": f"{BASE}/schools.json", "energy": f"{BASE}/energy.json", "water_use": f"{BASE}/water_use.json", "boundaries_electric_utilities": f"{BASE}/geo/utility_territories.json", "boundaries_groundwater_areas": f"{BASE}/geo/groundwater_areas.json", "news": f"{BASE}/news.json", "local_government": f"{BASE}/local_government.json", "cities": f"{BASE}/cities.json", "elections": f"{BASE}/elections.json", "economy": f"{BASE}/economy.json",
+        "legislators": f"{BASE}/legislators.json", "bills_and_votes": f"{BASE}/bills/index.json", "transportation": f"{BASE}/transportation.json", "broadband": f"{BASE}/broadband.json", "heat": f"{BASE}/heat.json", "commute": f"{BASE}/commute.json", "capitol_hearings": f"{BASE}/hearings.json", "city_trends": f"{BASE}/city_trends.json", "city_economy": f"{BASE}/city_economy.json", "housing": f"{BASE}/housing.json", "county_economy": f"{BASE}/county_economy.json", "water": f"{BASE}/water.json", "safety_health": f"{BASE}/safety_health.json", "schools": f"{BASE}/schools.json", "energy": f"{BASE}/energy.json", "water_use": f"{BASE}/water_use.json", "boundaries_electric_utilities": f"{BASE}/geo/utility_territories.json", "boundaries_groundwater_areas": f"{BASE}/geo/groundwater_areas.json", "news": f"{BASE}/news.json", "local_government": f"{BASE}/local_government.json", "cities": f"{BASE}/cities.json", "elections": f"{BASE}/elections.json", "economy": f"{BASE}/economy.json",
         "boundaries_legislative": f"{BASE}/geo/legislative.json", "boundaries_congressional": f"{BASE}/geo/congressional.json", "boundaries_counties": f"{BASE}/geo/counties.json"},
     "county_slugs": sorted(CO_SLUG.values()),
     "data_dates": {"legislators_retrieved": meta["legislators"]["retrieved"], "members_elect_status": meta["members_elect"]["status"]},

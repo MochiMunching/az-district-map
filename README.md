@@ -75,6 +75,13 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   broadband map (ConnectAllAZ): every home and business classed as served (100/20 Mbps+), underserved or unserved,
   as hexagons for the map and added up by district, county and city; FCC technology mix by census tract; and BEAD
   grant project areas. Writes `data/broadband.json`.
+- **Heat:** `.github/workflows/heat.yml` runs `scripts/heat.py` monthly: ADHS heat death and heat-illness ER reports
+  (statewide and by county), heat-illness ER visits for each ADHS community area, FEMA heat-wave risk added up by
+  district, and cooling centers and water stations (ADHS Heat Preparedness Network, MAG Heat Relief Network).
+  Writes `data/heat.json`.
+- **Commuting:** `.github/workflows/commute.yml` runs `scripts/commute.py` monthly (the ACS updates each December):
+  how people get to work and how long it takes, from Census ACS 5-year tables B08301 and B08303 via Esri Living Atlas
+  (no API key), by county, district and city. Writes `data/commute.json`.
 - **Local news:** `.github/workflows/news.yml` runs `scripts/news.py` three times a day. For each legislative district
   (its legislators), congressional district (its representative) and county, it searches Google News and GDELT and
   matches Arizona newsroom RSS feeds by name, keeping headlines, outlets, dates and links in `data/news.json`.
@@ -140,6 +147,8 @@ Turn on **Street basemap** in the layer row to see the streets. District fills t
 | `scripts/bills.py` | Bills, sponsors and floor votes for each legislator from Open States (runs on GitHub) |
 | `scripts/transport.py` | Airports, transit, rail, Amtrak and traffic volumes (runs on GitHub) |
 | `scripts/broadband.py` | Broadband coverage by area and district (runs on GitHub) |
+| `scripts/heat.py` | Heat deaths, ER visits, heat-wave risk and cooling centers (runs on GitHub) |
+| `scripts/commute.py` | Commuting mode and travel time by area (runs on GitHub) |
 | `scripts/news.py` | Collects local headlines for districts and counties (runs on GitHub) |
 | `scripts/cities.py` | Builds `data/city_info.json`: city areas and council meeting links |
 | `scripts/council.py` | Reads upcoming council meetings from Legistar (runs on GitHub) |

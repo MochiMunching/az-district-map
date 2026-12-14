@@ -1,0 +1,40 @@
+name: Heat
+
+# Heat deaths and heat-illness ER visits (ADHS reports), community heat illness, FEMA heat-wave risk and cooling
+# centers -> data/heat.json, then refreshes the JSON API. Runs on the 13th of each month at 6:43 AM Arizona time
+# (13:43 UTC), and weekly in summer when cooling-center lists change; run it by hand from the Actions tab any time.
+on:
+  schedule:
+    - cron: "43 13 13 * *"
+    - cron: "43 13 * 5-9 2"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-updates
+  cancel-in-progress: false
+
+jobs:
+  heat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pypdf
+      - name: Download heat data
+        run: python scripts/heat.py
+      - name: Refresh the JSON API
+        run: python scripts/api.py
+      - name: Commit if anything changed
+        run: |
+          git config user.name "MochiMunching"
+          git config user.email "96800094+MochiMunching@users.noreply.github.com"
+          git add data/heat.json api/
+          git diff --cached --quiet || git commit -m "Update heat data $(date -u +%F)"
+          git pull --rebase --quiet || true
+          git push

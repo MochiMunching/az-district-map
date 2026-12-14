@@ -1,0 +1,39 @@
+name: Commuting
+
+# How people get to work and how long it takes (Census ACS 5-year, via Esri Living Atlas) -> data/commute.json,
+# then refreshes the JSON API. The ACS updates once a year (December), so this runs on the 15th of each month at
+# 6:47 AM Arizona time (13:47 UTC) to catch the new release; run it by hand from the Actions tab any time.
+on:
+  schedule:
+    - cron: "47 13 15 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-updates
+  cancel-in-progress: false
+
+jobs:
+  commute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Download commuting data
+        run: python scripts/commute.py
+      - name: Refresh the JSON API
+        run: python scripts/api.py
+      - name: Commit if anything changed
+        run: |
+          git config user.name "MochiMunching"
+          git config user.email "96800094+MochiMunching@users.noreply.github.com"
+          git add data/commute.json api/
+          git diff --cached --quiet || git commit -m "Update commuting data $(date -u +%F)"
+          git pull --rebase --quiet || true
+          git push
