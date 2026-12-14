@@ -161,8 +161,15 @@ def eia861():
                 v = num(r[c + off]); u[key][k] = u[key].get(k, 0) + v
     for u in util.values():
         u["price"] = {k: round(u["rev"][k] / u["mwh"][k] * 100, 1) for k in ("res", "com", "ind", "tot") if u["mwh"].get(k)}   # cents/kWh
-    print(f"  eia861 {y}: {len(util)} Arizona utilities with sales")
-    return y, {"util": util, "own": own}
+    counties = defaultdict(set)
+    try:
+        for r in sheet_rows(zf, "Service_Territory", "Counties_States", "Utility Number"):
+            if r.get("State") == "AZ" and r.get("Utility Number"):
+                counties[int(r["Utility Number"])].add(str(r["County"]).strip())
+    except Exception as e:
+        print(f"  ! service territory counties: {e}")
+    print(f"  eia861 {y}: {len(util)} Arizona utilities with sales; county lists for {len(counties)}")
+    return y, {"util": util, "own": own, "counties": counties}
 
 
 # ---------- power plants: EIA-860 + EIA-923 ----------
@@ -246,7 +253,8 @@ def plants_and_mix(util_ids):
 
 
 # ---------- territories ----------
-def territories(az):
+def territories(az, counties=None):
+    cgeo = {f["properties"]["name"]: geom(f) for f in json.loads((DATA / "co.json").read_text())["features"]}
     params = {"geometry": "-114.9,31.2,-108.9,37.1", "geometryType": "esriGeometryEnvelope", "inSR": 4326, "spatialRel": "esriSpatialRelIntersects",
               "outFields": "*", "returnGeometry": "true", "outSR": 4326, "maxAllowableOffset": 0.003, "f": "geojson"}
     r = get(TERR, params=params)
@@ -255,18 +263,19 @@ def territories(az):
     out = []; fs = r.json().get("features", [])
     print(f"  territories: {len(fs)} returned; fields {sorted((fs[0]['properties'] if fs else {}).keys())}")
     for j, f in enumerate(fs):
-        if j < 6:
-            try:
-                g0 = geom(f); print(f"    debug {f['properties'].get('name')} [{f['properties'].get('state')}] {g0.geom_type} bounds {tuple(round(b, 2) for b in g0.bounds)} area {g0.area:.4f} ∩AZ {g0.intersection(az).area:.4f}")
-            except Exception as e:
-                print(f"    debug {f['properties'].get('name')}: {e}")
         try:
             g = geom(f).intersection(az)
         except Exception as e:
             print(f"  ! territory {f['properties'].get('name')}: {e}"); continue
         p = f["properties"]
         if g.is_empty or g.area * KX < (1e-5 if str(p.get("state") or "") == "AZ" else 2e-3):   # other states' utilities: only real Arizona service areas
-            continue; out.append((int(num(p["id"])), p["name"], g, p.get("year"), p.get("type")))
+            continue
+        uid = int(num(p["id"])); cs = (counties or {}).get(uid)
+        if cs:   # keep only the counties EIA says this utility serves
+            g2 = g.intersection(unary_union([cgeo[c] for c in cs if c in cgeo]))
+            if not g2.is_empty and g2.area * KX >= 1e-5:
+                g = g2
+        out.append((uid, p["name"], g, p.get("year"), p.get("type")))
     print(f"  territories: {len(out)} utilities with a service area in Arizona")
     return out
 
@@ -384,7 +393,7 @@ def main():
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
     regs, tree = regions(); az = arizona()
     y861, e861 = eia861()
-    terr = territories(az)
+    terr = territories(az, e861.get("counties"))
     ids = set(e861.get("util", {})) | {t[0] for t in terr}
     pm = plants_and_mix(ids) or {}
     out = {"updated": TODAY.isoformat(), "years": {"sales": y861, "plants": pm.get("y860"), "generation": pm.get("y923")}, "utilities": {}}
