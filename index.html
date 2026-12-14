@@ -127,6 +127,7 @@ main{position:relative}
 .dtab{all:unset;pointer-events:auto;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:flex-end;gap:1px;min-width:96px;padding:8px 12px 8px 14px;margin-right:-1px;background:var(--bg);border:1px solid var(--line);border-right:0;border-radius:9px 0 0 9px;box-shadow:-2px 2px 8px rgba(0,0,0,.10);font-size:14px;font-weight:600;color:var(--mut);text-align:right}
 .dtab small{font-size:11.5px;font-weight:400;color:var(--mut)}
 .dtab:hover{color:var(--ink);background:var(--soft)}
+.dtab.haslyr small::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--mut);margin-right:5px;vertical-align:0;box-sizing:border-box}.dtab.lyron small::before{background:var(--acc);border-color:var(--acc)}
 .dtab[aria-selected=true]{color:var(--ink);background:var(--bg);box-shadow:inset 3px 0 0 var(--acc),-2px 2px 8px rgba(0,0,0,.12);padding-right:13px}
 .dtab:focus-visible{outline:2px solid var(--acc2);outline-offset:-2px}
 .dtabs-in{display:none}
@@ -572,7 +573,24 @@ function groupCounts() {
   document.querySelectorAll("#layers .lgrp").forEach(d => { const n = [...d.querySelectorAll("label")].filter(l => l.style.display !== "none" && l.querySelector("input").checked).length;
     const b = d.querySelector(".lgc"); b.textContent = n ? n + " on" : ""; const off = d.querySelector(".lgoff"); if (off) off.hidden = !n; });
 }
-function layerCount() { groupCounts(); $("layersCnt").textContent = [...document.querySelectorAll("#layers label")].filter(l => l.style.display !== "none" && l.querySelector("input").checked).length + " on"; }
+// ---------- profile tabs switch their section's map layers: click once to show them, click the same tab again to hide ----------
+const TABLAYERS = { water: ["water"], health: ["crashes"], transport: ["airports", "transit", "busstops", "rail", "traffic"], heat: ["cooling", "heatcsa", "heatrisk"],
+  internet: ["broadband"], energy: ["utilities", "plants", "bigusers"], schools: ["schools"], env: ["fires"] };
+S.tabOn = null;   // the tab whose layers a tab click turned on
+function setTabLayers(list, v) { list.forEach(l => { const i = document.querySelector(`#layers input[data-l=${l}]`); if (i) i.checked = v; }); }
+function tabLayers(k, same) {
+  const ls = TABLAYERS[k];
+  if (same) { if (!ls) return; const anyOn = ls.some(on); setTabLayers(ls, !anyOn); S.tabOn = anyOn ? null : k;
+    toast(anyOn ? "Map layers for this section hidden" : "Map layers for this section shown. Click the tab again to hide them."); }
+  else {
+    if (S.tabOn && S.tabOn !== k) setTabLayers(TABLAYERS[S.tabOn], false);   // the previous tab's layers make way
+    S.tabOn = null;
+    if (ls) { setTabLayers(ls, true); S.tabOn = k; }
+  }
+  applyLayers();
+}
+function tabLyrMark() { document.querySelectorAll(".dtab.haslyr").forEach(t => { const ls = TABLAYERS[t.dataset.dtab]; t.classList.toggle("lyron", !!ls && ls.some(on)); }); }
+function layerCount() { tabLyrMark(); groupCounts(); $("layersCnt").textContent = [...document.querySelectorAll("#layers label")].filter(l => l.style.display !== "none" && l.querySelector("input").checked).length + " on"; }
 function applyLayers() {
   const co = S.level === "co"; // the county level draws its own county shapes, so the reference county lines step aside
   const want = { states: 1, stateLbl: on("labels"), [S.level]: 1, counties: on("counties") && !co, cities: on("cities"), tribal: on("tribal") };
@@ -794,8 +812,8 @@ function panel() {
   ];
   if (!TABS.some(t => t[0] === S.dtab)) S.dtab = "overview";
   const tabBtns = id => TABS.map(([k, label, sub]) =>
-      `<button class="dtab" role="tab" ${id ? `id="dt-${k}" aria-controls="dp-${k}"` : ""} data-dtab="${k}" aria-selected="${S.dtab === k}" tabindex="${S.dtab === k ? 0 : -1}">${esc(label)}<small>${esc(sub)}</small></button>`).join("");
-  $("dtdock").innerHTML = tabBtns(true);                                     // desktop: folder tabs on the panel's edge
+      `<button class="dtab${TABLAYERS[k] ? " haslyr" : ""}" role="tab" ${id ? `id="dt-${k}" aria-controls="dp-${k}"` : ""} data-dtab="${k}" aria-selected="${S.dtab === k}" tabindex="${S.dtab === k ? 0 : -1}"${TABLAYERS[k] ? ` title="Shows this section's map layers. Click the tab again to hide them."` : ""}>${esc(label)}<small>${esc(sub)}</small></button>`).join("");
+  $("dtdock").innerHTML = tabBtns(true); setTimeout(tabLyrMark);                                     // desktop: folder tabs on the panel's edge
   h = `<div class="phead">${hideBtn(2)}${head}<nav class="dtabs-in" role="tablist" aria-label="District profile">${tabBtns(false)}</nav></div>`   // phones: a tab row
     + `<div class="dbody">${TABS.map(([k, label, , html]) => `<div class="dpane" role="tabpanel" id="dp-${k}" aria-labelledby="dt-${k}" data-title="${esc(label)}"${S.dtab === k ? "" : " hidden"}>${html}</div>`).join("")}</div>`;
   P.classList.add("profile"); P.innerHTML = h;
@@ -807,7 +825,7 @@ function panel() {
   const envGo = () => fillEnv($("envBox"), { lv, key: lv === "co" ? d : d, pt: p.lbl, counties: lv === "co" ? [p.name] : i.counties.map(c => c.name), label: dname(lv, p) });
   if (S.dtab === "env") envGo();
   for (const nav of [$("dtdock"), P.querySelector(".dtabs-in")]) { const tabs = [...nav.children];
-    tabs.forEach((t, j) => { t.onclick = () => pick(t.dataset.dtab);
+    tabs.forEach((t, j) => { t.onclick = () => { const k = t.dataset.dtab, same = S.dtab === k; pick(k); tabLayers(k, same); };
       t.onkeydown = e => { const n = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (n) { e.preventDefault(); pick(tabs[(j + n + tabs.length) % tabs.length].dataset.dtab, true, nav); } }; }); }
   $("back").onclick = clearSel; $("hidePanel").onclick = () => setPanel(false);
   P.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { const [l, n] = b.dataset.go.split("-"); select(l, +n, true); });

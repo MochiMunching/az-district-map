@@ -99,6 +99,10 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   address comparison and the "Voting precincts" layer. Supervisor and council officeholder names are shown where the
   county's or city's own map lists them (Pima, Pinal, Yavapai, Coconino, Cochise supervisors; Tucson council), labeled
   as such, since those maps can lag behind elections.
+- **Profile tabs switch map layers:** clicking Water, Health & safety, Transportation, Heat, Internet, Energy, Schools or
+  Environment in a district profile turns on that section's map layers; clicking the same tab again turns them off.
+  Moving to another tab hands the map over (the previous tab's layers go off). A small dot on the tab shows whether its
+  layers are on.
 - **Cooling sites:** "Open now only" under the cooling layer hides places that are closed at this moment.
 - **Saved places** can be copied as a link (open it on another device to add them there), downloaded as a file and
   imported again.
