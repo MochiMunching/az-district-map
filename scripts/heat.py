@@ -203,9 +203,12 @@ def cooling():
     adhs = "https://services1.arcgis.com/mpVYz37anSdrK4d8/arcgis/rest/services/AZCoolingandHydration/FeatureServer/19"
     rows = query(adhs, where="1=1", geom=True)
     newest = max((r["attributes"].get("Year") or 0) for r in rows) if rows else 0
+    # each city's most recent season (some cities haven't re-registered this year), but nothing older than two seasons back
+    city_new = defaultdict(int)
+    for r in rows: city_new[(r["attributes"].get("City") or "").strip().lower()] = max(city_new[(r["attributes"].get("City") or "").strip().lower()], r["attributes"].get("Year") or 0)
     for f in rows:
-        a = f["attributes"]; g = f.get("geometry") or {}
-        if not g or (a.get("Year") or 0) < newest: continue
+        a = f["attributes"]; g = f.get("geometry") or {}; y = a.get("Year") or 0
+        if not g or y < city_new[(a.get("City") or "").strip().lower()] or y < newest - 2: continue
         k = norm_addr(a.get("Address"))
         if k in seen: continue
         seen.add(k)
