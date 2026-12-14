@@ -94,8 +94,9 @@ def sb_file(queries, pattern):
         for it in (r.json().get("items", []) if r else []):
             for f in it.get("files") or []:
                 if re.search(pattern, f.get("name", ""), re.I):
-                    print(f"  found {f['name']} in '{it['title'][:80]}'")
-                    return f.get("downloadUri") or f.get("url"), f["name"]
+                    print(f"  found {f['name']} ({f.get('size')} bytes) in '{it['title'][:80]}': {f.get('url')} | {f.get('downloadUri')}")
+                    url = f.get("url") if "/catalog/file/get/" in (f.get("url") or "") else f.get("downloadUri") or f.get("url")
+                    return url, f["name"]
     print(f"  ! no ScienceBase file matching {pattern}")
     return None, None
 
@@ -108,6 +109,8 @@ def huc_table(url, name, keep):
     r.raw.decode_content = True
     rows = csv.reader(io.TextIOWrapper(r.raw, encoding="utf-8", errors="replace"))
     head = next(rows); low = [h.lower() for h in head]
+    if head and head[0].lstrip().startswith("<"):
+        print(f"  ! {name}: got a web page instead of the file ({url})"); return {}, None
     print(f"  {name} columns: {head[:12]}{' …' if len(head) > 12 else ''}")
     hi = next(i for i, h in enumerate(low) if "huc" in h)
     ycols = [(i, int(re.search(r"(19|20)\d\d", h).group())) for i, h in enumerate(head) if re.fullmatch(r"\D*(19|20)\d\d\D*", h)]

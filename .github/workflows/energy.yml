@@ -30,7 +30,7 @@ jobs:
         run: |
           git config user.name "MochiMunching"
           git config user.email "96800094+MochiMunching@users.noreply.github.com"
-          git add data/energy.json data/utility_territories.json data/water_use.json api/ 2>/dev/null || true
+          for f in data/energy.json data/utility_territories.json data/water_use.json api; do [ -e "$f" ] && git add "$f"; done
           git diff --cached --quiet || git commit -m "Update energy data $(date -u +%F)"
           git pull --rebase --quiet || true
           git push

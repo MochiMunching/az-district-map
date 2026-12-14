@@ -14,7 +14,7 @@ import csv, io, json, math, re, time, zipfile
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
-import requests, openpyxl
+import requests, openpyxl, shapely
 from shapely.geometry import shape, Point, mapping
 from shapely.ops import transform, unary_union
 from shapely.strtree import STRtree
@@ -71,11 +71,15 @@ def get(url, **kw):
     return None
 
 
-def newest(url_fmt, tries=3):
+def newest(url_fmt, tries=3, full_year=False):
+    """Newest yearly EIA zip; with full_year, skip early-release files that cover only part of a year."""
     for y in range(TODAY.year, TODAY.year - tries - 1, -1):
         r = get(url_fmt.format(y=y))
         if r and r.content[:2] == b"PK":
-            return y, zipfile.ZipFile(io.BytesIO(r.content))
+            zf = zipfile.ZipFile(io.BytesIO(r.content))
+            if full_year and not any(re.search(r"_M_12_|Final|Annual", n) and not re.search(r"Early|YTD", n, re.I) for n in zf.namelist()):
+                print(f"  skipping {url_fmt.format(y=y)}: not a full year ({zf.namelist()[:2]})"); continue
+            return y, zf
     return None, None
 
 
@@ -125,11 +129,11 @@ def locate(pt, regs, tree):
     return hits
 
 
-EQ = lambda g: transform(lambda x, y, z=None: (x * math.cos(math.radians(34)), y), g)   # near-equal-area for AZ
+EQ = lambda g: shapely.transform(g, lambda c: c * [math.cos(math.radians(34)), 1])   # near-equal-area for AZ
 
 
 def arizona():
-    return unary_union([geom(f) for f in json.loads((DATA / "co.json").read_text())["features"]]).buffer(0.01)
+    return unary_union([geom(f) for f in json.loads((DATA / "co.json").read_text())["features"]]).buffer(0)
 
 
 # ---------- utilities: EIA-861 ----------
@@ -162,7 +166,7 @@ def eia861():
 # ---------- power plants: EIA-860 + EIA-923 ----------
 def plants_and_mix(util_ids):
     y860, z860 = newest(EIA860)
-    y923, z923 = newest(EIA923)
+    y923, z923 = newest(EIA923, full_year=True)
     if not z860:
         return None
     plants = {}
@@ -242,7 +246,7 @@ def plants_and_mix(util_ids):
 # ---------- territories ----------
 def territories(az):
     params = {"geometry": "-114.9,31.2,-108.9,37.1", "geometryType": "esriGeometryEnvelope", "inSR": 4326, "spatialRel": "esriSpatialRelIntersects",
-              "outFields": "id,name,type,customers,retail_mwh,year,source", "returnGeometry": "true", "outSR": 4326, "maxAllowableOffset": 0.003, "f": "geojson"}
+              "outFields": "id,name,type,state,customers,retail_mwh,year,source", "returnGeometry": "true", "outSR": 4326, "maxAllowableOffset": 0.003, "f": "geojson"}
     r = get(TERR, params=params)
     if not r:
         return []
@@ -252,9 +256,9 @@ def territories(az):
             g = geom(f).intersection(az)
         except Exception:
             continue
-        if g.is_empty or EQ(g).area < 1e-5:
-            continue
-        p = f["properties"]; out.append((int(num(p["id"])), p["name"], g, p.get("year"), p.get("type")))
+        p = f["properties"]
+        if g.is_empty or EQ(g).area < (1e-5 if p.get("state") == "AZ" else 2e-3):   # other states' utilities: only real Arizona service areas
+            continue; out.append((int(num(p["id"])), p["name"], g, p.get("year"), p.get("type")))
     print(f"  territories: {len(out)} utilities with a service area in Arizona")
     return out
 
@@ -296,11 +300,13 @@ def household(regs, tree):
     for y in (TODAY.year, TODAY.year - 1, 2024, 2023):
         g = get(GAZ.format(y=y))
         if g:
-            for line in g.text.splitlines()[1:]:
+            lines = g.text.splitlines(); hd = [h.strip().upper() for h in lines[0].split("\t")]
+            gi, la, lo = hd.index("GEOID"), hd.index("INTPTLAT"), hd.index("INTPTLONG")
+            for line in lines[1:]:
                 c = line.split("\t")
-                if len(c) >= 8:
-                    pts[c[1].strip()] = Point(float(c[7]), float(c[6]))
-            break
+                if len(c) > lo:
+                    pts[c[gi].strip()[-11:]] = Point(float(c[lo]), float(c[la]))
+            print(f"  gazetteer {y}: {len(pts)} tract centers"); break
     sums = {lv: defaultdict(lambda: [0.0] * 8) for lv in ("ld", "cd", "co", "cities", "state")}
     for fip, a in t.items():
         where = locate(pts[fip], regs, tree) if fip in pts else {}
