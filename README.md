@@ -69,8 +69,9 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   (Settings → Secrets and variables → Actions → New repository secret), then run "Bills and votes" from the Actions tab.
 - **Transportation:** `.github/workflows/transport.yml` runs `scripts/transport.py` monthly: airports with FAA passenger
   and cargo counts, transit routes and rail stations (BTS National Transit Map), railroads and Amtrak stations (BTS), and
-  ADOT average daily traffic on state highways and busy roads. Writes `data/transport.json` and `data/traffic.json`
-  (the traffic file loads only when that layer is switched on).
+  ADOT average daily traffic on state highways and busy roads, and every bus stop (BTS National Transit Map) for the
+  address card. Writes `data/transport.json`, `data/traffic.json` and `data/stops.json` (the traffic and stops files
+  load only when needed).
 - **Broadband:** `.github/workflows/broadband.yml` runs `scripts/broadband.py` monthly. It reads the Arizona state
   broadband map (ConnectAllAZ): every home and business classed as served (100/20 Mbps+), underserved or unserved,
   as hexagons for the map and added up by district, county and city; FCC technology mix by census tract; and BEAD
@@ -92,7 +93,12 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   Assessment Roll (county average rates and limited values for every county, city and school district) and Maricopa
   County's adopted levies and rates (every jurisdiction, used for the combined rate at a Maricopa County address, with
   school districts looked up live from the Census geocoder); and city sales tax collections by fiscal year (ADOR figures
-  compiled by NAU's Arizona Hospitality Research and Resource Center). Writes `data/taxes.json`.
+  compiled by NAU's Arizona Hospitality Research and Resource Center). Pima County rates (county-wide, college, Tucson,
+  South Tucson and every school district) come from the statistical section of Pima County's annual financial report on
+  the Auditor General's site, because the county posts no current levy report; update `PIMA_ACFR` in the script if the
+  Auditor General's page doesn't link a newer one. Fire district rates for unincorporated Maricopa County addresses are
+  matched to the Arizona Department of Forestry and Fire Management's fire service areas, looked up live. CPI-U annual
+  averages (BLS) adjust dollar trends for inflation. Writes `data/taxes.json`.
 - **Local news:** `.github/workflows/news.yml` runs `scripts/news.py` three times a day. For each legislative district
   (its legislators), congressional district (its representative) and county, it searches Google News and GDELT and
   matches Arizona newsroom RSS feeds by name, keeping headlines, outlets, dates and links in `data/news.json`.

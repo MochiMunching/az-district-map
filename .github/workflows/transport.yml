@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "MochiMunching"
           git config user.email "96800094+MochiMunching@users.noreply.github.com"
-          git add data/transport.json data/traffic.json api/
+          git add data/transport.json data/traffic.json data/stops.json api/
           git diff --cached --quiet || git commit -m "Update transportation data $(date -u +%F)"
           git pull --rebase --quiet || true
           git push

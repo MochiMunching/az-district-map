@@ -185,6 +185,7 @@ ul.l{list-style:none;padding:0;margin:0}ul.l li{display:flex;justify-content:spa
 ul.l li span:last-child{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
 .lnk{all:unset;cursor:pointer;color:var(--acc2);font-weight:600}
 ul.news{list-style:none;margin:4px 0;padding:0}ul.news li{padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.35}ul.news a{color:var(--ink);font-weight:600;text-decoration:none}ul.news a:hover{color:var(--acc2);text-decoration:underline}ul.news .meta{display:block;margin-top:2px}
+.bill-in{display:flex;align-items:center;gap:4px;font-size:12px;margin:3px 0}.bill-in input{font:inherit;font-size:13px;width:110px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}.bill-in span{color:var(--mut)}.realtg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);margin:2px 0 4px;cursor:pointer}
 .adx summary{cursor:pointer;font-size:12px;color:var(--acc2);margin:3px 0}.adx-r{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:2px 8px 2px 0;border-bottom:1px solid var(--line)}.adx-r span{min-width:0}.adx-r small{display:block;color:var(--mut);font-size:11px}.adx-r b{white-space:nowrap}.trt{display:inline-block;border:1.5px solid;border-radius:4px;padding:0 4px;font-size:11px;font-weight:600;margin:1px 0}
 .txt{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 2px}.txt th,.txt td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);font-weight:normal;vertical-align:top}.txt thead th{font-size:11.5px;color:var(--mut);font-weight:600}.txt tbody th{color:var(--ink)}.txt td{white-space:nowrap;text-align:right;width:1%}.txt tbody th{white-space:normal}.txmix .ebar{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 112px}.txmix .ev2{text-align:right}.txt thead th:not(:first-child){text-align:right}
 .ebars{display:flex;flex-direction:column;gap:2px}.ebar{all:unset;cursor:default;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;padding:4px 6px;margin:0 -6px;border-radius:6px}
@@ -333,7 +334,7 @@ function applyTheme(t) {
 $("themeBtn").onclick = () => { const t = isDark() ? "light" : "dark"; store("azmap-theme", t); applyTheme(t); };
 applyTheme(store("azmap-theme"));
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => applyTheme());
-const hideBtn = pr => `<div class="ptop">${pr ? `<button class="pbtn" id="cmpBtn" title="Compare this with another district or county"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3h5v10H2zM9 3h5v10H9z"/></svg>Compare</button>` : ""}${pr ? `<details class="pmenu"><summary class="pbtn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6V2h8v4M4 12H2.5V6.5h11V12H12M4 9.5h8V14H4z"/></svg>Print</summary><div><button data-print="summary">One-page summary<small>key facts, people and results</small></button>${pr === 2 ? `<button data-print="full">Full profile<small>every tab, several pages</small></button>` : ""}</div></details>` : ""}<button class="pbtn" id="hidePanel" aria-label="Hide side panel">Hide panel<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3l5 5-5 5"/></svg></button></div>`;
+const hideBtn = pr => `<div class="ptop">${pr ? `<button class="pbtn" id="cmpBtn" title="Compare this with another district or county"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3h5v10H2zM9 3h5v10H9z"/></svg>Compare</button>` : ""}${pr ? `<details class="pmenu"><summary class="pbtn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6V2h8v4M4 12H2.5V6.5h11V12H12M4 9.5h8V14H4z"/></svg>Print</summary><div><button data-print="summary">One-page summary<small>key facts, people and results</small></button>${pr === 2 ? `<button data-print="full">Full profile<small>every tab, several pages</small></button>` : ""}<button data-csv="1">Download data (CSV)<small>every measure, as a spreadsheet</small></button></div></details>` : ""}<button class="pbtn" id="hidePanel" aria-label="Hide side panel">Hide panel<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3l5 5-5 5"/></svg></button></div>`;
 function setPanel(open) {
   document.querySelector("main").classList.toggle("collapsed", !open); store("azmap-panel", open ? "open" : "closed");
   setTimeout(() => { map.invalidateSize(); if (S.layers.ld) { lockView(); labelVis(); } }, 280);
@@ -1533,6 +1534,7 @@ function printProfile(mode) {
   window.addEventListener("afterprint", done);
   setTimeout(() => window.print(), 60);
 }
+document.addEventListener("click", e => { const c = e.target.closest("[data-csv]"); if (c) { c.closest("details").open = false; profileCSV(); } });
 document.addEventListener("click", e => { const b = e.target.closest("[data-print]"); if (b) { b.closest("details").open = false; printProfile(b.dataset.print); }
   else document.querySelectorAll("details.pmenu[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
 // ---------- compare two districts or counties side by side ----------
@@ -1743,6 +1745,38 @@ function cmBlock(lv, key, unitW) {
     <div style="margin-top:8px">${s.bands.map(([l, v]) => `<div class="ebar"><span class="en">${l}</span><span class="et"><i style="width:${(100 * v / mx).toFixed(1)}%;background:#7d766c"></i></span><span class="ev2">${v.toFixed(1)}%</span></div>`).join("")}</div>
     <p class="note" style="margin:4px 0 10px">${fmt(s.workers)} workers living in this ${unitW}. Census American Community Survey ${esc(C.vintage || "")} 5-year estimates (tables B08301, B08303)${lv === "co" ? "" : `, added up from census tracts whose centre is in this ${unitW}`}. The average is estimated from the Census time bands.</p>`;
 }
+// ---------- download a whole profile as a spreadsheet ----------
+function csvDownload(rows, name) {
+  const q = v => v == null ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
+  const blob = new Blob(["﻿" + rows.map(r => r.map(q).join(",")).join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" }), a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function profileCSV() {
+  let x, title, lv;
+  if (S.city) { const c = cityData(S.city); if (!c) return; x = cityVals(c, S.city); title = S.city; lv = "cities"; }
+  else if (S.sel) { lv = S.sel[0]; const p = feat(lv, S.sel[1]).properties; x = distVals(lv, p); title = lv === "co" ? p.name + " County" : dname(lv, p); }
+  else return;
+  const HM = (S.data.safety_health && S.data.safety_health.health.measures) || {};
+  const all = RANK.flatMap(([g, ms]) => ms.map(m => [g, m]));
+  // where it ranks among its peers, for context
+  const peers = lv === "cities" ? S.data.cities.features.map(f => f.properties.name).map(n => cityVals(cityData(n), n)) : S.data[lv].features.map(f => distVals(lv, f.properties));
+  const rows = [["Profile", title], ["Downloaded", new Date().toISOString().slice(0, 10)], ["Source", location.href.split("#")[0]], [], ["Topic", "Measure", "Value", "Value (as shown)", "Rank", "Out of"]];
+  for (const [g, m] of all) { let v; try { v = m[3](x); } catch (e) { v = null; } if (v == null || Number.isNaN(v)) continue;
+    const vs = peers.map(p => { try { return m[3](p); } catch (e) { return null; } }).filter(w => w != null && !Number.isNaN(w)).sort((a, b) => b - a);
+    rows.push([g, m[1] || (HM[m[0].slice(2)] || {}).label || m[0], Math.round(v * 1e4) / 1e4, m[2](v), vs.indexOf(v) + 1 || "", vs.length]); }
+  rows.push([], ["Rank 1 = highest value. Sources: see the map's profile notes and data API."]);
+  csvDownload(rows, `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-profile.csv`);
+}
+// ---------- inflation ----------
+S.real = false;
+function cpiFactor(year) {   // multiply dollars of `year` by this to get dollars of the latest full year
+  const C = S.data.taxes && S.data.taxes.cpi && S.data.taxes.cpi.annual; if (!C) return null;
+  const ys = Object.keys(C).map(Number).sort(), base = ys[ys.length - 1], v = C[year] ?? (C[Math.floor(year)] + C[Math.ceil(year)]) / 2;
+  return v ? C[base] / v : null;
+}
+const cpiBase = () => { const C = S.data.taxes && S.data.taxes.cpi && S.data.taxes.cpi.annual; return C ? Math.max(...Object.keys(C).map(Number)) : null; };
+const realToggle = () => cpiBase() ? `<label class="realtg"><input type="checkbox" data-real ${S.real ? "checked" : ""}> Adjust for inflation (${cpiBase()} dollars)</label>` : "";
+document.addEventListener("change", e => { if (e.target.matches("[data-real]")) { S.real = e.target.checked; const y = (document.querySelector(".dbody") || $("panel")).scrollTop; panel(); const b = document.querySelector(".dbody") || $("panel"); if (b) b.scrollTop = y; } });
 // ---------- taxes: trends, property tax, sales tax collections ----------
 function miniLine(series, f, label, o = {}) {   // series: [[name, [[x, y|null]...], colour, dashed]]
   const W = 340, H = o.h || 118, Lp = 46, R = 10, T = 10, B = 20, xs = series[0][1].map(p => p[0]);
@@ -1761,16 +1795,17 @@ function txTrendBlock(lv, key, name) {
   const T = S.data.taxes && S.data.taxes.trend, r = txTrendRec(lv, key); if (!T || !r || T.years.length < 2) return "";
   const az = T.state, yrs = T.years, $k = v => "$" + (v >= 1e5 ? Math.round(v / 1000) + "k" : fmt(Math.round(v)));
   const ser = (rec, fn) => yrs.map((y, j) => [y, rec && rec[j] && rec[j][0] ? fn(rec[j]) : null]);
-  const agi = x => 1000 * x[1] / x[0], eff = x => x[1] > 0 ? 100 * x[2] / x[1] : null, eitc = x => 100 * x[3] / x[0];
+  const agiN = (x, y) => 1000 * x[1] / x[0] * (S.real ? cpiFactor(y) || 1 : 1), eff = x => x[1] > 0 ? 100 * x[2] / x[1] : null, eitc = x => 100 * x[3] / x[0];
+  const serY = (rec, fn) => yrs.map((y, j) => [y, rec && rec[j] && rec[j][0] ? fn(rec[j], y) : null]);
   const first = r.find(x => x), last = r[r.length - 1]; if (!first || !last) return "";
-  const ch = 100 * (agi(last) / agi(first) - 1);
-  return `<div class="meta" style="margin:12px 0 2px;font-weight:600">Since ${yrs[r.indexOf(first)]}: average income per return ${ch >= 0 ? "up" : "down"} ${Math.abs(ch).toFixed(0)}%</div>
-    ${miniLine([[name, ser(r, agi), "#3d8b5a"], ["Arizona", ser(az, agi), "#8a8f96", lv !== "state"]].slice(0, lv === "state" ? 1 : 2), $k, "Average income per tax return by year")}
+  const ch = 100 * (agiN(last, yrs[yrs.length - 1]) / agiN(first, yrs[r.indexOf(first)]) - 1);
+  return `<div class="meta" style="margin:12px 0 2px;font-weight:600">Since ${yrs[r.indexOf(first)]}: average income per return ${ch >= 0 ? "up" : "down"} ${Math.abs(ch).toFixed(0)}%${S.real ? " after inflation" : ""}</div>${realToggle()}
+    ${miniLine([[name, serY(r, agiN), "#3d8b5a"], ["Arizona", serY(az, agiN), "#8a8f96", lv !== "state"]].slice(0, lv === "state" ? 1 : 2), $k, "Average income per tax return by year")}
     <div class="meta" style="margin:8px 0 2px;font-weight:600">Average federal income tax rate</div>
     ${miniLine([[name, ser(r, eff), "#2f6fb0"], ["Arizona", ser(az, eff), "#8a8f96", true]].slice(0, lv === "state" ? 1 : 2), v => v.toFixed(1) + "%", "Average federal income tax rate by year")}
     <div class="meta" style="margin:8px 0 2px;font-weight:600">Returns claiming the EITC</div>
     ${miniLine([[name, ser(r, eitc), "#c0622b"], ["Arizona", ser(az, eitc), "#8a8f96", true]].slice(0, lv === "state" ? 1 : 2), v => v.toFixed(1) + "%", "Share of returns claiming the EITC by year")}
-    <p class="note" style="margin:2px 0 10px">Same IRS sources, tax years ${yrs[0]}–${yrs[yrs.length - 1]}, in current dollars (not adjusted for inflation).${lv === "co" || lv === "state" ? "" : " Districts and cities use the same 2020 population split every year."}</p>`;
+    <p class="note" style="margin:2px 0 10px">Same IRS sources, tax years ${yrs[0]}–${yrs[yrs.length - 1]}, ${S.real ? `income in ${cpiBase()} dollars (CPI-U, U.S. city average)` : "in dollars of each year (not adjusted for inflation)"}.${lv === "co" || lv === "state" ? "" : " Districts and cities use the same 2020 population split every year."}</p>`;
 }
 // property tax
 const PROP = () => (S.data.taxes && S.data.taxes.property) || {};
@@ -1815,14 +1850,14 @@ function collCity(name) { const C = COLL(); if (!C || !C.retail[name]) return nu
 function collBlock(name, pop) {
   const x = collCity(name); if (!x || !x.last) return "";
   const { C, r, last, prev, fy } = x, ch = prev && prev[0] && prev[1] === 12 && last[1] === 12 ? 100 * (last[0] / prev[0] - 1) : null;
-  const pts = C.fy.map((y, j) => ["FY" + String(y).slice(2), r[j] && r[j][1] === 12 ? r[j][0] : null]); while (pts.length && pts[pts.length - 1][1] == null) pts.pop(); while (pts.length && pts[0][1] == null) pts.shift();
+  const pts = C.fy.map((y, j) => ["FY" + String(y).slice(2), r[j] && r[j][1] === 12 ? r[j][0] * (S.real ? cpiFactor(y - .5) || 1 : 1) : null]); while (pts.length && pts[pts.length - 1][1] == null) pts.pop(); while (pts.length && pts[0][1] == null) pts.shift();
   const rest = (C.restaurant || {})[name], hot = (C.hotel || {})[name];
   return `<h3>Sales tax collected · fiscal year ${fy - 1}–${String(fy).slice(2)}</h3><div class="kpi">
       <div><b>${$big(last[0])}</b><span>city retail sales tax collected${ch != null ? ` (${ch >= 0 ? "+" : ""}${ch.toFixed(1)}% vs. the year before${prev[3] !== last[3] ? `; the city's rate went from ${prev[3]}% to ${last[3]}%` : ""})` : ""}</span></div>
       <div><b>$${fmt(Math.round(last[0] / pop))}</b><span>per resident</span></div>
       <div><b>${$big(last[2])}</b><span>taxable retail sales, estimated from the city's ${last[3]}% rate</span></div>
       ${rest ? `<div><b>${$big(rest)}</b><span>from restaurants and bars</span></div>` : ""}${hot ? `<div><b>${$big(hot)}</b><span>from hotels and motels</span></div>` : ""}</div>
-    ${pts.filter(p => p[1] != null).length > 1 ? `<div class="meta" style="margin:8px 0 2px;font-weight:600">City retail sales tax collected, by fiscal year</div>${miniLine([[name, pts, "#3d8b5a"]], v => $big(v).replace(" million", "M").replace(" billion", "B"), "Retail sales tax collected by fiscal year", { zero: true })}` : ""}
+    ${pts.filter(p => p[1] != null).length > 1 ? `<div class="meta" style="margin:8px 0 2px;font-weight:600">City retail sales tax collected, by fiscal year${S.real ? ` (${cpiBase()} dollars)` : ""}</div>${realToggle()}${miniLine([[name, pts, "#3d8b5a"]], v => $big(v).replace(" million", "M").replace(" billion", "B"), "Retail sales tax collected by fiscal year", { zero: true })}` : ""}
     <p class="note" style="margin:4px 0 10px">City share only (the state and county collect their own on top). Arizona Department of Revenue figures compiled by Northern Arizona University's Arizona Hospitality Research and Resource Center; fiscal years run July–June. Rate changes during a year make the sales estimate approximate. Years with a month missing from the published tables are left off the chart.</p>`;
 }
 function collList(i) {
@@ -1840,25 +1875,68 @@ async function schoolDistrictsAt(lat, lon) {
   for (const [k, t] of Object.entries(SDT)) for (const x of g[k] || []) out.push({ t, name: x.NAME, geoid: x.GEOID });
   return out;
 }
+const FIRE_URL = "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/Arizona_Fire_Districts_Spatial_Join/FeatureServer/0/query";
+async function fireAt(lat, lon) {   // Arizona DFFM fire service areas; CORS-enabled ArcGIS service
+  const r = await fetch(`${FIRE_URL}?geometry=${lon},${lat}&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=NAME,TYPE_&returnGeometry=false&f=json`);
+  const j = await r.json(); return ((j.features || []).map(f => f.attributes).find(a => /district/i.test(a.TYPE_ || "")) || null);
+}
+const fireBase = n => norm(String(n).replace(/\b(fire|district|medical|rescue|f\.?d\.?|and|&|department|dept|volunteer|joint)\b/ig, ""));
+function homeValue(ci, co) {   // Zillow typical home value: the city's, else the county's, else none
+  const H = S.data.housing || {}, last = s => s && s.length ? s[s.length - 1][1] : null;
+  return (ci && H.cities && H.cities[ci.name] && last(H.cities[ci.name].home_value)) || (co && H.counties && H.counties[co.name] && last(H.counties[co.name].home_value)) || null;
+}
 async function propAt(lat, lon, w, el) {
   if (!el) return; if (!S.data.taxes) { need("taxes"); await lazy.taxes; }
+  if (!S.data.housing) { need("housing"); await lazy.housing; }
   const P = PROP(), A = P.abstract, co = w.co && w.co.properties, ci = w.city && w.city.properties; if (!A || !co) { el.innerHTML = ""; return; }
   const avg = A.avg[co.name];
-  const fallback = () => { el.innerHTML = avg ? `<div class="ic-t">${esc(co.name)} County average: <b>$${avg[2].toFixed(2)}</b> per $100 of assessed value (${A.avg_year}, all taxing districts combined). Rates at a specific address vary with its school and special districts.</div>` : ""; };
-  const M = P.maricopa; if (co.name !== "Maricopa" || !M) return fallback();
+  const fallback = () => { el.innerHTML = avg ? `<div class="ic-t">${esc(co.name)} County average: <b>$${avg[2].toFixed(2)}</b> per $100 of assessed value (${A.avg_year}, all taxing districts combined). Rates at a specific address vary with its school and special districts; exact rates here are available for Maricopa and Pima counties.</div>` + billBox(avg[2], null, ci, co, A) : ""; wireBill(el); };
+  const M = co.name === "Maricopa" ? P.maricopa : co.name === "Pima" ? P.pima : null; if (!M) return fallback();
   let sds = []; try { sds = await schoolDistrictsAt(lat, lon); } catch (e) { console.warn("school districts", e); }
-  const parts = M.countywide.map(([n, r]) => [n, r]);
-  if (M.college) parts.push(["Maricopa Community Colleges", M.college.p + M.college.s]);
-  const cr = ci && maricopaCity(ci.name); if (cr) parts.push([`${ci.name} (city)`, cr.p + cr.s]);
-  let miss = [];
-  for (const sd of sds) { const b = sdBase(sd.name), order = sd.t === "H" ? ["H"] : sd.t === "U" ? ["U", "E"] : ["E", "U"];   // some unified districts are listed with the elementary ones
-    let hit = null; for (const t of order) { const tbl = M.schools[t] || {}, k = Object.keys(tbl).find(x => sdBase(x) === b); if (k) { hit = tbl[k]; break; } }
-    if (hit) parts.push([sd.name.replace(/ District$/, ""), hit.p + hit.s]); else miss.push(sd.name); }
   if (!sds.length) return fallback();
+  const parts = M.countywide.map(([n, r]) => [n, r]), miss = [], notes = [];
+  let schoolP = 0, schoolKnown = co.name === "Maricopa";
+  if (co.name === "Maricopa") {
+    if (M.college) parts.push(["Maricopa Community Colleges", M.college.p + M.college.s]);
+    const cr = ci && maricopaCity(ci.name); if (cr) parts.push([`${ci.name} (city)`, cr.p + cr.s]);
+    for (const sd of sds) { const b = sdBase(sd.name), order = sd.t === "H" ? ["H"] : sd.t === "U" ? ["U", "E"] : ["E", "U"];   // some unified districts are listed with the elementary ones
+      let hit = null; for (const t of order) { const tbl = M.schools[t] || {}, k = Object.keys(tbl).find(x => sdBase(x) === b); if (k) { hit = tbl[k]; break; } }
+      if (hit) { parts.push([sd.name.replace(/ District$/, ""), hit.p + hit.s]); schoolP += hit.p; } else miss.push(sd.name); }
+    if (!ci) { let fd = null; try { fd = await fireAt(lat, lon); } catch (e) { console.warn("fire district", e); }
+      if (fd) { const b = fireBase(fd.NAME), k = Object.keys(M.fire || {}).find(x => fireBase(x) === b) || Object.keys(M.fire || {}).find(x => fireBase(x) && (fireBase(x).startsWith(b) || b.startsWith(fireBase(x))));
+        if (k) parts.push([fd.NAME, M.fire[k]]); else notes.push(`${esc(fd.NAME)} also levies a tax here (rate not found)`); }
+      else notes.push("outside city limits a fire district may add more"); }
+  } else {
+    if (M.college) parts.push(["Pima Community College", M.college]);
+    const cr = ci && (M.cities || {})[ci.name]; if (cr != null) parts.push([`${ci.name} (city)`, cr]); else if (ci) notes.push(`${esc(ci.name)} levies no city property tax`);
+    for (const sd of sds) { const b = sdBase(sd.name), k = Object.keys(M.schools).find(x => sdBase(x) === b);
+      if (k) parts.push([sd.name.replace(/ District$/, ""), M.schools[k]]); else miss.push(sd.name); }
+    if (!ci) notes.push("fire districts outside city limits aren't included");
+  }
   const total = parts.reduce((t, x) => t + x[1], 0);
   el.innerHTML = `<div class="ic-t">About <b>$${total.toFixed(2)}</b> per $100 of assessed value (${M.tax_year} rates)${avg ? `; county average $${avg[2].toFixed(2)}` : ""}.</div>
     <details class="adx"><summary>What adds up to that</summary>${parts.sort((a, b) => b[1] - a[1]).map(([n, r]) => `<div class="adx-r"><span>${esc(n)}</span><b>$${r.toFixed(2)}</b></div>`).join("")}</details>
-    <p class="meta" style="font-size:11px;margin:4px 0 0">${!ci ? "Outside city limits a fire district usually adds more. " : ""}Career and technical districts (EVIT, West-MEC) and special improvement or lighting districts aren't included${miss.length ? `; no rate found for ${esc(miss.join(", "))}` : ""}. Example: a home with a $300,000 limited value is assessed at $30,000, so about $${fmt(Math.round(300 * total))} a year before rebates.</p>`;
+    <p class="meta" style="font-size:11px;margin:4px 0 0">${notes.length ? notes.join("; ") + ". " : ""}${co.name === "Maricopa" ? "Career and technical districts (EVIT, West-MEC) and" : "Special"} improvement or lighting districts aren't included${miss.length ? `; no rate found for ${esc(miss.join(", "))}` : ""}.${co.name === "Pima" ? " Source: Pima County's annual financial report." : ""}</p>`
+    + billBox(total, schoolKnown ? schoolP : null, ci, co, A);
+  wireBill(el);
+}
+function billBox(rate, schoolP, ci, co, A) {
+  const hv = homeValue(ci, co), ratio = (A.lpv_fcv || {})[co.name] || .6;
+  const lv = hv ? Math.round(hv * ratio / 1000) * 1000 : 250000;
+  return `<div class="bill" data-rate="${rate}" data-sp="${schoolP ?? ""}"><div class="ic-l">Estimated yearly bill for a home</div>
+    <label class="bill-in">Limited value <span>$</span><input type="text" inputmode="numeric" value="${fmt(lv)}" aria-label="Limited property value"></label>
+    <div class="bill-out"></div>
+    <p class="meta" style="font-size:11px;margin:2px 0 0">The limited value is on your county assessor's valuation notice${hv ? `; this starts at ${esc(ci ? ci.name : co.name + " County")}'s typical home ($${fmt(Math.round(hv / 1000) * 1000)} on Zillow) times ${Math.round(ratio * 100)}%, the county's ratio of limited to full cash value` : ""}. Owner-occupied homes are assessed at 10%.</p></div>`;
+}
+function wireBill(el) {
+  const b = el.querySelector(".bill"); if (!b) return;
+  const inp = b.querySelector("input"), out = b.querySelector(".bill-out"), rate = +b.dataset.rate, sp = b.dataset.sp === "" ? null : +b.dataset.sp;
+  const go = () => { const v = +inp.value.replace(/[^\d.]/g, ""); if (!v) { out.innerHTML = ""; return; }
+    const av = v * .1, gross = av * rate / 100, reb = sp != null ? Math.min(600, av * .5 * sp / 100) : null;
+    out.innerHTML = `<div class="adx-r"><span>Assessed value (10%)</span><b>$${fmt(Math.round(av))}</b></div><div class="adx-r"><span>Tax at $${rate.toFixed(2)} per $100</span><b>$${fmt(Math.round(gross))}</b></div>`
+      + (reb != null ? `<div class="adx-r"><span>State homeowner rebate<small>up to half the school districts' primary tax, at most $600</small></span><b>−$${fmt(Math.round(reb))}</b></div><div class="adx-r"><span><b>About</b></span><b>$${fmt(Math.round(gross - reb))} a year</b></div>`
+        : `<div class="adx-r"><span>Owner-occupied homes also get a state rebate of up to $600</span><b></b></div>`); };
+  inp.oninput = go; inp.onblur = () => { const v = +inp.value.replace(/[^\d.]/g, ""); if (v) inp.value = fmt(Math.round(v)); }; go();
 }
 const miAway = (la1, lo1, la2, lo2) => { const k = Math.cos((la1 + la2) / 2 * Math.PI / 180); return 69.05 * Math.hypot(la2 - la1, (lo2 - lo1) * k); };
 function segMi(la, lo, a, b) { const k = Math.cos(la * Math.PI / 180), px = lo * k, ax = a[0] * k, bx = b[0] * k, dx = bx - ax, dy = b[1] - a[1], L = dx * dx + dy * dy, t = L ? Math.max(0, Math.min(1, ((px - ax) * dx + (la - a[1]) * dy) / L)) : 0; return 69.05 * Math.hypot(px - (ax + t * dx), la - (a[1] + t * dy)); }
@@ -1873,9 +1951,15 @@ async function nearAt(lat, lon, el) {
   const routes = ((T.transit || {}).routes || []).map(r => { let m = 1e9; for (const ln of r.g) for (let j = 1; j < ln.length; j++) { const v = segMi(lat, lon, ln[j - 1], ln[j]); if (v < m) m = v; } return [r, m]; }).filter(x => x[1] <= .5).sort((a, b) => a[1] - b[1]);
   const ag = T.transit && T.transit.agencies || {};
   let h = "";
-  if (cool.length) h += `<div class="ic-l">Nearest cooling centers and water stations</div>${cool.map(([c, m]) => `<div class="adx-r"><span>${esc(c.n)}<small>${esc(c.kind || "")}${c.hours ? " · " + esc(c.hours) : ""}</small></span><b>${d(m)}</b></div>`).join("")}${H.cooling && cool[0] && cool[0][0].season ? `<p class="meta" style="font-size:11px;margin:2px 0 0">Open in heat season (${esc(cool[0][0].season)}); call ahead.</p>` : ""}`;
+  if (cool.length) h += `<div class="ic-l">Nearest cooling centers and water stations</div>${cool.map(([c, m]) => `<div class="adx-r"><span>${esc(c.n)}<small>${esc(c.kind || "")}${c.hours ? " · " + esc(c.hours.replace(/(\d{1,2})_(\d\d)_([AP]M)/g, (m, h, mi, ap) => `${h}${mi === "00" ? "" : ":" + mi}${ap.toLowerCase()}`)) : ""}</small></span><b>${d(m)}</b></div>`).join("")}${H.cooling && cool[0] && cool[0][0].season ? `<p class="meta" style="font-size:11px;margin:2px 0 0">Open in heat season (${esc(cool[0][0].season)}); call ahead.</p>` : ""}`;
   h += `<div class="ic-l">Transit nearby</div>`;
   h += routes.length ? `<div class="ic-t">${routes.slice(0, 6).map(([r, m]) => `<span class="trt" style="border-color:${esc(r.c || "#888")}">${esc(r.s || r.l)}</span>`).join(" ")}${routes.length > 6 ? ` +${routes.length - 6} more` : ""} <span class="mut">within ½ mile${routes[0] ? ` (${esc((ag[routes[0][0].a] || {}).n || "")})` : ""}</span></div>` : `<div class="ic-t mut">No transit routes within ½ mile.</div>`;
+  if (!S.data.stops) { need("stops"); await lazy.stops; }
+  const BS = S.data.stops || {}, seenStop = new Set(), stops = (BS.stops || []).map(x => [x, miAway(lat, lon, x[0], x[1])]).filter(x => x[1] <= 1).sort((a, b) => a[1] - b[1])
+    .filter(([x]) => { const k = x[2].toLowerCase().replace(/\W/g, ""); if (seenStop.has(k)) return false; seenStop.add(k); return true; }).slice(0, 3);
+  for (const [x, m] of stops) { const rs = ((T.transit || {}).routes || []).filter(r => r.m !== "Light rail / streetcar" && r.g.some(ln => ln.some((p, j) => j && segMi(x[0], x[1], ln[j - 1], p) < .04))).slice(0, 5);
+    h += `<div class="adx-r"><span>${esc(x[2])}<small>bus stop${rs.length ? " · " + rs.map(r => esc(r.s || r.l)).join(", ") : ""}</small></span><b>${d(m)}</b></div>`; }
+  if (BS.stops && !stops.length) h += `<div class="ic-t mut">No bus stops within a mile.</div>`;
   if (st && st[1] < 15) h += `<div class="adx-r"><span>${esc(st[0].n)}<small>light rail / streetcar station</small></span><b>${d(st[1])}</b></div>`;
   if (am) h += `<div class="adx-r"><span>${esc(am[0].n)}<small>${am[0].type === "TRAIN" ? "Amtrak station" : "Amtrak bus stop"}</small></span><b>${d(am[1])}</b></div>`;
   el.innerHTML = h;
