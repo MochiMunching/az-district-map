@@ -1,0 +1,1627 @@
+{
+ "aviation": {
+  "name": "Aviation Facilities",
+  "geometryType": "esriGeometryPoint",
+  "fields": [
+   [
+    "OBJECTID",
+    "esriFieldTypeOID",
+    "OBJECTID"
+   ],
+   [
+    "EFF_DATE",
+    "esriFieldTypeString",
+    "EFF_DATE"
+   ],
+   [
+    "SITE_NO",
+    "esriFieldTypeString",
+    "SITE_NO"
+   ],
+   [
+    "SITE_TYPE_CODE",
+    "esriFieldTypeString",
+    "SITE_TYPE_CODE"
+   ],
+   [
+    "STATE_CODE",
+    "esriFieldTypeString",
+    "STATE_CODE"
+   ],
+   [
+    "ARPT_ID",
+    "esriFieldTypeString",
+    "ARPT_ID"
+   ],
+   [
+    "CITY",
+    "esriFieldTypeString",
+    "CITY"
+   ],
+   [
+    "COUNTRY_CODE",
+    "esriFieldTypeString",
+    "COUNTRY_CODE"
+   ],
+   [
+    "REGION_CODE",
+    "esriFieldTypeString",
+    "REGION_CODE"
+   ],
+   [
+    "ADO_CODE",
+    "esriFieldTypeString",
+    "ADO_CODE"
+   ],
+   [
+    "STATE_NAME",
+    "esriFieldTypeString",
+    "STATE_NAME"
+   ],
+   [
+    "COUNTY_NAME",
+    "esriFieldTypeString",
+    "COUNTY_NAME"
+   ],
+   [
+    "COUNTY_ASSOC_STATE",
+    "esriFieldTypeString",
+    "COUNTY_ASSOC_STATE"
+   ],
+   [
+    "ARPT_NAME",
+    "esriFieldTypeString",
+    "ARPT_NAME"
+   ],
+   [
+    "OWNERSHIP_TYPE_CODE",
+    "esriFieldTypeString",
+    "OWNERSHIP_TYPE_CODE"
+   ],
+   [
+    "FACILITY_USE_CODE",
+    "esriFieldTypeString",
+    "FACILITY_USE_CODE"
+   ],
+   [
+    "LAT_DEG",
+    "esriFieldTypeInteger",
+    "LAT_DEG"
+   ],
+   [
+    "LAT_MIN",
+    "esriFieldTypeInteger",
+    "LAT_MIN"
+   ],
+   [
+    "LAT_SEC",
+    "esriFieldTypeDouble",
+    "LAT_SEC"
+   ],
+   [
+    "LAT_HEMIS",
+    "esriFieldTypeString",
+    "LAT_HEMIS"
+   ],
+   [
+    "LAT_DECIMAL",
+    "esriFieldTypeDouble",
+    "LAT_DECIMAL"
+   ],
+   [
+    "LONG_DEG",
+    "esriFieldTypeInteger",
+    "LONG_DEG"
+   ],
+   [
+    "LONG_MIN",
+    "esriFieldTypeInteger",
+    "LONG_MIN"
+   ],
+   [
+    "LONG_SEC",
+    "esriFieldTypeDouble",
+    "LONG_SEC"
+   ],
+   [
+    "LONG_HEMIS",
+    "esriFieldTypeString",
+    "LONG_HEMIS"
+   ],
+   [
+    "LONG_DECIMAL",
+    "esriFieldTypeDouble",
+    "LONG_DECIMAL"
+   ],
+   [
+    "SURVEY_METHOD_CODE",
+    "esriFieldTypeString",
+    "SURVEY_METHOD_CODE"
+   ],
+   [
+    "ELEV",
+    "esriFieldTypeDouble",
+    "ELEV"
+   ],
+   [
+    "ELEV_METHOD_CODE",
+    "esriFieldTypeString",
+    "ELEV_METHOD_CODE"
+   ],
+   [
+    "MAG_VARN",
+    "esriFieldTypeInteger",
+    "MAG_VARN"
+   ],
+   [
+    "MAG_HEMIS",
+    "esriFieldTypeString",
+    "MAG_HEMIS"
+   ],
+   [
+    "MAG_VARN_YEAR",
+    "esriFieldTypeInteger",
+    "MAG_VARN_YEAR"
+   ],
+   [
+    "TPA",
+    "esriFieldTypeInteger",
+    "TPA"
+   ],
+   [
+    "CHART_NAME",
+    "esriFieldTypeString",
+    "CHART_NAME"
+   ],
+   [
+    "DIST_CITY_TO_AIRPORT",
+    "esriFieldTypeInteger",
+    "DIST_CITY_TO_AIRPORT"
+   ],
+   [
+    "DIRECTION_CODE",
+    "esriFieldTypeString",
+    "DIRECTION_CODE"
+   ],
+   [
+    "ACREAGE",
+    "esriFieldTypeInteger",
+    "ACREAGE"
+   ],
+   [
+    "RESP_ARTCC_ID",
+    "esriFieldTypeString",
+    "RESP_ARTCC_ID"
+   ],
+   [
+    "COMPUTER_ID",
+    "esriFieldTypeString",
+    "COMPUTER_ID"
+   ],
+   [
+    "ARTCC_NAME",
+    "esriFieldTypeString",
+    "ARTCC_NAME"
+   ],
+   [
+    "FSS_ON_ARPT_FLAG",
+    "esriFieldTypeString",
+    "FSS_ON_ARPT_FLAG"
+   ],
+   [
+    "FSS_ID",
+    "esriFieldTypeString",
+    "FSS_ID"
+   ],
+   [
+    "FSS_NAME",
+    "esriFieldTypeString",
+    "FSS_NAME"
+   ],
+   [
+    "PHONE_NO",
+    "esriFieldTypeString",
+    "PHONE_NO"
+   ],
+   [
+    "TOLL_FREE_NO",
+    "esriFieldTypeString",
+    "TOLL_FREE_NO"
+   ],
+   [
+    "ALT_FSS_ID",
+    "esriFieldTypeString",
+    "ALT_FSS_ID"
+   ],
+   [
+    "ALT_FSS_NAME",
+    "esriFieldTypeString",
+    "ALT_FSS_NAME"
+   ],
+   [
+    "ALT_TOLL_FREE_NO",
+    "esriFieldTypeString",
+    "ALT_TOLL_FREE_NO"
+   ],
+   [
+    "NOTAM_ID",
+    "esriFieldTypeString",
+    "NOTAM_ID"
+   ],
+   [
+    "NOTAM_FLAG",
+    "esriFieldTypeString",
+    "NOTAM_FLAG"
+   ],
+   [
+    "ACTIVATION_DATE",
+    "esriFieldTypeString",
+    "ACTIVATION_DATE"
+   ],
+   [
+    "ARPT_STATUS",
+    "esriFieldTypeString",
+    "ARPT_STATUS"
+   ],
+   [
+    "FAR_139_TYPE_CODE",
+    "esriFieldTypeString",
+    "FAR_139_TYPE_CODE"
+   ],
+   [
+    "FAR_139_CARRIER_SER_CODE",
+    "esriFieldTypeString",
+    "FAR_139_CARRIER_SER_CODE"
+   ],
+   [
+    "ARFF_CERT_TYPE_DATE",
+    "esriFieldTypeString",
+    "ARFF_CERT_TYPE_DATE"
+   ],
+   [
+    "NASP_CODE",
+    "esriFieldTypeString",
+    "NASP_CODE"
+   ],
+   [
+    "ASP_ANLYS_DTRM_CODE",
+    "esriFieldTypeString",
+    "ASP_ANLYS_DTRM_CODE"
+   ],
+   [
+    "CUST_FLAG",
+    "esriFieldTypeString",
+    "CUST_FLAG"
+   ],
+   [
+    "LNDG_RIGHTS_FLAG",
+    "esriFieldTypeString",
+    "LNDG_RIGHTS_FLAG"
+   ],
+   [
+    "JOINT_USE_FLAG",
+    "esriFieldTypeString",
+    "JOINT_USE_FLAG"
+   ],
+   [
+    "MIL_LNDG_FLAG",
+    "esriFieldTypeString",
+    "MIL_LNDG_FLAG"
+   ],
+   [
+    "INSPECT_METHOD_CODE",
+    "esriFieldTypeString",
+    "INSPECT_METHOD_CODE"
+   ],
+   [
+    "INSPECTOR_CODE",
+    "esriFieldTypeString",
+    "INSPECTOR_CODE"
+   ],
+   [
+    "LAST_INSPECTION",
+    "esriFieldTypeString",
+    "LAST_INSPECTION"
+   ],
+   [
+    "LAST_INFO_RESPONSE",
+    "esriFieldTypeString",
+    "LAST_INFO_RESPONSE"
+   ],
+   [
+    "FUEL_TYPES",
+    "esriFieldTypeString",
+    "FUEL_TYPES"
+   ],
+   [
+    "AIRFRAME_REPAIR_SER_CODE",
+    "esriFieldTypeString",
+    "AIRFRAME_REPAIR_SER_CODE"
+   ],
+   [
+    "PWR_PLANT_REPAIR_SER",
+    "esriFieldTypeString",
+    "PWR_PLANT_REPAIR_SER"
+   ],
+   [
+    "BOTTLED_OXY_TYPE",
+    "esriFieldTypeString",
+    "BOTTLED_OXY_TYPE"
+   ],
+   [
+    "BULK_OXY_TYPE",
+    "esriFieldTypeString",
+    "BULK_OXY_TYPE"
+   ],
+   [
+    "LGT_SKED",
+    "esriFieldTypeString",
+    "LGT_SKED"
+   ],
+   [
+    "BCN_LGT_SKED",
+    "esriFieldTypeString",
+    "BCN_LGT_SKED"
+   ],
+   [
+    "TWR_TYPE_CODE",
+    "esriFieldTypeString",
+    "TWR_TYPE_CODE"
+   ],
+   [
+    "SEG_CIRCLE_MKR_FLAG",
+    "esriFieldTypeString",
+    "SEG_CIRCLE_MKR_FLAG"
+   ],
+   [
+    "BCN_LENS_COLOR",
+    "esriFieldTypeString",
+    "BCN_LENS_COLOR"
+   ],
+   [
+    "LNDG_FEE_FLAG",
+    "esriFieldTypeString",
+    "LNDG_FEE_FLAG"
+   ],
+   [
+    "MEDICAL_USE_FLAG",
+    "esriFieldTypeString",
+    "MEDICAL_USE_FLAG"
+   ],
+   [
+    "ARPT_PSN_SOURCE",
+    "esriFieldTypeString",
+    "ARPT_PSN_SOURCE"
+   ],
+   [
+    "POSITION_SRC_DATE",
+    "esriFieldTypeString",
+    "POSITION_SRC_DATE"
+   ],
+   [
+    "ARPT_ELEV_SOURCE",
+    "esriFieldTypeString",
+    "ARPT_ELEV_SOURCE"
+   ],
+   [
+    "ELEVATION_SRC_DATE",
+    "esriFieldTypeString",
+    "ELEVATION_SRC_DATE"
+   ],
+   [
+    "CONTR_FUEL_AVBL",
+    "esriFieldTypeString",
+    "CONTR_FUEL_AVBL"
+   ],
+   [
+    "TRNS_STRG_BUOY_FLAG",
+    "esriFieldTypeString",
+    "TRNS_STRG_BUOY_FLAG"
+   ],
+   [
+    "TRNS_STRG_HGR_FLAG",
+    "esriFieldTypeString",
+    "TRNS_STRG_HGR_FLAG"
+   ],
+   [
+    "TRNS_STRG_TIE_FLAG",
+    "esriFieldTypeString",
+    "TRNS_STRG_TIE_FLAG"
+   ],
+   [
+    "OTHER_SERVICES",
+    "esriFieldTypeString",
+    "OTHER_SERVICES"
+   ],
+   [
+    "WIND_INDCR_FLAG",
+    "esriFieldTypeString",
+    "WIND_INDCR_FLAG"
+   ],
+   [
+    "ICAO_ID",
+    "esriFieldTypeString",
+    "ICAO_ID"
+   ],
+   [
+    "MIN_OP_NETWORK",
+    "esriFieldTypeString",
+    "MIN_OP_NETWORK"
+   ],
+   [
+    "USER_FEE_FLAG",
+    "esriFieldTypeString",
+    "USER_FEE_FLAG"
+   ],
+   [
+    "CTA",
+    "esriFieldTypeString",
+    "CTA"
+   ]
+  ],
+  "maxRecordCount": 2000,
+  "error": null,
+  "az_count": 331,
+  "sample": [
+   {
+    "a": {
+     "OBJECTID": 348,
+     "EFF_DATE": "2026/11/26",
+     "SITE_NO": "00624.",
+     "SITE_TYPE_CODE": "A",
+     "STATE_CODE": "AZ",
+     "ARPT_ID": "26AZ",
+     "CITY": "AGUILA",
+     "COUNTRY_CODE": "US",
+     "REGION_CODE": "AWP",
+     "ADO_CODE": "PHX",
+     "STATE_NAME": "ARIZONA",
+     "COUNTY_NAME": "YAVAPAI",
+     "COUNTY_ASSOC_STATE": "AZ",
+     "ARPT_NAME": "FLYING DARES RANCH",
+     "OWNERSHIP_TYPE_CODE": "PR",
+     "FACILITY_USE_CODE": "PR",
+     "LAT_DEG": 34,
+     "LAT_MIN": 0,
+     "LAT_SEC": 43.099,
+     "LAT_HEMIS": "N",
+     "LAT_DECIMAL": 34.01197194,
+     "LONG_DEG": 113,
+     "LONG_MIN": 12,
+     "LONG_SEC": 10.694,
+     "LONG_HEMIS": "W",
+     "LONG_DECIMAL": -113.20297055,
+     "SURVEY_METHOD_CODE": "E",
+     "ELEV": 2192,
+     "ELEV_METHOD_CODE": "E",
+     "MAG_VARN": 13,
+     "MAG_HEMIS": "E",
+     "MAG_VARN_YEAR": 1985,
+     "TPA": null,
+     "CHART_NAME": "PHOENIX",
+     "DIST_CITY_TO_AIRPORT": 4,
+     "DIRECTION_CODE": "N",
+     "ACREAGE": null,
+     "RESP_ARTCC_ID": "ZAB",
+     "COMPUTER_ID": "ZCA",
+     "ARTCC_NAME": "ALBUQUERQUE",
+     "FSS_ON_ARPT_FLAG": "N",
+     "FSS_ID": "PRC",
+     "FSS_NAME": "PRESCOTT",
+     "PHONE_NO": "",
+     "TOLL_FREE_NO": "1-800-WX-BRIEF",
+     "ALT_FSS_ID": "",
+     "ALT_FSS_NAME": "",
+     "ALT_TOLL_FREE_NO": "",
+     "NOTAM_ID": "",
+     "NOTAM_FLAG": "N",
+     "ACTIVATION_DATE": "",
+     "ARPT_STATUS": "O",
+     "FAR_139_TYPE_CODE": "",
+     "FAR_139_CARRIER_SER_CODE": "",
+     "ARFF_CERT_TYPE_DATE": "",
+     "NASP_CODE": "",
+     "ASP_ANLYS_DTRM_CODE": "CONDL",
+     "CUST_FLAG": "",
+     "LNDG_RIGHTS_FLAG": "",
+     "JOINT_USE_FLAG": "",
+     "MIL_LNDG_FLAG": "",
+     "INSPECT_METHOD_CODE": "2",
+     "INSPECTOR_CODE": "N",
+     "LAST_INSPECTION": "",
+     "LAST_INFO_RESPONSE": "2008/05/20",
+     "FUEL_TYPES": "",
+     "AIRFRAME_REPAIR_SER_CODE": "",
+     "PWR_PLANT_REPAIR_SER": "",
+     "BOTTLED_OXY_TYPE": "",
+     "BULK_OXY_TYPE": "",
+     "LGT_SKED": "",
+     "BCN_LGT_SKED": "",
+     "TWR_TYPE_CODE": "NON-ATCT",
+     "SEG_CIRCLE_MKR_FLAG": "N",
+     "BCN_LENS_COLOR": "",
+     "LNDG_FEE_FLAG": "",
+     "MEDICAL_USE_FLAG": "",
+     "ARPT_PSN_SOURCE": "",
+     "POSITION_SRC_DATE": "",
+     "ARPT_ELEV_SOURCE": "",
+     "ELEVATION_SRC_DATE": "",
+     "CONTR_FUEL_AVBL": "",
+     "TRNS_STRG_BUOY_FLAG": "",
+     "TRNS_STRG_HGR_FLAG": "",
+     "TRNS_STRG_TIE_FLAG": "",
+     "OTHER_SERVICES": "",
+     "WIND_INDCR_FLAG": "Y",
+     "ICAO_ID": "",
+     "MIN_OP_NETWORK": "N",
+     "USER_FEE_FLAG": "",
+     "CTA": ""
+    },
+    "g": "{'x': -113.20297054989271, 'y': 34.01197194014839}"
+   },
+   {
+    "a": {
+     "OBJECTID": 349,
+     "EFF_DATE": "2026/11/26",
+     "SITE_NO": "00624.01",
+     "SITE_TYPE_CODE": "A",
+     "STATE_CODE": "AZ",
+     "ARPT_ID": "27AZ",
+     "CITY": "AGUILA",
+     "COUNTRY_CODE": "US",
+     "REGION_CODE": "AWP",
+     "ADO_CODE": "PHX",
+     "STATE_NAME": "ARIZONA",
+     "COUNTY_NAME": "MARICOPA",
+     "COUNTY_ASSOC_STATE": "AZ",
+     "ARPT_NAME": "EAGLE ROOST AIRPARK",
+     "OWNERSHIP_TYPE_CODE": "PR",
+     "FACILITY_USE_CODE": "PR",
+     "LAT_DEG": 33,
+     "LAT_MIN": 55,
+     "LAT_SEC": 9.66,
+     "LAT_HEMIS": "N",
+     "LAT_DECIMAL": 33.91935,
+     "LONG_DEG": 113,
+     "LONG_MIN": 10,
+     "LONG_SEC": 4.14,
+     "LONG_HEMIS": "W",
+     "LONG_DECIMAL": -113.16781666,
+     "SURVEY_METHOD_CODE": "E",
+     "ELEV": 2206,
+     "ELEV_METHOD_CODE": "E",
+     "MAG_VARN": 13,
+     "MAG_HEMIS": "E",
+     "MAG_VARN_YEAR": 1985,
+     "TPA": null,
+     "CHART_NAME": "PHOENIX",
+     "DIST_CITY_TO_AIRPORT": 2,
+     "DIRECTION_CODE": "S",
+     "ACREAGE": null,
+     "RESP_ARTCC_ID": "ZAB",
+     "COMPUTER_ID": "ZCA",
+     "ARTCC_NAME": "ALBUQUERQUE",
+     "FSS_ON_ARPT_FLAG": "N",
+     "FSS_ID": "PRC",
+     "FSS_NAME": "PRESCOTT",
+     "PHONE_NO": "",
+     "TOLL_FREE_NO": "1-800-WX-BRIEF",
+     "ALT_FSS_ID": "",
+     "ALT_FSS_NAME": "",
+     "ALT_TOLL_FREE_NO": "",
+     "NOTAM_ID": "",
+     "NOTAM_FLAG": "N",
+     "ACTIVATION_DATE": "",
+     "ARPT_STATUS": "O",
+     "FAR_139_TYPE_CODE": "",
+     "FAR_139_CARRIER_SER_CODE": "",
+     "ARFF_CERT_TYPE_DATE": "",
+     "NASP_CODE": "",
+     "ASP_ANLYS_DTRM_CODE": "CONDL",
+     "CUST_FLAG": "",
+     "LNDG_RIGHTS_FLAG": "",
+     "JOINT_USE_FLAG": "",
+     "MIL_LNDG_FLAG": "",
+     "INSPECT_METHOD_CODE": "2",
+     "INSPECTOR_CODE": "N",
+     "LAST_INSPECTION": "",
+     "LAST_INFO_RESPONSE": "2023/09/15",
+     "FUEL_TYPES": "",
+     "AIRFRAME_REPAIR_SER_CODE": "NONE",
+     "PWR_PLANT_REPAIR_SER": "NONE",
+     "BOTTLED_OXY_TYPE": "",
+     "BULK_OXY_TYPE": "",
+     "LGT_SKED": "SEE RMK",
+     "BCN_LGT_SKED": "",
+     "TWR_TYPE_CODE": "NON-ATCT",
+     "SEG_CIRCLE_MKR_FLAG": "Y",
+     "BCN_LENS_COLOR": "",
+     "LNDG_FEE_FLAG": "N",
+     "MEDICAL_USE_FLAG": "",
+     "ARPT_PSN_SOURCE": "FAA-EST",
+     "POSITION_SRC_DATE": "2006/09/02",
+     "ARPT_ELEV_SOURCE": "",
+     "ELEVATION_SRC_DATE": "",
+     "CONTR_FUEL_AVBL": "",
+     "TRNS_STRG_BUOY_FLAG": "",
+     "TRNS_STRG_HGR_FLAG": "",
+     "TRNS_STRG_TIE_FLAG": "",
+     "OTHER_SERVICES": "",
+     "WIND_INDCR_FLAG": "Y-L",
+     "ICAO_ID": "",
+     "MIN_OP_NETWORK": "N",
+     "USER_FEE_FLAG": "",
+     "CTA": ""
+    },
+    "g": "{'x': -113.16781666019996, 'y': 33.919350000125235}"
+   },
+   {
+    "a": {
+     "OBJECTID": 350,
+     "EFF_DATE": "2026/11/26",
+     "SITE_NO": "00624.02",
+     "SITE_TYPE_CODE": "A",
+     "STATE_CODE": "AZ",
+     "ARPT_ID": "28AZ",
+     "CITY": "AGUILA",
+     "COUNTRY_CODE": "US",
+     "REGION_CODE": "AWP",
+     "ADO_CODE": "PHX",
+     "STATE_NAME": "ARIZONA",
+     "COUNTY_NAME": "MARICOPA",
+     "COUNTY_ASSOC_STATE": "AZ",
+     "ARPT_NAME": "SAMPLEYS",
+     "OWNERSHIP_TYPE_CODE": "PR",
+     "FACILITY_USE_CODE": "PR",
+     "LAT_DEG": 33,
+     "LAT_MIN": 55,
+     "LAT_SEC": 22.106,
+     "LAT_HEMIS": "N",
+     "LAT_DECIMAL": 33.92280722,
+     "LONG_DEG": 113,
+     "LONG_MIN": 10,
+     "LONG_SEC": 52.692,
+     "LONG_HEMIS": "W",
+     "LONG_DECIMAL": -113.18130333,
+     "SURVEY_METHOD_CODE": "E",
+     "ELEV": 2208,
+     "ELEV_METHOD_CODE": "E",
+     "MAG_VARN": null,
+     "MAG_HEMIS": "",
+     "MAG_VARN_YEAR": null,
+     "TPA": null,
+     "CHART_NAME": "PHOENIX",
+     "DIST_CITY_TO_AIRPORT": 1,
+     "DIRECTION_CODE": "S",
+     "ACREAGE": 55,
+     "RESP_ARTCC_ID": "ZAB",
+     "COMPUTER_ID": "ZCA",
+     "ARTCC_NAME": "ALBUQUERQUE",
+     "FSS_ON_ARPT_FLAG": "N",
+     "FSS_ID": "PRC",
+     "FSS_NAME": "PRESCOTT",
+     "PHONE_NO": "",
+     "TOLL_FREE_NO": "1-800-WX-BRIEF",
+     "ALT_FSS_ID": "",
+     "ALT_FSS_NAME": "",
+     "ALT_TOLL_FREE_NO": "",
+     "NOTAM_ID": "",
+     "NOTAM_FLAG": "N",
+     "ACTIVATION_DATE": "",
+     "ARPT_STATUS": "O",
+     "FAR_139_TYPE_CODE": "",
+     "FAR_139_CARRIER_SER_CODE": "",
+     "ARFF_CERT_TYPE_DATE": "",
+     "NASP_CODE": "",
+     "ASP_ANLYS_DTRM_CODE": "CONDL",
+     "CUST_FLAG": "",
+     "LNDG_RIGHTS_FLAG": "",
+     "JOINT_USE_FLAG": "",
+     "MIL_LNDG_FLAG": "",
+     "INSPECT_METHOD_CODE": "2",
+     "INSPECTOR_CODE": "N",
+     "LAST_INSPECTION": "",
+     "LAST_INFO_RESPONSE": "2026/03/24",
+     "FUEL_TYPES": "",
+     "AIRFRAME_REPAIR_SER_CODE": "",
+     "PWR_PLANT_REPAIR_SER": "",
+     "BOTTLED_OXY_TYPE": "",
+     "BULK_OXY_TYPE": "",
+     "LGT_SKED": "",
+     "BCN_LGT_SKED": "",
+     "TWR_TYPE_CODE": "NON-ATCT",
+     "SEG_CIRCLE_MKR_FLAG": "N",
+     "BCN_LENS_COLOR": "",
+     "LNDG_FEE_FLAG": "N",
+     "MEDICAL_USE_FLAG": "",
+     "ARPT_PSN_SOURCE": "",
+     "POSITION_SRC_DATE": "",
+     "ARPT_ELEV_SOURCE": "",
+     "ELEVATION_SRC_DATE": "",
+     "CONTR_FUEL_AVBL": "",
+     "TRNS_STRG_BUOY_FLAG": "",
+     "TRNS_STRG_HGR_FLAG": "",
+     "TRNS_STRG_TIE_FLAG": "Y",
+     "OTHER_SERVICES": "",
+     "WIND_INDCR_FLAG": "Y",
+     "ICAO_ID": "",
+     "MIN_OP_NETWORK": "N",
+     "USER_FEE_FLAG": "",
+     "CTA": ""
+    },
+    "g": "{'x': -113.1813033298685, 'y': 33.922807220015734}"
+   }
+  ],
+  "all_types": [
+   "{'SITE_TYPE_CODE': 'A'}",
+   "{'SITE_TYPE_CODE': 'G'}",
+   "{'SITE_TYPE_CODE': 'H'}",
+   "{'SITE_TYPE_CODE': 'U'}"
+  ]
+ },
+ "aadt25_service": {
+  "layers": [
+   [
+    0,
+    "AADT_2025"
+   ],
+   [
+    1,
+    "AADT_CombinationUnitTrucks_2025"
+   ],
+   [
+    2,
+    "AADT_Future_2025"
+   ],
+   [
+    3,
+    "AADT_SingleUnitTrucks_2025"
+   ],
+   [
+    4,
+    "AccessControl_2025"
+   ],
+   [
+    5,
+    "Administrative_2025"
+   ],
+   [
+    6,
+    "AllRoadsNetwork_2025"
+   ],
+   [
+    7,
+    "AuxiliaryLane_2025"
+   ],
+   [
+    8,
+    "Base_2025"
+   ],
+   [
+    9,
+    "BicycleLane_2025"
+   ],
+   [
+    10,
+    "Carriageway_2025"
+   ],
+   [
+    11,
+    "Channelization_2025"
+   ],
+   [
+    12,
+    "CounterPeakLanes_2025"
+   ],
+   [
+    13,
+    "CountyCode_2025"
+   ],
+   [
+    14,
+    "CurbAndGutter_2025"
+   ],
+   [
+    15,
+    "DirectionalFactor_2025"
+   ],
+   [
+    16,
+    "DualOwner_2025"
+   ],
+   [
+    17,
+    "EngineeringCurve_2025"
+   ],
+   [
+    18,
+    "EngineeringGrade_2025"
+   ],
+   [
+    19,
+    "EngineeringStation_2025"
+   ],
+   [
+    20,
+    "FacilityType_2025"
+   ],
+   [
+    21,
+    "FunctionalSystem_2025"
+   ],
+   [
+    22,
+    "HOV_2025"
+   ],
+   [
+    23,
+    "JunctionLeg_2025"
+   ],
+   [
+    24,
+    "Junction_2025"
+   ],
+   [
+    25,
+    "KFactor_2025"
+   ],
+   [
+    26,
+    "LastOverlayThickness_2025"
+   ],
+   [
+    27,
+    "Median_2025"
+   ],
+   [
+    28,
+    "Milepost_2025"
+   ],
+   [
+    29,
+    "NationalHighwayFreightNetwork_NHFN_2025"
+   ],
+   [
+    30,
+    "NationalHighwaySystem_NHS_2025"
+   ],
+   [
+    31,
+    "NationalTruckNetwork_NN_2025"
+   ],
+   [
+    32,
+    "NoPassingZone_2025"
+   ],
+   [
+    33,
+    "OwnershipAndMaintenance_2025"
+   ],
+   [
+    34,
+    "PaintedMedian_2025"
+   ],
+   [
+    35,
+    "PavementConditions_2025"
+   ],
+   [
+    36,
+    "PeakLane_2025"
+   ],
+   [
+    37,
+    "PeakParking_2025"
+   ],
+   [
+    38,
+    "ProjectSegment_2025"
+   ],
+   [
+    39,
+    "RightOfWay_2025"
+   ],
+   [
+    40,
+    "RouteDominance_2025"
+   ],
+   [
+    41,
+    "SampleSection_2025"
+   ],
+   [
+    42,
+    "ShoulderLeft_2025"
+   ],
+   [
+    43,
+    "ShoulderRight_2025"
+   ],
+   [
+    44,
+    "ShoulderSurfaceTypeLeft_2025"
+   ],
+   [
+    45,
+    "ShoulderSurfaceTypeRight_2025"
+   ],
+   [
+    46,
+    "SlowVehiclePullout_2025"
+   ],
+   [
+    47,
+    "SpeedLimit_2025"
+   ],
+   [
+    48,
+    "StrategicHighwayNetwork_STRAHNET_2025"
+   ],
+   [
+    49,
+    "Structure_2025"
+   ],
+   [
+    50,
+    "TerrainType_2025"
+   ],
+   [
+    51,
+    "ThicknessFlexible_2025"
+   ],
+   [
+    52,
+    "ThicknessRigid_2025"
+   ],
+   [
+    53,
+    "ThroughLanes_2025"
+   ],
+   [
+    54,
+    "TravelSurfaceType_2025"
+   ],
+   [
+    55,
+    "TurnLaneLeft_2025"
+   ],
+   [
+    56,
+    "TurnLanePeakRestricted_2025"
+   ],
+   [
+    57,
+    "TurnLaneRight_2025"
+   ],
+   [
+    58,
+    "UrbanCode_2025"
+   ],
+   [
+    59,
+    "Widening_2025"
+   ],
+   [
+    60,
+    "YearLastConstruction_2025"
+   ],
+   [
+    61,
+    "YearLastImprovement_2025"
+   ]
+  ]
+ },
+ "aadt24": {
+  "name": "AADT_2024",
+  "geometryType": "esriGeometryPolyline",
+  "fields": [
+   [
+    "OBJECTID",
+    "esriFieldTypeOID",
+    "OBJECTID"
+   ],
+   [
+    "RouteId",
+    "esriFieldTypeString",
+    "RouteId"
+   ],
+   [
+    "FromMeasure",
+    "esriFieldTypeDouble",
+    "FromMeasure"
+   ],
+   [
+    "ToMeasure",
+    "esriFieldTypeDouble",
+    "ToMeasure"
+   ],
+   [
+    "AADT",
+    "esriFieldTypeDouble",
+    "AADT"
+   ],
+   [
+    "Source",
+    "esriFieldTypeString",
+    "Source"
+   ],
+   [
+    "SourceDataset",
+    "esriFieldTypeString",
+    "SourceDataset"
+   ],
+   [
+    "Source_Value",
+    "esriFieldTypeString",
+    "Source_Value"
+   ],
+   [
+    "SubmittalYear",
+    "esriFieldTypeInteger",
+    "SubmittalYear"
+   ],
+   [
+    "SHAPE__Length",
+    "esriFieldTypeDouble",
+    "SHAPE__Length"
+   ]
+  ],
+  "maxRecordCount": 2000,
+  "error": null,
+  "az_count": 26507,
+  "sample": [
+   {
+    "a": {
+     "OBJECTID": 1,
+     "RouteId": "  I 008                         ",
+     "FromMeasure": 0.77871683,
+     "ToMeasure": 1.28166435,
+     "AADT": 23257,
+     "Source": "A",
+     "SourceDataset": "CY2024 ADOT | Derivation Code = 3 | MS2 TDMS;  Reference = {68_100001} | Previous AADT = 22668",
+     "Source_Value": null,
+     "SubmittalYear": 2024,
+     "SHAPE__Length": 0.007605227200636955
+    },
+    "g": "{'paths': [[[-114.617486085644, 32.728308209089], [-114.617133508375, 32.7280087319309], [-114.616729394373, 32.7275800408718], [-114.616383481063, 32.7271151564353], [-114.616139617984, 32.7266796774"
+   },
+   {
+    "a": {
+     "OBJECTID": 2,
+     "RouteId": "  I 008                         ",
+     "FromMeasure": 1.28166435,
+     "ToMeasure": 2.92920943,
+     "AADT": 27577,
+     "Source": "A",
+     "SourceDataset": "CY2024 ADOT | Derivation Code = 1 | MS2 TDMS;  Reference = {68_100002} | Previous AADT = 26424",
+     "Source_Value": null,
+     "SubmittalYear": 2024,
+     "SHAPE__Length": 0.024112492651389247
+    },
+    "g": "{'paths': [[[-114.613528216301, 32.7218776643343], [-114.613525110356, 32.7218701333761], [-114.613340363708, 32.7214220250819], [-114.61306615149, 32.7206296495732], [-114.612941383988, 32.7201800604"
+   },
+   {
+    "a": {
+     "OBJECTID": 3,
+     "RouteId": "  I 008                         ",
+     "FromMeasure": 2.92920943,
+     "ToMeasure": 4.6803104,
+     "AADT": 48778,
+     "Source": "A",
+     "SourceDataset": "CY2024 ADOT | Derivation Code = 3 | MS2 TDMS;  Reference = {68_100003} | Previous AADT = 47542",
+     "Source_Value": null,
+     "SubmittalYear": 2024,
+     "SHAPE__Length": 0.029163190915642328
+    },
+    "g": "{'paths': [[[-114.608135606058, 32.6985605028242], [-114.607790699672, 32.6980236541926], [-114.606937568179, 32.6968558893765], [-114.606407418248, 32.6962900192423], [-114.605929431504, 32.695779820"
+   }
+  ]
+ },
+ "fsys24": {
+  "name": "FunctionalSystem_2024",
+  "geometryType": "esriGeometryPolyline",
+  "fields": [
+   [
+    "OBJECTID",
+    "esriFieldTypeOID",
+    "OBJECTID"
+   ],
+   [
+    "RouteId",
+    "esriFieldTypeString",
+    "RouteId"
+   ],
+   [
+    "FromMeasure",
+    "esriFieldTypeDouble",
+    "FromMeasure"
+   ],
+   [
+    "ToMeasure",
+    "esriFieldTypeDouble",
+    "ToMeasure"
+   ],
+   [
+    "FunctionalSystem_Value",
+    "esriFieldTypeString",
+    "FunctionalSystem_Value"
+   ],
+   [
+    "FunctionalSystem",
+    "esriFieldTypeSmallInteger",
+    "FunctionalSystem"
+   ],
+   [
+    "SHAPE__Length",
+    "esriFieldTypeDouble",
+    "SHAPE__Length"
+   ],
+   [
+    "LabelNumber",
+    "esriFieldTypeInteger",
+    "LabelNumber"
+   ]
+  ],
+  "maxRecordCount": 2000,
+  "error": null,
+  "az_count": 57346,
+  "sample": [
+   {
+    "a": {
+     "OBJECTID": 1,
+     "RouteId": "    1 - WILLOW CANYON           ",
+     "FromMeasure": -3e-08,
+     "ToMeasure": 0.10850595,
+     "FunctionalSystem_Value": "Local",
+     "FunctionalSystem": 7,
+     "SHAPE__Length": 0.0016590535695919055,
+     "LabelNumber": null
+    },
+    "g": "{'paths': [[[-110.699298843287, 32.3867472019645], [-110.699246909593, 32.3867374987326], [-110.69917855576, 32.3867366193908], [-110.699125380746, 32.386739354832], [-110.69910262066, 32.386731424862"
+   },
+   {
+    "a": {
+     "OBJECTID": 2,
+     "RouteId": "    1 C - NORTH WILLOW R        ",
+     "FromMeasure": -3e-08,
+     "ToMeasure": 0.04630638,
+     "FunctionalSystem_Value": "Local",
+     "FunctionalSystem": 7,
+     "SHAPE__Length": 0.0007020833242678352,
+     "LabelNumber": null
+    },
+    "g": "{'paths': [[[-110.698381292548, 32.3898872929754], [-110.698404958827, 32.3899279975668], [-110.698387819487, 32.3900062487114], [-110.698376330347, 32.3900768741122], [-110.698358153387, 32.390129339"
+   },
+   {
+    "a": {
+     "OBJECTID": 3,
+     "RouteId": "    1 C - NORTH WILLOW R        ",
+     "FromMeasure": 0.14392721,
+     "ToMeasure": 0.22634858,
+     "FunctionalSystem_Value": "Local",
+     "FunctionalSystem": 7,
+     "SHAPE__Length": 0.0012706915702982513,
+     "LabelNumber": null
+    },
+    "g": "{'paths': [[[-110.698540686436, 32.3913055734729], [-110.698493429507, 32.3913561369329], [-110.698476430832, 32.3914462170107], [-110.698452535066, 32.3915254028995], [-110.6984241719, 32.39159503375"
+   }
+  ]
+ },
+ "aadt23": {
+  "name": "AADT_2023",
+  "geometryType": "esriGeometryPolyline",
+  "fields": [
+   [
+    "OBJECTID",
+    "esriFieldTypeOID",
+    "OBJECTID"
+   ],
+   [
+    "RouteId",
+    "esriFieldTypeString",
+    "RouteId"
+   ],
+   [
+    "FromMeasure",
+    "esriFieldTypeDouble",
+    "FromMeasure"
+   ],
+   [
+    "ToMeasure",
+    "esriFieldTypeDouble",
+    "ToMeasure"
+   ],
+   [
+    "AADT",
+    "esriFieldTypeDouble",
+    "AADT"
+   ],
+   [
+    "Source",
+    "esriFieldTypeString",
+    "Source"
+   ],
+   [
+    "SourceDataset",
+    "esriFieldTypeString",
+    "SourceDataset"
+   ],
+   [
+    "SubmittalYear",
+    "esriFieldTypeInteger",
+    "SubmittalYear"
+   ],
+   [
+    "SHAPE__Length",
+    "esriFieldTypeDouble",
+    "SHAPE__Length"
+   ]
+  ],
+  "maxRecordCount": 2000,
+  "error": null,
+  "az_count": 26795,
+  "sample": [
+   {
+    "a": {
+     "OBJECTID": 1,
+     "RouteId": "  I 008                         ",
+     "FromMeasure": 0.77871683,
+     "ToMeasure": 1.28166435,
+     "AADT": 22668,
+     "Source": "A",
+     "SourceDataset": "CY2023 ADOT | Derivation Code = 1 | MS2 TDMS; Reference = {68_100001} | Previous AADT = 18578",
+     "SubmittalYear": 2023,
+     "SHAPE__Length": 0.007605227200636955
+    },
+    "g": "{'paths': [[[-114.617486085644, 32.728308209089], [-114.617133508375, 32.7280087319309], [-114.616729394373, 32.7275800408718], [-114.616383481063, 32.7271151564353], [-114.616139617984, 32.7266796774"
+   },
+   {
+    "a": {
+     "OBJECTID": 2,
+     "RouteId": "  I 008                         ",
+     "FromMeasure": 1.28166435,
+     "ToMeasure": 2.92920943,
+     "AADT": 26424,
+     "Source": "A",
+     "SourceDataset": "CY2023 ADOT | Derivation Code = 1 | MS2 TDMS; Reference = {68_100002} | Previous AADT = 26354",
+     "SubmittalYear": 2023,
+     "SHAPE__Length": 0.024112492651389247
+    },
+    "g": "{'paths': [[[-114.613528216301, 32.7218776643343], [-114.613525110356, 32.7218701333761], [-114.613340363708, 32.7214220250819], [-114.61306615149, 32.7206296495732], [-114.612941383988, 32.7201800604"
+   },
+   {
+    "a": {
+     "OBJECTID": 3,
+     "RouteId": "  I 008                         ",
+     "FromMeasure": 2.92920943,
+     "ToMeasure": 4.6803104,
+     "AADT": 47542,
+     "Source": "A",
+     "SourceDataset": "CY2023 ADOT | Derivation Code = 1 | MS2 TDMS; Reference = {68_100003} | Previous AADT = 40931",
+     "SubmittalYear": 2023,
+     "SHAPE__Length": 0.029163190915642328
+    },
+    "g": "{'paths': [[[-114.608135606058, 32.6985605028242], [-114.607790699672, 32.6980236541926], [-114.606937568179, 32.6968558893765], [-114.606407418248, 32.6962900192423], [-114.605929431504, 32.695779820"
+   }
+  ]
+ },
+ "ntm_stops": {
+  "name": "National Transit Map Stops",
+  "geometryType": "esriGeometryPoint",
+  "fields": [
+   [
+    "OBJECTID",
+    "esriFieldTypeOID",
+    "OBJECTID"
+   ],
+   [
+    "ntd_id",
+    "esriFieldTypeString",
+    "ntd_id"
+   ],
+   [
+    "feed_id",
+    "esriFieldTypeString",
+    "feed_id"
+   ],
+   [
+    "stop_id",
+    "esriFieldTypeString",
+    "stop_id"
+   ],
+   [
+    "stop_name",
+    "esriFieldTypeString",
+    "stop_name"
+   ],
+   [
+    "stop_desc",
+    "esriFieldTypeString",
+    "stop_desc"
+   ],
+   [
+    "stop_lat",
+    "esriFieldTypeDouble",
+    "stop_lat"
+   ],
+   [
+    "stop_lon",
+    "esriFieldTypeDouble",
+    "stop_lon"
+   ],
+   [
+    "zone_id",
+    "esriFieldTypeString",
+    "zone_id"
+   ],
+   [
+    "stop_url",
+    "esriFieldTypeString",
+    "stop_url"
+   ],
+   [
+    "stop_code",
+    "esriFieldTypeString",
+    "stop_code"
+   ],
+   [
+    "location_type",
+    "esriFieldTypeString",
+    "location_type"
+   ],
+   [
+    "parent_station",
+    "esriFieldTypeString",
+    "parent_station"
+   ],
+   [
+    "stop_timezone",
+    "esriFieldTypeString",
+    "stop_timezone"
+   ],
+   [
+    "wheelchair_boarding",
+    "esriFieldTypeString",
+    "wheelchair_boarding"
+   ],
+   [
+    "level_id",
+    "esriFieldTypeString",
+    "level_id"
+   ],
+   [
+    "platform_code",
+    "esriFieldTypeString",
+    "platform_code"
+   ],
+   [
+    "stop_type",
+    "esriFieldTypeString",
+    "stop_type"
+   ],
+   [
+    "stop_type_text",
+    "esriFieldTypeString",
+    "stop_type_text"
+   ],
+   [
+    "download_date",
+    "esriFieldTypeString",
+    "download_date"
+   ]
+  ],
+  "maxRecordCount": 2000,
+  "error": null,
+  "az_count": 12388,
+  "sample": [
+   {
+    "a": {
+     "OBJECTID": 34375,
+     "ntd_id": "90005",
+     "feed_id": "90005_1",
+     "stop_id": "1122",
+     "stop_name": "Window Rock - Administration 2",
+     "stop_desc": "",
+     "stop_lat": 35.675077,
+     "stop_lon": -109.056549,
+     "zone_id": "",
+     "stop_url": "",
+     "stop_code": "",
+     "location_type": "",
+     "parent_station": "",
+     "stop_timezone": "",
+     "wheelchair_boarding": "",
+     "level_id": "",
+     "platform_code": "",
+     "stop_type": "3",
+     "stop_type_text": "\"Bus\"",
+     "download_date": "2026-09-23"
+    },
+    "g": "{'x': -109.05654900043399, 'y': 35.67507699976871}"
+   },
+   {
+    "a": {
+     "OBJECTID": 34378,
+     "ntd_id": "90005",
+     "feed_id": "90005_1",
+     "stop_id": "1264",
+     "stop_name": "Indian Wells - N.H.A. Road Stop",
+     "stop_desc": "",
+     "stop_lat": 35.392038,
+     "stop_lon": -110.095126,
+     "zone_id": "",
+     "stop_url": "",
+     "stop_code": "",
+     "location_type": "",
+     "parent_station": "",
+     "stop_timezone": "",
+     "wheelchair_boarding": "",
+     "level_id": "",
+     "platform_code": "",
+     "stop_type": "3",
+     "stop_type_text": "\"Bus\"",
+     "download_date": "2026-09-23"
+    },
+    "g": "{'x': -110.09512599962906, 'y': 35.392038000317626}"
+   },
+   {
+    "a": {
+     "OBJECTID": 36556,
+     "ntd_id": "90032;90034;90131;90136;90209",
+     "feed_id": "90032;90034;90131;90136;90209_M1",
+     "stop_id": "1006",
+     "stop_name": "Baseline Rd & 7th Av",
+     "stop_desc": "EB Baseline Rd & FS 7th Av",
+     "stop_lat": 33.377608,
+     "stop_lon": -112.082137,
+     "zone_id": "",
+     "stop_url": "",
+     "stop_code": "10819",
+     "location_type": "0",
+     "parent_station": "",
+     "stop_timezone": "",
+     "wheelchair_boarding": "Null",
+     "level_id": "",
+     "platform_code": "",
+     "stop_type": "3",
+     "stop_type_text": "\"Bus\"",
+     "download_date": "2026-09-23"
+    },
+    "g": "{'x': -112.08213700034202, 'y': 33.37760800021641}"
+   }
+  ]
+ },
+ "tucson_core": {
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ "vm_bus_routes": {
+  "name": "BusRoutes",
+  "geometryType": "esriGeometryPolyline",
+  "fields": [
+   [
+    "OBJECTID",
+    "esriFieldTypeOID",
+    "OBJECTID"
+   ],
+   [
+    "route_id",
+    "esriFieldTypeString",
+    "route_id"
+   ],
+   [
+    "Direction",
+    "esriFieldTypeString",
+    "Direction"
+   ],
+   [
+    "route_long_name",
+    "esriFieldTypeString",
+    "route_long_name"
+   ],
+   [
+    "ROUTE_NUMBER",
+    "esriFieldTypeString",
+    "ROUTE_NUMB"
+   ],
+   [
+    "ROUTE",
+    "esriFieldTypeString",
+    "ROUTE"
+   ],
+   [
+    "CONTRACTOR",
+    "esriFieldTypeString",
+    "CONTRACTOR"
+   ],
+   [
+    "OPERATOR",
+    "esriFieldTypeString",
+    "OPERATOR"
+   ],
+   [
+    "SERVICE",
+    "esriFieldTypeString",
+    "SERVICE"
+   ],
+   [
+    "SELECT_TRI",
+    "esriFieldTypeString",
+    "SELECT_TRI"
+   ],
+   [
+    "WEBSITE",
+    "esriFieldTypeString",
+    "WEBSITE"
+   ],
+   [
+    "SYMBOLOGY",
+    "esriFieldTypeString",
+    "SYMBOLOGY"
+   ],
+   [
+    "Shape__Length",
+    "esriFieldTypeDouble",
+    "Shape__Length"
+   ]
+  ],
+  "maxRecordCount": 2000,
+  "error": null,
+  "az_count": 205,
+  "sample": [
+   {
+    "a": {
+     "OBJECTID": 616,
+     "route_id": "0",
+     "Direction": "North",
+     "route_long_name": "Central Ave",
+     "ROUTE_NUMBER": "0 North",
+     "ROUTE": "Central",
+     "CONTRACTOR": "Transdev Phoenix",
+     "OPERATOR": "Phoenix",
+     "SERVICE": "Key Local",
+     "SELECT_TRI": "N",
+     "WEBSITE": "https://www.valleymetro.org/maps-schedules/0",
+     "SYMBOLOGY": "R10",
+     "Shape__Length": 0.21816122990803619
+    },
+    "g": "{'paths': [[[-112.073218, 33.363666], [-112.073218, 33.3650040000001], [-112.073218, 33.366749], [-112.073244, 33.3668730000001], [-112.073218, 33.3670490000001], [-112.073219, 33.367223], [-112.07321"
+   },
+   {
+    "a": {
+     "OBJECTID": 617,
+     "route_id": "0",
+     "Direction": "South",
+     "route_long_name": "Central Ave",
+     "ROUTE_NUMBER": "0 South",
+     "ROUTE": "Central",
+     "CONTRACTOR": "Transdev Phoenix",
+     "OPERATOR": "Phoenix",
+     "SERVICE": "Key Local",
+     "SELECT_TRI": "N",
+     "WEBSITE": "https://www.valleymetro.org/maps-schedules/0",
+     "SYMBOLOGY": "R10",
+     "Shape__Length": 0.2536196753585548
+    },
+    "g": "{'paths': [[[-112.086185, 33.3631510000001], [-112.086364, 33.3627220000001], [-112.086395, 33.362648], [-112.086511, 33.3623720000001], [-112.08669, 33.361949], [-112.086882, 33.361495], [-112.087006"
+   },
+   {
+    "a": {
+     "OBJECTID": 618,
+     "route_id": "1",
+     "Direction": "East",
+     "route_long_name": "Washington St",
+     "ROUTE_NUMBER": "1 East",
+     "ROUTE": "Washington/Jefferson",
+     "CONTRACTOR": "Transdev Phoenix",
+     "OPERATOR": "Phoenix",
+     "SERVICE": "Local",
+     "SELECT_TRI": "N",
+     "WEBSITE": "https://www.valleymetro.org/maps-schedules/1",
+     "SYMBOLOGY": "R3",
+     "Shape__Length": 0.12374411335425997
+    },
+    "g": "{'paths': [[[-111.956751, 33.442618], [-111.957177, 33.4423850000001], [-111.957401, 33.442259]], [[-111.956751, 33.442618], [-111.956639, 33.442484], [-111.956433, 33.4426020000001], [-111.955952, 33"
+   }
+  ]
+ }
+}
