@@ -1,24 +1,19 @@
-import requests, re, json
+import requests, json
 S=requests.Session(); S.headers["User-Agent"]="Mozilla/5.0 (az-district-map; github.com/MochiMunching/az-district-map)"
 out={}
-L={"mc_sup":"https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Supervisor_Districts_(2024-)/FeatureServer/0",
-   "mc_cc":"https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_City_Council_Districts/FeatureServer/0",
-   "tuc_wards":"https://gisdata.pima.gov/arcgis1/rest/services/GISOpenData/Boundaries2/MapServer/3",
-   "mohave":"https://mcgis.mohave.gov/arcgis/rest/services/BOUNDARIES/MapServer/0",
-   "navajo":"https://services.arcgis.com/cghC2lEIpJ2TRrs5/arcgis/rest/services/ElectionDistricts/FeatureServer/0",
-   "pinal_ua":"https://services1.arcgis.com/Ezk9fcjSUkeadg6u/arcgis/rest/services/SupervisorDistricts/FeatureServer/0"}
-for k,u in L.items():
+def info(k,u):
     try:
-        j=S.get(u+"?f=json",timeout=60).json(); out[k+"_fields"]=[f["name"] for f in j.get("fields",[])]; out[k+"_name"]=j.get("name")
-        q=S.get(u+"/query",params={"where":"1=1","outFields":"*","returnGeometry":"false","f":"json","resultRecordCount":60},timeout=60).json()
-        out[k+"_rows"]=[f["attributes"] for f in q.get("features",[])][:60]
-    except Exception as e: out[k]=str(e)
-for u in ("https://gisdata.pima.gov/arcgis1/rest/services/GISOpenData/Boundaries2/MapServer?f=json","https://gisdata.pima.gov/arcgis1/rest/services/GISOpenData/Boundaries/MapServer?f=json"):
-    try: out[u]=[(l["id"],l["name"]) for l in S.get(u,timeout=60).json().get("layers",[])]
-    except Exception as e: out[u]=str(e)
-for u in ("https://www.suntran.com/","https://www.suntran.com/developers/","https://www.suntran.com/gtfs/"):
-    try: r=S.get(u,timeout=60); out[u]=[r.status_code]+sorted(set(re.findall(r'href="([^"]+\.zip)"',r.text)))
-    except Exception as e: out[u]=str(e)
-r=S.get("https://www.arcgis.com/sharing/rest/search",params={"q":'"County Supervisor" OR "Board of Supervisors" Arizona type:"Feature Service"',"f":"json","num":40},timeout=60).json()
-out["search"]=[(i["title"],i["owner"],i.get("url")) for i in r.get("results",[])]
+        j=S.get(u+"?f=json",timeout=60).json()
+        if "layers" in j: out[k]=[(l["id"],l["name"]) for l in j["layers"]]; return
+        out[k+"_f"]=[f["name"] for f in j.get("fields",[])]
+        q=S.get(u+"/query",params={"where":"1=1","outFields":"*","returnGeometry":"false","f":"json","resultRecordCount":40},timeout=60).json()
+        out[k+"_r"]=[{a:b for a,b in f["attributes"].items() if not a.lower().startswith(("shape","globalid"))} for f in q.get("features",[])]
+    except Exception as e: out[k]=repr(e)[:200]
+info("pimasup","https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/CountySupDist_HFL/FeatureServer")
+info("pimasup0","https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/CountySupDist_HFL/FeatureServer/0")
+info("yav","https://services1.arcgis.com/BajuNXbtZNiBKFkx/ArcGIS/rest/services/Election_Districts_2024_WFL1/FeatureServer")
+info("yav0","https://services1.arcgis.com/BajuNXbtZNiBKFkx/ArcGIS/rest/services/Election_Districts_2024_WFL1/FeatureServer/0")
+for q in ['owner:tucsondata_cotgis Ward','owner:lsharp1_cotgis Ward Boundaries','Tucson City Council Ward Boundaries','Coconino Supervisor Districts','Cochise Supervisor Districts','Yuma County Supervisor Districts','Pinal County Supervisor Districts 2022','Pima County Supervisor Districts']:
+    r=S.get("https://www.arcgis.com/sharing/rest/search",params={"q":q+' type:"Feature Service"',"f":"json","num":12},timeout=60).json()
+    out["s:"+q]=[(i["title"],i["owner"],i.get("url"),i.get("modified")) for i in r.get("results",[])]
 json.dump(out,open("probe/out.json","w"),indent=1,default=str)
