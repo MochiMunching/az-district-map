@@ -106,6 +106,10 @@ body.cmp-open{overflow:hidden}
 #layersBtn .cnt{font-size:12px;font-weight:600;color:var(--mut);background:var(--soft);border-radius:10px;padding:1px 7px}
 .layers{position:absolute;top:calc(100% + 6px);left:0;z-index:1200;display:flex;flex-direction:column;gap:2px;min-width:230px;padding:8px 12px 10px;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .layers[hidden]{display:none}
+.layers{max-height:calc(100vh - 150px);overflow:auto}.layers .lh{display:flex;align-items:center;justify-content:space-between;gap:8px}.lgctl{display:flex;gap:10px;text-transform:none;letter-spacing:0;font-weight:500}.lgctl .lnk{font-size:12px;white-space:nowrap}.layers{min-width:270px}.layers .lh{white-space:nowrap}.layers label input{flex:none}
+.lgrp{border-top:1px solid var(--line)}.lgrp>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;padding:8px 2px;font-size:13px;font-weight:600}.lgrp>summary::-webkit-details-marker{display:none}
+.lgrp>summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(-45deg);transition:transform .15s;margin:0 4px 0 auto}.lgrp[open]>summary::after{transform:rotate(45deg)}
+.lgrp>summary span{flex:1}.lgc{font-size:11.5px;font-weight:600;color:var(--acc2);background:var(--soft);border-radius:10px;padding:0 7px}.lgc:empty{display:none}.lgb{display:flex;flex-direction:column;gap:2px;padding:0 0 6px}
 .layers .lh{font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;padding:2px 0 4px}
 .layers label{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:32px;border-radius:6px;padding:0 4px;margin:0 -4px}.layers label:hover{background:var(--soft)}.layers .sw{flex:none}
 .layers input{width:16px;height:16px;accent-color:var(--acc)}
@@ -489,6 +493,7 @@ function build() {
   const cl = document.querySelector("#layers input[data-l=counties]"); cl.checked = store("azmap-colines") === "on";
   cl.addEventListener("change", () => store("azmap-colines", cl.checked ? "on" : "off"));
   document.querySelectorAll("#layers input").forEach(i => i.addEventListener("change", applyLayers));
+  groupLayers();
   const lb = $("layersBtn"), lp = $("layers"), openL = o => { lp.hidden = !o; lb.setAttribute("aria-expanded", o); };
   lb.onclick = e => { e.stopPropagation(); openL(lp.hidden); };
   document.addEventListener("click", e => { if (!lp.hidden && !e.target.closest(".lyr")) openL(false); });
@@ -506,7 +511,42 @@ function build() {
 }
 
 const on = l => document.querySelector(`#layers input[data-l=${l}]`).checked;
-function layerCount() { $("layersCnt").textContent = [...document.querySelectorAll("#layers label")].filter(l => l.style.display !== "none" && l.querySelector("input").checked).length + " on"; }
+// ---------- layer menu in collapsible groups ----------
+const LGROUPS = [["base", "Boundaries & places", ["counties", "cities", "tribal", "other", "major", "fac", "labels", "tiles"]],
+  ["energy", "Energy & water", ["water", "utilities", "plants", "bigusers"]], ["safety", "Safety & services", ["fires", "schools", "crashes"]],
+  ["transport", "Transportation", ["airports", "transit", "busstops", "rail", "traffic"]], ["internet", "Internet", ["broadband"]], ["heat", "Heat", ["cooling", "heatcsa", "heatrisk"]]];
+function groupLayers() {
+  const lp = $("layers"); if (!lp || lp.querySelector(".lgrp")) return;
+  let saved = {}; try { saved = JSON.parse(store("azmap-lgroups") || "{}"); } catch (e) {}
+  const items = {};   // each layer's label plus the legend or picker that follows it
+  for (const inp of lp.querySelectorAll("input[data-l]")) { const lab = inp.closest("label"), extra = []; let n = lab.nextElementSibling;
+    while (n && n.tagName !== "LABEL" && !n.classList.contains("lh")) { extra.push(n); n = n.nextElementSibling; }
+    items[inp.dataset.l] = [lab, ...extra]; }
+  lp.querySelectorAll(".lh").forEach(h => h.remove());
+  const top = document.createElement("div"); top.className = "lh"; top.textContent = "Show on map"; lp.append(top);
+  const used = new Set();
+  for (const [k, title, ls] of LGROUPS) {
+    const d = document.createElement("details"); d.className = "lgrp"; d.dataset.g = k;
+    d.innerHTML = `<summary><span>${esc(title)}</span><b class="lgc"></b></summary><div class="lgb"></div>`;
+    const body = d.querySelector(".lgb");
+    ls.forEach(l => { if (items[l]) { items[l].forEach(e => body.append(e)); used.add(l); } });
+    const anyOn = ls.some(l => { const i = lp.querySelector(`input[data-l=${l}]`); return i && i.checked && !["major", "fac", "labels"].includes(l); });
+    d.open = k in saved ? saved[k] : (k === "base" || anyOn);
+    d.addEventListener("toggle", () => { saved[k] = d.open; store("azmap-lgroups", JSON.stringify(saved)); });
+    lp.append(d);
+  }
+  const rest = Object.keys(items).filter(l => !used.has(l));   // any layer added later without a group still shows
+  if (rest.length) { const d = document.createElement("div"); rest.forEach(l => items[l].forEach(e => d.append(e))); lp.append(d); }
+  const ctl = document.createElement("div"); ctl.className = "lgctl";
+  ctl.innerHTML = `<button type="button" class="lnk" data-lg="1">Expand all</button><button type="button" class="lnk" data-lg="0">Collapse all</button>`;
+  ctl.querySelectorAll("button").forEach(b => b.onclick = e => { e.stopPropagation(); lp.querySelectorAll(".lgrp").forEach(d => d.open = b.dataset.lg === "1"); });
+  top.append(ctl);
+}
+function groupCounts() {
+  document.querySelectorAll("#layers .lgrp").forEach(d => { const n = [...d.querySelectorAll("label")].filter(l => l.style.display !== "none" && l.querySelector("input").checked).length;
+    const b = d.querySelector(".lgc"); b.textContent = n ? n + " on" : ""; });
+}
+function layerCount() { groupCounts(); $("layersCnt").textContent = [...document.querySelectorAll("#layers label")].filter(l => l.style.display !== "none" && l.querySelector("input").checked).length + " on"; }
 function applyLayers() {
   const co = S.level === "co"; // the county level draws its own county shapes, so the reference county lines step aside
   const want = { states: 1, stateLbl: on("labels"), [S.level]: 1, counties: on("counties") && !co, cities: on("cities"), tribal: on("tribal") };
