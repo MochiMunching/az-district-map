@@ -95,7 +95,7 @@ def sb_file(queries, pattern):
             for f in it.get("files") or []:
                 if re.search(pattern, f.get("name", ""), re.I):
                     print(f"  found {f['name']} ({f.get('size')} bytes) in '{it['title'][:80]}': {f.get('url')} | {f.get('downloadUri')}")
-                    url = f.get("url") if "/catalog/file/get/" in (f.get("url") or "") else f.get("downloadUri") or f.get("url")
+                    url = f.get("url") if "/catalog/file/get/" in (f.get("url") or "") else f"https://www.sciencebase.gov/catalog/file/get/{it['id']}?name={requests.utils.quote(f['name'])}"
                     return url, f["name"]
     print(f"  ! no ScienceBase file matching {pattern}")
     return None, None
@@ -112,26 +112,47 @@ def huc_table(url, name, keep):
     if head and head[0].lstrip().startswith("<"):
         print(f"  ! {name}: got a web page instead of the file ({url})"); return {}, None
     print(f"  {name} columns: {head[:12]}{' …' if len(head) > 12 else ''}")
-    hi = next(i for i, h in enumerate(low) if "huc" in h)
-    ycols = [(i, int(re.search(r"(19|20)\d\d", h).group())) for i, h in enumerate(head) if re.fullmatch(r"\D*(19|20)\d\d\D*", h)]
-    yi = next((i for i, h in enumerate(low) if h in ("year", "yr")), None)
-    vi = None
-    if yi is not None:
-        vi = next(i for i in range(len(head)) if i not in (hi, yi) and not re.search(r"huc|name|state|month", low[i]))
     out = defaultdict(dict); n = 0
-    for row in rows:
-        h = row[hi].strip().zfill(12)
-        if h not in keep:
-            continue
-        n += 1
-        try:
-            if ycols:
-                for i, y in ycols:
+    if re.fullmatch(r"\d{10,12}", head[1].strip()):      # one row per year (or month), one column per watershed
+        yi = next(i for i, h in enumerate(low) if "year" in h); mi = next((i for i, h in enumerate(low) if "month" in h), None)
+        cols = [(i, h.strip().zfill(12)) for i, h in enumerate(head) if re.fullmatch(r"\d{10,12}", h.strip()) and h.strip().zfill(12) in keep]
+        for row in rows:
+            try:
+                y = int(float(row[yi]))
+            except ValueError:
+                continue
+            n += 1
+            for i, h in cols:
+                try:
                     out[h][y] = out[h].get(y, 0) + float(row[i] or 0)
-            elif yi is not None:
-                y = int(float(row[yi])); out[h][y] = out[h].get(y, 0) + float(row[vi] or 0)
-        except ValueError:
-            continue
+                except ValueError:
+                    pass
+        print(f"  {name}: wide by watershed, {len(cols)} Arizona columns{', monthly rows summed' if mi is not None else ''}")
+    else:
+        hi = next(i for i, h in enumerate(low) if "huc" in h)
+        ycols = [(i, int(re.search(r"(19|20)\d\d", h).group())) for i, h in enumerate(head) if re.fullmatch(r"\D*(19|20)\d\d\D*", h)]
+        yi = next((i for i, h in enumerate(low) if h in ("year", "yr")), None)
+        vi = None
+        if yi is not None:
+            vi = next(i for i in range(len(head)) if i not in (hi, yi) and not re.search(r"huc|name|state|month", low[i]))
+        for row in rows:
+            h = row[hi].strip().zfill(12)
+            if h not in keep:
+                continue
+            n += 1
+            try:
+                if ycols:
+                    for i, y in ycols:
+                        out[h][y] = out[h].get(y, 0) + float(row[i] or 0)
+                elif yi is not None:
+                    y = int(float(row[yi])); out[h][y] = out[h].get(y, 0) + float(row[vi] or 0)
+            except ValueError:
+                continue
+    tot = defaultdict(float)
+    for ys in out.values():
+        for y, v in ys.items():
+            tot[y] += v
+    print(f"  {name}: Arizona totals by year (source units): {dict(sorted(tot.items())[-4:])}")
     print(f"  {name}: {n} Arizona rows, {len(out)} watersheds; sample {list(out.items())[:1]}")
     return out, head
 

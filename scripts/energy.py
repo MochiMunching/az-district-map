@@ -246,10 +246,10 @@ def plants_and_mix(util_ids):
 # ---------- territories ----------
 def territories(az):
     params = {"geometry": "-114.9,31.2,-108.9,37.1", "geometryType": "esriGeometryEnvelope", "inSR": 4326, "spatialRel": "esriSpatialRelIntersects",
-              "outFields": "id,name,type,state,customers,retail_mwh,year,source", "returnGeometry": "true", "outSR": 4326, "maxAllowableOffset": 0.003, "f": "geojson"}
+              "outFields": "*", "returnGeometry": "true", "outSR": 4326, "maxAllowableOffset": 0.003, "f": "geojson"}
     r = get(TERR, params=params)
-    if not r:
-        return []
+    if not r or "error" in r.text[:200]:
+        print(f"  ! territories: {r.text[:300] if r else 'no response'}"); return []
     out = []
     for f in r.json().get("features", []):
         try:
@@ -257,7 +257,7 @@ def territories(az):
         except Exception:
             continue
         p = f["properties"]
-        if g.is_empty or EQ(g).area < (1e-5 if p.get("state") == "AZ" else 2e-3):   # other states' utilities: only real Arizona service areas
+        if g.is_empty or EQ(g).area < (1e-5 if str(p.get("state") or p.get("STATE") or "") == "AZ" else 2e-3):   # other states' utilities: only real Arizona service areas
             continue; out.append((int(num(p["id"])), p["name"], g, p.get("year"), p.get("type")))
     print(f"  territories: {len(out)} utilities with a service area in Arizona")
     return out
@@ -300,12 +300,12 @@ def household(regs, tree):
     for y in (TODAY.year, TODAY.year - 1, 2024, 2023):
         g = get(GAZ.format(y=y))
         if g:
-            lines = g.text.splitlines(); hd = [h.strip().upper().lstrip("\ufeff") for h in lines[0].split("\t")]
+            lines = g.text.splitlines(); sep = "|" if "|" in lines[0] else "\t"; hd = [h.strip().upper().lstrip("\ufeff") for h in lines[0].split(sep)]
             if not {"GEOID", "INTPTLAT", "INTPTLONG"} <= set(hd):
                 print(f"  gazetteer {y}: unexpected header {lines[0][:120]!r}"); continue
             gi, la, lo = hd.index("GEOID"), hd.index("INTPTLAT"), hd.index("INTPTLONG")
             for line in lines[1:]:
-                c = line.split("\t")
+                c = line.split(sep)
                 if len(c) > lo:
                     pts[c[gi].strip()[-11:]] = Point(float(c[lo]), float(c[la]))
             print(f"  gazetteer {y}: {len(pts)} tract centers"); break
