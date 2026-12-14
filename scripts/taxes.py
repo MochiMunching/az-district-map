@@ -17,7 +17,7 @@ Sources
 - City sales tax collections: ADOR figures as compiled monthly by Northern Arizona University's Arizona Hospitality
   Research and Resource Center (retail, restaurants and bars, hotels), by fiscal year.
 """
-import csv, io, json, re, sys
+import csv, io, json, re, sys, time
 from collections import defaultdict
 from datetime import datetime, timezone, date
 from pathlib import Path
@@ -58,8 +58,14 @@ def pack(acc):
 def query(url, params):
     out, off = [], 0
     while True:
-        j = S.get(url + "/query", params={**params, "f": "json", "resultOffset": off, "resultRecordCount": 2000}, timeout=300).json()
-        if "error" in j: raise RuntimeError(f"{url}: {j['error']}")
+        for attempt in range(5):   # TIGERweb sometimes answers 503 "wait timeout"; try again after a pause
+            try:
+                j = S.get(url + "/query", params={**params, "f": "json", "resultOffset": off, "resultRecordCount": 2000}, timeout=300).json()
+                if "error" in j: raise RuntimeError(f"{url}: {j['error']}")
+                break
+            except Exception as e:
+                if attempt == 4: raise
+                print("  retry", attempt + 1, str(e)[:120]); time.sleep(20 * (attempt + 1))
         f = j.get("features", []); out += f
         if not f or not j.get("exceededTransferLimit"): return out
         off += len(f)
