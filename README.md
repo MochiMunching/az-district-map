@@ -53,6 +53,14 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   boundaries to find which districts serve each place, and Arizona A-F letter grades (`data/schools.json`). The State
   Board of Education's site blocks GitHub's servers, so each fall download the newest "A-F Letter Grades" spreadsheet
   from https://azsbe.az.gov/parents/a-f-school-letter-grades and commit it as `data/letter_grades.xlsx`.
+- **Energy and water use:** `.github/workflows/energy.yml` runs monthly. `scripts/energy.py` builds `data/energy.json`:
+  electric utilities and their ownership, customers, sales and prices (EIA Form 861), service areas (HIFLD outlines,
+  trimmed to the counties EIA lists; county-level outlines are listed but not given an area share), power plants and
+  the fuel mix of the plants each utility owns (EIA Forms 860 and 923), household energy spending (DOE LEAD) and the
+  largest fuel-burning facilities (EPA GHGRP). `scripts/water_use.py` builds `data/water_use.json` from ADWR's AMA
+  supply and demand data, USGS irrigation estimates and EIA power plant cooling water. ADWR's site blocks GitHub's
+  servers, so each year download the newest "AMA Annual Supply and Demand" data from ADWR and commit it as
+  `data/ama_supply_demand.csv`.
 - **Local news:** `.github/workflows/news.yml` runs `scripts/news.py` three times a day. For each legislative district
   (its legislators), congressional district (its representative) and county, it searches Google News and GDELT and
   matches Arizona newsroom RSS feeds by name, keeping headlines, outlets, dates and links in `data/news.json`.

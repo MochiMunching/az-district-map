@@ -226,6 +226,18 @@ if (DATA / "schools.json").exists():
     write("schools.json", {**sc, "note": "schools: NCES directory (id = Arizona entity id, nces = NCES school id, lea = NCES district id, enr = enrollment, lvl = level, ch = charter, v = online, lo/hi = grades offered, g = A-F letter grade). "
                            "districts: keyed by NCES district id (ratio = students per teacher; per_pupil = current spending per student in the finance year; grades = students in schools with each letter grade). "
                            "places: indexes into schools for the schools located in each district, county and city. boundaries: [district id, U/E/S, share of the place's area] for the school districts covering each place."})
+if (DATA / "energy.json").exists():
+    en = load("energy")
+    write("energy.json", {**en, "note": "utilities: keyed by EIA utility number (kind = private/public/coop; cust, mwh = customers and megawatt-hours sold in Arizona by sector res/com/ind/tot; price = cents per kWh; "
+                          "mix = megawatt-hours from plants it owns, by fuel, scaled by its ownership share; self = owned generation / sales; plants = [EIA plant code, ownership share]). "
+                          "overlaps: [utility number, share of the place's area] from detailed service-area outlines; also_<level>: utilities with only county-level outlines or listed by EIA for the place's counties. "
+                          "plants: EIA plants (mw = nameplate capacity, gen = megawatt-hours by fuel); plants_in: plant codes located in each place. household: DOE LEAD average yearly spending per household "
+                          "(dollars) and energy burden (% of income). facilities: EPA GHGRP facilities (t = tons CO2e)."})
+if (DATA / "utility_territories.json").exists():
+    write("geo/utility_territories.json", load("utility_territories"))
+if (DATA / "water_use.json").exists():
+    write("water_use.json", {**load("water_use"), "note": "acre-feet a year. ama: ADWR reported demand by sector and supply by source for each Active Management Area (newest year, plus trend = [year, total demand, groundwater]). "
+                             "places: USGS irrigation consumptive use (irr) by year and EIA power plant cooling water consumed (power_cu) and withdrawn (power_wd), by district, county and city."})
 if (DATA / "news.json").exists():
     nw = load("news")
     write("news.json", {"checked": nw.get("checked"), "days": nw.get("days"), "note": nw.get("note"), "sources": nw.get("sources"),
@@ -251,7 +263,7 @@ write("index.json", {
         "legislative_districts": f"{BASE}/legislative/index.json", "legislative_district": f"{BASE}/legislative/{{1-30}}.json",
         "congressional_districts": f"{BASE}/congressional/index.json", "congressional_district": f"{BASE}/congressional/{{1-9}}.json",
         "counties": f"{BASE}/counties/index.json", "county": f"{BASE}/counties/{{slug}}.json",
-        "legislators": f"{BASE}/legislators.json", "capitol_hearings": f"{BASE}/hearings.json", "city_trends": f"{BASE}/city_trends.json", "city_economy": f"{BASE}/city_economy.json", "housing": f"{BASE}/housing.json", "county_economy": f"{BASE}/county_economy.json", "water": f"{BASE}/water.json", "safety_health": f"{BASE}/safety_health.json", "schools": f"{BASE}/schools.json", "boundaries_groundwater_areas": f"{BASE}/geo/groundwater_areas.json", "news": f"{BASE}/news.json", "local_government": f"{BASE}/local_government.json", "cities": f"{BASE}/cities.json", "elections": f"{BASE}/elections.json", "economy": f"{BASE}/economy.json",
+        "legislators": f"{BASE}/legislators.json", "capitol_hearings": f"{BASE}/hearings.json", "city_trends": f"{BASE}/city_trends.json", "city_economy": f"{BASE}/city_economy.json", "housing": f"{BASE}/housing.json", "county_economy": f"{BASE}/county_economy.json", "water": f"{BASE}/water.json", "safety_health": f"{BASE}/safety_health.json", "schools": f"{BASE}/schools.json", "energy": f"{BASE}/energy.json", "water_use": f"{BASE}/water_use.json", "boundaries_electric_utilities": f"{BASE}/geo/utility_territories.json", "boundaries_groundwater_areas": f"{BASE}/geo/groundwater_areas.json", "news": f"{BASE}/news.json", "local_government": f"{BASE}/local_government.json", "cities": f"{BASE}/cities.json", "elections": f"{BASE}/elections.json", "economy": f"{BASE}/economy.json",
         "boundaries_legislative": f"{BASE}/geo/legislative.json", "boundaries_congressional": f"{BASE}/geo/congressional.json", "boundaries_counties": f"{BASE}/geo/counties.json"},
     "county_slugs": sorted(CO_SLUG.values()),
     "data_dates": {"legislators_retrieved": meta["legislators"]["retrieved"], "members_elect_status": meta["members_elect"]["status"]},

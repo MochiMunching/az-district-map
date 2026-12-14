@@ -287,8 +287,13 @@ def territories(az, counties=None):
     return out
 
 
-def overlaps(terr, regs):
+def overlaps(terr, regs, county_lists=None):
     res = {lv: {} for lv in ("ld", "cd", "co", "cities")}
+    cgeo = {k: g for lv, k, g in regs if lv == "co"}
+    by_county = defaultdict(set)
+    for uid, cs in (county_lists or {}).items():
+        for c in cs:
+            by_county[c].add(uid)
     eqt = [(uid, g, approx) for uid, _, g, _, _, approx in terr]
     tree = STRtree([g for _, g, _ in eqt])
     for lv, key, g in regs:
@@ -305,8 +310,14 @@ def overlaps(terr, regs):
             if sh >= 0.005:
                 (also if approx else hits).append([uid, round(sh, 3)])
         res[lv][key] = sorted(hits, key=lambda h: -h[1])
+        also = [u for u, _ in sorted(also, key=lambda h: -h[1])]
+        # where the detailed outlines leave much of the place uncovered, add utilities EIA lists for its counties
+        cos = [key] if lv == "co" else [c for c, cg in cgeo.items() if cg.intersects(g) and cg.intersection(g).area >= .01 * a]
+        if lv == "co" or sum(h[1] for h in hits) < .9:
+            mapped = {h[0] for h in hits}
+            also += sorted(u for c in cos for u in by_county.get(c, ()) if u not in mapped and u not in also)
         if also:
-            res.setdefault("also_" + lv, {})[key] = [u for u, _ in sorted(also, key=lambda h: -h[1])]
+            res.setdefault("also_" + lv, {})[key] = list(dict.fromkeys(also))
     return res
 
 
@@ -422,7 +433,7 @@ def main():
                                       "mix": mix, "owned_mw": pm.get("owned_mw", {}).get(uid, {}), "plants": pm.get("uplants", {}).get(uid, [])[:8],
                                       "self": round(sum(mix.values()) / sold, 2) if sold and mix else None, "map_year": t[3] if t else None,
                                       "approx": bool(t[5]) if t else None}
-    out["overlaps"] = overlaps(terr, regs) if terr else old.get("overlaps", {})
+    out["overlaps"] = overlaps(terr, regs, e861.get("counties")) if terr else old.get("overlaps", {})
     out["plants"] = pm.get("plants", old.get("plants", {}))
     pin = {lv: defaultdict(list) for lv in ("ld", "cd", "co", "cities")}
     for pc, p in out["plants"].items():
