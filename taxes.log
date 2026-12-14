@@ -1,0 +1,13 @@
+IRS county file 2023: 15 counties, 3390720 returns statewide
+462 ZCTAs
+107938 populated blocks
+IRS ZIPs with no 2020 ZCTA (left out): [('85144', 12410.0), ('85288', 10080.0)]
+residents in ZIPs the IRS didn't publish: 210,485
+ZIP 2023: 298 ZIPs, 99.3% of returns placed -> 30 LDs, 9 CDs, 84 cities
+abstract 2026: 16 average rates, 15 counties, 91 cities, 226 school districts
+maricopa levies failed: list index out of range
+collections: FY [2021, 2022, 2023, 2024, 2025, 2026, 2027], 91 cities; last full year FY2026; restaurants 72, hotels 49
+ADOR 12012026: 4665 rows, 149 regions
+sales tax: 15 counties, 91 cities matched; unmatched ADOR names: ['UNINCORPORATED AREAS OF PIMA COUNTY', 'SPECIAL TAX DISTRICT PHOENIX', 'SPECIAL TAXING DISTRICT QUEEN CREEK', 'SAN TAN VALLEY']
+cities with no ADOR rate: []
+taxes.json 188 KB
