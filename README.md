@@ -116,6 +116,13 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   legislators (and members-elect), county supervisor, city council, school districts, voting precinct with its 2026
   results and turnout, and where to vote. Federal and statewide names come from `data/officeholders.csv` (rows with
   `kind` `us_senate`, `us_house` with the district number, or `state` with the office in `district`).
+- **Turnout by district:** `scripts/turnout.py` adds up 2026 ballots cast and registered voters by legislative district,
+  congressional district and county (precincts placed by their own State Senate and U.S. House rows) into
+  `data/turnout.json`. "Turnout 2026" is a colour option, and each profile's election section shows the turnout,
+  each race's margin and its shift compared with the 2024 presidential margin.
+- **Representatives in Spanish, and for all saved places:** the representatives card has an Español / English switch
+  (remembered on this device), legislators' azleg.gov profiles, county and city website links, and a county board agenda
+  search. "Who represents my saved places" (in the search box list) prints one page for every saved place.
 - **Turnout by precinct:** `data/precinct_results.json` also carries ballots cast and registered voters per precinct;
   the precinct layer's "Colour by" menu switches between the 2026 governor race and turnout.
 - **Full-day timetable:** the bus stop card's "Full day timetable" opens every scheduled departure at that stop for

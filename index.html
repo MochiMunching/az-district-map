@@ -303,7 +303,7 @@ details.alld>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0
 </div></div>
     <div class="seg" role="group" aria-label="District level"><button id="bLD" aria-pressed="true">Legislative</button><button id="bCD" aria-pressed="false">Congressional</button><button id="bCO" aria-pressed="false">County</button></div>
     <select id="mode" aria-label="Colour districts by">
-      <option value="district">Colour: district</option><option value="gov26">Governor 2026 result</option><option value="pres24">President 2024 result</option><option value="gov22">Governor 2022 result</option><option value="dev">Population deviation</option>
+      <option value="district">Colour: district</option><option value="gov26">Governor 2026 result</option><option value="pres24">President 2024 result</option><option value="turn26">Turnout 2026</option><option value="gov22">Governor 2022 result</option><option value="dev">Population deviation</option>
       <option value="growth">Population growth (counties)</option><option value="density">People per sq mi</option><option value="broadband">Broadband: share without fast internet</option><option value="heatrisk">Heat-wave risk (FEMA)</option><option value="commute">Average commute time</option><option value="agi">Average income per tax return (IRS)</option><option value="taxrate">Average federal income tax rate (IRS)</option><option value="eitc">Tax returns claiming the EITC (IRS)</option><option value="latino">Latino share</option><option value="native">Native American share</option><option value="white">Non-Hispanic white share</option>
     </select>
     <div class="sbox"><input id="q" type="search" placeholder="Search an address, city, county, legislator or district" autocomplete="off" aria-label="Search"><div id="hits" role="listbox"></div></div>
@@ -329,7 +329,7 @@ const LEVELS = ["ld", "cd", "co"];
 const dname = (lv, p) => lv === "co" ? p.name + " County" : NAME[lv] + " " + p.district;   // "Pima County" / "Legislative District 6"
 const sname = (lv, p) => lv === "co" ? p.name : SHORT[lv] + " " + p.district;              // "Pima" / "LD 6"
 const unit = lv => lv === "co" ? "county" : "district";
-const CO_MODES = ["district", "gov26", "pres24", "gov22", "density", "broadband", "heatrisk", "commute", "agi", "taxrate", "eitc"];  // grows when Census estimates are loaded                                // colour modes with county data
+const CO_MODES = ["district", "turn26", "gov26", "pres24", "gov22", "density", "broadband", "heatrisk", "commute", "agi", "taxrate", "eitc"];  // grows when Census estimates are loaded                                // colour modes with county data
 
 const map = L.map("map", { preferCanvas: true, minZoom: 3, maxZoom: 15, maxBoundsViscosity: 1, attributionControl: true, zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 140, wheelDebounceTime: 25, zoomAnimationThreshold: 8, inertiaDeceleration: 2500 }).setView([34.2, -111.7], 7);
 map.attributionControl.setPrefix(false).addAttribution("Boundaries: AZ IRC 2022 · Cities: AZ State Land Dept · States &amp; counties: Natural Earth");
@@ -438,8 +438,11 @@ const MODES = {
   commute: { label: "Average one-way commute, minutes (Census ACS, estimated from time bands)", color: p => { const v = cmMean(p); return v == null ? "#d9d9d9" : seq(clamp((v - 15) / 20)); }, ramp: [seq(0), seq(.5), seq(1)], ends: ["15 min", "25", "35+"], val: p => { const v = cmMean(p); return v == null ? "loading…" : Math.round(v) + " min average commute"; }, key: p => cmMean(p) ?? -1 },
   heatrisk: { label: "Heat-wave risk score, population-weighted (FEMA National Risk Index; 0–100, higher is riskier)", color: p => { const v = heatRisk(p); return v == null ? "#d9d9d9" : seq(clamp(v / 100)); }, ramp: [seq(0), seq(.5), seq(1)], ends: ["0", "50", "100"], val: p => { const v = heatRisk(p); return v == null ? "loading…" : "heat-wave risk " + v.toFixed(0) + " of 100"; }, key: p => heatRisk(p) ?? -1 },
   broadband: { label: "Homes and businesses without 100/20 Mbps internet (state broadband map)", color: p => { const v = bbGap(p); return v == null ? "#d9d9d9" : seq(clamp(v / 30)); }, ramp: [seq(0), seq(.5), seq(1)], ends: ["0%", "15%", "30%+"], val: p => { const v = bbGap(p); return v == null ? "loading…" : v.toFixed(1) + "% without 100/20 Mbps"; }, key: p => bbGap(p) ?? -1 },
+  turn26: { label: "Turnout 2026: ballots cast ÷ registered voters (county canvasses)", color: p => { const v = turnOf(p); return v == null ? "#d9d9d9" : seq(clamp((v - 40) / 40)); }, ramp: [seq(0), seq(.5), seq(1)], ends: ["40%", "60%", "80%"], val: p => { const v = turnOf(p); return v == null ? "loading…" : pct(v) + " turnout"; }, key: p => turnOf(p) ?? -1 },
   white: { label: "Non-Hispanic white share of population (2020 Census)", color: p => seq(clamp(p.white / 90)), ramp: [seq(0), seq(.5), seq(1)], ends: ["0%", "45%", "90%"], val: p => pct(p.white), key: "white" },
 };
+function turnRec(p) { const T = S.data.turnout; if (!T) { need("turnout"); return null; } const lv = txLv(p); return (T[lv] || {})[lv === "co" ? p.name : String(p.district)] || null; }
+function turnOf(p) { const r = turnRec(p); return r && r[1] ? 100 * r[0] / r[1] : null; }
 const keyOf = (p, m = MODES[S.mode]) => m.key ? (typeof m.key === "function" ? m.key(p) : p[m.key]) : p.district;
 
 // ---------- loading ----------
@@ -507,7 +510,7 @@ function build() {
   document.addEventListener("click", e => { if (!lp.hidden && !e.target.closest(".lyr")) openL(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !lp.hidden) { openL(false); lb.focus(); } });
   $("bLD").onclick = () => setLevel("ld"); $("bCD").onclick = () => setLevel("cd"); $("bCO").onclick = () => setLevel("co");
-  $("mode").onchange = e => { S.mode = e.target.value; if (S.mode === "broadband") need("broadband"); if (S.mode === "heatrisk") need("heat"); if (S.mode === "commute") need("commute"); if (["agi", "taxrate", "eitc"].includes(S.mode)) need("taxes"); restyle(); panel(); };
+  $("mode").onchange = e => { S.mode = e.target.value; if (S.mode === "broadband") need("broadband"); if (S.mode === "heatrisk") need("heat"); if (S.mode === "commute") need("commute"); if (S.mode === "turn26") need("turnout"); if (["agi", "taxrate", "eitc"].includes(S.mode)) need("taxes"); restyle(); panel(); };
   map.on("zoomend moveend", labelVis);
   buildSearch(); setLevel("ld", true);
   lockView(true);
@@ -1520,14 +1523,19 @@ function resultBar(p, k, h = 22) {
   return `<div class="two" style="height:${h}px"><div style="background:var(--d);width:${dS}%">${esc(r.d)} ${dS.toFixed(0)}%</div><div style="flex:1;background:var(--soft)"></div><div style="background:var(--r);width:${rS}%;justify-content:flex-end">${esc(r.r)} ${rS.toFixed(0)}%</div></div>`;
 }
 function recentPanel(lv, d, p) {
-  const rows = RACES().filter(r => p.el[r.k]).map(r => { const v = p.el[r.k];
-    return `<tr><td style="white-space:normal">${esc(r.label)}</td><td>${esc(r.d)} (D) ${share(v[0], v[2])}</td><td>${esc(r.r)} (R) ${share(v[1], v[2])}</td></tr>`; }).join("");
+  const mg = k => { const v = p.el[k]; return v && v[2] ? 100 * (v[0] - v[1]) / v[2] : null; }, base = mg("pres24");
+  const mTxt = m => m == null ? "–" : m >= 0 ? `D+${m.toFixed(1)}` : `R+${(-m).toFixed(1)}`;
+  const sTxt = d => d == null ? "–" : Math.abs(d) < .05 ? "no change" : `${Math.abs(d).toFixed(1)} toward ${d > 0 ? "D" : "R"}`;
+  const rows = RACES().filter(r => p.el[r.k]).map(r => { const v = p.el[r.k], m = mg(r.k);
+    return `<tr><td style="white-space:normal">${esc(r.label)}</td><td>${esc(r.d)} (D) ${share(v[0], v[2])}</td><td>${esc(r.r)} (R) ${share(v[1], v[2])}</td><td>${mTxt(m)}</td><td>${r.k === "pres24" || base == null || m == null ? "<span class='mut'>baseline</span>" : sTxt(m - base)}</td></tr>`; }).join("");
+  const T = S.data.turnout, tr = T ? (T[lv] || {})[lv === "co" ? p.name : String(d)] : null; if (!T) need("turnout");
   let h = `<h3>Recent election results in this ${unit(lv)}</h3>${resultBar(p, "gov26")}
-    <div class="scroll"><table style="margin-top:8px"><thead><tr><th>Statewide race</th><th>Democrat</th><th>Republican</th></tr></thead><tbody style="cursor:default">${rows}</tbody></table></div>`;
+    ${tr && tr[1] ? `<p class="meta" style="margin:6px 0 0"><b>2026 turnout:</b> ${pct(100 * tr[0] / tr[1])} of registered voters (${fmt(tr[0])} of ${fmt(tr[1])}); statewide ${pct(100 * T.state[0] / T.state[1])}.</p>` : ""}
+    <div class="scroll"><table style="margin-top:8px"><thead><tr><th>Statewide race</th><th>Democrat</th><th>Republican</th><th>Margin</th><th>Shift vs. President 2024</th></tr></thead><tbody style="cursor:default">${rows}</tbody></table></div>`;
   const own = p.el.own26;
   if (own) { const tot = own[own.length - 1].total, c = own.slice(0, -1);
     h += `<div style="font-weight:600;font-size:14px;margin-top:12px">${lv === "cd" ? "U.S. House" : "State Senate"} race, 2026</div><ul class="l">${c.map(x => `<li><span>${esc(x.n)}${x.p ? ` <span class="tag">${esc(x.p)}</span>` : ""}</span><span>${fmt(x.v)} · ${share(x.v, tot)}</span></li>`).join("")}</ul>`; }
-  return h + `<p class="note" style="margin:6px 0 0">Shares are of all votes cast for that office in the ${unit(lv)}, from certified county canvass results added up by precinct. Minor-party and write-in votes make up the rest.</p>`;
+  return h + `<p class="note" style="margin:6px 0 0">Shares are of all votes cast for that office in the ${unit(lv)}, from certified county canvass results added up by precinct. Minor-party and write-in votes make up the rest. Margin is the Democrat's share minus the Republican's; the shift compares it with the 2024 presidential margin in the same ${unit(lv)}.</p>`;
 }
 
 const bar = (k, v) => `<div class="bar"><span>${k}</span><span class="t"><i style="width:${Math.min(100, v)}%"></i></span><em>${pct(v)}</em></div>`;
@@ -1572,7 +1580,7 @@ function buildSearch() {
     return [{ t: "Use my current location", sub: "or type an address", go: locateMe },
       ...sv.map(x => ({ t: "★ " + x.label, sub: "saved place", go: () => showAddress({ ...x, src: "a saved place" }) })),
       ...(sv.length >= 2 ? [{ t: `Compare saved places (${Math.min(4, sv.length)})`, sub: sv.length > 4 ? "the 4 most recent" : "side by side", go: compareSaved }] : []),
-      ...(sv.length ? [{ t: "Copy a link to my saved places", sub: "open it on another device to add them there", go: savedLink }, { t: "Download saved places", sub: "a small file you can import later", go: savedExport }] : []),
+      ...(sv.length ? [{ t: "Who represents my saved places", sub: "one printable page for all of them", go: repsSaved }, { t: "Copy a link to my saved places", sub: "open it on another device to add them there", go: savedLink }, { t: "Download saved places", sub: "a small file you can import later", go: savedExport }] : []),
       { t: "Import saved places", sub: "from a downloaded file", go: savedImport }]; };
   q.addEventListener("focus", () => { if (!q.value.trim()) { cur = startList(); hiI = -1; draw(); } });
   S.showHits = list => { cur = list; hiI = 0; draw(); q.focus(); };
@@ -2015,44 +2023,93 @@ function rankAllCSV(lvl) {
     .concat(base.map(r => [r.n, r.co, ...ms.map(m => val(m, r.x))]));
   csvDownload(rows, `arizona-${isC ? "cities" : lvl === "co" ? "counties" : lvl === "ld" ? "legislative-districts" : "congressional-districts"}-all-measures.csv`);
 }
-// ---------- who represents an address: federal down to the voting precinct ----------
-async function openReps(m) {
-  let box = $("reps");
-  if (!box) { box = document.createElement("div"); box.id = "reps"; box.className = "cmpwrap"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); document.body.append(box);
-    box.addEventListener("click", e => { if (e.target === box) closeReps(); }); addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) closeReps(); }); }
-  box.hidden = false; document.body.classList.add("cmp-open");
-  box.innerHTML = `<div class="cmp-card" style="max-width:760px"><div class="cmp-top"><h2>Who represents ${esc(m.label)}</h2></div><p class="meta" style="padding:0 18px">Gathering…</p></div>`;
-  history.replaceState(null, "", "#reps~" + `${m.lat.toFixed(5)},${m.lon.toFixed(5)},${encodeURIComponent(m.label).replace(/~/g, "%7E")}`);
+// ---------- who represents an address: federal down to the voting precinct (English or Spanish) ----------
+const RL = {
+  en: { who: "Who represents", fed: "Federal", state: "State", county: "County", city: "City or town", schools: "Schools", voting: "Voting",
+    sen: "U.S. Senate", senNote: "Both senators represent all of Arizona.", house: d => `U.S. House · District ${d}`, reel: "Re-elected in 2026.",
+    newTerm: n => `${n} had the most votes in the 2026 race; the new term starts January 3, 2027.`, gov: "Governor", ag: "Attorney General", sos: "Secretary of State",
+    leg: d => `State Legislature · District ${d}`, sSen: "Senator", sRep: "Representative", elect: "Elected for the 58th Legislature (January 2027)", profile: "azleg.gov profile",
+    co: "County", coName: n => `${n} County`, bos: "Board of Supervisors", dist: n => `District ${n}`, ward: n => `Ward ${n}`, nmDist: n => `${n} District`,
+    bosNone: "district map not published online", mapListed: "as listed on the county's map", agendas: "board agendas",
+    cityRow: "City or town", uninc: c => `Unincorporated${c ? " " + c + " County" : ""}`, uninNote: "county government provides local services here",
+    council: "City council", councilNone: "elected citywide or district map not on file", sd: "School districts", sdNote: "Each district has its own elected governing board.",
+    pct: "Voting precinct", where: "Where to vote", lookup: "Arizona polling place lookup", web: "website",
+    races: ["Governor", "Attorney General", "Secretary of State"], turnout: (p, b, r) => `Turnout: ${p}% (${b} of ${r} registered)`,
+    copy: "Copy link", print: "Print", close: "Close ✕", lang: "Español", gathering: "Gathering…",
+    note: "Districts: Arizona IRC 2022 maps, county and city map services. Legislators: azleg.gov. Other officeholders: county and city maps where they list names, otherwise this site's hand-kept list (data/officeholders.csv), checked on the date shown; names can change after elections. School districts: Census geocoder. Precinct and results: county precinct maps and 2026 canvass results." },
+  es: { who: "Quién representa a", fed: "Federal", state: "Estatal", county: "Condado", city: "Ciudad o pueblo", schools: "Escuelas", voting: "Votación",
+    sen: "Senado de EE. UU.", senNote: "Ambos senadores representan a todo Arizona.", house: d => `Cámara de Representantes de EE. UU. · Distrito ${d}`, reel: "Reelegido en 2026.",
+    newTerm: n => `${n} obtuvo más votos en la elección de 2026; el nuevo período empieza el 3 de enero de 2027.`, gov: "Gobernador(a)", ag: "Fiscal General", sos: "Secretario(a) de Estado",
+    leg: d => `Legislatura estatal · Distrito ${d}`, sSen: "Senador(a)", sRep: "Representante", elect: "Electos para la 58.ª Legislatura (enero de 2027)", profile: "perfil en azleg.gov",
+    co: "Condado", coName: n => `Condado de ${n}`, bos: "Junta de Supervisores", dist: n => `Distrito ${n}`, ward: n => `Distrito (Ward) ${n}`, nmDist: n => `Distrito ${n}`,
+    bosNone: "el mapa de distritos no está publicado en línea", mapListed: "según el mapa del condado", agendas: "agendas de la junta",
+    cityRow: "Ciudad o pueblo", uninc: c => `Zona no incorporada${c ? " del Condado de " + c : ""}`, uninNote: "el gobierno del condado presta los servicios locales aquí",
+    council: "Concejo municipal", councilNone: "se elige en toda la ciudad o no hay mapa de distritos", sd: "Distritos escolares", sdNote: "Cada distrito tiene su propia junta directiva electa.",
+    pct: "Precinto electoral", where: "Dónde votar", lookup: "Buscador de lugares de votación de Arizona", web: "sitio web",
+    races: ["Gobernador(a)", "Fiscal General", "Secretario(a) de Estado"], turnout: (p, b, r) => `Participación: ${p}% (${b} de ${r} votantes inscritos)`,
+    copy: "Copiar enlace", print: "Imprimir", close: "Cerrar ✕", lang: "English", gathering: "Reuniendo datos…",
+    note: "Distritos: mapas de la Comisión Independiente de Redistribución (IRC) de 2022 y servicios de mapas de condados y ciudades. Legisladores: azleg.gov. Otros funcionarios: mapas de condados y ciudades cuando incluyen nombres; si no, la lista mantenida a mano en este sitio (data/officeholders.csv), revisada en la fecha indicada; los nombres pueden cambiar después de las elecciones. Distritos escolares: geocodificador del Censo. Precinto y resultados: mapas de precintos de los condados y resultados oficiales de 2026." } };
+const repsLang = () => (store("azmap-lang") === "es" ? "es" : "en");
+async function repsData(m) {
   const w = whereIs(m.lat, m.lon), el = document.createElement("div");
   const [OH, loc, pct] = await Promise.all([officeholders(), localAt(m.lat, m.lon).catch(() => ({})), precinctAt(m.lat, m.lon).catch(() => null), propAt(m.lat, m.lon, w, el).catch(() => {})]);
+  return { m, w, OH, loc, pct, schools: (el._prop || {}).schools || [] };
+}
+function repsTable(R, lang) {
+  const L = RL[lang], { m, w, OH, loc, pct } = R;
   const P = k => w[k] && w[k].properties, ld = P("ld"), cd = P("cd"), co = P("co"), ci = P("city"), E = S.data.elections || {};
   const oh = (kind, d) => OH.filter(o => o.kind === kind && (d == null || o.district.toLowerCase() === String(d).toLowerCase()));
-  const who = o => `<b>${esc(o.name)}</b>${o.phone ? ` · ${esc(o.phone)}` : ""}${o.link ? ` · <a href="${esc(o.link)}" target="_blank" rel="noopener">website</a>` : ""}`;
+  const who = o => `<b>${esc(o.name)}</b>${o.phone ? ` · ${esc(o.phone)}` : ""}${o.link ? ` · <a href="${esc(o.link)}" target="_blank" rel="noopener">${L.web}</a>` : ""}`;
   const row = (office, body, note) => `<tr><th scope="row">${office}</th><td>${body || "<span class='mut'>–</span>"}${note ? `<div class="mut" style="font-size:12px">${note}</div>` : ""}</td></tr>`;
   const sec = t => `<tr><td colspan="2" style="padding-top:14px;font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.04em;color:var(--mut)">${t}</td></tr>`;
   const house = cd && ((E.cd || {})[cd.district] || {}).own26, lead = house && house.filter(c => c.n).sort((a, b) => b.v - a.v)[0];
   const cur = cd && oh("us_house", cd.district)[0];
   const sameP = (a, b) => a && b && a.toLowerCase().split(/\s+/).pop() === b.toLowerCase().split(/\s+/).pop();
-  let h = sec("Federal") + row("U.S. Senate", oh("us_senate").map(who).join("<br>"), "Both senators represent all of Arizona.")
-    + (cd ? row(`U.S. House · District ${cd.district}`, cur ? who(cur) : "", lead && !sameP(lead.n, cur && cur.name) ? `${esc(lead.n)} had the most votes in the 2026 race; the new term starts January 3, 2027.` : lead ? "Re-elected in 2026." : "") : "");
-  h += sec("State") + ["Governor", "Attorney General", "Secretary of State"].map(t => { const o = oh("state", t)[0]; return o ? row(t, who(o)) : ""; }).join("");
+  const dn = x => typeof x.n === "number" ? (x.county === "Pima" && x.kind === "council" ? L.ward(x.n) : L.dist(x.n)) : L.nmDist(esc(String(x.n)));
+  const res = pr => pr ? PRACES.map(([, dn_, rn], i) => { const [d, r, t] = pr[i] || []; return t ? `${L.races[i]}: ${dn_} ${(100 * d / t).toFixed(0)}% · ${rn} ${(100 * r / t).toFixed(0)}%` : ""; }).filter(Boolean).join("<br>")
+    + (turnout(pr) != null ? "<br>" + L.turnout((100 * turnout(pr)).toFixed(0), fmt(pr[3][0]), fmt(pr[3][1])) : "") : "";
+  const coWeb = co && ((S.data.localgov || {}).counties || {})[co.name];
+  let h = sec(L.fed) + row(L.sen, oh("us_senate").map(who).join("<br>"), L.senNote)
+    + (cd ? row(L.house(cd.district), cur ? who(cur) : "", lead && !sameP(lead.n, cur && cur.name) ? esc(L.newTerm(lead.n)) : lead ? L.reel : "") : "");
+  h += sec(L.state) + [["Governor", L.gov], ["Attorney General", L.ag], ["Secretary of State", L.sos]].map(([k, t]) => { const o = oh("state", k)[0]; return o ? row(t, who(o)) : ""; }).join("");
   if (ld) { const ord = x => x.chamber === "S" ? 0 : 1;
-    h += row(`State Legislature · District ${ld.district}`, [...ld.i.members].sort((a, b) => ord(a) - ord(b)).map(x => `${x.chamber === "S" ? "Senator" : "Representative"} <b>${esc(x.name)}</b> (${esc(x.party)}) · <a href="mailto:${esc(x.email)}">${esc(x.email)}</a> · ${esc(x.phone)}`).join("<br>"),
-      ld.i.elect && ld.i.elect.length ? `Elected for the 58th Legislature (January 2027): ${[...ld.i.elect].sort((a, b) => ord(a) - ord(b)).map(x => `${x.chamber === "S" ? "Sen." : "Rep."} ${esc(x.name)}`).join(", ")}` : ""); }
-  h += sec("County") + row("County", co ? esc(co.name) + " County" : "")
-    + row("Board of Supervisors", loc.sup ? `District ${esc(String(loc.sup.n))}${loc.sup.rep ? " · <b>" + esc(loc.sup.rep) + "</b>" : ""}` : "", loc.sup && loc.sup.repSrc ? esc(loc.sup.repSrc) : loc.sup && loc.sup.rep ? "as listed on the county's map" : co ? "district map not published online" : "");
-  h += sec("City or town") + row("City or town", ci ? esc(ci.name) : `Unincorporated${co ? " " + esc(co.name) + " County" : ""}`, ci ? "" : "county government provides local services here")
-    + (ci ? row("City council", loc.council ? `${esc(loc.council.city)} ${typeof loc.council.n === "number" ? (loc.council.county === "Pima" ? "Ward " : "District ") + loc.council.n : esc(String(loc.council.n)) + " District"}${loc.council.rep ? " · <b>" + esc(loc.council.rep) + "</b>" : ""}` : "elected citywide or district map not on file", loc.council && loc.council.repSrc ? esc(loc.council.repSrc) : "") : "");
-  const sch = (el._prop || {}).schools || [];
-  h += sec("Schools") + row("School districts", sch.length ? sch.map(esc).join(", ") : "", "Each district has its own elected governing board.");
-  h += sec("Voting") + row("Voting precinct", pct ? `${esc(String(pct.num))}${pct.name ? " · " + esc(pct.name) : ""}` : "", pct && pct.res ? pctResHTML(pct.res) + (turnTxt(pct.res) ? "<br>" + turnTxt(pct.res) : "") : "")
-    + row("Where to vote", `<a href="https://my.arizona.vote/WhereToVote.aspx" target="_blank" rel="noopener">Arizona polling place lookup</a>${co && VOTE[co.name] ? ` · <a href="${VOTE[co.name][0]}" target="_blank" rel="noopener">${esc(VOTE[co.name][1])}</a> · ${VOTE[co.name][2]}` : ""}`);
-  box.innerHTML = `<div class="cmp-card" style="max-width:760px"><div class="cmp-top"><h2>Who represents ${esc(m.label)}</h2><div class="cmp-act"><button class="pbtn" id="repsLink">Copy link</button><button class="pbtn" id="repsPrint">Print</button><button class="pbtn" id="repsClose">Close ✕</button></div></div>
-    <div class="cmp-scroll"><table class="cmp-t reps-t"><colgroup><col style="width:34%"><col></colgroup><tbody>${h}</tbody></table>
-    <p class="note">Districts: Arizona IRC 2022 maps, county and city map services. Legislators: azleg.gov. Other officeholders: county and city maps where they list names, otherwise this site's hand-kept list (data/officeholders.csv), checked on the date shown; names can change after elections. School districts: Census geocoder. Precinct and results: county precinct maps and 2026 canvass results.</p></div></div>`;
-  $("repsClose").onclick = closeReps;
-  $("repsPrint").onclick = () => printHTML(`Who represents ${m.label}`, box.querySelector(".cmp-scroll").innerHTML);
-  $("repsLink").onclick = () => { const u = location.href.split("#")[0] + location.hash; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast("Link copied")).catch(() => prompt("Copy this link:", u)); };
+    h += row(L.leg(ld.district), [...ld.i.members].sort((a, b) => ord(a) - ord(b)).map(x => `${x.chamber === "S" ? L.sSen : L.sRep} <b>${esc(x.name)}</b> (${esc(x.party)}) · <a href="mailto:${esc(x.email)}">${esc(x.email)}</a> · ${esc(x.phone)}${x.profile_url ? ` · <a href="${esc(x.profile_url)}" target="_blank" rel="noopener">${L.profile}</a>` : ""}`).join("<br>"),
+      ld.i.elect && ld.i.elect.length ? `${L.elect}: ${[...ld.i.elect].sort((a, b) => ord(a) - ord(b)).map(x => `${x.chamber === "S" ? "Sen." : "Rep."} ${esc(x.name)}`).join(", ")}` : ""); }
+  h += sec(L.county) + row(L.co, co ? esc(L.coName(co.name)) + (coWeb && coWeb.website ? ` · <a href="${esc(coWeb.website)}" target="_blank" rel="noopener">${L.web}</a> · <a href="https://www.google.com/search?q=${encodeURIComponent("site:" + coWeb.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "") + " board of supervisors agenda")}" target="_blank" rel="noopener">${L.agendas}</a>` : "") : "")
+    + row(L.bos, loc.sup ? `${dn(loc.sup)}${loc.sup.rep ? " · <b>" + esc(loc.sup.rep) + "</b>" : ""}${loc.sup.phone ? " · " + esc(loc.sup.phone) : ""}${loc.sup.link ? ` · <a href="${esc(loc.sup.link)}" target="_blank" rel="noopener">${L.web}</a>` : ""}` : "", loc.sup && loc.sup.repSrc ? esc(loc.sup.repSrc) : loc.sup && loc.sup.rep ? L.mapListed : co ? L.bosNone : "");
+  const cw = ci && ((S.data.localgov || {}).cities || {})[ci.name];
+  h += sec(L.city) + row(L.cityRow, ci ? esc(ci.name) + (cw && cw.website ? ` · <a href="${esc(cw.website)}" target="_blank" rel="noopener">${L.web}</a>` : "") : esc(L.uninc(co && co.name)), ci ? "" : L.uninNote)
+    + (ci ? row(L.council, loc.council ? `${esc(loc.council.city)} ${dn(loc.council)}${loc.council.rep ? " · <b>" + esc(loc.council.rep) + "</b>" : ""}${loc.council.phone ? " · " + esc(loc.council.phone) : ""}` : L.councilNone, loc.council && loc.council.repSrc ? esc(loc.council.repSrc) : "") : "");
+  h += sec(L.schools) + row(L.sd, R.schools.length ? R.schools.map(esc).join(", ") : "", L.sdNote);
+  h += sec(L.voting) + row(L.pct, pct ? `${esc(String(pct.num))}${pct.name ? " · " + esc(pct.name) : ""}` : "", pct && pct.res ? res(pct.res) : "")
+    + row(L.where, `<a href="https://my.arizona.vote/WhereToVote.aspx" target="_blank" rel="noopener">${L.lookup}</a>${co && VOTE[co.name] ? ` · <a href="${VOTE[co.name][0]}" target="_blank" rel="noopener">${esc(VOTE[co.name][1])}</a> · ${VOTE[co.name][2]}` : ""}`);
+  return `<table class="cmp-t reps-t"><colgroup><col style="width:34%"><col></colgroup><tbody>${h}</tbody></table>`;
+}
+async function openReps(m) {
+  let box = $("reps");
+  if (!box) { box = document.createElement("div"); box.id = "reps"; box.className = "cmpwrap"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); document.body.append(box);
+    box.addEventListener("click", e => { if (e.target === box) closeReps(); }); addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) closeReps(); }); }
+  box.hidden = false; document.body.classList.add("cmp-open");
+  box.innerHTML = `<div class="cmp-card" style="max-width:760px"><div class="cmp-top"><h2>${RL[repsLang()].who} ${esc(m.label)}</h2></div><p class="meta" style="padding:0 18px">${RL[repsLang()].gathering}</p></div>`;
+  history.replaceState(null, "", "#reps~" + `${m.lat.toFixed(5)},${m.lon.toFixed(5)},${encodeURIComponent(m.label).replace(/~/g, "%7E")}`);
+  const R = await repsData(m);
+  const draw = () => { const lang = repsLang(), L = RL[lang];
+    box.innerHTML = `<div class="cmp-card" style="max-width:760px" lang="${lang}"><div class="cmp-top"><h2>${L.who} ${esc(m.label)}</h2><div class="cmp-act"><button class="pbtn" id="repsLang">${L.lang}</button><button class="pbtn" id="repsLink">${L.copy}</button><button class="pbtn" id="repsPrint">${L.print}</button><button class="pbtn" id="repsClose">${L.close}</button></div></div>
+      <div class="cmp-scroll">${repsTable(R, lang)}<p class="note">${L.note}</p></div></div>`;
+    $("repsClose").onclick = closeReps;
+    $("repsLang").onclick = () => { store("azmap-lang", lang === "es" ? "en" : "es"); draw(); };
+    $("repsPrint").onclick = () => printHTML(`${L.who} ${m.label}`, box.querySelector(".cmp-scroll").innerHTML);
+    $("repsLink").onclick = () => { const u = location.href.split("#")[0] + location.hash; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast(lang === "es" ? "Enlace copiado" : "Link copied")).catch(() => prompt("Copy this link:", u)); }; };
+  draw();
+}
+async function repsSaved() {   // one printable page with the representatives of every saved place
+  const sv = savedPlaces(); if (!sv.length) return;
+  S.showHits([{ t: "Gathering representatives…", sub: sv.map(x => x.label).join(" · "), go: () => {} }]);
+  const all = await Promise.all(sv.map(x => repsData({ ...x, src: "a saved place" })));
+  S.showHits([]); $("q").blur();
+  const lang = repsLang(), L = RL[lang];
+  printHTML(lang === "es" ? "Representantes de mis lugares guardados" : "Representatives for my saved places",
+    `<p><button onclick="print()">${L.print}</button></p>` + all.map(R => `<h2 style="font-size:16px;margin:22px 0 4px;page-break-before:auto">${esc(R.m.label)}</h2>${repsTable(R, lang)}`).join("") + `<p class="note">${L.note}</p>`, false);
 }
 function closeReps() { const b = $("reps"); if (b) b.hidden = true; if (/^#reps~/.test(location.hash)) history.replaceState(null, "", location.pathname); setHash(); if (!S.cmp && !S.rank && !(S.addrList && $("acmp") && !$("acmp").hidden)) document.body.classList.remove("cmp-open"); }
 // ---------- saved places: addresses kept on this device ----------
