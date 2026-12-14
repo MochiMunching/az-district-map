@@ -151,6 +151,15 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   there (all statewide races and the eight propositions), its turnout and its 2024 presidential result, ready to print.
 - **Spanish profiles:** with Español on, a district or county profile's overview and election results (including
   registration, turnout and ballot measures) are translated too.
+- **City election results:** `scripts/city_results.py` adds up the precinct results inside each city's limits
+  (precinct centres; 45 cities in the ten counties with precinct maps) into `data/city_results.json`. City profiles
+  show every 2026 race, the ballot measures, turnout and the shift since 2024; the Rank table can rank cities by them.
+- **Ballot measures on the map:** each 2026 proposition is a colour option (Yes share) for districts and counties.
+- **Election recap:** the Print menu of a district or county has "Election recap": one page with every 2026 race and
+  measure, turnout, registration and the members.
+- **Precincts in the address comparison:** each compared address shows its precinct's governor result, turnout and
+  shift since 2024.
+- **Spanish Heat and Taxes tabs:** with Español on, these two profile tabs are translated as well.
 - **Rank summary:** "Copy summary" in the Rank table copies a short written summary (top three, bottom three, middle
   value) with a link to that ranking.
 - **Representatives in Spanish, and for all saved places:** the representatives card has an Español / English switch
