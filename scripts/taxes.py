@@ -57,8 +57,18 @@ def query(url, params):
         off += len(f)
 
 def esri_poly(g):
-    rings = g.get("rings") or []
-    return shape({"type": "Polygon", "coordinates": rings[:1]}) if len(rings) == 1 else shape({"type": "MultiPolygon", "coordinates": [[r] for r in rings]}).buffer(0)
+    """Esri rings: outer rings run clockwise, holes counter-clockwise. Holes go back into the outer ring that holds them."""
+    from shapely.geometry import Polygon, MultiPolygon
+    def area(r): return sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(r, r[1:] + r[:1])) / 2
+    outer, holes = [], []
+    for r in g.get("rings") or []:
+        (outer if area(r) < 0 else holes).append(r)
+    polys = [[o, []] for o in outer]
+    for h in holes:
+        hp = Polygon(h).representative_point()
+        for o in polys:
+            if Polygon(o[0]).contains(hp): o[1].append(h); break
+    return MultiPolygon([Polygon(o, hs).buffer(0) for o, hs in polys]).buffer(0) if len(polys) > 1 else Polygon(polys[0][0], polys[0][1]).buffer(0)
 
 def areas():
     out = {}
@@ -124,7 +134,8 @@ def main():
         acc = co[nm]; stub = int(num(r, "agi_stub"))
         for k in KEEP: acc[k] += num(r, k)
         acc.setdefault("b", [0] * 6)
-        if 1 <= stub <= 6: acc["b"][stub - 1] += num(r, "N1")
+        # county file: 1 = no AGI, 2 = $1-10k, 3 = $10-25k, 4 = $25-50k, 5 = $50-75k, 6 = $75-100k, 7 = $100-200k, 8 = $200k+
+        if 1 <= stub <= 8: acc["b"][max(0, stub - 3)] += num(r, "N1")
     out["state"] = pack(co.pop("Arizona")); out["co"] = {k: pack(v) for k, v in co.items()}
     print(f"IRS county file {year}: {len(out['co'])} counties, {out['state']['N1']:.0f} returns statewide")
     # --- ZIP codes -> districts and cities, by 2020 block population
@@ -176,6 +187,12 @@ def main():
                 for i in range(6): b[i] += v["b"][i] * w
     for lv in A: out[lv] = {k: pack(v) for k, v in agg[lv].items()}
     out["zip_coverage"] = round(placed / total, 4) if total else None
+    nozcta = sorted((z, v["N1"]) for z, v in zips.items() if zpop.get(z, 0) <= 0)
+    print("IRS ZIPs with no populated ZCTA:", nozcta[:40])
+    big = sorted(((z, p) for z, p in zpop.items() if z not in zips and z.startswith(("85", "86")) and p > 500), key=lambda x: -x[1])
+    print("populated ZCTAs with no IRS row:", big[:40])
+    for nm in ("San Luis", "Page", "Hayden", "Jerome", "Quartzsite", "Colorado City", "Tusayan"):
+        print(" ", nm, {z: round(v.get(nm, 0)) for z, v in share["city"].items() if v.get(nm)})
     print(f"ZIP {zyear}: {len(zips)} ZIPs, {placed/total:.1%} of returns placed -> {len(out['ld'])} LDs, {len(out['cd'])} CDs, {len(out['city'])} cities")
     # --- sales tax
     try:
