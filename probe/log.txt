@@ -1,0 +1,2 @@
+blocks: 107938 precincts with people: 1486
+72 cities (population-weighted)
