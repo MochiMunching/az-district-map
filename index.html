@@ -111,7 +111,7 @@ body.cmp-open{overflow:hidden}
 .lgrp>summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(-45deg);transition:transform .15s;margin:0 4px 0 auto}.lgrp[open]>summary::after{transform:rotate(45deg)}
 .lgrp>summary span{flex:1}.lgc{font-size:11.5px;font-weight:600;color:var(--acc2);background:var(--soft);border-radius:10px;padding:0 7px}.lgc:empty{display:none}.lgb{display:flex;flex-direction:column;gap:2px;padding:0 0 6px}
 #layers .lfind{display:block;width:100%;height:auto;min-height:32px;appearance:none;-webkit-appearance:none;box-sizing:border-box;margin:2px 0 6px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:inherit;font:inherit;font-size:13px}
-.lfh{display:none!important}#layers .lgoff{align-self:flex-end;margin-left:auto;width:auto;font-size:12px;margin:-2px 0 2px}.lgoff[hidden]{display:none}.lnone{font-size:12.5px;color:var(--mut);padding:6px 2px}
+.lfh{display:none!important}.lclbl{font:600 11px/1.2 system-ui,sans-serif;color:#2c5a4f;text-shadow:0 0 3px var(--halo),0 0 3px var(--halo);white-space:nowrap;text-align:center}.lclbl.cc{color:#8a3d5e;font-weight:600}.onow{font-weight:600;color:#2e7d4f}.onow.off{color:var(--mut);font-weight:500}#layers .lgoff{align-self:flex-end;margin-left:auto;width:auto;font-size:12px;margin:-2px 0 2px}.lgoff[hidden]{display:none}.lnone{font-size:12.5px;color:var(--mut);padding:6px 2px}
 .adsave{display:flex;gap:6px;margin-top:6px}.adsave .pbtn{flex:1}.advote a{color:var(--acc2)}.advote p{margin:2px 0;font-size:12.5px}.ad-loc .ad-r{cursor:default}
 .layers .lh{font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;padding:2px 0 4px}
 .layers label{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:32px;border-radius:6px;padding:0 4px;margin:0 -4px}.layers label:hover{background:var(--soft)}.layers .sw{flex:none}
@@ -290,6 +290,8 @@ details.alld>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0
   <label><input type="checkbox" data-l="heatrisk"><span class="sw" style="background:linear-gradient(90deg,#e8f9e7,#f4f257,#f69632,#e22f33,#7a0e7f)"></span>NWS HeatRisk forecast <span class="mut" style="margin-left:4px">live · 7 days</span></label>
   <div id="hrBox" style="margin:-2px 0 6px 26px" hidden></div>
   <label><input type="checkbox" data-l="tribal"><span class="sw" style="background:#7a5c9955;border:1px dashed #7a5c99"></span>Tribal lands</label>
+  <label><input type="checkbox" data-l="supdist"><span class="sw" style="background:none;border:2px solid #3d7a6b"></span>County supervisor districts</label>
+  <label><input type="checkbox" data-l="council"><span class="sw" style="background:#a0527222;border:1.5px dashed #a05272"></span>City council districts</label>
   <label><input type="checkbox" data-l="major" checked><span class="sw" style="width:9px;height:9px;border-radius:50%;background:var(--lbl);border:2px solid var(--halo);box-shadow:0 0 0 1px var(--lbl)"></span>Major cities</label>
   <label><input type="checkbox" data-l="fac" checked><span class="sw" style="width:11px;height:11px;background:#b5541f;transform:rotate(45deg);border:2px solid #fff;box-shadow:0 0 0 1px #b5541f"></span>Major facilities</label>
   <label><input type="checkbox" data-l="other"><span class="sw" style="height:3px;background:var(--lbl);border-top:1px dashed var(--halo)"></span><span id="otherName">Congressional lines</span></label>
@@ -515,7 +517,7 @@ function build() {
 
 const on = l => document.querySelector(`#layers input[data-l=${l}]`).checked;
 // ---------- layer menu in collapsible groups ----------
-const LGROUPS = [["base", "Boundaries & places", ["counties", "cities", "tribal", "other", "major", "fac", "labels", "tiles"]],
+const LGROUPS = [["base", "Boundaries & places", ["counties", "cities", "tribal", "supdist", "council", "other", "major", "fac", "labels", "tiles"]],
   ["energy", "Energy & water", ["water", "utilities", "plants", "bigusers"]], ["safety", "Safety & services", ["fires", "schools", "crashes"]],
   ["transport", "Transportation", ["airports", "transit", "busstops", "rail", "traffic"]], ["internet", "Internet", ["broadband"]], ["heat", "Heat", ["cooling", "heatcsa", "heatrisk"]]];
 function groupLayers() {
@@ -588,6 +590,7 @@ function applyLayers() {
   energyLayers(map);
   // with the power plant layer on, its circle (with the full plant card) stands in for the facility pin on the same plant
   if (S.layers.fac) S.layers.fac.eachLayer(m => { const el = m.getElement(); if (el && m.options.isPlant) el.style.display = on("plants") && S.layers.plants ? "none" : ""; });
+  localLayers();
   transportLayers(); routePicker(); busStopLayer(); broadbandLayer(); heatLayers(); heatRiskLayer();
   if (on("schools")) { needSchools(); const sl = schoolLayer(); if (sl) sl.addTo(map); } else if (S.layers.schools) S.layers.schools.remove();
   if (on("fires")) fireLayer().then(l => { if (on("fires")) l.addTo(map); }); else if (S.layers.fires) S.layers.fires.remove();
@@ -717,6 +720,9 @@ function route() {
     if (pts.length === 1) { if (!S.addrLast || S.addrLast.m.lat !== pts[0].lat) showAddress(pts[0]); }
     else if (pts.length > 1 && !(S.addrList && !$("acmp").hidden)) { toast("Loading the comparison…"); Promise.all(pts.map(addrData)).then(openAddrCompare); }
     return; }
+  const sv = hashPath().match(/^#saved~(.+)$/);
+  if (sv) { const n = mergeSaved(sv[1].split("~").map(t => { const [la, lo, ...rest] = t.split(","); return { lat: +la, lon: +lo, label: decodeURIComponent(rest.join(",")) }; }));
+    history.replaceState(null, "", location.pathname); toast(n ? `Added ${n} saved place${n > 1 ? "s" : ""}. Click the search box to see them.` : "These places are already saved here"); return; }
   const rk = hashPath().match(/^#rank-(cities|ld|cd|co)(?:~(\w+))?$/);
   if (rk) { openRank(rk[2], rk[1]); return; }
   const cc = hashPath().match(/^#compare-city-([a-z0-9-]+)~([a-z0-9-]+)$/);
@@ -1539,7 +1545,9 @@ function buildSearch() {
   const startList = () => { const sv = savedPlaces();
     return [{ t: "Use my current location", sub: "or type an address", go: locateMe },
       ...sv.map(x => ({ t: "★ " + x.label, sub: "saved place", go: () => showAddress({ ...x, src: "a saved place" }) })),
-      ...(sv.length >= 2 ? [{ t: `Compare saved places (${Math.min(4, sv.length)})`, sub: sv.length > 4 ? "the 4 most recent" : "side by side", go: compareSaved }] : [])]; };
+      ...(sv.length >= 2 ? [{ t: `Compare saved places (${Math.min(4, sv.length)})`, sub: sv.length > 4 ? "the 4 most recent" : "side by side", go: compareSaved }] : []),
+      ...(sv.length ? [{ t: "Copy a link to my saved places", sub: "open it on another device to add them there", go: savedLink }, { t: "Download saved places", sub: "a small file you can import later", go: savedExport }] : []),
+      { t: "Import saved places", sub: "from a downloaded file", go: savedImport }]; };
   q.addEventListener("focus", () => { if (!q.value.trim()) { cur = startList(); hiI = -1; draw(); } });
   S.showHits = list => { cur = list; hiI = 0; draw(); q.focus(); };
   q.addEventListener("keydown", e => { if (e.key === "ArrowDown") { hiI = Math.min(cur.length - 1, hiI + 1); draw(); e.preventDefault(); } else if (e.key === "ArrowUp") { hiI = Math.max(0, hiI - 1); draw(); e.preventDefault(); } else if (e.key === "Enter") pick(hiI); else if (e.key === "Escape") { cur = []; draw(); } });
@@ -1855,17 +1863,37 @@ async function showRoute(i) {
 async function schedFor(r) {
   if (!S.data.schedules) { need("schedules"); await lazy.schedules; }
   const F = Object.values((S.data.schedules || {}).feeds || {}).find(f => f.agency === r.a); if (!F) return null;
-  const e = F.routes[r.s] || F.routes[(r.s || "").replace(/^0+(?=\d)/, "")]; return e ? { e, F } : null;
+  const e = F.routes[r.s] || F.routes[(r.s || "").replace(/^0+(?=\d)/, "")] || (r.l && (F.routes["L:" + r.l.toLowerCase()] || F.routes[r.l])); return e ? { e, F } : null;
 }
 function schedHTML({ e, F }) {
   const every = m => m == null ? "–" : m <= 1 ? "constant" : `every ${m} min`, day = d => d ? new Date(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6)).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "";
-  const allDay = e.allday;
+  const last = Object.values(F.days || {}).sort().pop();
+  const note = `<p class="meta" style="font-size:11px;margin:4px 0 0">${esc(F.name)} published schedule${F.stale ? `. <b>This is the agency's last published schedule (through ${day(last)}); service may have changed since</b>` : F.feed_end ? `, valid through ${day(F.feed_end)}` : ""}. Times are when trips leave their first stop; gaps are the usual wait in the busier direction.</p>`;
+  const wk = `${trRow("Saturday", e.sat ? fmt(e.sat) + " trips" : "no service")}${trRow("Sunday", e.sun ? fmt(e.sun) + " trips" : "no service")}`;
+  if (!e.wkd) return `<div class="ic-l">Schedule</div>${trRow("Weekdays", "no service on a typical weekday")}${wk}${note}`;
   return `<div class="ic-l">Schedule · typical weekday</div>
-    <div class="ic-k"><div><b>${fmt(e.wkd || 0)}</b><span>trips each weekday (both directions)</span></div><div><b>${e.peak ? e.peak + " min" : "–"}</b><span>between trips at rush hour</span></div></div>
-    ${trRow("Runs", e.first ? (allDay ? "around the clock" : `${e.first} to ${e.last}`) : "")}${trRow("Midday", every(e.mid))}${trRow("Evening (7–10 PM)", e.eve ? every(e.eve) : "little or no service")}
-    ${trRow("Saturday", e.sat ? fmt(e.sat) + " trips" : "no service")}${trRow("Sunday", e.sun ? fmt(e.sun) + " trips" : "no service")}
-    <p class="meta" style="font-size:11px;margin:4px 0 0">${esc(F.name)} published schedule${F.feed_end ? `, valid through ${day(F.feed_end)}` : ""}. Times are when trips leave their first stop; gaps are the usual wait in the busier direction.</p>`;
+    <div class="ic-k"><div><b>${fmt(e.wkd)}</b><span>trips each weekday (both directions)</span></div><div><b>${e.peak ? e.peak + " min" : "–"}</b><span>between trips at rush hour</span></div></div>
+    ${trRow("Runs", e.first ? (e.allday ? "around the clock" : `${e.first} to ${e.last}`) : "")}${trRow("Midday", every(e.mid))}${trRow("Evening (7–10 PM)", e.eve ? every(e.eve) : "little or no service")}
+    ${wk}${note}`;
 }
+// open right now? Arizona time, from the cleaned-up hours and the heat-season dates
+function azNow() { const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Phoenix", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  return { day: p.weekday, min: +p.hour * 60 + +p.minute, date: `${p.year}-${p.month}-${p.day}` }; }
+function openNow(c) {
+  const n = azNow(), DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const se = (c.season || "").match(/(\d{4}-\d\d-\d\d)\D+(\d{4}-\d\d-\d\d)/);
+  if (se && (n.date < se[1] || n.date > se[2])) return { open: false, t: n.date < se[1] ? "Not open yet this season" : "Closed for the season" };
+  const h = (fmtHours(c.hours) || "").trim().replace(/\s*&\s*(?=(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b)/g, ", ").replace(/,(?=\S)/g, ", "); if (!h) return null;
+  if (/24\/7|24 hours/i.test(h)) return { open: true, t: "Open now · 24 hours" };
+  const tm = x => { const m = x.match(/^(\d{1,2})(?::(\d\d))?([ap]m)$/); return m ? (+m[1] % 12 + (m[3] === "pm" ? 12 : 0)) * 60 + +(m[2] || 0) : null; };
+  const ws = [], segs = h.split(/;\s*|(?<=[ap]m),\s*(?=(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b)/);
+  for (const sg of segs) { const m = sg.trim().match(/^([A-Za-z,–\- ]+?)\s+(\S+?)\s*[–-]\s*(\S+)$/); if (!m) return null;
+    const days = new Set(); for (const part of m[1].split(",")) { const [a, b] = part.trim().split(/\s*[–-]\s*/), i = DAYS.indexOf(a), j = b ? DAYS.indexOf(b) : i; if (i < 0 || j < 0) return null; for (let k = i; ; k = (k + 1) % 7) { days.add(DAYS[k]); if (k === j) break; } }
+    const o = tm(m[2]), cl = tm(m[3]); if (o == null || cl == null) return null; ws.push([days, o, cl, m[3]]); }
+  const w = ws.find(([d, o, cl]) => d.has(n.day) && n.min >= o && n.min < (cl > o ? cl : 1440));
+  return w ? { open: true, t: `Open now · until ${w[3]}` } : { open: false, t: "Closed now" };
+}
+const openTag = c => { const o = openNow(c); return o ? `<span class="onow${o.open ? "" : " off"}">${esc(o.t)}</span>` : ""; };
 // opening hours: "Mo 8_00_AM–5_00_PM; Tu 8_00_AM–5_00_PM; …" -> "Mon–Fri 8am–5pm" (same rule as scripts/heat.py)
 function fmtHours(txt) {
   if (!txt) return txt;
@@ -1922,6 +1950,24 @@ function toggleSaved(m) {
   L0 = had ? L0.filter(x => !samePlace(x, m)) : [{ lat: +m.lat.toFixed(6), lon: +m.lon.toFixed(6), label: m.label }, ...L0].slice(0, 12);
   if (store("azmap-saved", JSON.stringify(L0)) == null) { toast("This browser isn't keeping saved places"); return had; }
   toast(had ? "Removed from saved places" : "Saved on this device. Find it by clicking the search box."); return !had;
+}
+function mergeSaved(list) {
+  const cur = savedPlaces(); let n = 0;
+  for (const x of list) if (x && isFinite(x.lat) && isFinite(x.lon) && S.data.ld.features.some(f => featHas(f, +x.lat, +x.lon)) && !cur.some(y => samePlace(y, x))) { cur.push({ lat: +(+x.lat).toFixed(6), lon: +(+x.lon).toFixed(6), label: String(x.label || "Saved place").slice(0, 160) }); n++; }
+  store("azmap-saved", JSON.stringify(cur.slice(0, 24))); return n;
+}
+function savedLink() {
+  const u = location.href.split("#")[0] + "#saved~" + savedPlaces().map(x => `${x.lat.toFixed(5)},${x.lon.toFixed(5)},${encodeURIComponent(x.label).replace(/~/g, "%7E")}`).join("~");
+  (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast("Link copied. Open it on the other device.")).catch(() => prompt("Copy this link:", u));
+}
+function savedExport() {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "Arizona district map", saved: savedPlaces() }, null, 1)], { type: "application/json" }));
+  a.download = "arizona-map-saved-places.json"; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function savedImport() {
+  const i = document.createElement("input"); i.type = "file"; i.accept = ".json,application/json";
+  i.onchange = async () => { try { const d = JSON.parse(await i.files[0].text()), n = mergeSaved(Array.isArray(d) ? d : d.saved || []); toast(n ? `Added ${n} saved place${n > 1 ? "s" : ""}` : "Nothing new to add"); } catch (e) { toast("That file couldn't be read"); } };
+  i.click();
 }
 async function compareSaved() {
   const sv = savedPlaces().slice(0, 4); if (sv.length < 2) return;
@@ -2214,7 +2260,7 @@ async function nearAt(lat, lon, el) {
   const routes = ((T.transit || {}).routes || []).map(r => { let m = 1e9; for (const ln of r.g) for (let j = 1; j < ln.length; j++) { const v = segMi(lat, lon, ln[j - 1], ln[j]); if (v < m) m = v; } return [r, m]; }).filter(x => x[1] <= .5).sort((a, b) => a[1] - b[1]);
   const ag = T.transit && T.transit.agencies || {};
   let h = "";
-  if (cool.length) h += `<div class="ic-l">Nearest cooling centers and water stations</div>${cool.map(([c, m]) => `<div class="adx-r"><span>${esc(c.n)}<small>${esc(c.kind || "")}${c.hours ? " · " + esc(fmtHours(c.hours)) : ""}</small></span><b>${d(m)}</b></div>`).join("")}${H.cooling && cool[0] && cool[0][0].season ? `<p class="meta" style="font-size:11px;margin:2px 0 0">Open in heat season (${esc(cool[0][0].season)}); call ahead.</p>` : ""}`;
+  if (cool.length) h += `<div class="ic-l">Nearest cooling centers and water stations</div>${cool.map(([c, m]) => `<div class="adx-r"><span>${esc(c.n)}<small>${esc(c.kind || "")}${c.hours ? " · " + esc(fmtHours(c.hours)) : ""}${openNow(c) ? " · " + openTag(c) : ""}</small></span><b>${d(m)}</b></div>`).join("")}${H.cooling && cool[0] && cool[0][0].season ? `<p class="meta" style="font-size:11px;margin:2px 0 0">Open in heat season (${esc(cool[0][0].season)}); call ahead.</p>` : ""}`;
   h += `<div class="ic-l">Transit nearby</div>`;
   h += routes.length ? `<div class="ic-t">${routes.slice(0, 6).map(([r, m]) => `<span class="trt" style="border-color:${esc(r.c || "#888")}">${esc(r.s || r.l)}</span>`).join(" ")}${routes.length > 6 ? ` +${routes.length - 6} more` : ""} <span class="mut">within ½ mile${routes[0] ? ` (${esc((ag[routes[0][0].a] || {}).n || "")})` : ""}</span></div>` : `<div class="ic-t mut">No transit routes within ½ mile.</div>`;
   if (!S.data.stops) { need("stops"); await lazy.stops; }
@@ -2589,7 +2635,7 @@ function heatTab(lv, key, label, p) {
   if (comm.length) { const top = [...comm].filter(c => c.rate != null).sort((a, b) => b.rate - a.rate).slice(0, 8);
     h += `<h3>Communities with the most heat illness</h3>` + top.map(c => `<div class="ebar"><span class="en">${esc(c.n)}</span><span class="et"><i style="width:${(100 * c.rate / top[0].rate).toFixed(1)}%;background:#c0622b"></i></span><span class="ev2">${c.rate.toFixed(0)} per 100k · ${fmt(c.visits)}</span></div>`).join("")
       + `<p class="note" style="margin:4px 0 10px">Heat-related illness ER visits in ADHS community health areas whose centre is in this ${co ? "county" : "district"}, per 100,000 residents. Turn on <b>Map layers → Heat illness by community</b> to see them.</p>`; }
-  if (sites.length) h += `<h3>Cooling centers and water stations · ${sites.length}</h3>` + sites.slice(0, 10).map(c => `<div class="hr"><div><b>${esc(c.n)}</b> <span class="tag">${esc(c.kind)}</span></div><div class="meta">${esc(c.addr || "")}${c.hours ? " · " + esc(fmtHours(c.hours)) : ""}${c.phone ? " · " + esc(c.phone) : ""}${c.year && c.year < Math.max(...H.cooling.map(x => x.year || 0)) ? ` · <i>last listed for the ${c.year} season</i>` : ""}</div></div>`).join("")
+  if (sites.length) h += `<h3>Cooling centers and water stations · ${sites.length}</h3>` + sites.slice(0, 10).map(c => `<div class="hr"><div><b>${esc(c.n)}</b> <span class="tag">${esc(c.kind)}</span> ${openTag(c)}</div><div class="meta">${esc(c.addr || "")}${c.hours ? " · " + esc(fmtHours(c.hours)) : ""}${c.phone ? " · " + esc(c.phone) : ""}${c.year && c.year < Math.max(...H.cooling.map(x => x.year || 0)) ? ` · <i>last listed for the ${c.year} season</i>` : ""}</div></div>`).join("")
     + (sites.length > 10 ? `<p class="meta">And ${sites.length - 10} more; turn on <b>Map layers → Cooling centers &amp; water</b>.</p>` : "");
   else h += `<p class="meta">No cooling centers or water stations are listed inside this ${co ? "county" : "district"} for the current season.</p>`;
   const sy = Object.keys(D.by_year || {}), ry = Object.keys(E.by_year || {});
@@ -2617,7 +2663,7 @@ function heatLayers() {
     S.layers.cooling = L.layerGroup(H.cooling.map(c => L.circleMarker([c.lat, c.lon], { pane: "trpt", renderer: S.trtR, radius: 5.5, color: "#fff", weight: 1.5, fillColor: col(c.kind), fillOpacity: 1 })
       .bindTooltip(`<b>${esc(c.n)}</b><br>${esc(c.kind)}`).on("click", e => { L.DomEvent.stopPropagation(e);
         trCard(e.latlng, `<div class="ic-h">${esc(c.n)}</div><div class="ic-sub">${esc(c.kind)}${c.org && c.org !== c.n ? " · " + esc(c.org) : ""}</div>
-          ${trRow("Address", esc(c.addr || "–"))}${trRow("Hours", esc(fmtHours(c.hours) || "Call ahead"))}${trRow("Season", esc(c.season || ""))}${trRow("Phone", c.phone ? `<a href="tel:${esc(c.phone.replace(/[^\d+]/g, ""))}">${esc(c.phone)}</a>` : "")}
+          ${trRow("Address", esc(c.addr || "–"))}${trRow("Right now", openTag(c))}${trRow("Hours", esc(fmtHours(c.hours) || "Call ahead"))}${trRow("Season", esc(c.season || ""))}${trRow("Phone", c.phone ? `<a href="tel:${esc(c.phone.replace(/[^\d+]/g, ""))}">${esc(c.phone)}</a>` : "")}
           ${trRow("Pets", esc(c.pets || ""))}${trRow("Accessible", esc(c.ada || ""))}
           ${trDistricts(c.lat, c.lon)}<p class="meta" style="font-size:11px;margin:6px 0 0">${esc(c.src)}, ${esc(String(c.year || ""))} season. Hours change; call ahead.</p>`); })));
   }
@@ -2903,7 +2949,7 @@ function addrCard(m, w) {
     <div class="ic-l">This week's HeatRisk · NWS forecast</div><div class="adhr"><p class="meta" style="font-size:11.5px;margin:0">Loading the forecast…</p></div>
     <div class="ic-l">Property tax rate here</div><div class="adpt"><p class="meta" style="font-size:11.5px;margin:0">Looking up…</p></div>
     <div class="adnear"></div>
-    <div class="ic-l">Where to vote</div><div class="advote">${voteBlock(co && co.name)}</div>
+    <div class="ic-l">Where to vote</div><div class="adpct"></div><div class="advote">${voteBlock(co && co.name)}</div>
     <div class="adsave"><button class="pbtn adsv"></button></div>
     <button class="pbtn adcmp" style="margin-top:8px;width:100%" disabled>${S.addrPick ? "Adding to the comparison…" : "Compare with another address"}</button>
     <button class="pbtn adprint" style="margin-top:6px;width:100%">Print this address</button>
@@ -2920,6 +2966,8 @@ function addrCard(m, w) {
   const sv = pe.querySelector(".adsv"), svTxt = on => sv.textContent = on ? "★ Saved · remove" : "☆ Save this place";
   svTxt(savedPlaces().some(x => samePlace(x, m))); sv.onclick = () => svTxt(toggleSaved(m));
   localReps(m.lat, m.lon, co && co.name, ci && ci.name).then(h => { const el = pe.querySelector(".ad-loc"); if (el) { el.innerHTML = h; grow(); } });
+  if (co && PRECINCTS[co.name]) { const el = pe.querySelector(".adpct"); el.innerHTML = `<p class="meta" style="font-size:11.5px;margin:0 0 4px">Finding your voting precinct…</p>`;
+    precinctAt(m.lat, m.lon, co.name).then(pc => { el.innerHTML = pc ? `<div class="ad-r ad-n"><b>Voting precinct ${esc(String(pc.num))}${pc.name ? " · " + esc(pc.name) : ""}</b><span>from ${esc(co.name)} County's ${pc.yr ? pc.yr + " " : ""}precinct map; your sample ballot and voter card show the official one</span></div>` : ""; grow(); }); }
   pe.querySelector(".adprint").onclick = () => { const c = pe.querySelector(".ic").cloneNode(true); c.querySelectorAll("button.adcmp,button.adprint,.adsave").forEach(x => x.remove());
     c.querySelectorAll("details").forEach(x => x.open = true); c.querySelectorAll("input").forEach(x => x.replaceWith(document.createTextNode(x.value))); c.querySelectorAll(".bill-own").forEach(x => x.remove());
     printHTML(m.label, c.innerHTML); };
@@ -2948,6 +2996,49 @@ async function localReps(lat, lon, county, city) {
   if (council) r.push(`<div class="ad-r ad-n"><b>${esc(council.city)} City Council ${dn(council)}</b><span>your council member; the mayor is elected citywide</span></div>`);
   else if (city) r.push(`<div class="ad-r ad-n"><b>${esc(city)} City Council</b><span>${cityHasMap ? "district not found for this point" : (county === "Maricopa" || county === "Pima") ? "no council district map on file; many Arizona cities elect their whole council citywide" : "council district map not on file; check with the city"}</span></div>`);
   return r.length ? `<div class="ic-sub" style="margin-top:6px">Local representation</div>${r.join("")}` : "";
+}
+function localLayers() {
+  const want = on("supdist") || on("council");
+  if (want && !S.data.local_districts) { need("local_districts"); return; }
+  const D = S.data.local_districts || {};
+  if (D.d && !S.layers.supdist) {
+    const mk = (kind, style, lab) => { const g = L.layerGroup(), labels = L.layerGroup();
+      D.d.filter(x => x.kind === kind).forEach(x => {
+        const polys = Array.isArray(x.r[0][0][0]) ? x.r : x.r.map(r => [r]);
+        g.addLayer(L.polygon(polys.map(p => p.map(r => r.map(([lo, la]) => [la, lo]))), { renderer: R.trib, interactive: false, ...style }));
+        // label at the middle of the largest piece
+        const big = polys.map(p => p[0]).sort((a, b) => b.length - a.length)[0], c = L.polygon(big.map(([lo, la]) => [la, lo])).getBounds().getCenter();
+        labels.addLayer(L.marker(c, { pane: "lbl", interactive: false, icon: L.divIcon({ className: "lclbl" + (kind === "council" ? " cc" : ""), html: esc(lab(x)), iconSize: [140, 28], iconAnchor: [70, 14] }) }));
+      });
+      return { g, labels, minZ: kind === "sup" ? 8 : 11 }; };
+    S.layers.supdist = mk("sup", { color: "#3d7a6b", weight: 2.2, fill: false }, x => `${x.county} Co. Supervisor ${x.n}`);
+    S.layers.council = mk("council", { color: "#a05272", weight: 1.6, dashArray: "5 3", fillColor: "#a05272", fillOpacity: .06 }, x => `${x.city} ${typeof x.n === "number" ? (x.county === "Pima" ? "Ward " : "Council ") + x.n : x.n}`);
+    map.on("zoomend", localLabels);
+  }
+  for (const k of ["supdist", "council"]) { const L0 = S.layers[k]; if (!L0) continue; on(k) ? L0.g.addTo(map) : (L0.g.remove(), L0.labels.remove()); }
+  localLabels();
+}
+function localLabels() { for (const k of ["supdist", "council"]) { const L0 = S.layers[k]; if (!L0) continue; on(k) && map.getZoom() >= L0.minZ ? L0.labels.addTo(map) : L0.labels.remove(); } }
+// ---------- voting precinct: each county's own precinct map, asked live for the one point ----------
+const PRECINCTS = {
+  Maricopa: ["https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Voting_Precincts_(2026_)/FeatureServer/0", "PctNum", "BdName", "2026"],
+  Pima: ["https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/VoterPre_HFL/FeatureServer/5", "PRECINCT", null, ""],
+  Yavapai: ["https://services1.arcgis.com/BajuNXbtZNiBKFkx/ArcGIS/rest/services/Election_Districts_2024_WFL1/FeatureServer/0", "PREC_NUM", "PRECINCT", "2024"],
+  Coconino: ["https://services1.arcgis.com/Rlvx5g8pKeK13apH/arcgis/rest/services/Voting_Precincts/FeatureServer/0", "VOTENUM", "VOTENAME", ""],
+  Navajo: ["https://services.arcgis.com/cghC2lEIpJ2TRrs5/arcgis/rest/services/VotePrecincts/FeatureServer/10", "PrecinctNumber", "PrecinctName", ""],
+  Mohave: ["https://services7.arcgis.com/lmLFfg1NId9XINIK/arcgis/rest/services/Voting_Precincts_2023/FeatureServer/0", "VOTE", "NAME", "2024"],
+  Cochise: ["https://services6.arcgis.com/Yxem0VOcqSy8T6TE/arcgis/rest/services/Ele_Precinct2022/FeatureServer/0", "prct_num", "prct_name", "2022"],
+};
+async function precinctAt(lat, lon, county) {
+  const P = PRECINCTS[county]; if (!P) return null;
+  const [url, nf, mf, yr] = P, ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 8000);
+  try {
+    const q = new URLSearchParams({ f: "json", geometry: `${lon},${lat}`, geometryType: "esriGeometryPoint", inSR: 4326, spatialRel: "esriSpatialRelIntersects", outFields: [nf, mf].filter(Boolean).join(","), returnGeometry: "false" });
+    const j = await (await fetch(`${url}/query?${q}`, { signal: ctl.signal })).json(), a = ((j.features || [])[0] || {}).attributes;
+    if (!a) return null;
+    const title = s => String(s || "").toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+    return { num: a[nf], name: mf ? title(a[mf]) : "", yr };
+  } catch (e) { return null; } finally { clearTimeout(t); }
 }
 // ---------- where to vote: official lookup tools by county ----------
 const VOTE = {

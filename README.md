@@ -83,6 +83,15 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   Pima County and the Secretary of State's statewide tool). "Save this place" keeps an address in this browser only;
   saved places appear when you click the search box, with "Compare saved places" to open up to four side by side.
   The layer menu has a "Find a layer" box and a "Turn all off" link in each group.
+- **More from the same files:** "County supervisor districts" and "City council districts" are also map layers.
+  The schedules cover Valley Metro and Sun Tran directly plus a dozen smaller systems (Yuma, Flagstaff Mountain Line,
+  Bullhead City, Cottonwood, Kingman, Coolidge, Bisbee, Sedona Shuttle, Show Low, Douglas and others) through the
+  Mobility Database's copies of their feeds; when an agency's newest feed has expired, the route card says so.
+- **Live lookups in the address card:** the voting precinct comes from the county's own precinct map (Maricopa, Pima,
+  Yavapai, Coconino, Navajo, Mohave, Cochise), asked for that one point. Cooling centers and water stations show
+  "Open now", "Closed now" or "Closed for the season" from their hours and season dates, in Arizona time.
+- **Saved places** can be copied as a link (open it on another device to add them there), downloaded as a file and
+  imported again.
 - **Broadband:** `.github/workflows/broadband.yml` runs `scripts/broadband.py` monthly. It reads the Arizona state
   broadband map (ConnectAllAZ): every home and business classed as served (100/20 Mbps+), underserved or unserved,
   as hexagons for the map and added up by district, county and city; FCC technology mix by census tract; and BEAD
