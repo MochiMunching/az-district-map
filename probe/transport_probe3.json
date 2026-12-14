@@ -1,0 +1,1155 @@
+{
+ "arp-cy2025-all-enplanements.xlsx": {
+  "status": 200,
+  "sheets": [
+   "ChangeinRevenuePassengerEnplan "
+  ],
+  "head": [
+   [
+    "Rank",
+    "RO",
+    "ST",
+    "Locid",
+    "City",
+    "Airport Name",
+    "S/L",
+    "Hub",
+    "CY 25 Enplanements",
+    "CY 24 Enplanements",
+    "% Change"
+   ],
+   [
+    "59",
+    "AL",
+    "AK",
+    "ANC",
+    "Anchorage",
+    "Ted Stevens Anchorage International",
+    "P",
+    "M",
+    "2729285",
+    "2767856",
+    "-0.0139"
+   ],
+   [
+    "137",
+    "AL",
+    "AK",
+    "FAI",
+    "Fairbanks",
+    "Fairbanks International",
+    "P",
+    "S",
+    "563672",
+    "574012",
+    "-0.018"
+   ],
+   [
+    "163",
+    "AL",
+    "AK",
+    "JNU",
+    "Juneau",
+    "Juneau International",
+    "P",
+    "N",
+    "369999",
+    "436457",
+    "-0.1523"
+   ],
+   [
+    "200",
+    "AL",
+    "AK",
+    "BET",
+    "Bethel",
+    "Bethel",
+    "P",
+    "N",
+    "169624",
+    "165846",
+    "0.0228"
+   ],
+   [
+    "209",
+    "AL",
+    "AK",
+    "KTN",
+    "Ketchikan",
+    "Ketchikan International",
+    "P",
+    "N",
+    "147342",
+    "152082",
+    "-0.0312"
+   ]
+  ],
+  "az": [
+   [
+    "13",
+    "WP",
+    "AZ",
+    "PHX",
+    "Phoenix",
+    "Phoenix Sky Harbor International",
+    "P",
+    "L",
+    "25094817",
+    "25595723",
+    "-0.0196"
+   ],
+   [
+    "77",
+    "WP",
+    "AZ",
+    "TUS",
+    "Tucson International Airport",
+    "Tucson International",
+    "P",
+    "S",
+    "1891548",
+    "1959789",
+    "-0.0348"
+   ],
+   [
+    "104",
+    "WP",
+    "AZ",
+    "IWA",
+    "Mesa",
+    "Mesa Gateway",
+    "P",
+    "S",
+    "1032493",
+    "978296",
+    "0.0554"
+   ],
+   [
+    "249",
+    "WP",
+    "AZ",
+    "NYL",
+    "Yuma",
+    "Yuma MCAS/Yuma International",
+    "P",
+    "N",
+    "85504",
+    "85227",
+    "0.0033"
+   ],
+   [
+    "251",
+    "WP",
+    "AZ",
+    "FLG",
+    "- Flagstaff",
+    "Flagstaff Pulliam",
+    "P",
+    "N",
+    "83280",
+    "79081",
+    "0.0531"
+   ],
+   [
+    "253",
+    "WP",
+    "AZ",
+    "IFP",
+    "Bullhead City",
+    "Laughlin/Bullhead International",
+    "P",
+    "N",
+    "75880",
+    "68837",
+    "0.1023"
+   ],
+   [
+    "326",
+    "WP",
+    "AZ",
+    "1G4",
+    "Peach Springs",
+    "Grand Canyon West",
+    "P",
+    "N",
+    "26748",
+    "29597",
+    "-0.0963"
+   ],
+   [
+    "327",
+    "WP",
+    "AZ",
+    "PRC",
+    "Prescott",
+    "Prescott Regional/Ernest A Love Field",
+    "P",
+    "N",
+    "26392",
+    "25316",
+    "0.0425"
+   ],
+   [
+    "346",
+    "WP",
+    "AZ",
+    "PGA",
+    "Page",
+    "Page Municipal",
+    "P",
+    "N",
+    "22910",
+    "22400",
+    "0.0228"
+   ],
+   [
+    "415",
+    "WP",
+    "AZ",
+    "SOW",
+    "Show Low",
+    "Show Low Regional",
+    "P",
+    "N",
+    "10345",
+    "3655",
+    "1.8304"
+   ],
+   [
+    "234",
+    "WP",
+    "AZ",
+    "GCN",
+    "Grand Canyon",
+    "Grand Canyon Ntl Park",
+    "GA",
+    "None",
+    "99251",
+    "120222",
+    "-0.1744"
+   ],
+   [
+    "264",
+    "WP",
+    "AZ",
+    "SDL",
+    "Scottsdale",
+    "Scottsdale",
+    "GA",
+    "None",
+    "66630",
+    "46524",
+    "0.4322"
+   ],
+   [
+    "451",
+    "WP",
+    "AZ",
+    "SEZ",
+    "Sedona",
+    "Sedona",
+    "GA",
+    "None",
+    "6934",
+    "62",
+    "110.8387"
+   ],
+   [
+    "477",
+    "WP",
+    "AZ",
+    "1Z1",
+    "Whitmore",
+    "Grand Canyon Bar Ten Airstrip",
+    "GA",
+    "None",
+    "5263",
+    "6003",
+    "-0.1233"
+   ],
+   [
+    "541",
+    "WP",
+    "AZ",
+    "40G",
+    "Grand Canyon",
+    "Valle",
+    "GA",
+    "None",
+    "3138",
+    "0",
+    "0"
+   ],
+   [
+    "652",
+    "WP",
+    "AZ",
+    "DMA",
+    "Tucson",
+    "Davis Monthan AFB",
+    "GA",
+    "None",
+    "912",
+    "567",
+    "0.6085"
+   ],
+   [
+    "673",
+    "WP",
+    "AZ",
+    "SAD",
+    "Safford",
+    "Safford Regional/1lt Duane Spalsbury Field",
+    "GA",
+    "None",
+    "738",
+    "63",
+    "10.7143"
+   ],
+   [
+    "710",
+    "WP",
+    "AZ",
+    "FHU",
+    "Fort Huachuca",
+    "Sierra Vista Municipal-Libby AAF",
+    "GA",
+    "None",
+    "500",
+    "178",
+    "1.809"
+   ],
+   [
+    "836",
+    "WP",
+    "AZ",
+    "LUF",
+    "Glendale",
+    "Luke AFB",
+    "GA",
+    "None",
+    "132",
+    "0",
+    "0"
+   ],
+   [
+    "838",
+    "WP",
+    "AZ",
+    "CHD",
+    "Chandler",
+    "Chandler Municipal",
+    "GA",
+    "None",
+    "127",
+    "42",
+    "2.0238"
+   ],
+   [
+    "901",
+    "WP",
+    "AZ",
+    "CFT",
+    "Clifton",
+    "Greenlee County",
+    "GA",
+    "None",
+    "73",
+    "68",
+    "0.0735"
+   ],
+   [
+    "911",
+    "WP",
+    "AZ",
+    "DVT",
+    "Phoenix",
+    "Phoenix Deer Valley",
+    "GA",
+    "None",
+    "68",
+    "102",
+    "-0.3333"
+   ],
+   [
+    "1065",
+    "WP",
+    "AZ",
+    "FFZ",
+    "Mesa",
+    "Falcon Field",
+    "GA",
+    "None",
+    "25",
+    "17",
+    "0.4706"
+   ],
+   [
+    "1099",
+    "WP",
+    "AZ",
+    "HII",
+    "Lake Havasu City",
+    "Lake Havasu City",
+    "GA",
+    "None",
+    "20",
+    "17",
+    "0.1765"
+   ],
+   [
+    "1132",
+    "WP",
+    "AZ",
+    "E51",
+    "Bagdad",
+    "Bagdad",
+    "GA",
+    "None",
+    "17",
+    "79",
+    "-0.7848"
+   ],
+   [
+    "1163",
+    "WP",
+    "AZ",
+    "E25",
+    "Wickenburg",
+    "Wickenburg Municipal",
+    "GA",
+    "None",
+    "15",
+    "2",
+    "6.5"
+   ],
+   [
+    "1179",
+    "WP",
+    "AZ",
+    "GEU",
+    "Glendale",
+    "Glendale Regional",
+    "GA",
+    "None",
+    "14",
+    "36",
+    "-0.6111"
+   ],
+   [
+    "1242",
+    "WP",
+    "AZ",
+    "IGM",
+    "Kingman",
+    "Kingman",
+    "GA",
+    "None",
+    "10",
+    "209",
+    "-0.9522"
+   ],
+   [
+    "1300",
+    "WP",
+    "AZ",
+    "OLS",
+    "Nogales",
+    "Nogales International",
+    "GA",
+    "None",
+    "8",
+    "0",
+    "0"
+   ],
+   [
+    "1301",
+    "WP",
+    "AZ",
+    "P13",
+    "Globe",
+    "San Carlos Apache",
+    "GA",
+    "None",
+    "8",
+    "8",
+    "0"
+   ],
+   [
+    "1321",
+    "WP",
+    "AZ",
+    "GYR",
+    "Goodyear",
+    "Phoenix Goodyear",
+    "GA",
+    "None",
+    "7",
+    "8",
+    "-0.125"
+   ],
+   [
+    "1552",
+    "WP",
+    "AZ",
+    "AVQ",
+    "Marana",
+    "Marana Regional",
+    "GA",
+    "None",
+    "2",
+    "14",
+    "-0.8571"
+   ],
+   [
+    "1631",
+    "WP",
+    "AZ",
+    "DUG",
+    "Douglas",
+    "Bisbee Douglas International",
+    "GA",
+    "None",
+    "1",
+    "0",
+    "0"
+   ]
+  ]
+ },
+ "ARP-CY2025-all-cargo-airports.xlsx": {
+  "status": 200,
+  "sheets": [
+   "ChangeinCargoLandedWeight F-C1 "
+  ],
+  "head": [
+   [
+    "Rank",
+    "RO",
+    "ADO",
+    "ST",
+    "Locid",
+    "Airport Name",
+    "City",
+    "Svc Lvl",
+    "Hub",
+    "2025 Landed\nWeight (lbs.)",
+    "2024 Landed\nWeight (lbs.)",
+    "% Change"
+   ],
+   [
+    "1",
+    "AL",
+    "AAL",
+    "AK",
+    "ANC",
+    "Ted Stevens Anchorage International",
+    "Anchorage",
+    "P",
+    "M",
+    "26279915354",
+    "25468126865",
+    "0.0319"
+   ],
+   [
+    "2",
+    "SO",
+    "MEM",
+    "KY",
+    "SDF",
+    "Louisville Muhammad Ali International",
+    "Louisville",
+    "P",
+    "S",
+    "19673037330",
+    "17985026483",
+    "0.0939"
+   ],
+   [
+    "3",
+    "SO",
+    "MEM",
+    "TN",
+    "MEM",
+    "Frederick W Smith International/Memphis",
+    "Memphis",
+    "P",
+    "S",
+    "16272459740",
+    "21215155555",
+    "-0.233"
+   ],
+   [
+    "4",
+    "SO",
+    "ORL",
+    "FL",
+    "MIA",
+    "Miami International",
+    "Miami",
+    "P",
+    "L",
+    "10381931097",
+    "11700251448",
+    "-0.1127"
+   ],
+   [
+    "5",
+    "SO",
+    "MEM",
+    "KY",
+    "CVG",
+    "Cincinnati/Northern Kentucky International",
+    "Hebron",
+    "P",
+    "M",
+    "8551208388",
+    "9797422964",
+    "-0.1272"
+   ]
+  ],
+  "az": [
+   [
+    "21",
+    "WP",
+    "PHX",
+    "AZ",
+    "PHX",
+    "Phoenix Sky Harbor International",
+    "Phoenix",
+    "P",
+    "L",
+    "1892738768",
+    "1825488355",
+    "0.0368"
+   ],
+   [
+    "123",
+    "WP",
+    "PHX",
+    "AZ",
+    "TUS",
+    "Tucson International",
+    "Tucson International Airport",
+    "P",
+    "S",
+    "83487974",
+    "135578172",
+    "-0.3842"
+   ]
+  ]
+ },
+ "aadt25": {
+  "n": 0,
+  "prefix": [],
+  "years": [],
+  "q": null,
+  "ids": [],
+  "over10k": 0,
+  "over5k": 0
+ },
+ "rail": {
+  "n": 1907,
+  "net": [
+   [
+    "M",
+    695
+   ],
+   [
+    "O",
+    546
+   ],
+   [
+    "S",
+    226
+   ],
+   [
+    "A",
+    162
+   ],
+   [
+    "I",
+    147
+   ],
+   [
+    "Y",
+    89
+   ],
+   [
+    "X",
+    40
+   ],
+   [
+    "R",
+    2
+   ]
+  ],
+  "owner": [
+   [
+    "UP",
+    811
+   ],
+   [
+    "BNSF",
+    503
+   ],
+   [
+    null,
+    181
+   ],
+   [
+    "CBRY",
+    60
+   ],
+   [
+    "USG",
+    56
+   ],
+   [
+    "AZER",
+    50
+   ],
+   [
+    "ARZC",
+    48
+   ],
+   [
+    "GCRX",
+    36
+   ],
+   [
+    "APA",
+    32
+   ],
+   [
+    "PVTX",
+    32
+   ],
+   [
+    "KGTR",
+    26
+   ],
+   [
+    "SPV",
+    25
+   ],
+   [
+    "AZCR",
+    24
+   ],
+   [
+    "SMA",
+    10
+   ],
+   [
+    "BMLP",
+    6
+   ],
+   [
+    "SSR",
+    6
+   ],
+   [
+    "DSC",
+    1
+   ]
+  ],
+  "passngr": [
+   [
+    null,
+    1562
+   ],
+   [
+    "A",
+    314
+   ],
+   [
+    "T",
+    31
+   ]
+  ],
+  "yard": 113,
+  "miles_by_net": {
+   "I": 114,
+   "M": 1780,
+   "S": 143,
+   "X": 229,
+   "O": 166,
+   "Y": 32,
+   "A": 213,
+   "R": 1
+  },
+  "subdiv": [
+   [
+    null,
+    1135
+   ],
+   [
+    "SELIGMAN",
+    124
+   ],
+   [
+    "GILA",
+    107
+   ],
+   [
+    "PHOENIX (UP)",
+    97
+   ],
+   [
+    "PHOENIX (BNSF)",
+    79
+   ],
+   [
+    "GALLUP",
+    77
+   ],
+   [
+    "LORDSBURG",
+    48
+   ],
+   [
+    "TEMPE IND LD",
+    32
+   ],
+   [
+    "NOGALES",
+    32
+   ],
+   [
+    "MAIN LINE",
+    30
+   ],
+   [
+    "PARKER",
+    30
+   ],
+   [
+    "KINGMAN AIRPORT IND PARK",
+    26
+   ],
+   [
+    "CHANDLER IND LD",
+    19
+   ],
+   [
+    "PHOENIX",
+    17
+   ],
+   [
+    "HAYDEN",
+    11
+   ],
+   [
+    "PHOENIX YD AZ",
+    7
+   ],
+   [
+    "CLIFTON",
+    6
+   ],
+   [
+    "SPRINGERVILLE",
+    6
+   ],
+   [
+    "SOMERTON IND LD",
+    5
+   ],
+   [
+    "YUMA",
+    5
+   ]
+  ]
+ },
+ "ntm_routes": {
+  "n": 985,
+  "by_ntd": [
+   [
+    [
+     "90032;90034;90131;90136;90209",
+     "Bus"
+    ],
+    655
+   ],
+   [
+    [
+     "90033",
+     "Bus"
+    ],
+    83
+   ],
+   [
+    [
+     "90032;90034;90131;90136;90209",
+     "Tram, Streetcar, Light rail"
+    ],
+    53
+   ],
+   [
+    [
+     "91122",
+     "Bus"
+    ],
+    21
+   ],
+   [
+    [
+     "90233",
+     "Bus"
+    ],
+    20
+   ],
+   [
+    [
+     "90005",
+     "Bus"
+    ],
+    17
+   ],
+   [
+    [
+     "99454",
+     "Bus"
+    ],
+    17
+   ],
+   [
+    [
+     "90219",
+     "Bus"
+    ],
+    16
+   ],
+   [
+    [
+     "99286",
+     "Bus"
+    ],
+    12
+   ],
+   [
+    [
+     "99382",
+     "Bus"
+    ],
+    11
+   ],
+   [
+    [
+     "90233",
+     ""
+    ],
+    10
+   ],
+   [
+    [
+     "99474",
+     "Bus"
+    ],
+    10
+   ],
+   [
+    [
+     "90033",
+     "Tram, Streetcar, Light rail"
+    ],
+    6
+   ],
+   [
+    [
+     "91001",
+     "Bus"
+    ],
+    5
+   ],
+   [
+    [
+     "91010",
+     "Bus"
+    ],
+    5
+   ],
+   [
+    [
+     "99419",
+     "Bus"
+    ],
+    5
+   ],
+   [
+    [
+     "91075",
+     "Bus"
+    ],
+    4
+   ],
+   [
+    [
+     "91037",
+     "Bus"
+    ],
+    4
+   ],
+   [
+    [
+     "91052",
+     "Bus"
+    ],
+    4
+   ],
+   [
+    [
+     "91121",
+     "Bus"
+    ],
+    4
+   ],
+   [
+    [
+     "91096",
+     "Bus"
+    ],
+    3
+   ],
+   [
+    [
+     "90239",
+     "Bus"
+    ],
+    3
+   ],
+   [
+    [
+     "99455",
+     "Bus"
+    ],
+    3
+   ],
+   [
+    [
+     "91107",
+     "Bus"
+    ],
+    2
+   ],
+   [
+    [
+     "99328",
+     "Bus"
+    ],
+    2
+   ],
+   [
+    [
+     "91072",
+     "Bus"
+    ],
+    2
+   ],
+   [
+    [
+     "99334",
+     "Bus"
+    ],
+    2
+   ],
+   [
+    [
+     "99334",
+     ""
+    ],
+    2
+   ],
+   [
+    [
+     "91106",
+     "Bus"
+    ],
+    1
+   ],
+   [
+    [
+     "91114",
+     "Bus"
+    ],
+    1
+   ],
+   [
+    [
+     "99474",
+     ""
+    ],
+    1
+   ],
+   [
+    [
+     "91020",
+     "Bus"
+    ],
+    1
+   ]
+  ]
+ },
+ "ntm_rail_stops": {
+  "n": 194,
+  "by": [
+   [
+    [
+     "90032;90034;90131;90136;90209",
+     "\"Tram, Streetcar, Light rail\"",
+     "0"
+    ],
+    124
+   ],
+   [
+    [
+     "90032;90034;90131;90136;90209",
+     "\"Tram, Streetcar, Light rail\"",
+     "1"
+    ],
+    47
+   ],
+   [
+    [
+     "90033",
+     "\"Tram, Streetcar, Light rail\"",
+     ""
+    ],
+    23
+   ]
+  ],
+  "sample": [
+   {
+    "ntd_id": "90032;90034;90131;90136;90209",
+    "stop_name": "19th Ave/Dunlap",
+    "stop_type_text": "\"Tram, Streetcar, Light rail\"",
+    "location_type": "0"
+   },
+   {
+    "ntd_id": "90032;90034;90131;90136;90209",
+    "stop_name": "7th Ave/Camelback",
+    "stop_type_text": "\"Tram, Streetcar, Light rail\"",
+    "location_type": "0"
+   },
+   {
+    "ntd_id": "90032;90034;90131;90136;90209",
+    "stop_name": "7th Ave/Camelback",
+    "stop_type_text": "\"Tram, Streetcar, Light rail\"",
+    "location_type": "0"
+   },
+   {
+    "ntd_id": "90032;90034;90131;90136;90209",
+    "stop_name": "Osborn/Central Ave",
+    "stop_type_text": "\"Tram, Streetcar, Light rail\"",
+    "location_type": "0"
+   },
+   {
+    "ntd_id": "90032;90034;90131;90136;90209",
+    "stop_name": "Center/Main St",
+    "stop_type_text": "\"Tram, Streetcar, Light rail\"",
+    "location_type": "0"
+   }
+  ]
+ },
+ "ntd_catalog": []
+}
