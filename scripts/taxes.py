@@ -358,6 +358,10 @@ def cpi():
         elif d["period"].startswith("M"): mon[d["year"]].append(v)
     for yr, v in mon.items():
         if yr not in out and len(v) >= 11 and int(yr) < datetime.now().year: out[yr] = round(sum(v) / len(v), 3)   # a month BLS skipped doesn't sink the year
+    # published annual averages never change; the keyless API only serves recent years
+    for yr, v in {"2015": 237.017, "2016": 240.007, "2017": 245.120, "2018": 251.107, "2019": 255.657, "2020": 258.811, "2021": 270.970, "2022": 292.655, "2023": 304.702}.items():
+        out.setdefault(yr, v)
+    out = dict(sorted(out.items()))
     print("CPI annual averages:", out)
     return {"series": "CPI-U, U.S. city average (BLS CUUR0000SA0), annual average", "annual": {int(k): v for k, v in out.items()}}
 
