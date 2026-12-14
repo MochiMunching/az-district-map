@@ -154,6 +154,12 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - **City election results:** `scripts/city_results.py` adds up the precinct results inside each city's limits
   (precinct centres; 45 cities in the ten counties with precinct maps) into `data/city_results.json`. City profiles
   show every 2026 race, the ballot measures, turnout and the shift since 2024; the Rank table can rank cities by them.
+- **Small towns:** towns with no precinct centred inside their limits now get the results of the precincts covering at
+  least a quarter of the town's area, marked "approximate" (71 cities and towns in all).
+- **District card:** clicking a district shows how each 2026 ballot measure went there, with a mark where it differs
+  from the statewide result.
+- **City election recap:** the Print menu of a city profile has "Election recap" too.
+- **More Spanish:** the Transportation, Housing and Water tabs are translated as well when Español is on.
 - **Ballot measures on the map:** each 2026 proposition is a colour option (Yes share) for districts and counties.
 - **Election recap:** the Print menu of a district or county has "Election recap": one page with every 2026 race and
   measure, turnout, registration and the members.
