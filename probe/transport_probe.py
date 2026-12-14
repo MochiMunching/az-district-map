@@ -1,40 +1,30 @@
-"""One-time probe: find the transportation datasets and their fields. Writes probe/transport_probe.json."""
+"""Probe round 2: fields and samples of the chosen layers. Writes probe/transport_probe2.json."""
 import json, requests
 S = requests.Session(); S.headers["User-Agent"] = "az-district-map probe"
 ENV = {"geometry": "-114.82,31.33,-109.04,37.01", "geometryType": "esriGeometryEnvelope", "inSR": 4326, "spatialRel": "esriSpatialRelIntersects"}
+L = {
+ "aviation": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Aviation_Facilities/FeatureServer/0",
+ "aadt25_service": "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_(HPMS)_Roadway_Data/FeatureServer",
+ "aadt24": "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/HPMS_2024_Data/FeatureServer/0",
+ "fsys24": "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/HPMS_2024_Data/FeatureServer/21",
+ "aadt23": "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_AverageAnnualDailyTraffic_2023/FeatureServer/0",
+ "ntm_stops": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Transit_Map_Stops/FeatureServer/0",
+ "tucson_core": "https://gis.tucsonaz.gov/arcgis/rest/services/PublicMaps/OpenData_Transportation/MapServer/23",
+ "vm_bus_routes": "https://services2.arcgis.com/2t1927381mhTgWNC/arcgis/rest/services/ValleyMetroBusRoutes/FeatureServer/0",
+}
 out = {}
-def items(q):
-    r = S.get("https://www.arcgis.com/sharing/rest/search", params={"q": q, "f": "json", "num": 10, "sortField": "numViews", "sortOrder": "desc"}, timeout=60).json()
-    return [{"title": i["title"], "owner": i["owner"], "type": i["type"], "url": i.get("url"), "id": i["id"], "modified": i.get("modified")} for i in r.get("results", [])]
-def layer(url):
+for k, url in L.items():
     try:
         m = S.get(url, params={"f": "json"}, timeout=60).json()
-        if "layers" in m and m["layers"]:
-            return {"service_layers": [(l["id"], l["name"]) for l in m["layers"]], "first": layer(url.rstrip("/") + "/" + str(m["layers"][0]["id"]))}
-        info = {"name": m.get("name"), "geometryType": m.get("geometryType"), "fields": [(f["name"], f["type"]) for f in m.get("fields", [])][:80], "maxRecordCount": m.get("maxRecordCount")}
-        c = S.get(url + "/query", params={**ENV, "where": "1=1", "returnCountOnly": "true", "f": "json"}, timeout=90).json(); info["az_count"] = c.get("count", c)
-        smp = S.get(url + "/query", params={**ENV, "where": "1=1", "outFields": "*", "returnGeometry": "false", "resultRecordCount": 2, "f": "json"}, timeout=90).json()
-        info["sample"] = [f["attributes"] for f in smp.get("features", [])]
-        return info
-    except Exception as e:
-        return {"error": str(e)[:300]}
-for q in ['NTAD Aviation Facilities', 'NTAD Amtrak Stations', 'NTAD North American Rail Network Lines', 'NTAD National Transit Map Routes',
-          'NTAD National Transit Map Stops', 'Arizona AADT', 'ADOT AADT traffic counts', 'ADOT traffic volume', 'HPMS Arizona', 'Valley Metro light rail',
-          'Valley Metro routes', 'Sun Tran routes Tucson']:
-    res = items(q); out[q] = {"items": res, "layers": {}}
-    for it in [i for i in res if i["type"] in ("Feature Service", "Map Service") and i["url"]][:3]:
-        out[q]["layers"][it["url"]] = layer(it["url"])
-    print(q, len(res))
-# FAA passenger boardings spreadsheets
-faa = {}
-for y in (2025, 2024, 2023):
-    for u in [f"https://www.faa.gov/sites/faa.gov/files/cy{str(y)[2:]}-all-enplanements.xlsx", f"https://www.faa.gov/sites/faa.gov/files/cy{str(y)[2:]}_all_enplanements.xlsx",
-              f"https://www.faa.gov/sites/faa.gov/files/CY{y}-All-Enplanements.xlsx", f"https://www.faa.gov/sites/faa.gov/files/cy{str(y)[2:]}-commercial-service-enplanements.xlsx"]:
-        try: r = S.head(u, timeout=30, allow_redirects=True); faa[u] = r.status_code
-        except Exception as e: faa[u] = str(e)[:80]
-try:
-    pg = S.get("https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger", timeout=60).text
-    import re; faa["page_links"] = sorted(set(re.findall(r'href="([^"]+\.xlsx?)"', pg)))[:40]
-except Exception as e: faa["page"] = str(e)[:200]
-out["faa"] = faa
-json.dump(out, open("probe/transport_probe.json", "w"), indent=1, default=str)
+        if "layers" in m: out[k] = {"layers": [(l["id"], l["name"]) for l in m["layers"]]}; continue
+        info = {"name": m.get("name"), "geometryType": m.get("geometryType"), "fields": [(f["name"], f["type"], f.get("alias")) for f in m.get("fields", [])], "maxRecordCount": m.get("maxRecordCount"), "error": m.get("error")}
+        c = S.get(url + "/query", params={**ENV, "where": "1=1", "returnCountOnly": "true", "f": "json"}, timeout=120).json(); info["az_count"] = c.get("count", c)
+        smp = S.get(url + "/query", params={**ENV, "where": "1=1", "outFields": "*", "returnGeometry": "true", "outSR": 4326, "resultRecordCount": 3, "f": "json"}, timeout=120).json()
+        info["sample"] = [{"a": f["attributes"], "g": str(f.get("geometry"))[:200]} for f in smp.get("features", [])]
+        if k == "aviation":
+            q = S.get(url + "/query", params={**ENV, "where": "1=1", "outFields": "*", "returnGeometry": "false", "f": "json"}, timeout=120).json()
+            info["all_types"] = sorted({str({kk: vv for kk, vv in f["attributes"].items() if kk.lower() in ("fac_type", "site_type_code", "type_code", "fac_use", "ownership", "hub", "commercial_ops")}) for f in q.get("features", [])})[:40]
+        out[k] = info
+    except Exception as e: out[k] = {"error": str(e)[:300]}
+    print(k, "ok")
+json.dump(out, open("probe/transport_probe2.json", "w"), indent=1, default=str)
