@@ -109,6 +109,8 @@ ul.news{list-style:none;margin:4px 0;padding:0}ul.news li{padding:7px 0;border-b
 .ebar[aria-pressed=true]{background:var(--soft);font-weight:600}.ebar:focus-visible{outline:2px solid var(--acc2)}.ebar:disabled{cursor:default}.ebar:disabled:hover{background:none}
 .ebar .en{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ebar .et{height:10px;background:var(--line);border-radius:4px;overflow:hidden}.ebar .et i{display:block;height:100%;background:var(--acc2);border-radius:0 4px 4px 0}.ebar .ev2{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
 .leaflet-hubp-pane>svg{pointer-events:none}.leaflet-hubp-pane>svg path.leaflet-interactive{pointer-events:auto}
+.leaflet-plp-pane>svg{pointer-events:none}.leaflet-plp-pane>svg path.leaflet-interactive{pointer-events:auto;cursor:pointer}.leaflet-plp-pane path:focus{outline:none}
+.pl-r{display:flex;gap:8px;padding:2px 0;font-size:12.5px}.pl-r span:first-child{color:var(--mut);min-width:96px}.pl-g{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.pl-g button{font:inherit;font-size:12px;padding:3px 8px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);cursor:pointer}.pl-g button:hover{border-color:var(--acc2)}
 .hubn{font:700 11px "Public Sans",sans-serif;color:#fff;text-align:center;line-height:16px;text-shadow:0 0 2px rgba(0,0,0,.6);pointer-events:none}
 .tctl{display:flex;flex-wrap:wrap;gap:6px 10px;margin:4px 0 8px}.seg2{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .tbtn{all:unset;cursor:pointer;font-size:13px;padding:5px 9px;min-height:20px;color:var(--ink)}.tbtn+.tbtn{border-left:1px solid var(--line)}.tbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}.tbtn:disabled{opacity:.4;cursor:not-allowed}.tbtn:focus-visible{outline:2px solid var(--acc2);outline-offset:-2px}
@@ -252,7 +254,7 @@ const R = { us: pane("us", 390), dist: pane("dist", 400), trib: pane("trib", 410
 // only the district canvas takes clicks; decorative canvases above it let clicks through
 for (const n of ["us", "trib", "city", "cnty", "oth", "road", "hi"]) map.getPane(n).style.pointerEvents = "none";
 map.createPane("lbl").style.zIndex = 620; map.getPane("lbl").style.pointerEvents = "none";
-map.createPane("facp").style.zIndex = 640; map.createPane("hubp").style.zIndex = 635; S.hubR = L.svg({ pane: "hubp" }); /* SVG, so only the hub circles catch clicks, not the whole map */ map.createPane("mcp").style.zIndex = 630; map.getPane("mcp").style.pointerEvents = "none";
+map.createPane("facp").style.zIndex = 640; map.createPane("plp").style.zIndex = 636; S.plR = L.svg({ pane: "plp" }); map.createPane("hubp").style.zIndex = 635; S.hubR = L.svg({ pane: "hubp" }); /* SVG, so only the hub circles catch clicks, not the whole map */ map.createPane("mcp").style.zIndex = 630; map.getPane("mcp").style.pointerEvents = "none";
 let tiles = null; window.azMap = map; window.azR = R;
 // the map measures itself once at load, before the header finishes laying out; re-measure whenever its box changes
 // Resizing in the middle of a fly-to stops the flight part-way, and Leaflet's max-bounds check then pans the
@@ -364,7 +366,7 @@ function build() {
     m.on("click", e => { L.DomEvent.stopPropagation(e); openCity(p.name, true); }); m.pop = p.pop; m.w = p.name.length * (big ? 8.2 : 7.2) + 16; m.h = big ? 18 : 16; return m; }));
   S.layers.tribal = L.geoJSON(D.tribal, { renderer: R.dist, smoothFactor: 1.5, style: { color: "#7a5c99", weight: 1.2, dashArray: "4 3", fillColor: "#7a5c99", fillOpacity: .22 },
     onEachFeature: (f, l) => l.on("click", e => clickThrough(e)).bindTooltip(`<b>${esc(f.properties.name)}</b><br>${fmt(f.properties.sqmi)} sq mi in Arizona`, { sticky: true }) });
-  S.layers.fac = L.layerGroup(D.econ.facilities.map(f => L.marker([f.lat, f.lon], { pane: "facp", icon: L.divIcon({ className: "", html: `<div class="fpin" title="${esc(f.n)}"></div>`, iconSize: [16, 16], iconAnchor: [8, 8] }) })
+  S.layers.fac = L.layerGroup(D.econ.facilities.map(f => L.marker([f.lat, f.lon], { pane: "facp", isPlant: /plant/i.test(f.k), icon: L.divIcon({ className: "", html: `<div class="fpin" title="${esc(f.n)}"></div>`, iconSize: [16, 16], iconAnchor: [8, 8] }) })
     .bindPopup(`<b>${esc(f.n)}</b><br>${esc(f.k)} · ${esc(f.o)}<br>${esc(f.fact)}<br><span style="color:var(--mut)">LD ${esc(f.ld)} · CD ${esc(f.cd)}</span>`)));
   S.hi = L.geoJSON(null, { renderer: R.hi, interactive: false, style: f => f.properties.district != null ? { color: "#b5541f", weight: 4, fill: false }
     // a city: tint its area and draw a thinner edge, so its own limits (and the county islands cut out of them)
@@ -407,6 +409,8 @@ function applyLayers() {
     S.layers.crashes = L.layerGroup(CR.points.map(([la, lo, n, ped]) => L.circleMarker([la, lo], { renderer: R.road, interactive: false, radius: 2.5 + n, color: "#fff", weight: .8, fillColor: ped ? "#7a1f12" : "#c0392b", fillOpacity: .85 }))); }
   if (S.layers.crashes) on("crashes") ? S.layers.crashes.addTo(map) : S.layers.crashes.remove();
   energyLayers(map);
+  // with the power plant layer on, its circle (with the full plant card) stands in for the facility pin on the same plant
+  if (S.layers.fac) S.layers.fac.eachLayer(m => { const el = m.getElement(); if (el && m.options.isPlant) el.style.display = on("plants") && S.layers.plants ? "none" : ""; });
   if (on("schools")) { needSchools(); const sl = schoolLayer(); if (sl) sl.addTo(map); } else if (S.layers.schools) S.layers.schools.remove();
   if (on("fires")) fireLayer().then(l => { if (on("fires")) l.addTo(map); }); else if (S.layers.fires) S.layers.fires.remove();
   if (on("tiles") && !tiles) {
@@ -1007,6 +1011,43 @@ function energyPanel(lv, key, label) {
   const src = E.sources || {};
   return h + `<p class="note" style="margin:8px 0 10px">Sources: ${Object.values(src).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(", ")}. Turn on "Electric utilities", "Power plants" or "Large energy users" under Map layers to see them. Updated ${esc(E.updated)}.</p>`;
 }
+
+// ---------- power plant card: what it is, how much it makes, how hard it runs ----------
+function plantLoc(pc) {
+  const E = S.data.energy, out = {};
+  for (const lv of ["ld", "cd", "co"]) for (const [k, l] of Object.entries((E.plants_in || {})[lv] || {})) if (l.includes(pc) || l.includes(+pc)) out[lv] = k;
+  return out;
+}
+function plantCard(pc, at) {
+  const E = S.data.energy, p = E.plants[pc], Y = E.years.generation, GEN = new Set(["Coal", "Natural gas", "Oil", "Biomass", "Nuclear", "Geothermal"]);
+  const mwf = p.mwf || {}, bat = mwf["Battery storage"] || 0, genMW = p.mw - bat;
+  const cf = p.mwh > 0 && genMW > 0 ? p.mwh / (genMW * 8760) : null;
+  const azTot = Object.values(E.az_mix || {}).reduce((a, b) => a + b, 0);
+  const home = E.state && E.state.mwh && E.state.cust ? E.state.mwh.res / E.state.cust.res : null; // average Arizona home, MWh a year
+  const burn = Object.entries(p.gen || {}).filter(([f]) => GEN.has(f)).reduce((a, [, v]) => a + v, 0);
+  const hr = p.mmbtu > 0 && burn > p.mwh * .5 ? p.mmbtu * 1e3 / p.mwh : null; // Btu per kWh
+  const owners = Object.values(E.utilities || {}).map(u => [u, ((u.plants || []).find(([c]) => String(c) === String(pc)) || [])[1]]).filter(([, sh]) => sh).sort((a, b) => b[1] - a[1]);
+  const loc = plantLoc(pc), gwh = v => v >= 1e5 ? fmt(Math.round(v / 1e3)) : (v / 1e3).toFixed(v >= 1e4 ? 0 : 1);
+  const row = (k, v) => `<div class="pl-r"><span>${k}</span><span>${v}</span></div>`;
+  const multi = Object.keys(mwf).length > 1;
+  const html = `<div class="ic"><div class="ic-h">${esc(p.n)}</div>
+    <div class="ic-sub"><span class="sw" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${FCOL[p.fuel] || FCOL.Other};margin-right:5px"></span>${esc(p.fuel)} plant · ${esc(p.op)}</div>
+    <div class="ic-k"><div><b>${fmt(Math.round(p.mw))}</b><span>MW capacity</span></div><div><b>${p.mwh > 0 ? gwh(p.mwh) : "–"}</b><span>GWh made in ${Y}</span></div><div><b>${cf != null ? Math.round(Math.min(cf, 1) * 100) + "%" : "–"}</b><span>capacity factor</span></div></div>
+    ${p.mwh > 0 ? `<div class="ic-l">Electricity made in ${Y}, by fuel</div>${mixBar(p.gen, p.n + " generation")}` : `<div class="ic-t meta">No ${Y} generation reported to EIA${p.mwh < 0 ? " (storage uses more than it returns)" : ""}.</div>`}
+    <div class="ic-l">Metrics</div>
+    ${p.mwh > 0 && home ? row("Homes' worth", `about ${fmt(Math.round(p.mwh / home / 1000) * 1000 || Math.round(p.mwh / home))} Arizona homes for a year`) : ""}
+    ${p.mwh > 0 && azTot ? row("Share of AZ", `${(100 * p.mwh / azTot).toFixed(p.mwh / azTot >= .01 ? 1 : 2)}% of the electricity made in Arizona`) : ""}
+    ${multi ? row("Capacity mix", Object.entries(mwf).sort((a, b) => b[1] - a[1]).map(([f, v]) => `${esc(f)} ${fmt(Math.round(v))} MW`).join(" · ")) : ""}
+    ${hr ? row("Heat rate", `${fmt(Math.round(hr / 10) * 10)} Btu per kWh <span class="meta">(fuel burned for each kWh; lower is more efficient)</span>`) : ""}
+    ${p.mmbtu > 0 && burn > 0 ? row("Fuel used", `${p.mmbtu >= 1e6 ? (p.mmbtu / 1e6).toFixed(1) + " million" : fmt(Math.round(p.mmbtu))} MMBtu in ${Y}`) : ""}
+    ${row("Sector", esc(p.sector || "–"))}
+    ${owners.length ? row("AZ utility owners", owners.slice(0, 4).map(([u, sh]) => `${esc(u.short || u.name)}${sh < .995 ? ` ${Math.round(sh * 100)}%` : ""}`).join(", ")) : ""}
+    ${cf != null ? `<p class="meta" style="font-size:11.5px;margin:6px 0 0">Capacity factor: output as a share of what it would make running at full power all year${bat ? " (battery capacity left out)" : ""}. Typical: solar 25–30%, gas peakers under 15%, combined-cycle gas 50–70%, nuclear 85–95%.</p>` : ""}
+    <div class="pl-g">${loc.ld ? `<button data-go="ld:${loc.ld}">LD ${loc.ld}</button>` : ""}${loc.cd ? `<button data-go="cd:${loc.cd}">CD ${loc.cd}</button>` : ""}${loc.co ? `<button data-go="co:${esc(loc.co)}">${esc(loc.co)} County</button>` : ""}</div>
+    <p class="meta" style="font-size:11px;margin:6px 0 0">EIA Forms 860 and 923, ${Y}. Plant ID ${esc(pc)}.</p></div>`;
+  const pop = L.popup({ maxWidth: 320, minWidth: 270, maxHeight: Math.max(180, map.getSize().y - 60), className: "icpop", autoPanPadding: L.point(20, 20) }).setLatLng(at).setContent(html).openOn(map);
+  pop.getElement().querySelectorAll("[data-go]").forEach(b => b.onclick = () => { const [lv, d] = b.dataset.go.split(":"); map.closePopup(); select(lv, lv === "co" ? S.data.co.features.find(f => f.properties.name === d)?.properties.district : +d, true); });
+}
 let terrLoading = null;
 function energyLayers(map) {
   const E = S.data.energy;
@@ -1019,8 +1060,9 @@ function energyLayers(map) {
   } else if (S.layers.utilities) S.layers.utilities.remove();
   if (on("plants") || on("bigusers")) need("energy");
   if (on("plants") && E && E.plants) {
-    if (!S.layers.plants) S.layers.plants = L.layerGroup(Object.values(E.plants).filter(p => p.st === "AZ" && p.mw >= 1).sort((a, b) => b.mw - a.mw).map(p => L.circleMarker([p.lat, p.lon], { renderer: R.road, radius: 3 + Math.min(13, Math.sqrt(p.mw) / 3.2), color: "#fff", weight: 1, fillColor: FCOL[p.fuel] || FCOL.Other, fillOpacity: .9 })
-      .bindTooltip(`<b>${esc(p.n)}</b><br>${esc(p.fuel)} · ${fmt(Math.round(p.mw))} MW${p.mwh > 0 ? ` · ${mwhTxt(p.mwh)} in ${E.years.generation}` : ""}<br>${esc(p.op)}`)));
+    if (!S.layers.plants) S.layers.plants = L.layerGroup(Object.entries(E.plants).filter(([, p]) => p.st === "AZ" && p.mw >= 1).sort((a, b) => b[1].mw - a[1].mw).map(([pc, p]) => L.circleMarker([p.lat, p.lon], { pane: "plp", renderer: S.plR, radius: 3 + Math.min(13, Math.sqrt(p.mw) / 3.2), color: "#fff", weight: 1, fillColor: FCOL[p.fuel] || FCOL.Other, fillOpacity: .9 })
+      .bindTooltip(`<b>${esc(p.n)}</b><br>${esc(p.fuel)} · ${fmt(Math.round(p.mw))} MW · click for details`)
+      .on("click", e => { L.DomEvent.stopPropagation(e); plantCard(pc, e.latlng); })));
     S.layers.plants.addTo(map);
   } else if (S.layers.plants) S.layers.plants.remove();
   if (on("bigusers") && E && E.facilities) {
