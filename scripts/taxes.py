@@ -143,11 +143,16 @@ def trends(last_year, share, zpop, areas_):
     for y in range(2018, last_year + 1):
         cy, zy = irs_year("incyallnoagi", y % 100), irs_year("zpallnoagi", y % 100)
         if not cy or not zy: print("trend: no IRS files for", y); continue
-        out["years"].append(y)
+        out["years"].append(y); n = len(out["years"]); st = None
         for r in cy:
             v = [round(num(r, k)) for k in TREND]
-            if r["COUNTYFIPS"] == "000": out["state"].append(v)
-            else: out["co"][r["COUNTYNAME"].replace(" County", "").strip()].append(v)
+            try: fips = int(r.get("COUNTYFIPS") or 0)
+            except ValueError: continue
+            if fips == 0: st = v; continue
+            lst = out["co"][r["COUNTYNAME"].replace(" County", "").strip()]
+            while len(lst) < n - 1: lst.append(None)
+            lst.append(v)
+        out["state"].append(st)
         acc = {lv: defaultdict(lambda: [0.0] * len(TREND)) for lv in areas_}
         for r in zy:
             z = str(r.get("ZIPCODE") or r.get("zipcode")).zfill(5)
@@ -275,6 +280,9 @@ def maricopa_levies():
             if m and sec in ("CITY", "E", "H", "U", "FIRE", "COLLEGE"):
                 cur = {"name": m.group(2).strip(), "code": m.group(1), "sec": sec, "nav": None, "items": []}; J.append(cur)
     county_nav = max((j["nav"] or 0) for j in J if j["sec"] == "COUNTYWIDE") if J else 0
+    J = [j for j in J if j["items"]]
+    from collections import Counter
+    print("Maricopa levy sections:", dict(Counter(j["sec"] for j in J)), [j["name"] for j in J if j["sec"] in ("E", "U")][:8])
     cw = [[j["name"], j["items"][0][1]] for j in J if j["sec"] == "COUNTYWIDE"]
     cw += [[j["name"], j["items"][0][1]] for j in J if j["sec"] == "OTHER" and j["nav"] and county_nav and j["nav"] >= .98 * county_nav and j["items"][0][1] < 1]
     prim = lambda lab: bool(re.search(r"Primary|Minimum School|Local Aid|Tort", lab, re.I))
