@@ -60,52 +60,58 @@ def pdf_pages(prefix):
     if os.environ.get("HEAT_DEBUG"): (ROOT / "probe").mkdir(exist_ok=True); (ROOT / "probe" / f"{prefix}.txt").write_text("\n\n=====PAGE=====\n".join(pages))
     return url.split("?")[0], pages
 
-def county_table(text, title):
-    """Rows of a county-by-year table found under title: {county: [values...]}, with the header years."""
-    i = text.find(title)
-    if i < 0: return None, {}
-    block = text[i:i + 6000]
-    years = re.findall(r"\b(20\d\d)\b", block[:600])
+def clean(text):
+    text = text.replace("†", "")
+    return re.sub(r"(Santa|La)\s*\n\s*(Cruz|Paz)", r"\1 \2", text)
+
+def table_before(text, caption):
+    """The block of a table whose caption (e.g. "Heat-related deaths by county of occurrence (2014") follows it."""
+    m = list(re.finditer(caption, text, re.I))
+    if not m: return ""
+    end = m[-1].start(); start = text.rfind("Page ", 0, end)
+    return text[max(0, start):end]
+
+def county_rows(block):
+    """{county: [values]} and the header years, from a county-by-column table block."""
+    head = re.search(r"\n\s*County[^\n]*?((?:\s+20\d\d)+)", block)
+    years = re.findall(r"20\d\d", head.group(1)) if head else []
     rows = {}
-    for c in COUNTIES + ["Unknown", "Total", "Arizona"]:
-        m = re.search(r"(?:^|\n)\s*" + re.escape(c) + r"\s+((?:" + NUM + r"\s*[†]?\s+){2,}" + NUM + r")", block)
-        if m: rows[c] = [val(t) for t in re.findall(NUM, m.group(1))]
+    for line in block.split("\n"):
+        line = line.strip()
+        for c in COUNTIES:
+            if line.startswith(c + " ") or line == c:
+                toks = re.findall(NUM, line[len(c):])
+                if toks: rows[c] = [val(t) for t in toks]
     return years, rows
 
 def deaths():
     url, pages = pdf_pages("heat-related-mortality")
-    text = "\n".join(pages)
+    text = clean("\n".join(pages))
     out = {"url": url, "by_year": {}}
     m = re.search(r"Year Heat-Caused Deaths Heat-Related Deaths\s+((?:20\d\d \d[\d,]* \d[\d,]*\s+)+)", text)
     if m:
         for y, a, b in re.findall(r"(20\d\d) (\d[\d,]*) (\d[\d,]*)", m.group(1)): out["by_year"][y] = [val(a), val(b)]
-    for key, title in (("caused_by_county", "Heat-Caused Deaths by County of Occurrence"), ("related_by_county", "Heat-Related Deaths by County of Occurrence")):
-        # the table, not the table of contents line: take the last occurrence of the title
-        idx = [mm.start() for mm in re.finditer(re.escape(title), text)]
-        yrs, rows = county_table(text[idx[-1]:] if idx else "", title)
-        out[key] = {"years": yrs, "rows": rows}
-    i = text.rfind("by County of Residence, Arizona Residents")
-    blk = text[i:i + 4000] if i >= 0 else ""
-    res = {}
-    for c in COUNTIES:
-        mm = re.search(r"(?:^|\n)\s*" + re.escape(c) + r"\s+((?:" + NUM + r"\s+){1,7}" + NUM + r")", blk)
-        if mm: res[c] = [val(t) for t in re.findall(NUM, mm.group(1))]
-    out["residence_2025"] = {"rows": res, "header": re.sub(r"\s+", " ", blk[:500])}
-    print(f"deaths: {len(out['by_year'])} years, {len(out['related_by_county']['rows'])} county rows, {len(res)} residence rows")
+    for key, cap in (("caused_by_county", r"Heat-caused deaths by county of occurrence \(20"), ("related_by_county", r"Heat-related deaths by county of occurrence \(20")):
+        yrs, rows = county_rows(table_before(text, cap))
+        out[key] = {"years": yrs + ["Total"], "rows": rows}
+    blk = table_before(text, r"deaths for Arizona residents by county of residence")
+    _, rows = county_rows(blk)
+    yr = re.search(r"Residents \((20\d\d)\)", blk)
+    out["residence"] = {"year": yr.group(1) if yr else None, "columns": ["related", "related_rate", "caused", "caused_rate"], "rows": rows}
+    print(f"deaths: {len(out['by_year'])} years, {len(out['related_by_county']['rows'])} county rows, {len(rows)} residence rows")
     return out
 
 def er_visits():
     url, pages = pdf_pages("heat-related-illness-emergency")
-    text = "\n".join(pages)
+    text = clean("\n".join(pages))
     out = {"url": url, "by_year": {}}
     for y, ed, ip in re.findall(r"(20\d\d) (\d[\d,]*)\s+Of those, [\d,]+ were heat-caused.*?\n(\d[\d,]*)", text, re.S):
         out["by_year"][y] = [val(ed), val(ip)]
-    for key, title in (("ed_by_county", "Emergency Department Visits by County"), ("ed_rate_by_county", "Emergency Department Visits Rates by County"),
-                       ("ip_by_county", "Inpatient Admissions by County"), ("ip_rate_by_county", "Inpatient Admissions Rates by County")):
-        idx = [mm.start() for mm in re.finditer(re.escape(title), text)]
-        yrs, rows = county_table(text[idx[-1]:] if idx else "", title)
+    for key, cap in (("ed", r"emergency department visits by county, AZ residents"), ("ed_rate", r"emergency department visits rate by county"),
+                     ("ip", r"hospitalizations by county, AZ residents"), ("ip_rate", r"hospitalization rates by county")):
+        yrs, rows = county_rows(table_before(text, cap))
         out[key] = {"years": yrs, "rows": rows}
-    print(f"ER visits: {len(out['by_year'])} years, {len(out['ed_by_county']['rows'])} county rows")
+    print(f"ER visits: {len(out['by_year'])} years, " + ", ".join(f"{k} {len(out[k]['rows'])}" for k in ("ed", "ed_rate", "ip", "ip_rate")))
     return out
 
 # ---------- community heat illness (CSAs) ----------
