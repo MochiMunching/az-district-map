@@ -575,7 +575,7 @@ function panel() {
     ["legislation", "Legislation", up ? `${up} upcoming hearing${up > 1 ? "s" : ""}` : "hearings & meetings", (lv === "ld" ? hearingsPanel(d) : hearingsMulti(lds, lv)) + localGovPanel(lv, i, p)],
     ["economy", "Economy", "jobs, pay & employers", econPanel(lv, d, i, p)],
     ["housing", "Housing", "home values & rents", districtHousing(lv, d, i, p)],
-    ["water", "Water", "groundwater & drought", waterPanel(lv, d, i, p)],
+    ["water", "Water", "groundwater, use & drought", waterPanel(lv, d, i, p)],
     ["health", "Health & safety", "crashes & health", healthPanel(lv, d, i, p)],
     ["energy", "Energy", "utilities, power & use", energyPanel(lv, lv === "co" ? p.name : String(d), dname(lv, p))],
     ["schools", "Schools", "districts, schools & grades", schoolsPanel(lv, lv === "co" ? p.name : String(d), dname(lv, p))],
@@ -719,10 +719,54 @@ function groundwaterBlock(hits, what) {
   const ks = [...new Set(hits.map(x => x.kind))];
   return h + ks.map(k => `<p class="note" style="margin:4px 0">${esc(kinds[k] || "")}</p>`).join("") + (hits.reduce((t, x) => t + x.share, 0) < .99 ? `<p class="note" style="margin:4px 0">The rest of this ${what} is outside any managed area.</p>` : "");
 }
+// water use: ADWR reported supply and demand for each AMA, USGS irrigation estimates and EIA power plant cooling water
+const SECCOL = { "Cities and towns": "#2f6fb0", Industry: "#8e6bbf", Farms: "#6a9f3a", "Tribal communities": "#c0622b" };
+const SRCCOL = { Groundwater: "#8a5a2b", "Rivers and reservoirs": "#4fa8a8", "Colorado River (CAP)": "#2f6fb0", "Reclaimed water": "#7bb661", Other: "#b0b0b0" };
+const afTxt = v => v >= 1e6 ? (v / 1e6).toFixed(2) + " million acre-feet" : fmt(Math.round(v)) + " acre-feet";
+function partBar(obj, cols, label) {
+  const tot = Object.values(obj || {}).reduce((a, b) => a + Math.max(0, b), 0); if (!tot) return "";
+  const parts = Object.entries(obj).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+  return `<span class="mbar" role="img" aria-label="${esc(label)}: ${parts.map(([k, v]) => `${k} ${Math.round(100 * v / tot)}%`).join(", ")}">${parts.map(([k, v]) => `<i style="width:${(100 * v / tot).toFixed(2)}%;background:${cols[k] || "#b0b0b0"}" title="${esc(k)}: ${afTxt(v)} (${Math.round(100 * v / tot)}%)"></i>`).join("")}</span>
+    <span class="mleg">${parts.map(([k, v]) => `<span><i style="background:${cols[k] || "#b0b0b0"}"></i>${esc(k)} ${Math.round(100 * v / tot)}%</span>`).join("")}</span>`;
+}
+function useTrend(t) {
+  if (!t || t.length < 5) return "";
+  const W = 340, H = 120, Lp = 46, R = 8, T = 8, B = 20, hi = Math.max(...t.map(x => x[1])) * 1.05;
+  const X = j => Lp + (W - Lp - R) * j / (t.length - 1), Y = v => T + (H - T - B) * (1 - v / hi);
+  const line = (k, c) => `<polyline class="tl" style="stroke:${c}" points="${t.map((x, j) => `${X(j).toFixed(1)},${Y(x[k]).toFixed(1)}`).join(" ")}"/>`;
+  const yt = [0, hi / 2, hi], lab = v => v >= 1e6 ? (v / 1e6).toFixed(1) + "M" : Math.round(v / 1000) + "k";
+  return `<svg class="tsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Total water use and groundwater pumped, ${t[0][0]}–${t[t.length - 1][0]}">
+    ${yt.map(v => `<line x1="${Lp}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" class="tg"/><text x="${Lp - 5}" y="${(Y(v) + 4).toFixed(1)}" class="ty">${lab(v)}</text>`).join("")}
+    ${t.map((x, j) => x[0] % 10 === 0 || j === t.length - 1 ? `<text x="${X(j).toFixed(1)}" y="${H - 5}" class="tx">${x[0]}</text>` : "").join("")}
+    ${line(1, "#2f6fb0")}${line(2, "#8a5a2b")}</svg><div class="mleg"><span><i style="background:#2f6fb0"></i>All water used</span><span><i style="background:#8a5a2b"></i>Groundwater pumped</span><span>acre-feet a year</span></div>`;
+}
+function waterUse(lv, key, hits, what) {
+  if (!need("water_use")) return `<div style="font-weight:600;font-size:14px;margin-top:16px">Water use</div><p class="meta">Loading water use…</p>`;
+  const U = S.data.water_use; if (!U.updated) return "";
+  let h = `<div style="font-weight:600;font-size:14px;margin-top:16px">Water use</div>`;
+  const amas = (hits || []).filter(x => (U.ama || {})[x.name]);
+  for (const x of amas) { const a = U.ama[x.name], tot = Object.values(a.demand).reduce((s, v) => s + v, 0), gw = a.supply.Groundwater || 0, st = Object.values(a.supply).reduce((s, v) => s + v, 0);
+    h += `<div class="gw"><div class="gwh"><b>${esc(x.name)}, ${a.year}</b><span class="gws">${afTxt(tot)} used</span></div>
+      <div style="font-size:12.5px;margin-top:4px;color:var(--mut)">Who used it</div>${partBar(a.demand, SECCOL, "Water use by sector")}
+      <div style="font-size:12.5px;margin-top:6px;color:var(--mut)">Where it came from</div>${partBar(a.supply, SRCCOL, "Water supply by source")}
+      <div class="kpi" style="margin-top:8px"><div><b>${st ? Math.round(100 * gw / st) : 0}%</b><span>groundwater</span></div>${a.gpcd ? `<div><b>${a.gpcd}</b><span>gallons per person a day, all city and town use (${fmt(a.pop)} people)</span></div>` : ""}</div>
+      ${Object.keys(a.industry || {}).length ? `<details class="ev"><summary>Industrial uses</summary><ul class="l">${Object.entries(a.industry).map(([k, v]) => `<li><span>${esc(k.replace("Parks Schools Cemeteries HOAs", "Parks, schools, cemeteries and HOAs").replace("Non Facility Use", "Other industrial users"))}</span><span>${fmt(v)} AF</span></li>`).join("")}</ul></details>` : ""}
+      ${useTrend(a.trend)}</div>`; }
+  if (amas.length) h += `<p class="note" style="margin:4px 0">Whole-AMA totals reported to the Arizona Department of Water Resources, not just this ${esc(what)}. One acre-foot is about 326,000 gallons, roughly what three Arizona households use in a year.</p>`;
+  const P = ((U.places || {})[lv] || {})[key] || {};
+  const last = o => { const ys = Object.keys(o || {}).sort(); return ys.length ? [ys[ys.length - 1], o[ys[ys.length - 1]]] : null; };
+  const irr = last(P.irr), pw = last(P.power_cu), pwd = last(P.power_wd);
+  if ((irr && irr[1] > 50) || (pw && pw[1] > 0)) {
+    h += `<div class="kpi" style="margin-top:8px">${irr && irr[1] > 50 ? `<div><b>${afTxt(irr[1]).replace(" acre-feet", "")}</b><span>acre-feet used up by irrigated crops in this ${esc(what)} (USGS estimate, ${irr[0]})</span></div>` : ""}
+      ${pw && pw[1] > 0 ? `<div><b>${fmt(Math.round(pw[1]))}</b><span>acre-feet used up cooling power plants here (${pw[0]}${pwd ? `; ${fmt(Math.round(pwd[1]))} withdrawn` : ""})</span></div>` : ""}</div>`;
+  }
+  if (!amas.length && !irr && !pw) h += `<p class="meta" style="margin:4px 0">No reported water-use data for this ${esc(what)}; outside the AMAs, Arizona doesn't require users to report how much water they pump.</p>`;
+  return h + `<p class="note" style="margin:4px 0">Sources: ${Object.values(U.sources || {}).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(", ")}. The Willcox AMA, created in 2025, doesn't have reported totals yet.</p>`;
+}
 function waterPanel(lv, d, i, p) {
   const W = WD(); if (!W.updated) return `<h3>Water</h3><p class="meta">Water data hasn't been collected yet.</p>`;
   const key = lv === "co" ? p.name : String(d), hits = ((W.overlaps || {})[lv] || {})[key];
-  let h = `<h3>Water</h3>` + groundwaterBlock(hits, unit(lv));
+  let h = `<h3>Water</h3>` + groundwaterBlock(hits, unit(lv)) + waterUse(lv, key, hits, unit(lv));
   const cos = lv === "co" ? [p.name] : i.counties.map(c => c.name);
   const dr = cos.filter(n => (W.drought || {})[n]);
   if (dr.length) h += `<div style="font-weight:600;font-size:14px;margin-top:16px">Drought · week of ${esc(hDate(W.drought[dr[0]].date))}</div>${dr.map(n => droughtBar(n + " County", W.drought[n])).join("")}
@@ -746,7 +790,7 @@ function cityWater(name) {
   const W = WD(); if (!W.overlaps) return "";
   const c = cityData(name), hits = (W.overlaps.cities || {})[name];
   const cos = c ? c.idx.co.map(x => x.name).filter(n => (W.drought || {})[n]) : [];
-  return `<h3>Water</h3>` + groundwaterBlock(hits, "city") + (cos.length ? `<div style="font-weight:600;font-size:14px;margin-top:12px">Drought · week of ${esc(hDate(W.drought[cos[0]].date))}</div>${cos.map(n => droughtBar(n + " County", W.drought[n])).join("")}` : "");
+  return `<h3>Water</h3>` + groundwaterBlock(hits, "city") + waterUse("cities", name, hits, "city") + (cos.length ? `<div style="font-weight:600;font-size:14px;margin-top:12px">Drought · week of ${esc(hDate(W.drought[cos[0]].date))}</div>${cos.map(n => droughtBar(n + " County", W.drought[n])).join("")}` : "");
 }
 
 // ---------- environment, live: air quality, weather and heat, NWS alerts, active wildfires ----------
@@ -924,11 +968,14 @@ function energyPanel(lv, key, label) {
   let h = `<h3>Energy</h3><div style="font-weight:600;font-size:14px;margin-top:4px">Who supplies electricity here</div>`;
   if (hits.length) {
     const by = {}; hits.forEach(([u, sh]) => { const k = (E.utilities[u] || {}).kind || "unknown"; by[k] = Math.max(by[k] || 0, sh); });
-    h += `<div class="kpi" style="margin-top:6px">${["public", "private", "coop"].filter(k => by[k]).map(k => `<div><b>${Math.round(by[k] * 100)}%</b><span>of the area is served by a ${KIND[k][0].toLowerCase()}${k === "coop" ? "" : "ly owned"} utility</span></div>`).join("")}</div>`;
+    h += `<div class="kpi" style="margin-top:6px">${["public", "private", "coop"].filter(k => by[k]).map(k => `<div><b>${Math.round(by[k] * 100)}%</b><span>of the area is served by a ${k === "coop" ? "co-op" : k === "public" ? "publicly owned" : "privately owned"} utility</span></div>`).join("")}</div>`;
     h += hits.slice(0, 6).map(([u, sh]) => utilityCard(E, u, sh, what)).join("");
     if (hits.length > 6) h += `<details class="ev"><summary>${hits.length - 6} more utilities</summary>${hits.slice(6).map(([u, sh]) => utilityCard(E, u, sh, what)).join("")}</details>`;
-    h += `<p class="note" style="margin:4px 0">Private: investor-owned and regulated by the Arizona Corporation Commission. Public: run by a city, a public power district such as SRP, a tribal authority or the federal government. Co-op: owned by its customers. Service areas come from federal maps that often outline utilities by town or county, so they overlap and are approximate; check the utility's own map for an address. Each utility's fuel mix counts only plants it owns, by its ownership share.</p>`;
-  } else h += `<p class="meta">No utility service area mapped here.</p>`;
+  } else h += `<p class="meta">No detailed utility service area is mapped here.</p>`;
+  const also = (((E.overlaps || {})["also_" + lv] || {})[key] || []).filter(u => E.utilities[u] && !hits.some(x => x[0] == u));
+  if (also.length) h += `<div style="font-size:13px;margin-top:10px;font-weight:600">Smaller utilities serving parts of the area</div><p class="meta" style="margin:2px 0 4px;font-size:12.5px">Federal maps outline these only by county or town, so the share of this ${esc(what)} they cover isn't known.</p>
+    <ul class="l">${also.map(u => { const x = E.utilities[u]; return `<li><span><b>${esc(x.name)}</b> ${kindTag(x.kind)}<span class="meta" style="display:block">${esc(x.own)}${x.price?.res ? ` · homes pay ${x.price.res}¢ per kWh` : ""}</span></span><span>${x.cust?.tot ? fmt(x.cust.tot) + " customers" : ""}</span></li>`; }).join("")}</ul>`;
+  h += `<p class="note" style="margin:4px 0">Private: investor-owned and regulated by the Arizona Corporation Commission. Public: run by a city, a public power district such as SRP, a tribal authority or the federal government. Co-op: owned by its customers. Service areas are approximate; check the utility's own map for a specific address. Each utility's fuel mix counts only the plants it owns, by its ownership share.</p>`;
   // household energy spending
   const HH = E.household || {}, hh = (HH[lv] || {})[key], sa = HH.state;
   if (hh) h += `<div style="font-weight:600;font-size:14px;margin-top:16px">What households spend on energy</div><div class="kpi" style="margin-top:6px">

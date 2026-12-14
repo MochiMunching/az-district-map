@@ -161,6 +161,8 @@ def huc_table(url, name, keep):
 
 
 def power_water(regs, tree):
+    E = DATA / "energy.json"
+    coords = {k: (v["lat"], v["lon"]) for k, v in json.loads(E.read_text()).get("plants", {}).items()} if E.exists() else {}
     r = get(EIAW)
     if not r:
         return None
@@ -187,12 +189,14 @@ def power_water(regs, tree):
                 continue
             if row[st] != "AZ":
                 continue
-            p = plants[row[pc]]
+            p = plants[str(row[pc])]
             try:
                 p[0] += float(row[wd] or 0); p[1] += float(row[cu] or 0)
             except (TypeError, ValueError):
                 pass
             p[2] = row[pn] if pn is not None else p[2]
+            if la is None and str(row[pc]) in coords:
+                p[3], p[4] = coords[str(row[pc])]
             if la is not None and row[la]:
                 p[3], p[4] = float(row[la]), float(row[lo])
         yr = int(re.findall(r"20\d\d", link)[-1])

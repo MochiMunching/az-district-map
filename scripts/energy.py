@@ -275,29 +275,38 @@ def territories(az, counties=None):
             g2 = g.intersection(unary_union([cgeo[c] for c in cs if c in cgeo]))
             if not g2.is_empty and g2.area * KX >= 1e-5:
                 g = g2
-        out.append((uid, p["name"], g, p.get("year"), p.get("type")))
-    print(f"  territories: {len(out)} utilities with a service area in Arizona")
+        # approximate outlines: drawn from whole counties or Census urban areas rather than the utility's own map
+        src = str(p.get("source") or "")
+        whole = [c for c, cg in cgeo.items() if cg.intersects(g) and g.intersection(cg).area >= .97 * cg.area]
+        county_based = whole and sum(cgeo[c].area for c in whole) >= .9 * g.area
+        approx = bool(county_based or "Urban Areas" in src or uid == 27000)
+        out.append((uid, p["name"], g, p.get("year"), p.get("type"), approx))
+        if approx:
+            print(f"    approximate outline: {p['name']} ({src}){' = ' + ', '.join(whole) + ' county' if county_based else ''}")
+    print(f"  territories: {len(out)} utilities with a service area in Arizona, {sum(1 for t in out if not t[5])} with detailed outlines")
     return out
 
 
 def overlaps(terr, regs):
     res = {lv: {} for lv in ("ld", "cd", "co", "cities")}
-    eqt = [(uid, g) for uid, _, g, _, _ in terr]
-    tree = STRtree([g for _, g in eqt])
+    eqt = [(uid, g, approx) for uid, _, g, _, _, approx in terr]
+    tree = STRtree([g for _, g, _ in eqt])
     for lv, key, g in regs:
         ge = g; a = ge.area
         if not a:
             continue
-        hits = []
+        hits, also = [], []
         for i in tree.query(ge):
-            uid, tg = eqt[int(i)]
+            uid, tg, approx = eqt[int(i)]
             try:
                 sh = ge.intersection(tg).area / a
             except Exception:
                 continue
             if sh >= 0.005:
-                hits.append([uid, round(sh, 3)])
+                (also if approx else hits).append([uid, round(sh, 3)])
         res[lv][key] = sorted(hits, key=lambda h: -h[1])
+        if also:
+            res.setdefault("also_" + lv, {})[key] = [u for u, _ in sorted(also, key=lambda h: -h[1])]
     return res
 
 
@@ -368,7 +377,7 @@ def facilities(regs, tree):
             em[e["facility_id"]][sect.get(e.get("sector_id"), "Other")] += float(e["co2e_emission"])
     out = []
     for f in fac:
-        e = em.get(f["facility_id"]) or {}
+        e = {k: v for k, v in (em.get(f["facility_id"]) or {}).items() if "Supplier" not in k and "Supply" not in k}
         tot = sum(e.values())
         if not tot or not f.get("latitude"):
             continue
@@ -411,7 +420,8 @@ def main():
         out["utilities"][str(uid)] = {"name": nm, "short": short(nm), "own": lab, "kind": kind, "cust": {k: round(v) for k, v in u.get("cust", {}).items() if v},
                                       "mwh": {k: round(v) for k, v in u.get("mwh", {}).items() if v}, "price": u.get("price", {}),
                                       "mix": mix, "owned_mw": pm.get("owned_mw", {}).get(uid, {}), "plants": pm.get("uplants", {}).get(uid, [])[:8],
-                                      "self": round(sum(mix.values()) / sold, 2) if sold and mix else None, "map_year": t[3] if t else None}
+                                      "self": round(sum(mix.values()) / sold, 2) if sold and mix else None, "map_year": t[3] if t else None,
+                                      "approx": bool(t[5]) if t else None}
     out["overlaps"] = overlaps(terr, regs) if terr else old.get("overlaps", {})
     out["plants"] = pm.get("plants", old.get("plants", {}))
     pin = {lv: defaultdict(list) for lv in ("ld", "cd", "co", "cities")}
@@ -439,7 +449,7 @@ def main():
     OUT.write_text(json.dumps(out, separators=(",", ":")))
     if terr:
         feats = [{"type": "Feature", "properties": {"id": uid, "name": out["utilities"][str(uid)]["short"], "kind": out["utilities"][str(uid)]["kind"]},
-                  "geometry": mapping(g.simplify(0.002, preserve_topology=True))} for uid, _, g, _, _ in terr]
+                  "geometry": mapping(g.simplify(0.002, preserve_topology=True))} for uid, _, g, _, _, approx in terr if not approx]
         TERR_OUT.write_text(json.dumps({"type": "FeatureCollection", "features": feats}, separators=(",", ":")))
     print(f"wrote energy.json ({OUT.stat().st_size // 1024} KB), {len(out['utilities'])} utilities, {len(out['plants'])} plants")
 
