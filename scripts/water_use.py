@@ -201,15 +201,60 @@ def power_water(regs, tree):
     return None
 
 
+# ---------- ADWR reported supply and demand for each AMA (data/ama_supply_demand*.csv, downloaded from ADWR) ----------
+SRC = {"Groundwater": "Groundwater", "AWS Groundwater Accounting": "Groundwater", "Surface Water": "Rivers and reservoirs",
+       "CAP": "Colorado River (CAP)", "Effluent": "Reclaimed water", "Spill": "Other", "Other": "Other"}
+SEC = {"Municipal": "Cities and towns", "Industrial": "Industry", "Agricultural": "Farms", "Indian": "Tribal communities"}
+
+
+def adwr():
+    files = sorted(DATA.glob("ama_supply_demand*.csv"))
+    if not files:
+        print("  ADWR: no data/ama_supply_demand.csv (download it from ADWR's AMA Annual Supply & Demand data)"); return None
+    rows = list(csv.DictReader(open(files[-1], encoding="utf-8-sig")))
+    out = defaultdict(lambda: defaultdict(lambda: {"demand": defaultdict(float), "supply": defaultdict(float), "src_by_sector": defaultdict(lambda: defaultdict(float)),
+                                                   "pop": 0.0, "muni": defaultdict(float), "ind": defaultdict(float)}))
+    for r in rows:
+        try:
+            q = float(r["QUANTITY"] or 0); y = int(r["YEAR"])
+        except ValueError:
+            continue
+        a = r["AMA"].title().replace("Ama", "AMA"); sec = r["SECTOR"]; cat = r["CATEGORY"]; par = r["PARENT WATER TYPE OR SECTOR"]; el = r["BUDGET ELEMENT"]
+        d = out[a][y]
+        if cat == "Demand" and par and sec in SEC:
+            d["demand"][SEC[sec]] += q
+            if sec == "Municipal":
+                d["muni"][el] += q
+            if sec == "Industrial":
+                d["ind"][el] += q
+        elif cat == "Supply" and sec in SEC and par in SRC:
+            d["supply"][SRC[par]] += q; d["src_by_sector"][SEC[sec]][SRC[par]] += q
+        elif cat == "Population" and sec == "Municipal":
+            d["pop"] += q
+    res = {}
+    for a, ys in out.items():
+        yrs = sorted(ys); last = yrs[-1]; L = ys[last]
+        muni = sum(L["demand"].get("Cities and towns", 0) for _ in [0])
+        res[a] = {"year": last,
+                  "demand": {k: round(v) for k, v in L["demand"].items() if round(v)},
+                  "supply": {k: round(v) for k, v in L["supply"].items() if round(v)},
+                  "by_sector": {k: {s: round(v) for s, v in m.items() if round(v)} for k, m in L["src_by_sector"].items()},
+                  "pop": round(L["pop"]), "gpcd": round(muni * 325851 / 365 / L["pop"]) if L["pop"] else None,
+                  "industry": {k: round(v) for k, v in sorted(L["ind"].items(), key=lambda kv: -kv[1]) if round(v)},
+                  "trend": [[y, round(sum(ys[y]["demand"].values())), round(ys[y]["supply"].get("Groundwater", 0))] for y in yrs]}
+    print(f"  ADWR: {len(res)} AMAs, newest year {max(r['year'] for r in res.values())} ({files[-1].name})")
+    return res
+
+
 def main():
     regs, tree = regions()
+    ama = adwr()
     pts = huc12s()
     where = {h: locate(p, regs, tree) for h, p in pts.items()}
     where = {h: w for h, w in where.items() if w}
-    out = {"updated": TODAY.isoformat(), "units": "acre-feet per year", "sectors": {}}
+    out = {"updated": TODAY.isoformat(), "units": "acre-feet per year", "sectors": {}, "ama": ama}
     sums = {lv: defaultdict(lambda: defaultdict(lambda: defaultdict(float))) for lv in ("ama", "ld", "cd", "co", "cities", "state")}
     for key, qs, pat, label, conv in [
-        ("ps", ["Public supply water use reanalysis 2000-2020 HUC12", "PS_HUC12_Tot_2000_2020", "public supply water use estimates HUC12 WSA"], r"^PS_HUC12_Tot_2000_2020\.csv$", "Public water systems (withdrawals)", None),
         ("irr", ["Irrigation water use reanalysis for the 2000-20 period by HUC12"], r"^Irr_CU_HUC12_Tot_annual_2000_2020\.csv$", "Irrigation (water used up by crops)", None),
     ]:
         url, name = sb_file(qs, pat)
@@ -236,10 +281,11 @@ def main():
             w = locate(Point(lo, la), regs, tree); w["state"] = "Arizona"
             for lv, k in w.items():
                 sums[lv][k]["power_cu"][yr] += cu; sums[lv][k]["power_wd"][yr] += wd
-    # raw sums (source units) -> keep as is for the first run; units confirmed from the printed headers
-    out["raw"] = {lv: {k: {s: {str(y): round(v, 2) for y, v in sorted(ys.items())} for s, ys in d.items()} for k, d in dd.items()} for lv, dd in sums.items()}
+    # irrigation: million gallons per day (annual average) -> acre-feet a year; power plants: million gallons a year -> acre-feet
+    conv = {"irr": 365.25 * MGAL_AF, "power_cu": MGAL_AF, "power_wd": MGAL_AF}
+    out["places"] = {lv: {k: {s: {str(y): round(v * conv.get(s, 1)) for y, v in sorted(ys.items())} for s, ys in d.items()} for k, d in dd.items()} for lv, dd in sums.items()}
     out["sources"] = {
-        "ps": {"name": "USGS public supply water use reanalysis, 2000–2020", "url": "https://doi.org/10.5066/P9FUL880"},
+        "adwr": {"name": "ADWR AMA Annual Supply and Demand", "url": "https://www.azwater.gov/ama/ama-data"},
         "irr": {"name": "USGS irrigation water use reanalysis, 2000–2020", "url": "https://www.sciencebase.gov/catalog/item/639a11b9d34e0de3a1f0ddde"},
         "power": {"name": "EIA thermoelectric cooling water data", "url": EIAW},
     }

@@ -254,7 +254,12 @@ def territories(az):
         print(f"  ! territories: {r.text[:300] if r else 'no response'}"); return []
     out = []; fs = r.json().get("features", [])
     print(f"  territories: {len(fs)} returned; fields {sorted((fs[0]['properties'] if fs else {}).keys())}")
-    for f in fs:
+    for j, f in enumerate(fs):
+        if j < 6:
+            try:
+                g0 = geom(f); print(f"    debug {f['properties'].get('name')} [{f['properties'].get('state')}] {g0.geom_type} bounds {tuple(round(b, 2) for b in g0.bounds)} area {g0.area:.4f} ∩AZ {g0.intersection(az).area:.4f}")
+            except Exception as e:
+                print(f"    debug {f['properties'].get('name')}: {e}")
         try:
             g = geom(f).intersection(az)
         except Exception as e:
