@@ -198,6 +198,14 @@ def abstract():
     for t in pages:
         m = re.search(r"TAX YEAR (20\d\d)", t)
         if m: out["tax_year"] = int(m.group(1)); break
+    tot = {}
+    for t in pages[:40]:
+        kind = "lpv" if "SUMMARY BY COUNTY - LIMITED PROPERTY VALUE" in t else "fcv" if "SUMMARY BY COUNTY - FULL CASH VALUE" in t else None
+        if not kind: continue
+        for l in t.splitlines():
+            mm = re.match(r"^([A-Z][A-Z ]+?)\s+([\d,]+)\s+([\d,]+)\s+([\d,]+)", l.strip())
+            if mm and mm.group(1) != "TOTALS": tot.setdefault(mm.group(1).title(), {})[kind] = int(mm.group(3).replace(",", ""))
+    out["lpv_fcv"] = {k: round(v["lpv"] / v["fcv"], 4) for k, v in tot.items() if v.get("lpv") and v.get("fcv")}
     def split(ns):
         if len(ns) >= 5: return {"parcels": ns[-5], "value": ns[-4], "assessed": ns[-3], "net": ns[-1]}
         if len(ns) == 4:
@@ -260,13 +268,13 @@ def maricopa_levies():
                 elif "UNIFIED" in l: sec = "U"
                 elif "ELEMENTARY" in l or "COMMON SCHOOL" in l: sec = "E"
                 elif "FIRE" in l: sec = "FIRE"
-                elif "OTHER DISTRICTS" in l or "SPECIAL" in l or "IMPROVEMENT" in l or "LIGHT" in l: sec = "OTHER"
+                elif "DISTRICT" in l or "SPECIAL" in l or "IMPROVEMENT" in l or "LIGHT" in l or "FACILITIES" in l: sec = "OTHER"
                 continue
             m = LINE.match(l)
             if m:
                 code, label, nav, rate = m.group(1), m.group(2).strip(), m.group(3), float(m.group(5))
                 navv = None if nav.startswith("n/a") else float(nav.replace(",", ""))
-                standalone = sec in ("OTHER", "FIRE") or (code and sec in ("COUNTYWIDE",) and False)
+                standalone = sec == "OTHER" or (sec == "FIRE" and code is not None)
                 if sec == "COUNTYWIDE":
                     J.append({"name": "County (primary)" if label == "Primary Levy" else label, "sec": "COUNTYWIDE", "nav": navv, "items": [[label, rate]]}); continue
                 if standalone or cur is None:
@@ -291,9 +299,53 @@ def maricopa_levies():
     out = {"tax_year": yr, "source": url, "countywide": cw, "college": tot(col) if col else None,
            "cities": {re.sub(r",\s*(City|Town) of$", "", j["name"]).strip(): tot(j) | {"nav": j["nav"]} for j in J if j["sec"] == "CITY"},
            "schools": {t: {re.sub(r"\(\s*", "(", j["name"]): tot(j) | {"nav": j["nav"]} for j in J if (("U" if re.search(r"\(\s*Unified\)", j["name"], re.I) else j["sec"]) == t and j["sec"] in ("E", "H", "U"))} for t in ("E", "H", "U")},
-           "fire": {j["name"]: j["items"][0][1] for j in J if j["sec"] == "FIRE"}}
+           "fire": {j["name"]: round(sum(r for _, r in j["items"]), 4) for j in J if j["sec"] == "FIRE"}}
     print(f"Maricopa {yr} levies: {len(cw)} countywide items, {len(out['cities'])} cities, " + ", ".join(f"{k} {len(v)}" for k, v in out["schools"].items()) + f", {len(out['fire'])} fire districts")
     return out
+
+PIMA_ACFR = "https://www.azauditor.gov/sites/default/files/2026-03/PimaCountyJune30_2025FinancialReport.pdf"
+def pima_rates():
+    """Pima County's own annual financial report (statistical section, exhibits D-6 and D-6a): the latest tax year's
+    county-wide, college, city and school district rates. The county posts no current levy report of its own."""
+    url = PIMA_ACFR
+    try:   # a newer report, if the Auditor General's Pima County page links one
+        pg = S.get("https://www.azauditor.gov/reports-publications/counties/pima-county", timeout=60).text
+        links = re.findall(r'(https?://www\.azauditor\.gov/sites/default/files/[\d-]+/PimaCountyJune30_(\d{4})FinancialReport\.pdf)', pg)
+        if links: url = max(links, key=lambda x: int(x[1]))[0]
+    except Exception as e: print("pima acfr page:", e)
+    pages = pdf_pages(url); out = {"source": url, "schools": {}}
+    rows = lambda t: [l.split() for l in t.splitlines() if re.match(r"^20\d\d\s+\d", l.strip())]
+    for t in pages:
+        if "Exhibit D - 6a" in t or "Overlapping Property Tax Rates - School Districts" in t:
+            for l in t.splitlines():
+                m = re.match(r"^(.+?\(#\d+\)|Unorganized)\d?\s+((?:\d+\.\d{4}\s*){5,})$", l.strip())
+                if m: v = m.group(2).split(); out["schools"][m.group(1).strip()] = float(v[-1])
+        elif "Exhibit D - 6" in t:
+            r = rows(t)
+            if len(r) >= 2:
+                a = [x for x in r if len(x) == 7]; b = [x for x in r if len(x) > 7]
+                if a: y, cp, cs, fl, lib, fda, _ = a[-1]; out["tax_year"] = int(y); out["countywide"] = [["County (primary)", float(cp)], ["County (secondary)", float(cs)], ["Flood Control (real property)", float(fl)], ["Library District", float(lib)], ["Fire District Assistance", float(fda)]]
+                if b:
+                    x = b[-1]; out["college"] = float(x[3]); out["cities"] = {"Tucson": float(x[4]), "South Tucson": float(x[5])}
+                    out["countywide"].append(["Central Arizona Water Conservation", float(x[7])])
+    ok = out.get("countywide") and 2 < sum(v for _, v in out["countywide"]) < 10 and out.get("college", 0) < 3 and len(out["schools"]) > 10
+    print(f"Pima rates {out.get('tax_year')}: {len(out['schools'])} school districts, college {out.get('college')}, cities {out.get('cities')}; sane={bool(ok)}")
+    if not ok: raise RuntimeError("Pima rates didn't parse")
+    return out
+
+def cpi():
+    """CPI-U, U.S. city average, annual averages (BLS public API, no key)."""
+    y = datetime.now().year; r = S.get(f"https://api.bls.gov/publicAPI/v1/timeseries/data/CUUR0000SA0?startyear={y - 9}&endyear={y}", timeout=60).json()
+    out = {}
+    for d in r["Results"]["series"][0]["data"]:
+        if d["period"] == "M13": out[d["year"]] = float(d["value"])
+    mon = defaultdict(list)
+    for d in r["Results"]["series"][0]["data"]:
+        if d["period"].startswith("M") and d["period"] != "M13": mon[d["year"]].append(float(d["value"]))
+    for yr, v in mon.items():
+        if yr not in out and len(v) == 12: out[yr] = round(sum(v) / 12, 3)
+    print("CPI annual averages:", out)
+    return {"series": "CPI-U, U.S. city average (BLS CUUR0000SA0), annual average", "annual": {int(k): v for k, v in out.items()}}
 
 # ---------------- city sales tax collections (NAU AHRRC from ADOR) ----------------
 NAU = "https://in.nau.edu/wp-content/uploads/sites/212/"
@@ -440,6 +492,10 @@ def main():
     except Exception as e: print("abstract failed:", e); out["property"] = {"abstract": (old.get("property") or {}).get("abstract")}
     try: out["property"]["maricopa"] = maricopa_levies()
     except Exception as e: print("maricopa levies failed:", e); out["property"]["maricopa"] = (old.get("property") or {}).get("maricopa")
+    try: out["property"]["pima"] = pima_rates()
+    except Exception as e: print("pima rates failed:", e); out["property"]["pima"] = (old.get("property") or {}).get("pima")
+    try: out["cpi"] = cpi()
+    except Exception as e: print("cpi failed:", e); out["cpi"] = old.get("cpi")
     try: out["collections"] = collections(cnames)
     except Exception as e: print("collections failed:", e); out["collections"] = old.get("collections")
     # --- sales tax

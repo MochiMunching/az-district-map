@@ -243,6 +243,23 @@ def traffic():
     print(f"traffic: {len(fs)} ADOT segments for {year} joined into {len(res)} lines")
     return {"year": year, "segments": res}
 
+def bus_stops():
+    """Every bus stop in Arizona from the BTS National Transit Map (agency GTFS feeds), for the address card."""
+    st = query(f"{NTAD}/NTAD_National_Transit_Map_Stops/FeatureServer/0", where="stop_type='3'", fields="ntd_id,stop_name,stop_lat,stop_lon", geom=False)
+    seen, ags, out = set(), [], []
+    for f in st:
+        a = f["attributes"]; nm = re.sub(r"\s+", " ", (a.get("stop_name") or "").strip())
+        try: la, lo = round(float(a["stop_lat"]), 5), round(float(a["stop_lon"]), 5)
+        except (TypeError, ValueError, KeyError): continue
+        k = (nm.lower(), round(la, 4), round(lo, 4))
+        if not nm or k in seen: continue
+        seen.add(k); nid = a.get("ntd_id") or ""
+        if nid not in ags: ags.append(nid)
+        out.append([la, lo, nm, ags.index(nid)])
+    print(f"bus stops: {len(out)} from {len(ags)} agencies")
+    if len(out) < 3000: raise RuntimeError("too few bus stops")
+    return {"agencies": ags, "stops": out}
+
 def main():
     old = json.loads((DATA / "transport.json").read_text()) if (DATA / "transport.json").exists() else {}
     T = {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
@@ -268,6 +285,12 @@ def main():
         print(f"traffic.json {(DATA / 'traffic.json').stat().st_size // 1024} KB")
     except Exception as e:
         print("traffic failed:", e)
+    try:
+        bs = bus_stops(); bs["source"] = "BTS National Transit Map stops (agency GTFS feeds)"; bs["updated"] = T["updated"]
+        (DATA / "stops.json").write_text(json.dumps(bs, separators=(",", ":"))); ok += 1
+        print(f"stops.json {(DATA / 'stops.json').stat().st_size // 1024} KB")
+    except Exception as e:
+        print("bus stops failed:", e)
     if not ok: sys.exit("every source failed")
 
 if __name__ == "__main__":
