@@ -12,13 +12,26 @@ COLS = {"Democratic": "D", "Republican": "R", "Libertarian": "L", "Green": "G", 
 num = lambda s: int(re.sub(r"[^\d]", "", s) or 0)
 
 
-def newest():
+def all_links():
     html = requests.get(PAGE, headers=UA, timeout=60).text
     links = set(re.findall(r'https?://apps\.azsos\.gov/election/VoterReg/\d{4}/State[-_]Voter[-_]Registration[^"\'<> ]*?\.csv', html, re.I))
     links |= {"https://apps.azsos.gov" + x for x in re.findall(r'"(/election/VoterReg/\d{4}/State[-_]Voter[-_]Registration[^"]*?\.csv)"', html, re.I)}
-    def key(u):
-        y = int(re.search(r"/(\d{4})/", u).group(1)); m = max([v for k, v in MON.items() if k in u.lower()] or [0]); return (y, m)
-    return max(links, key=key)
+    return links
+
+
+def key(u):
+    y = int(re.search(r"/(\d{4})/", u).group(1)); m = max([v for k, v in MON.items() if k in u.lower()] or [11 if "general" in u.lower() else 0]); return (y, m)
+
+
+def general_reports(links):
+    """The report issued for each even-year general election: named 'General', else November, else October."""
+    out = {}
+    for u in links:
+        y = re.search(r"/(\d{4})/", u).group(1); low = u.lower()
+        if int(y) % 2 or not re.search(r"general|november|october", low): continue
+        rank = 3 if "general" in low else 2 if "november" in low else 1
+        if rank > out.get(y, (0, ""))[0]: out[y] = (rank, u)
+    return {y: u for y, (r, u) in out.items() if int(y) >= 2022}   # 2022 onward uses the current district maps
 
 
 def parse(text):
@@ -47,11 +60,18 @@ def parse(text):
 
 
 def main(path=None):
-    url = None
+    url = None; years = {}
     if path: text = open(path, encoding="utf-8-sig").read()
-    else: url = newest(); text = requests.get(url, headers=UA, timeout=60).content.decode("utf-8-sig")
+    else:
+        links = all_links(); url = max(links, key=key); text = requests.get(url, headers=UA, timeout=60).content.decode("utf-8-sig")
+        for y, u in sorted(general_reports(links).items()):
+            try:
+                a, o = parse(requests.get(u, headers=UA, timeout=60).content.decode("utf-8-sig", "replace"))
+                if len(o["ld"]) == 30: years[y] = {"as_of": a, "url": u, **o}; print("general", y, a, o.get("state"))
+            except Exception as e:
+                print("failed", y, u, e, file=sys.stderr)
     as_of, out = parse(text)
-    res = {"as_of": as_of, "source": "Arizona Secretary of State, state voter registration report (active voters)", "url": url or "", **out}
+    res = {"as_of": as_of, "source": "Arizona Secretary of State, state voter registration report (active voters)", "url": url or "", **out, "years": years}
     print(as_of, url, {k: len(v) for k, v in out.items() if isinstance(v, dict)}, out.get("state"))
     if len(out["ld"]) == 30 and len(out["cd"]) == 9: json.dump(res, open("data/registration.json", "w"), separators=(",", ":"))
     else: sys.exit("unexpected report layout")
