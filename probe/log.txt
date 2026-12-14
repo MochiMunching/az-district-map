@@ -1,2 +1,24 @@
-trips 18577 timing patterns 5387 stop entries 356240
-raw 4490869 gz 312220
+Maricopa sup bos 5 [(None, 1, None), (None, 2, None), (None, 3, None), (None, 4, None), (None, 5, None)]
+Maricopa council Ward 38 [('Buckeye', 1, None), ('Buckeye', 2, None), ('Buckeye', 3, None), ('Buckeye', 4, None), ('Buckeye', 5, None), ('Buckeye', 6, None), ('Glendale', 'Barrel', None), ('Glendale', 'Cactus', None)]
+Pima sup DISTRICT 5 [(None, 1, 'Rex Scott'), (None, 2, 'Dr. Matt Heinz'), (None, 3, 'Jennifer Allen'), (None, 4, 'Steve Christy'), (None, 5, 'Andrés Cano')]
+Pima council WARD 6 [('Tucson', 1, 'Lane Santa Cruz'), ('Tucson', 2, 'Paul Cunningham'), ('Tucson', 3, 'Kevin Dahl'), ('Tucson', 4, 'Nikki Lee'), ('Tucson', 5, 'Selina Barajas'), ('Tucson', 6, 'Miranda Schubert')]
+Pinal sup DISTRICT 5 [(None, 1, 'Rich Vitiello'), (None, 2, 'Mike Goodman'), (None, 3, 'Stephen Miller'), (None, 4, 'Jeffrey Mcclure'), (None, 5, 'Jeff Serdy')]
+Navajo sup Code 5 [(None, 1, None), (None, 2, None), (None, 3, None), (None, 4, None), (None, 5, None)]
+Mohave sup APRVD_DIST 5 [(None, 1, None), (None, 2, None), (None, 3, None), (None, 4, None), (None, 5, None)]
+Yavapai sup SUPER_DIST 5 [(None, 1, 'Brooks L. Compton'), (None, 2, 'James Gregory'), (None, 3, 'Nikki Check'), (None, 4, 'Chris Kukyno'), (None, 5, 'Mary Mallory')]
+Coconino sup NAME 5 [(None, 1, 'Patrice Horstman'), (None, 2, 'Jeronimo Vasquez'), (None, 3, 'Tammy Ontiveros'), (None, 4, 'Judy Begay'), (None, 5, 'Lena Fowler')]
+Cochise sup bos 3 [(None, 1, 'Tom Crosby'), (None, 2, 'Ann English'), (None, 3, 'Peggy Judd')]
+Gila sup Supervisor 3 [(None, 1, None), (None, 2, None), (None, 3, None)]
+Greenlee sup Supervisor 3 [(None, 1, None), (None, 2, None), (None, 3, None)]
+precincts Maricopa PctNum BdName 956
+precincts Pima PRECINCT None 265
+precincts Yavapai PREC_NUM PRECINCT 57
+precincts Coconino VOTENUM VOTENAME 56
+precincts Navajo PrecinctNumber PrecinctName 19
+precincts Mohave VOTE NAME 24
+precincts Cochise prct_num prct_name 55
+precincts Gila PrecinctNum NAME20 39
+precincts Greenlee PPartName District 6
+precincts Graham DISTRICT NAME 23
+vm 8018 stops 5274 patterns {'wkd': 7892, 'sat': 5476, 'sun': 4815} 3406866
+st 2226 stops 423 patterns {'wkd': 2192, 'sat': 1222, 'sun': 978} 282953
