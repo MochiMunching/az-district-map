@@ -1,0 +1,239 @@
+{
+ "https://mapservices.weather.noaa.gov/experimental/rest/services": {
+  "status": 200,
+  "services": [
+   {
+    "name": "eddi_monitoring",
+    "type": "MapServer"
+   },
+   {
+    "name": "NWS_HeatRisk",
+    "type": "ImageServer"
+   },
+   {
+    "name": "owp_fho",
+    "type": "MapServer"
+   },
+   {
+    "name": "RiverStatus",
+    "type": "FeatureServer"
+   },
+   {
+    "name": "RiverStatus",
+    "type": "MapServer"
+   },
+   {
+    "name": "wpc_winter_storm_outlook",
+    "type": "MapServer"
+   }
+  ],
+  "folders": [
+   "Utilities"
+  ]
+ },
+ "https://mapservices.weather.noaa.gov/vector/rest/services": {
+  "status": 200,
+  "services": [],
+  "folders": [
+   "aviation",
+   "fire_weather",
+   "hazards",
+   "obs",
+   "outlooks",
+   "precip",
+   "Utilities"
+  ]
+ },
+ "https://mapservices.weather.noaa.gov/raster/rest/services": {
+  "status": 200,
+  "services": [],
+  "folders": [
+   "air_quality",
+   "climate",
+   "hazards",
+   "NDFD",
+   "obs",
+   "outlooks",
+   "precip",
+   "snow",
+   "Utilities"
+  ]
+ },
+ "https://mapservices.weather.noaa.gov/eventdriven/rest/services": {
+  "status": 200,
+  "services": [],
+  "folders": [
+   "radar",
+   "Utilities",
+   "water",
+   "WWA"
+  ]
+ },
+ "hits": [
+  "https://mapservices.weather.noaa.gov/experimental/rest/services/NWS_HeatRisk/ImageServer"
+ ],
+ "https://mapservices.weather.noaa.gov/experimental/rest/services/NWS_HeatRisk/ImageServer": {
+  "status": 200,
+  "meta": "{\"currentVersion\": 11.3, \"serviceDescription\": \"<div style='text-align:Left;'><p><span style='font-weight:bold;'>The NWS HeatRisk Service is an experimental</span>\\n<span>color-numeric-based index that provides a forecast risk of heat-related impacts to occur over a 24-hour period. HeatRisk takes into consideration:\\n<ul>\\n <li> How unusual the heat is for the time of the year</li>\\n <li> The duration of the heat including both daytime and nighttime temperatures</li>\\n <li> If those temperatures pose an elevated risk of heat-related impacts based on data from the CDC</li>\\n</ul>\\n This index is supplementary to official NWS heat products and is meant to provide risk guidance for those decision makers and heat-sensitive populations who need to take actions at levels that may be below current NWS heat product levels.</span></p>\\n\\n<p><span style='font-weight:bold;font-size:10pt'>HeatRisk Categories</span></p>\\n<table style='border-collapse:collapse;margin-left:5pt' cellspacing='0'>\\n<tr style='height:24pt'><td style='width:124pt;border-top-style:solid;border-top-width:1pt;border-left-style:solid;border-left-width:1pt;border-bottom-style:solid;border-bottom-width:1pt;border-right-style:solid;border-right-width:1pt'><p style='padding-top: 6pt;padding-left: 4pt;text-indent: 0pt;text-align: left;'>Category</p></td><td style='width:346pt;border-top-style:solid;border-top-width:1pt;border-left-style:solid;border-left-width:1pt;border-bottom-style:solid;border-bottom-width:1pt;border-right-style:solid;border-right-width:1pt'><p style='padding-top: 6pt;padding-left: 5pt;text-indent: 0pt;text-align: left;'>Risk of Heat-Related Impacts</p></td></tr>\\n<tr style='height:64;background-color:#E8F9E7'><td style='width:124pt;border-top-style:solid;border-top-width:1pt;border-left-style:solid;border-left-width:1pt;border-bottom-style:solid;border-bottom-width:1pt;border-right-style:solid;border-right-width:1pt'><p style='padding-top: 5pt;padding-left: 4pt;text-indent: 0pt;text-align: left;'>Green - 0</p></td>\\n<td style='width:346pt;border-top-style:solid;border-top-width:1pt;border-left-style:solid;border-left-width:1pt;border-bottom-style:solid;border-bottom-width:1pt;border-right-style:solid;border-right-width:1pt'><p style='padding-top: 5pt;padding-left: 5pt;padding-right: 10pt;text-indent: 0pt;line-height: 107%;text-align: left;'>Little to no risk from expected heat.</p></td></tr>\\n<tr style='height:64pt;background-color:#F4F257'><td style='width:124pt;border-top-style:solid;border-top-width:1pt;border-left-style:solid;border-left-width:1pt;border-bottom-style:solid;border-bottom-width:1pt;border-right-style:solid;border-right-width:1pt'><p style='padding-top: 5pt;padding-left: 4pt;text-indent: 0pt;text-align: left;'>Yellow - 1</p></td><td style='width:346pt;border-top-style:solid;border-top-width:1pt;border-left-style:solid;border-left-width:1pt;border-bottom-style:solid;border-bottom-width:1pt;border-right-style:solid;border-right-width:1pt'><p style='paddin"
+ },
+ "agol": [
+  [
+   "NWS HeatRisk (CloudGIS experimental)",
+   "NWS.IDP.GIS_noaa",
+   "Image Service",
+   "https://mapservices.weather.noaa.gov/experimental/rest/services/NWS_HeatRisk/ImageServer"
+  ],
+  [
+   "HeatRisk Basemap Reference Layer",
+   "Chad.Kahler_noaa",
+   "Vector Tile Service",
+   "https://basemaps-api.arcgis.com/arcgis/rest/services/World_Basemap_v2/VectorTileServer"
+  ],
+  [
+   "hmp_HeatRisk_map_v2026",
+   "U-Spatial_HMP",
+   "Web Map",
+   ""
+  ],
+  [
+   "NOAA Heat Risk",
+   "Oregon_OEM",
+   "Image Service",
+   "https://mapservices.weather.noaa.gov/experimental/rest/services/NWS_HeatRisk/ImageServer"
+  ],
+  [
+   "Living Through Heat: Gini Awwa 2026 ",
+   "LMCSJayarathna_Geoai",
+   "Dashboard",
+   ""
+  ],
+  [
+   "NWS 7 Day Experimental Heat Risk Data",
+   "heat.gov_noaa",
+   "Web Map",
+   ""
+  ],
+  [
+   "Spatial Footprint of Community Survey \u2013 Gini Awwa 2026",
+   "LMCSJayarathna_Geoai",
+   "Web Map",
+   ""
+  ],
+  [
+   "Residential Town Centres",
+   "Avinash.Patel_WSP",
+   "Feature Service",
+   "https://services2.arcgis.com/GDmGg6xkIWy5qIdO/arcgis/rest/services/Residential_Town_Centres/FeatureServer"
+  ],
+  [
+   "Urban Heat Island Intensity Ply",
+   "Avinash.Patel_WSP",
+   "Feature Service",
+   "https://services2.arcgis.com/GDmGg6xkIWy5qIdO/arcgis/rest/services/Urban_Heat_Island_Intensity_Ply/FeatureServer"
+  ],
+  [
+   "NWS HeatRisk Map Time Slider",
+   "VElmore@ph.lacounty.gov_lacounty",
+   "Web Mapping Application",
+   "https://lacounty.maps.arcgis.com/apps/instant/slider/index.html?appid=4060334fddc04be79c182b5f274505ad"
+  ],
+  [
+   "CDC HeatRisk",
+   "lori.lewis1_tccd",
+   "Hub Page",
+   ""
+  ],
+  [
+   "Training Area \u2013 Eastern Sri Lanka",
+   "LMCSJayarathna_Geoai",
+   "KML",
+   "https://www.arcgis.com/sharing/rest/content/items/1ff3e6c66866491e83ba45c17ff55029/data"
+  ],
+  [
+   "NAT_NAT_HeatRisk_VT",
+   "barnetty_CARES",
+   "Vector Tile Service",
+   "https://tiles.arcgis.com/tiles/XZWEusZqpZcXQwOs/arcgis/rest/services/NAT_NAT_HeatRisk_VT/VectorTileServer"
+  ],
+  [
+   "HeatRiskIndex_Genesee_MI",
+   "hafuente_umich",
+   "Project Package",
+   ""
+  ],
+  [
+   "HeatRisk Basemap Reference Layer - US Edition",
+   "Chad.Kahler_noaa",
+   "Vector Tile Service",
+   "https://basemaps.arcgis.com/arcgis/rest/services/World_Basemap_v2/VectorTileServer"
+  ],
+  [
+   "ENV_2_2_HeatRisk",
+   "VBCGIS_OrgAcct1",
+   "Web Map",
+   ""
+  ],
+  [
+   "London Borough Boundaries_shp",
+   "Avinash.Patel_WSP",
+   "Feature Service",
+   "https://services2.arcgis.com/GDmGg6xkIWy5qIdO/arcgis/rest/services/London_Borough_Boundaries_shp/FeatureServer"
+  ],
+  [
+   "Commercial Town Centres",
+   "Avinash.Patel_WSP",
+   "Feature Service",
+   "https://services2.arcgis.com/GDmGg6xkIWy5qIdO/arcgis/rest/services/Commercial_Town_Centres/FeatureServer"
+  ],
+  [
+   "Urban Heat Island Intensity",
+   "Avinash.Patel_WSP",
+   "Image Collection",
+   null
+  ],
+  [
+   "U.S. Seasonal Forecast for Health",
+   "acabel_CCCLLC",
+   "Web Experience",
+   "https://experience.arcgis.com/experience/0e6624d6042c4d248d3a367a14a6e4f2"
+  ],
+  [
+   "Opportunity Areas",
+   "Avinash.Patel_WSP",
+   "Feature Service",
+   "https://services2.arcgis.com/GDmGg6xkIWy5qIdO/arcgis/rest/services/Opportunity_Areas/FeatureServer"
+  ],
+  [
+   "umn_heatRisk",
+   "U-Spatial_HMP",
+   "Web Map",
+   ""
+  ],
+  [
+   "HeatRisk_SVI_WFL1",
+   "U93363673_usflibrary",
+   "Feature Service",
+   "https://services1.arcgis.com/sQOueNHZBxRJjRN3/arcgis/rest/services/HeatRisk_SVI_WFL1/FeatureServer"
+  ],
+  [
+   "HeatRisk_WGS84",
+   "gla_environment",
+   "Map Service",
+   "https://tiles.arcgis.com/tiles/PhlIGoEH2v95HxTw/arcgis/rest/services/HeatRisk_WGS84/MapServer"
+  ],
+  [
+   "NWS HeatRisk Map",
+   "erubin@ph.lacounty.gov_lacounty",
+   "Web Map",
+   ""
+  ]
+ ],
+ "https://www.wpc.ncep.noaa.gov/heatrisk/": {
+  "status": 200,
+  "body": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\" \"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">\n<html>\n\t<head>\n        \n\t\t<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\">\n\t\t<meta charset=\"utf-8\">\n\t\t<!-- <meta name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0\" /> -->\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\" />\n\t\t\t\t\n\t\t<title>NWS HeatRisk</title>\n\n        <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n        <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n        <link href=\"https://fonts.googleapis.com/css2?family=Roboto&display=swap\" rel=\"stylesheet\">\n\n        <link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.2/font/bootstrap-icons.css\">\n        <link href='https://code.jquery.com/ui/1.13.1/themes/smoothness/jquery-ui.css' rel='stylesheet' />\n        <link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css\" rel=\"stylesheet\" integrity=\"sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH\" crossorigin=\"anonymous\">\n\n        <link rel=\"stylesheet\" href=\"https://unpkg.com/leaflet@1.9.4/dist/leaflet.css\" />\n        <link rel=\"stylesheet\" href=\"https://unpkg.com/esri-leaflet-geocoder@3.1.4/dist/esri-leaflet-geocoder.css\" crossorigin=\"\" />\n\n        <!-- LOCAL STUFF -->\n        <link href=\"css/style.css\" rel=\"stylesheet\" type=\"text/css\" />\n\t\t<link href=\"css/leaflet-slider.css\" rel=\"stylesheet\" type=\"text/css\" />\n\n    </head>\n    <body>\n\n        <!-- MAIN CONTAINER -->\n        <div id=\"main-container\" class=\"container-fluid\" style=\"min-height:100%;padding-left:0 !important;padding-right:0 !important;\">\n\n            <!-- HEADER CONTAINER -->\n\t\t\t<div id=\"header-container\" class=\"container-fluid hidden-xs\" style=\"padding:0px;\">\n\n                <!-- Start STATUS banner for maintenance announcments -->\n                <!-- UPDATE ANNOUNCEMENT AND THEN UNCOMMENT BELOW TO SHOW STATUS BANNER -->\n\n                <style>\n                    .alert {\n                        padding: 15px;\n                        /* background-color: #f44336; */\n                        background-color: #fff3cd;\n                        /* color: white; */\n                        color: #333;\n                    }\n\n                    .closebtn {\n                        margin-left: 15px;\n                        /* color: white; */\n                        color: #333;\n                   "
+ },
+ "https://www.wpc.ncep.noaa.gov/heatrisk/data/": {
+  "status": 200,
+  "body": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 3.2 Final//EN\">\n<html>\n <head>\n  <title>Index of /heatrisk/data</title>\n </head>\n <body>\n<h1>Index of /heatrisk/data</h1>\n<pre><img src=\"/icons/blank.gif\" alt=\"Icon \"> <a href=\"?C=N;O=D\">Name</a>                    <a href=\"?C=M;O=A\">Last modified</a>      <a href=\"?C=S;O=A\">Size</a>  <a href=\"?C=D;O=A\">Description</a><hr><img src=\"/icons/back.gif\" alt=\"[PARENTDIR]\"> <a href=\"/heatrisk/\">Parent Directory</a>                             -   \n<img src=\"/icons/folder.gif\" alt=\"[DIR]\"> <a href=\"Alaska/\">Alaska/</a>                 2025-04-23 20:50    -   \n<img src=\"/icons/image2.gif\" alt=\"[IMG]\"> <a href=\"DRM_1_LCC_v26.tif\">DRM_1_LCC_v26.tif</a>       2026-12-14 14:51  2.5M  \n<img src=\"/icons/image2.gif\" alt=\"[IMG]\"> <a href=\"DRM_1_Mercator_v26.png\">DRM_1_Mercator_v26.png</a>  2026-12-14 14:51  151K  \n<img src=\"/icons/image2.gif\" alt=\"[IMG]\"> <a href=\"DRM_1_Mercator_v26.tif\">DRM_1_Mercator_v26.tif</a>  2026-12-14 14:51  208K  \n<img src=\"/icons/image2.gif\" alt=\"[IMG]\"> <a href=\"DRM_2_LCC_v26.tif\">DRM_2_LCC_v26.tif</a>       2026-12-14 14:51  2.5M  \n<img src=\"/icons/image2.gif\" alt=\"[IMG]\"> <a href=\"DRM_2_Mercator_v26.png\">DRM_2_Mercator_v26.png</a>  2026-12-14 14:51  224K  \n<img src=\"/icons/image2.gif\" alt=\"[IMG]\"> <a href=\"DRM_2_Mercator_v26.tif\">DRM_2_Mercator_v26.tif</a>  2026-12-14 14:51  271K  \n<img src=\"/icons/image2.gif\" alt=\"[IMG]\"> <a href=\"DRM_3_LCC_v26.tif\">DRM_3_LCC_v26.tif</a>       2026-12-14 14:51  2.5M  \n<img src=\"/icons/image2.gif\" alt=\"[IMG]\"> <a href=\"DRM_3_Mercator_v26.png\">DRM_3_Mercator_v26.png</a>  2026-12-14 14:51  186K  \n<img src=\"/icons/image2.gif\" alt=\"[IMG]\"> <a href=\"DRM_3_Mercator_v26.tif\">DRM_3_Mercator_v26.tif</a>  2026-12-14 14:51  239K  \n<img src=\"/icons/image2.gif\" alt=\"[IMG]\"> <a href=\"DRM_4_LCC_v26.tif\">DRM_4_LCC_v26.tif</a>       2026-12-14 14:51  2.5M  \n<img src=\"/icons/image2.gif\" alt=\"[IMG]\"> <a href=\"DRM_4_Mercator_v26.png\">DRM_4_Mercator_v26.png</a>  2026-12-14 14:51  199K  \n<img src=\"/icons/image2.gif\" alt=\"[IMG]\"> <a href=\"DRM_4_Mercator_v26.tif\">DRM_4_Mercator_v26.tif</a>  2026-12-14 14:51  250K  \n<img src=\"/icons/image2.gif\" alt=\"[IMG]\"> <a href=\"DRM_5_LCC_v26.tif\">DRM_5_LCC_v26.tif</a>       2026-12-14 14:51  2.5M  \n<img src=\"/icons/image2.gif\" alt=\"[IMG]\"> <a href=\"DRM_5_Mercator_v26.png\">DRM_5_Mercator_v26.png</a>  2026-12-14 14:51  161K  \n<img src=\"/icons/image2.gif\" alt=\"[IMG]\"> <a href=\"DRM_5_Mercator_v26.tif\">DRM_5_Mercator_v26.tif</a>  2026-12-14 14:51  217K  \n<img sr"
+ }
+}
