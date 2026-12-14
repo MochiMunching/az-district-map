@@ -90,6 +90,16 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - **Live lookups in the address card:** the voting precinct comes from the county's own precinct map (Maricopa, Pima,
   Yavapai, Coconino, Navajo, Mohave, Cochise), asked for that one point. Cooling centers and water stations show
   "Open now", "Closed now" or "Closed for the season" from their hours and season dates, in Arizona time.
+- **Next departures:** `scripts/departures.py` (same monthly workflow) turns the Valley Metro and Sun Tran timetables
+  into `data/departures/vm.json` and `st.json`. Clicking a bus stop or rail station shows the next scheduled departures
+  for the next three hours, by route and direction, for a typical weekday, Saturday or Sunday (holidays and delays
+  aren't included). The files load only when a stop is clicked.
+- **Voting precincts:** `scripts/local_districts.py` also writes `data/precincts.json` from the precinct maps of Maricopa,
+  Pima, Yavapai, Coconino, Navajo, Mohave, Cochise, Gila, Greenlee and Graham counties. It feeds the address card, the
+  address comparison and the "Voting precincts" layer. Supervisor and council officeholder names are shown where the
+  county's or city's own map lists them (Pima, Pinal, Yavapai, Coconino, Cochise supervisors; Tucson council), labeled
+  as such, since those maps can lag behind elections.
+- **Cooling sites:** "Open now only" under the cooling layer hides places that are closed at this moment.
 - **Saved places** can be copied as a link (open it on another device to add them there), downloaded as a file and
   imported again.
 - **Broadband:** `.github/workflows/broadband.yml` runs `scripts/broadband.py` monthly. It reads the Arizona state
