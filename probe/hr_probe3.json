@@ -1,0 +1,106 @@
+{
+ "cat": [
+  {
+   "attributes": {
+    "objectid": 32398403,
+    "name": "HeatRisk_6_Mercator",
+    "idp_validtime": 1797681600000
+   }
+  },
+  {
+   "attributes": {
+    "objectid": 32399603,
+    "name": "HeatRisk_4_Mercator",
+    "idp_validtime": 1797508800000
+   }
+  },
+  {
+   "attributes": {
+    "objectid": 32400803,
+    "name": "HeatRisk_7_Mercator",
+    "idp_validtime": 1797768000000
+   }
+  },
+  {
+   "attributes": {
+    "objectid": 32398803,
+    "name": "HeatRisk_1_Mercator",
+    "idp_validtime": 1797249600000
+   }
+  },
+  {
+   "attributes": {
+    "objectid": 32400003,
+    "name": "HeatRisk_5_Mercator",
+    "idp_validtime": 1797595200000
+   }
+  },
+  {
+   "attributes": {
+    "objectid": 32399203,
+    "name": "HeatRisk_2_Mercator",
+    "idp_validtime": 1797336000000
+   }
+  },
+  {
+   "attributes": {
+    "objectid": 32400403,
+    "name": "HeatRisk_3_Mercator",
+    "idp_validtime": 1797422400000
+   }
+  }
+ ],
+ "rft_lock": {
+  "status": 200,
+  "ctype": "image/png",
+  "acao": "https://mochimunching.github.io",
+  "len": 2387,
+  "colors": [
+   [
+    236845,
+    [
+     232,
+     249,
+     231,
+     255
+    ]
+   ],
+   [
+    13155,
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ]
+ },
+ "default": {
+  "status": 200,
+  "ctype": "image/png",
+  "acao": "https://mochimunching.github.io",
+  "len": 2387,
+  "colors": [
+   [
+    236845,
+    [
+     232,
+     249,
+     231,
+     255
+    ]
+   ],
+   [
+    13155,
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ]
+ },
+ "identify_acao": "https://mochimunching.github.io"
+}
