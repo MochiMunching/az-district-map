@@ -1,39 +1,32 @@
-"""One-time probe: find heat datasets. Writes probe/heat_probe.json."""
-import json, re, requests
+"""Probe round 2. Writes probe/heat_probe2.json."""
+import json, io, collections, requests
 S = requests.Session(); S.headers["User-Agent"] = "Mozilla/5.0 (az-district-map probe)"
-ENV = {"geometry": "-114.82,31.33,-109.04,37.01", "geometryType": "esriGeometryEnvelope", "inSR": 4326, "spatialRel": "esriSpatialRelIntersects"}
 out = {}
-def items(q):
-    r = S.get("https://www.arcgis.com/sharing/rest/search", params={"q": q, "f": "json", "num": 10, "sortField": "modified", "sortOrder": "desc"}, timeout=60).json()
-    return [{"title": i["title"], "owner": i["owner"], "type": i["type"], "url": i.get("url"), "snippet": (i.get("snippet") or "")[:150]} for i in r.get("results", [])]
-def layer(url):
+from pypdf import PdfReader
+for k, u in {"deaths": "https://www.azdhs.gov/documents/preparedness/epidemiology-disease-control/extreme-weather/pubs/heat-related-mortality-year-2014-2025.pdf",
+             "ed": "https://www.azdhs.gov/documents/preparedness/epidemiology-disease-control/extreme-weather/pubs/heat-related-illness-emergency-department-and-inpatient-admissions-in-arizona-by-year-2021-2025.pdf"}.items():
     try:
-        m = S.get(url, params={"f": "json"}, timeout=60).json()
-        if "layers" in m and m["layers"]:
-            return {"service_layers": [(l["id"], l["name"]) for l in m["layers"]][:20], "first": layer(url.rstrip("/") + "/" + str(m["layers"][0]["id"]))}
-        info = {"name": m.get("name"), "geom": m.get("geometryType"), "fields": [(f["name"], f.get("alias")) for f in m.get("fields", [])][:70], "err": m.get("error"),
-                "edit": (m.get("editingInfo") or {}).get("dataLastEditDate")}
-        info["az_count"] = S.get(url + "/query", params={**ENV, "where": "1=1", "returnCountOnly": "true", "f": "json"}, timeout=90).json().get("count")
-        smp = S.get(url + "/query", params={**ENV, "where": "1=1", "outFields": "*", "returnGeometry": "false", "resultRecordCount": 2, "f": "json"}, timeout=90).json()
-        info["sample"] = [f["attributes"] for f in smp.get("features", [])]
-        return info
-    except Exception as e: return {"error": str(e)[:200]}
-for q in ['Heat Relief Network', 'cooling centers Arizona', 'cooling center Maricopa', 'cooling centers Pima County', 'Heat and Health Index', 'HeatRisk NWS',
-          'heat deaths Arizona', 'extreme heat days county', 'heat vulnerability index Arizona', 'urban heat island Phoenix land surface temperature']:
-    res = items(q); out[q] = {"items": res, "layers": {}}
-    for it in [i for i in res if i["type"] in ("Feature Service", "Map Service") and i["url"]][:3]:
-        out[q]["layers"][it["url"]] = layer(it["url"])
-    print(q, len(res))
-# CDC Environmental Public Health Tracking API (keyless)
-for u in ["https://ephtracking.cdc.gov/apigateway/api/v1/contentareas/json", "https://ephtracking.cdc.gov/apigateway/api/v1/measures/35/json"]:
-    try: r = S.get(u, timeout=60); out[u] = {"status": r.status_code, "body": r.text[:1500]}
-    except Exception as e: out[u] = str(e)[:200]
-# ADHS heat death reports
-for u in ["https://www.azdhs.gov/preparedness/epidemiology-disease-control/extreme-weather/heat-safety/index.php",
-          "https://www.azdhs.gov/preparedness/epidemiology-disease-control/extreme-weather/heat-safety/extreme-heat-data/index.php",
-          "https://www.maricopa.gov/1858/Heat-Surveillance"]:
-    try:
-        r = S.get(u, timeout=60); links = sorted(set(re.findall(r'href="([^"]+(?:\.pdf|\.xlsx?|\.csv)[^"]*)"', r.text, re.I)))
-        out[u] = {"status": r.status_code, "links": [l for l in links if re.search(r"heat|death|mortal", l, re.I)][:40]}
-    except Exception as e: out[u] = str(e)[:200]
-json.dump(out, open("probe/heat_probe.json", "w"), indent=1, default=str)
+        r = S.get(u, timeout=120); rd = PdfReader(io.BytesIO(r.content))
+        out[k] = {"pages": len(rd.pages), "text": [p.extract_text()[:3500] for p in rd.pages[:8]]}
+    except Exception as e: out[k] = str(e)[:300]
+NRI = "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/National_Risk_Index_Census_Tracts/FeatureServer/0"
+m = S.get(NRI, params={"f": "json"}, timeout=60).json()
+out["nri_hwav"] = [(f["name"], f.get("alias")) for f in m.get("fields", []) if f["name"].startswith(("HWAV", "NRI_VER")) or "VER" in f["name"]]
+smp = S.get(NRI + "/query", params={"where": "STATEABBRV='AZ'", "outFields": ",".join(f for f, _ in out["nri_hwav"]) + ",TRACTFIPS,POPULATION", "returnGeometry": "false", "resultRecordCount": 3, "f": "json"}, timeout=90).json()
+out["nri_sample"] = [f["attributes"] for f in smp.get("features", [])]
+out["nri_count"] = S.get(NRI + "/query", params={"where": "STATEABBRV='AZ'", "returnCountOnly": "true", "f": "json"}, timeout=90).json()
+CP = "https://services1.arcgis.com/mpVYz37anSdrK4d8/arcgis/rest/services/CSAs_Infographic_Data/FeatureServer"
+m = S.get(CP, params={"f": "json"}, timeout=60).json(); out["cp_layers"] = [(l["id"], l["name"]) for l in m.get("layers", [])]
+if m.get("layers"):
+    lm = S.get(CP + "/" + str(m["layers"][0]["id"]), params={"f": "json"}, timeout=60).json()
+    out["cp_fields"] = [(f["name"], f.get("alias")) for f in lm.get("fields", [])][:150]
+AZC = "https://services1.arcgis.com/mpVYz37anSdrK4d8/arcgis/rest/services/AZCoolingandHydration/FeatureServer/19"
+rows = S.get(AZC + "/query", params={"where": "1=1", "outFields": "Year,Hydration,HydrationActivities,City,Facility,Organization,End_Date,Start_Date,Date_Updated,Collection", "returnGeometry": "false", "f": "json", "resultRecordCount": 2000}, timeout=90).json().get("features", [])
+a = [r["attributes"] for r in rows]
+out["azc"] = {"n": len(a), "years": collections.Counter(x["Year"] for x in a).most_common(), "hyd": collections.Counter(x["HydrationActivities"] for x in a).most_common(15), "sample": a[:3],
+              "cities": collections.Counter(x["City"] for x in a).most_common(15)}
+HRN = "https://services1.arcgis.com/MdyCMZnX1raZ7TS3/arcgis/rest/services/HRN_Public_view/FeatureServer/0"
+rows = S.get(HRN + "/query", params={"where": "1=1", "outFields": "Year,HeatRelief_Type,City,Active,Status", "returnGeometry": "false", "f": "json", "resultRecordCount": 2000}, timeout=90).json().get("features", [])
+a = [r["attributes"] for r in rows]
+out["hrn"] = {"n": len(a), "years": collections.Counter(x["Year"] for x in a).most_common(), "types": collections.Counter(x["HeatRelief_Type"] for x in a).most_common(15), "active": collections.Counter((x["Active"], x["Status"]) for x in a).most_common()}
+json.dump(out, open("probe/heat_probe2.json", "w"), indent=1, default=str)
