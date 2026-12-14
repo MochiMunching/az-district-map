@@ -1,4 +1,14 @@
-  File "/home/runner/work/az-district-map/az-district-map/scripts/schedules.py", line 128
-    if ln and routes[rid] in res: res.setdefault("L:" + ln.lower(), res[routes[rid]])    return {"agency": agency, "name": name, "source": url, "feed_version": info.get("feed_version"),
-                                                                                         ^^^^^^
-SyntaxError: invalid syntax
+vm 214 routes {'wkd': '20270113', 'sun': '20261220', 'sat': '20261219'} ['0', '1', '10', '104', '106', '108', '112', '12', '120', '122', '128', '13', '136', '138']
+st 88 routes {'wkd': '20261216', 'sat': '20261219', 'sun': '20261220'} ['1', '10', '101X', '103X', '105X', '107X', '109X', '11', '110X', '12', '124X', '15', '16', '17']
+yuma 18 routes {'wkd': '20261216', 'sat': '20261219'} ['10', '2', '4', '4A', '5', '6A', '8', '9', '95', 'L:blue route 5 - quechan shuttle', 'L:gold route 8  - interstate 8/wellton', 'L:green route 4 - central yuma circulator via pacific avenue', 'L:green route 4a - central yuma circulator via avenue b', 'L:orange route 2 - east yuma/colleges']
+flag 18 routes {'sun': '20261220', 'sat': '20261219', 'wkd': '20261216'} ['2', '3', '4', '5', '66', '7', '8', 'L:route 02 - blue', 'L:route 03 - green', 'L:route 04 - gold', 'L:route 05 - orange', 'L:route 07 - purple', 'L:route 10 - maroon', 'L:route 14 - brown']
+bull 8 routes {'wkd': '20260624', 'sat': '20260627'} ['Blue Line', 'Green Line', 'L:blue line', 'L:green line', 'L:orange line', 'L:red line', 'Orange Line', 'Red Line']
+cott 10 routes {'sat': '20261219', 'wkd': '20261216', 'sun': '20261220'} ['Blue', 'Green', 'L:blue line', 'L:green line', 'L:red line', 'L:verde shuttle', 'L:yellow line', 'Red', 'Verde Shuttle', 'Yellow']
+bens 2 routes {'wkd': '20251231'} ['BAT Fixed Route', 'L:bat fixed route']
+king 4 routes {'wkd': '20251231', 'sat': '20251227'} ['Blue', 'Green', 'Red', 'Yellow']
+cool 6 routes {'wkd': '20251231'} ['Blue', 'CART', 'L:central arizona regional transit', 'L:cotton express - blue route', 'L:cotton express - red route', 'Red']
+bisb 2 routes {'wkd': '20261216', 'sat': '20261219'} ['Bisbee Bus', 'L:bisbee bus']
+sedo 6 routes {'sat': '20261219', 'sun': '20261220'} ['11', '14', '15', 'L:route 11 - dry creek vista/mescal', 'L:route 14 - soldier pass', 'L:route 15 - cathedral rock/little horse']
+copp 2 routes {'wkd': '20251224'} ['Blue', 'Red']
+show 6 routes {'sat': '20260425', 'wkd': '20260429'} ['L:pinetop-lakeside', 'L:show low', 'L:white mountain connection', 'Pinetop-Lakeside', 'Show Low', 'White Mountain Connection']
+doug 6 routes {'wkd': '20260429', 'sat': '20260425'} ['Cochise Connection', 'L:cochise connection', 'L:midtown', 'L:pirtleville/bayacres', 'Midtown', 'Pirtleville/BayAcres']
