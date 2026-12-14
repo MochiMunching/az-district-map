@@ -120,6 +120,16 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   congressional district and county (precincts placed by their own State Senate and U.S. House rows) into
   `data/turnout.json`. "Turnout 2026" is a colour option, and each profile's election section shows the turnout,
   each race's margin and its shift compared with the 2024 presidential margin.
+- **Address card in Spanish:** the "Español / English" link at the top of the address card switches the whole card
+  (districts, local representation, HeatRisk, property tax and bill, nearby cooling and transit, where to vote, precinct)
+  using phrase rules in `ES_EXACT` and `ES_SUB` in index.html. Names of places, schools, taxing districts and people
+  stay as published. The choice is shared with the representatives card and remembered on this device.
+- **Turnout over time:** `scripts/turnout.py` now covers 2022, 2024 and 2026 (`data/turnout.json` → `years`), with a
+  coverage share for each figure; figures missing many precincts are hidden (Maricopa and La Paz in 2022 and Pinal in
+  2024 have no turnout counts in the county files). Profiles show all three years; the Rank table has turnout 2026,
+  turnout 2024, turnout change 2022→2026 and the 2024→2026 shift; "Shift since 2024" is also a colour option.
+- **Fact sheet:** the one-page printed summary of a district or county now adds the 2024→2026 shift, turnout by year,
+  U.S. House member and senators (and supervisors for counties), and IRS income and tax figures.
 - **Representatives in Spanish, and for all saved places:** the representatives card has an Español / English switch
   (remembered on this device), legislators' azleg.gov profiles, county and city website links, and a county board agenda
   search. "Who represents my saved places" (in the search box list) prints one page for every saved place.

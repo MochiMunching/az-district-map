@@ -303,7 +303,7 @@ details.alld>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0
 </div></div>
     <div class="seg" role="group" aria-label="District level"><button id="bLD" aria-pressed="true">Legislative</button><button id="bCD" aria-pressed="false">Congressional</button><button id="bCO" aria-pressed="false">County</button></div>
     <select id="mode" aria-label="Colour districts by">
-      <option value="district">Colour: district</option><option value="gov26">Governor 2026 result</option><option value="pres24">President 2024 result</option><option value="turn26">Turnout 2026</option><option value="gov22">Governor 2022 result</option><option value="dev">Population deviation</option>
+      <option value="district">Colour: district</option><option value="gov26">Governor 2026 result</option><option value="pres24">President 2024 result</option><option value="turn26">Turnout 2026</option><option value="shift26">Shift since 2024</option><option value="gov22">Governor 2022 result</option><option value="dev">Population deviation</option>
       <option value="growth">Population growth (counties)</option><option value="density">People per sq mi</option><option value="broadband">Broadband: share without fast internet</option><option value="heatrisk">Heat-wave risk (FEMA)</option><option value="commute">Average commute time</option><option value="agi">Average income per tax return (IRS)</option><option value="taxrate">Average federal income tax rate (IRS)</option><option value="eitc">Tax returns claiming the EITC (IRS)</option><option value="latino">Latino share</option><option value="native">Native American share</option><option value="white">Non-Hispanic white share</option>
     </select>
     <div class="sbox"><input id="q" type="search" placeholder="Search an address, city, county, legislator or district" autocomplete="off" aria-label="Search"><div id="hits" role="listbox"></div></div>
@@ -329,7 +329,7 @@ const LEVELS = ["ld", "cd", "co"];
 const dname = (lv, p) => lv === "co" ? p.name + " County" : NAME[lv] + " " + p.district;   // "Pima County" / "Legislative District 6"
 const sname = (lv, p) => lv === "co" ? p.name : SHORT[lv] + " " + p.district;              // "Pima" / "LD 6"
 const unit = lv => lv === "co" ? "county" : "district";
-const CO_MODES = ["district", "turn26", "gov26", "pres24", "gov22", "density", "broadband", "heatrisk", "commute", "agi", "taxrate", "eitc"];  // grows when Census estimates are loaded                                // colour modes with county data
+const CO_MODES = ["district", "turn26", "shift26", "gov26", "pres24", "gov22", "density", "broadband", "heatrisk", "commute", "agi", "taxrate", "eitc"];  // grows when Census estimates are loaded                                // colour modes with county data
 
 const map = L.map("map", { preferCanvas: true, minZoom: 3, maxZoom: 15, maxBoundsViscosity: 1, attributionControl: true, zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 140, wheelDebounceTime: 25, zoomAnimationThreshold: 8, inertiaDeceleration: 2500 }).setView([34.2, -111.7], 7);
 map.attributionControl.setPrefix(false).addAttribution("Boundaries: AZ IRC 2022 · Cities: AZ State Land Dept · States &amp; counties: Natural Earth");
@@ -438,11 +438,15 @@ const MODES = {
   commute: { label: "Average one-way commute, minutes (Census ACS, estimated from time bands)", color: p => { const v = cmMean(p); return v == null ? "#d9d9d9" : seq(clamp((v - 15) / 20)); }, ramp: [seq(0), seq(.5), seq(1)], ends: ["15 min", "25", "35+"], val: p => { const v = cmMean(p); return v == null ? "loading…" : Math.round(v) + " min average commute"; }, key: p => cmMean(p) ?? -1 },
   heatrisk: { label: "Heat-wave risk score, population-weighted (FEMA National Risk Index; 0–100, higher is riskier)", color: p => { const v = heatRisk(p); return v == null ? "#d9d9d9" : seq(clamp(v / 100)); }, ramp: [seq(0), seq(.5), seq(1)], ends: ["0", "50", "100"], val: p => { const v = heatRisk(p); return v == null ? "loading…" : "heat-wave risk " + v.toFixed(0) + " of 100"; }, key: p => heatRisk(p) ?? -1 },
   broadband: { label: "Homes and businesses without 100/20 Mbps internet (state broadband map)", color: p => { const v = bbGap(p); return v == null ? "#d9d9d9" : seq(clamp(v / 30)); }, ramp: [seq(0), seq(.5), seq(1)], ends: ["0%", "15%", "30%+"], val: p => { const v = bbGap(p); return v == null ? "loading…" : v.toFixed(1) + "% without 100/20 Mbps"; }, key: p => bbGap(p) ?? -1 },
+  shift26: { label: "Shift from President 2024 to Governor 2026 (change in Democratic margin, points)", color: p => { const v = shiftOf(p); return v == null ? "#d9d9d9" : div(clamp((v + 30) / 60), "#e58a80", "#7fa9d6"); }, ramp: ["#e58a80", "#f7f7f7", "#7fa9d6"], ends: ["30 toward R", "no change", "30 toward D"], val: p => { const v = shiftOf(p); return v == null ? "–" : `${Math.abs(v).toFixed(1)} points toward ${v >= 0 ? "D" : "R"}`; }, key: p => shiftOf(p) ?? -999 },
   turn26: { label: "Turnout 2026: ballots cast ÷ registered voters (county canvasses)", color: p => { const v = turnOf(p); return v == null ? "#d9d9d9" : seq(clamp((v - 40) / 40)); }, ramp: [seq(0), seq(.5), seq(1)], ends: ["40%", "60%", "80%"], val: p => { const v = turnOf(p); return v == null ? "loading…" : pct(v) + " turnout"; }, key: p => turnOf(p) ?? -1 },
   white: { label: "Non-Hispanic white share of population (2020 Census)", color: p => seq(clamp(p.white / 90)), ramp: [seq(0), seq(.5), seq(1)], ends: ["0%", "45%", "90%"], val: p => pct(p.white), key: "white" },
 };
-function turnRec(p) { const T = S.data.turnout; if (!T) { need("turnout"); return null; } const lv = txLv(p); return (T[lv] || {})[lv === "co" ? p.name : String(p.district)] || null; }
-function turnOf(p) { const r = turnRec(p); return r && r[1] ? 100 * r[0] / r[1] : null; }
+function turnRec(p, yr = "2026") { const T = S.data.turnout; if (!T) { need("turnout"); return null; } const lv = txLv(p), Y = (T.years || {})[yr] || (yr === "2026" ? T : {});
+  const r = (Y[lv] || {})[lv === "co" ? p.name : String(p.district)]; return r && r[1] && (r[2] == null || r[2] >= .95) ? r : null; }   // skip figures missing many precincts
+function turnOf(p, yr) { const r = turnRec(p, yr); return r ? 100 * r[0] / r[1] : null; }
+const marginOf = (p, k) => { const v = p.el && p.el[k]; return v && v[2] ? 100 * (v[0] - v[1]) / v[2] : null; };
+const shiftOf = p => { const a = marginOf(p, "gov26"), b = marginOf(p, "pres24"); return a == null || b == null ? null : a - b; };
 const keyOf = (p, m = MODES[S.mode]) => m.key ? (typeof m.key === "function" ? m.key(p) : p[m.key]) : p.district;
 
 // ---------- loading ----------
@@ -1530,7 +1534,8 @@ function recentPanel(lv, d, p) {
     return `<tr><td style="white-space:normal">${esc(r.label)}</td><td>${esc(r.d)} (D) ${share(v[0], v[2])}</td><td>${esc(r.r)} (R) ${share(v[1], v[2])}</td><td>${mTxt(m)}</td><td>${r.k === "pres24" || base == null || m == null ? "<span class='mut'>baseline</span>" : sTxt(m - base)}</td></tr>`; }).join("");
   const T = S.data.turnout, tr = T ? (T[lv] || {})[lv === "co" ? p.name : String(d)] : null; if (!T) need("turnout");
   let h = `<h3>Recent election results in this ${unit(lv)}</h3>${resultBar(p, "gov26")}
-    ${tr && tr[1] ? `<p class="meta" style="margin:6px 0 0"><b>2026 turnout:</b> ${pct(100 * tr[0] / tr[1])} of registered voters (${fmt(tr[0])} of ${fmt(tr[1])}); statewide ${pct(100 * T.state[0] / T.state[1])}.</p>` : ""}
+    ${T ? (() => { const yrs = ["2022", "2024", "2026"], one = y => { const r = turnRec(p, y), st = ((T.years || {})[y] || {}).state; return { v: r ? 100 * r[0] / r[1] : null, s: st && st[2] >= .95 ? 100 * st[0] / st[1] : null }; }, v = yrs.map(one);
+      return `<p class="meta" style="margin:6px 0 0"><b>Turnout</b> (ballots ÷ registered voters): ${yrs.map((y, i) => `${y} <b>${v[i].v == null ? "–" : pct(v[i].v)}</b>${v[i].s != null ? ` <span class="mut">(AZ ${pct(v[i].s)})</span>` : ""}`).join(" · ")}${v.some(x => x.v == null) ? `<br><span class="mut" style="font-size:12px">– means the county results for that year lack turnout counts for much of this ${unit(lv)} (Maricopa and La Paz in 2022, Pinal in 2024).</span>` : ""}</p>`; })() : ""}
     <div class="scroll"><table style="margin-top:8px"><thead><tr><th>Statewide race</th><th>Democrat</th><th>Republican</th><th>Margin</th><th>Shift vs. President 2024</th></tr></thead><tbody style="cursor:default">${rows}</tbody></table></div>`;
   const own = p.el.own26;
   if (own) { const tot = own[own.length - 1].total, c = own.slice(0, -1);
@@ -1628,13 +1633,22 @@ function summaryHTML() {
   if (co && (i.ld || i.cd)) h += `<p class="pv-p"><b>Districts:</b> ${(i.ld || []).map(x => `LD ${x.d || x.district || x}`).join(", ")}${i.cd ? " · " + i.cd.map(x => `CD ${x.d || x.district || x}`).join(", ") : ""}</p>`;
   if (p.el) h += `<h3>Election results in this ${co ? "county" : "district"}</h3><table class="pv-t pv-e"><tr><th>Race</th><th>Democrat</th><th>Republican</th><th>Margin</th></tr>${RACES().filter(r => p.el[r.k]).map(r => { const v = p.el[r.k], dS = 100 * v[0] / v[2], rS = 100 * v[1] / v[2];
     return `<tr><th>${esc(r.label)}</th><td>${esc(r.d)} ${dS.toFixed(1)}%</td><td>${esc(r.r)} ${rS.toFixed(1)}%</td><td>${dS >= rS ? "D" : "R"} +${Math.abs(dS - rS).toFixed(1)}</td></tr>`; }).join("")}</table>`;
+  // fact sheet extras: turnout, the 2024-to-2026 shift, representatives and taxes
+  if (p.el) { const sh = shiftOf(p), tv = ["2022", "2024", "2026"].map(y => [y, turnOf(p, y)]);
+    h += `<p class="pv-p">${sh != null ? `<b>Shift from President 2024 to Governor 2026:</b> ${Math.abs(sh).toFixed(1)} points toward ${sh >= 0 ? "Democrats" : "Republicans"}. ` : ""}${S.data.turnout ? `<b>Turnout:</b> ${tv.map(([y, v]) => `${y} ${v == null ? "–" : v.toFixed(1) + "%"}`).join(" · ")}` : ""}</p>`; }
+  if (S.OH && (lv === "cd" || lv === "co")) {
+    const hm = lv === "cd" ? S.OH.find(o => o.kind === "us_house" && o.district === String(d)) : null, sen = S.OH.filter(o => o.kind === "us_senate");
+    h += `<h3>Representation</h3><table class="pv-t">${hm ? `<tr><th>U.S. House</th><td>${esc(hm.name)} <span class="pv-m">(term ends Jan 3, 2027)</span></td></tr>` : ""}${sen.length ? `<tr><th>U.S. Senate</th><td>${sen.map(o => esc(o.name)).join(", ")}</td></tr>` : ""}${lv === "co" ? (() => { const sup = (((S.data.local_districts || {}).d) || []).filter(x => x.kind === "sup" && x.county === p.name).sort((a, b) => a.n - b.n); return sup.length ? `<tr><th>Supervisors</th><td>${sup.map(x => `D${x.n}${x.rep ? " " + esc(x.rep) : (S.OH.find(o => o.kind === "sup" && o.county === p.name && o.district === String(x.n)) || {}).name ? " " + esc(S.OH.find(o => o.kind === "sup" && o.county === p.name && o.district === String(x.n)).name) : ""}`).join(" · ")}</td></tr>` : ""; })() : ""}</table>`; }
+  { const t = S.data.taxes ? txStats(txRec(lv, co ? p.name : String(d))) : null;
+    if (t) h += `<h3>Income and taxes (IRS)</h3><p class="pv-p">Average income per tax return <b>$${fmt(Math.round(t.agi))}</b> · average federal income tax rate <b>${t.eff == null ? "–" : t.eff.toFixed(1) + "%"}</b> · returns claiming the EITC <b>${t.eitc.toFixed(1)}%</b></p>`; }
   if (p.latino != null) h += `<h3>Who lives here</h3><p class="pv-p">${[["Latino", p.latino], ["Non-Hispanic white", p.white], ["Black", p.black], ["Asian / Pacific Islander", p.asian], ["Native American", p.native]].map(([k, v]) => `${k} <b>${pc(v)}</b>`).join(" · ")}</p>`;
   if (i.cities && i.cities.length) h += `<h3>Cities and towns</h3><p class="pv-p">${parts(i.cities.slice(0, 14))}${i.cities.length > 14 ? ` and ${i.cities.length - 14} more` : ""}</p>`;
   if (!co && i.counties) h += `<p class="pv-p"><b>Counties:</b> ${parts(i.counties)}</p>`;
   if (i.tribal && i.tribal.length) h += `<p class="pv-p"><b>Tribal lands:</b> ${parts(i.tribal.slice(0, 8))}</p>`;
-  return h + `<p class="pv-src">Boundaries and 2020 population: Arizona Independent Redistricting Commission (2022 maps). Legislators: azleg.gov. Elections: ${esc(S.data.elections.meta.source)}.</p>`;
+  return h + `<p class="pv-src">Boundaries and 2020 population: Arizona Independent Redistricting Commission (2022 maps). Legislators: azleg.gov. Elections and turnout: ${esc(S.data.elections.meta.source)}. Federal officeholders: this site's hand-kept list. Income and taxes: IRS Statistics of Income.</p>`;
 }
 function printProfile(mode) {
+  need("turnout"); need("taxes"); need("local_districts");
   const P = $("panel"), city = S.city, f = city ? cityData(city).f : feat(S.sel[0], S.sel[1]);
   const title = city ? city : dname(S.sel[0], f.properties);
   const sub = (P.querySelector("h2 + .meta") || {}).textContent || "";
@@ -2022,6 +2036,85 @@ function rankAllCSV(lvl) {
   const rows = [[isC ? "City or town" : lvl === "co" ? "County" : "District", isC || lvl !== "co" ? "County" : "County seat", ...ms.map(m => m[1] || (HM[m[0].slice(2)] || {}).label || m[0])]]
     .concat(base.map(r => [r.n, r.co, ...ms.map(m => val(m, r.x))]));
   csvDownload(rows, `arizona-${isC ? "cities" : lvl === "co" ? "counties" : lvl === "ld" ? "legislative-districts" : "congressional-districts"}-all-measures.csv`);
+}
+// ---------- Spanish for the address card: phrase rules applied to its text as it fills in ----------
+const ES_DAYS = { Mon: "lun", Tue: "mar", Wed: "mié", Thu: "jue", Fri: "vie", Sat: "sáb", Sun: "dom" };
+const esDays = t => t.replace(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/g, d => ES_DAYS[d]);
+const ES_EXACT = {
+  "This spot is in": "Este lugar está en", "About": "Aproximadamente", "Local representation": "Representación local", "city or town profile": "perfil de la ciudad o pueblo",
+  "not inside a city or town": "fuera de una ciudad o pueblo", "tribal land": "tierra tribal", "page": "página",
+  "Board of Supervisors: county budget, sheriff and jails, roads and services outside cities": "Junta de Supervisores: presupuesto del condado, sheriff y cárceles, caminos y servicios fuera de las ciudades",
+  "your council member; the mayor is elected citywide": "su concejal; el alcalde se elige en toda la ciudad",
+  "no council district map on file; many Arizona cities elect their whole council citywide": "no hay mapa de distritos del concejo; muchas ciudades de Arizona eligen a todo su concejo en toda la ciudad",
+  "council district map not on file; check with the city": "no hay mapa de distritos del concejo; consulte con la ciudad",
+  "district not found for this point": "no se encontró el distrito para este punto", "district map not published online; ask the county": "el mapa de distritos no está publicado en línea; consulte con el condado",
+  "This week's HeatRisk · NWS forecast": "HeatRisk de esta semana · pronóstico del NWS", "Today": "Hoy", "Little": "Bajo", "Minor": "Menor", "Moderate": "Moderado", "Major": "Mayor", "Extreme": "Extremo",
+  "Little to no risk risk": "Riesgo bajo o nulo", "Minor risk": "Riesgo menor", "Moderate risk": "Riesgo moderado", "Major risk": "Riesgo mayor", "Extreme risk": "Riesgo extremo",
+  "Property tax rate here": "Tasa de impuesto a la propiedad aquí", "What adds up to that": "De qué se compone", "County (primary)": "Condado (primario)", "County (secondary)": "Condado (secundario)",
+  "Flood Control": "Control de inundaciones", "Flood Control (real property)": "Control de inundaciones (bienes raíces)", "Library District": "Distrito de bibliotecas", "Fire District Assistance": "Asistencia a distritos de bomberos",
+  "Estimated yearly bill for a home": "Factura anual estimada para una vivienda", "I live there": "Vivo ahí", "Rental or second home": "Alquiler o segunda vivienda", "Limited value": "Valor limitado",
+  "Assessed value (10%)": "Valor tasado (10%)", "State homeowner rebate": "Reembolso estatal para propietarios",
+  "Owner-occupied homes also get a state rebate of up to $600": "Las viviendas ocupadas por sus dueños también reciben un reembolso estatal de hasta $600",
+  "up to half the school districts' primary tax, at most $600": "hasta la mitad del impuesto primario de los distritos escolares, máximo $600",
+  "Nearest cooling centers and water stations": "Centros de enfriamiento y estaciones de agua más cercanos", "Transit nearby": "Transporte público cercano",
+  "light rail / streetcar station": "estación de tren ligero / tranvía", "Amtrak bus stop": "parada de autobús de Amtrak", "Amtrak station": "estación de Amtrak", "next door": "al lado",
+  "No bus stops within a mile.": "No hay paradas de autobús a menos de una milla.", "No transit routes within ½ mile.": "No hay rutas de transporte a menos de ½ milla.",
+  "Closed for the season": "Cerrado por temporada", "Closed now": "Cerrado ahora", "Not open yet this season": "Aún no abre esta temporada", "Open now · 24 hours": "Abierto ahora · 24 horas",
+  "Where to vote": "Dónde votar", "Maricopa County voting locations": "Lugares de votación del Condado Maricopa", "Pima County (search \"voting locations\")": "Condado Pima (busque \"voting locations\")",
+  "Arizona Secretary of State polling place lookup": "Buscador de lugares de votación de la Secretaría de Estado de Arizona", "(all counties)": "(todos los condados)", "Your county elections office": "Oficina electoral de su condado",
+  "2026 results in this precinct:": "Resultados de 2026 en este precinto:", "Finding your voting precinct…": "Buscando su precinto electoral…",
+  "Compare with another address": "Comparar con otra dirección", "Adding to the comparison…": "Agregando a la comparación…", "Print this address": "Imprimir esta dirección",
+  "Who represents this address (print or share)": "Quién representa esta dirección (imprimir o compartir)", "☆ Save this place": "☆ Guardar este lugar", "★ Saved · remove": "★ Guardado · quitar",
+  "Loading the forecast…": "Cargando el pronóstico…", "Looking up…": "Buscando…", "Finding county supervisor and council districts…": "Buscando distritos de supervisores y del concejo…",
+  "The NWS HeatRisk forecast isn't available right now.": "El pronóstico HeatRisk del NWS no está disponible ahora.", "(as listed on the city's map)": "(según el mapa de la ciudad)", "(as listed on the county's map)": "(según el mapa del condado)",
+};
+const ES_SUB = [
+  [/^Legislative District (\d+)$/, "Distrito Legislativo $1"], [/^Congressional District (\d+)$/, "Distrito Congresional $1"],
+  [/^(.+) County Supervisor District (\d+)$/, "Distrito $2 de Supervisores del Condado de $1"], [/^(.+) County Board of Supervisors$/, "Junta de Supervisores del Condado de $1"],
+  [/^(.+) City Council Ward (\d+)$/, "Concejo Municipal de $1, distrito (ward) $2"], [/^(.+) City Council District (\d+)$/, "Concejo Municipal de $1, distrito $2"],
+  [/^(.+) City Council (.+) District$/, "Concejo Municipal de $1, distrito $2"], [/^(.+) City Council$/, "Concejo Municipal de $1"],
+  [/^Unincorporated (.+) County$/, "Zona no incorporada del Condado de $1"], [/^([A-Z][a-z]+(?: [A-Z][a-z]+)?) County$/, "Condado de $1"], [/^(.+) \(city\)$/, "$1 (ciudad)"],
+  [/^2026 U\.S\. House race: (.+) had the most votes, ([\d.]+%)$/, "Elección 2026 a la Cámara de EE. UU.: $1 obtuvo más votos, $2"],
+  [/per \$100 of assessed value \((\d{4}) rates\); county average (\$[\d.,]+)\./, "por cada $$100 de valor tasado (tasas de $1); promedio del condado $2."],
+  [/^Tax at (\$[\d.]+) per \$100$/, "Impuesto a $1 por cada $$100"], [/^(\$[\d,]+) a year$/, "$1 al año"], [/before the rebate \(up to \$600\)/, "antes del reembolso (hasta $$600)"],
+  [/^The limited value is on your county assessor's valuation notice; this starts at (.+)'s typical home \((\$[\d,]+) on Zillow\) times (\d+%), the county's ratio of limited to full cash value\. Owner-occupied homes are assessed at 10%\.$/,
+    "El valor limitado aparece en el aviso de valuación del asesor de su condado; aquí se parte de la vivienda típica de $1 ($2 en Zillow) por $3, la proporción del condado entre valor limitado y valor total en efectivo. Las viviendas ocupadas por sus dueños se tasan al 10%."],
+  [/outside city limits a fire district may add more/, "fuera de los límites de la ciudad, un distrito de bomberos puede agregar más"], [/fire districts outside city limits aren't included/, "no se incluyen los distritos de bomberos fuera de los límites de la ciudad"],
+  [/Special improvement or lighting districts aren't included\./, "No se incluyen los distritos especiales de mejoras o alumbrado."],
+  [/Career and technical districts \(EVIT, West-MEC\) and/, "No se incluyen los distritos de educación técnica (EVIT, West-MEC) ni los"], [/improvement or lighting districts aren't included/, "distritos de mejoras o alumbrado"],
+  [/Source: Pima County's annual financial report\./, "Fuente: informe financiero anual del Condado Pima."],
+  [/^(.+) levies no city property tax$/, "$1 no cobra impuesto municipal a la propiedad"], [/^(.+) also levies a tax here \(rate not (?:found|on file)\)$/, "$1 también cobra un impuesto aquí (tasa no disponible)"],
+  [/^within ½ mile \((.+)\)$/, "a menos de ½ milla ($1)"], [/^\+(\d+) more$/, "+$1 más"], [/^bus stop · /, "parada de autobús · "],
+  [/^(Cooling center|Hydration station|Respite center|Water station)( · .*)$/, (m, k, rest) => ({ "Cooling center": "Centro de enfriamiento", "Hydration station": "Estación de hidratación", "Respite center": "Centro de descanso", "Water station": "Estación de agua" }[k]) + esDays(rest)],
+  [/^Open now · until (.+)$/, "Abierto ahora · hasta $1"], [/^Open in heat season \((.+) to (.+)\); call ahead\.$/, "Abierto en temporada de calor ($1 a $2); llame antes."],
+  [/^Voting precinct (.+)$/, "Precinto electoral $1"], [/^Governor: /, "Gobernador(a): "], [/^Attorney General: /, "Fiscal General: "], [/^Secretary of State: /, "Secretario(a) de Estado: "],
+  [/^Turnout: (\d+%) \(([\d,]+) of ([\d,]+) registered\)$/, "Participación: $1 ($2 de $3 inscritos)"],
+  [/^from (.+) County's (\d{4} )?precinct map; your sample ballot and voter card show the official one$/, (m, c, y) => `del mapa de precintos ${y || ""}del Condado de ${c}; su boleta de muestra y su tarjeta de votante muestran el oficial`],
+  [/^\((.+), as of (\d{4}-\d\d-\d\d)\)$/, "($1, al $2)"],
+  [/Polling places and vote centers change each election; these official tools have the current list\./, "Los lugares y centros de votación cambian en cada elección; estas herramientas oficiales tienen la lista actual."],
+  [/Secretary of State 1-877-843-8683\./, "Secretaría de Estado 1-877-843-8683."],
+  [/^Location from (.+)\. Districts: Arizona IRC 2022 maps\. A point right on a boundary can land on either side; check with your county recorder for voting\.$/, "Ubicación según $1. Distritos: mapas de la IRC de Arizona de 2022. Un punto justo en un límite puede quedar de cualquier lado; para votar, consulte con el registrador de su condado."],
+  [/No unusual heat expected here this week\. ?/, "No se espera calor inusual aquí esta semana. "], [/Experimental NWS product, 0–4\./, "Producto experimental del NWS, 0–4."], [/^ this week: /, " esta semana: "],
+  [/Little to no risk from expected heat\./, "Riesgo bajo o nulo por el calor previsto."],
+  [/Mostly a risk to those who are extremely sensitive to heat, especially outdoors without cooling or water\./, "Riesgo sobre todo para personas muy sensibles al calor, en especial al aire libre sin enfriamiento ni agua."],
+  [/Risk for most people sensitive to heat, especially without cooling or water; some health systems and heat-sensitive industries affected\./, "Riesgo para la mayoría de las personas sensibles al calor, en especial sin enfriamiento ni agua; afecta a algunos sistemas de salud e industrias sensibles al calor."],
+  [/Risk for anyone without effective cooling or water\. Impacts likely in some health systems, heat-sensitive industries and infrastructure\./, "Riesgo para cualquier persona sin enfriamiento eficaz ni agua. Impactos probables en algunos sistemas de salud, industrias sensibles al calor e infraestructura."],
+  [/Rare and long-lasting extreme heat with little relief overnight; risk for anyone without effective cooling or water\. Impacts likely across health systems and infrastructure\./, "Calor extremo poco común y prolongado, con poco alivio de noche; riesgo para cualquier persona sin enfriamiento eficaz ni agua. Impactos probables en sistemas de salud e infraestructura."],
+  [/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)$/, d => ES_DAYS[d]],
+  [/^(\d+(?:\.\d+)?) mi$/, "$1 mi"],
+];
+function toSpanish(root) {
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+  while ((n = w.nextNode())) {
+    const raw = n.nodeValue, t = raw.trim(); if (!t || n.parentNode.closest("[data-noes]")) continue;
+    let v = ES_EXACT[t];
+    if (v == null) { v = t; for (const [re, rp] of ES_SUB) v = v.replace(re, rp); }
+    if (v !== t) n.nodeValue = raw.replace(t, v);
+  }
+}
+function watchSpanish(el) {   // translate now and whenever a part of the card finishes loading
+  if (!el || repsLang() !== "es") return;
+  toSpanish(el); const ob = new MutationObserver(() => toSpanish(el)); ob.observe(el, { childList: true, subtree: true }); el._esObs = ob;
 }
 // ---------- who represents an address: federal down to the voting precinct (English or Spanish) ----------
 const RL = {
@@ -2618,7 +2711,11 @@ const RANK = [
   ["Commuting", [["commute", "Average commute, minutes", v => v.toFixed(0), x => x.cm && x.cm.mean], ["transit", "Take public transit", v => v.toFixed(1) + "%", x => x.cm && x.cm.transit],
     ["wfh", "Work from home", v => v.toFixed(1) + "%", x => x.cm && x.cm.home], ["long", "Commute 45+ minutes", v => v.toFixed(1) + "%", x => x.cm && x.cm.long]]],
   ["Elections (districts and counties)", [["gov26", "Governor 2026: Democratic share of two-party vote", v => v.toFixed(1) + "%", x => x.p ? tp(x.p, "gov26") : null],
-    ["pres24", "President 2024: Democratic share of two-party vote", v => v.toFixed(1) + "%", x => x.p ? tp(x.p, "pres24") : null]]],
+    ["pres24", "President 2024: Democratic share of two-party vote", v => v.toFixed(1) + "%", x => x.p ? tp(x.p, "pres24") : null],
+    ["shift26", "Shift from President 2024 to Governor 2026 (points toward D)", v => (v > 0 ? "+" : "") + v.toFixed(1), x => x.p ? shiftOf(x.p) : null],
+    ["turn26", "Turnout 2026 (ballots ÷ registered voters)", v => v.toFixed(1) + "%", x => x.p ? turnOf(x.p) : null],
+    ["turn24", "Turnout 2024", v => v.toFixed(1) + "%", x => x.p ? turnOf(x.p, "2024") : null],
+    ["turnchg", "Turnout change, 2022 to 2026 (points)", v => (v > 0 ? "+" : "") + v.toFixed(1), x => { if (!x.p) return null; const a = turnOf(x.p, "2026"), b = turnOf(x.p, "2022"); return a == null || b == null ? null : a - b; }]]],
   ["Property tax", [["navpr", "Net assessed property value per resident", v => "$" + fmt(Math.round(v)), x => x.nav != null ? x.nav / x.pp.pop : null],
     ["proptax", "Average property tax rate, per $100 (counties)", v => "$" + v.toFixed(2), x => x.prate], ["cityprop", "City's own property tax rate, per $100 (Maricopa County)", v => "$" + v.toFixed(2), x => x.cprate],
     ["ownshare", "Assessed value from owner-occupied homes", v => v.toFixed(0) + "%", x => x.res != null && x.nav ? 100 * x.res / x.nav : null]]],
@@ -2642,7 +2739,7 @@ const RLV = { cities: "Cities and towns", ld: "Legislative districts", cd: "Cong
 function openRank(metric, lvl) {
   S.rank = { k: metric && RANKF[metric] ? metric : (S.rank && S.rank.k) || "pop", dir: -1, q: "", lv: RLV[lvl] ? lvl : (S.rank && S.rank.lv) || "cities" };
   if (S.cmp) { S.cmp = null; const c = $("cmp"); if (c) c.hidden = true; }
-  for (const n of ["housing", "broadband", "safety_health", "energy", "heat", "commute", "taxes"]) need(n);
+  for (const n of ["housing", "broadband", "safety_health", "energy", "heat", "commute", "taxes", "turnout"]) need(n);
   needTransport(); needTraffic();
   let box = $("rank");
   if (!box) { box = document.createElement("div"); box.id = "rank"; box.className = "cmpwrap"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-labelledby", "rankTitle"); document.body.append(box);
@@ -3118,7 +3215,7 @@ function addrCard(m, w) {
   const pty = p => `<span class="pty p${p === "DEM" ? "D" : p === "REP" ? "R" : "I"}">${p === "DEM" ? "D" : p === "REP" ? "R" : p.slice(0, 1)}</span>`;
   const house = cd && ((E.cd || {})[cd.district] || {}).own26, lead = house && house.filter(c => c.n).sort((a, b) => b.v - a.v)[0], tot = house && (house.find(c => c.total) || {}).total;
   const row = (go, label, sub) => `<button class="ad-r" data-ad="${go}"><b>${label}</b>${sub ? `<span>${sub}</span>` : ""}</button>`;
-  const html = `<div class="ic"><div class="ic-h" style="font-size:15px">${esc(m.label)}</div><div class="ic-sub">This spot is in</div>
+  const html = `<div class="ic"><button class="lnk adlang" data-noes style="float:right;font-size:12px;margin:2px 22px 0 6px">${repsLang() === "es" ? "English" : "Español"}</button><div class="ic-h" style="font-size:15px" data-noes>${esc(m.label)}</div><div class="ic-sub">This spot is in</div>
     ${ld ? row("ld:" + ld.district, `Legislative District ${ld.district}`, ld.i.members.map(x => `${x.chamber === "S" ? "Sen." : "Rep."} ${esc(x.name)}`).join(" · ")) : ""}
     ${cd ? row("cd:" + cd.district, `Congressional District ${cd.district}`, lead ? `2026 U.S. House race: ${esc(lead.n)} (${lead.p === "DEM" ? "D" : lead.p === "REP" ? "R" : esc(lead.p)}) had the most votes${tot ? `, ${(100 * lead.v / tot).toFixed(1)}%` : ""}` : "") : ""}
     ${co ? row("co:" + co.district, `${esc(co.name)} County`, "") : ""}
@@ -3144,6 +3241,8 @@ function addrCard(m, w) {
     if (S.addrPick && !S.addrPick.some(x => x.m === m)) { const L0 = S.addrPick; S.addrPick = null; $("q").placeholder = "Search an address, city, county, legislator or district"; map.closePopup(); openAddrCompare([...L0, cur]); }
     else if (!S.addrPick) history.replaceState(null, "", "#" + addrHash([cur])); });
   pe.querySelector(".adreps").onclick = () => { map.closePopup(); openReps(m); };
+  watchSpanish(pe.querySelector(".ic"));
+  pe.querySelector(".adlang").onclick = () => { store("azmap-lang", repsLang() === "es" ? "en" : "es"); map.closePopup(); addrCard(m, w); };
   const sv = pe.querySelector(".adsv"), svTxt = on => sv.textContent = on ? "★ Saved · remove" : "☆ Save this place";
   svTxt(savedPlaces().some(x => samePlace(x, m))); sv.onclick = () => svTxt(toggleSaved(m));
   localReps(m.lat, m.lon, co && co.name, ci && ci.name).then(h => { const el = pe.querySelector(".ad-loc"); if (el) { el.innerHTML = h; grow(); } });
@@ -3172,6 +3271,7 @@ function parseCSV(t) {   // small CSV reader: quoted fields, commas inside quote
 }
 let ohLoad = null;
 function officeholders() { return ohLoad ||= fetch("data/officeholders.csv").then(r => r.ok ? r.text() : "").then(parseCSV).catch(() => []); }
+officeholders().then(x => S.OH = x);   // small file; the printed fact sheet uses it
 async function localAt(lat, lon) {
   if (!S.data.local_districts) { need("local_districts"); await lazy.local_districts; }
   const D = S.data.local_districts || {}, hit = (D.d || []).filter(x => lon >= x.bb[0] && lon <= x.bb[2] && lat >= x.bb[1] && lat <= x.bb[3] && inRings(x.r, lat, lon));

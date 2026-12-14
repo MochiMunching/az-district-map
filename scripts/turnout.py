@@ -1,40 +1,68 @@
-"""2026 general election turnout (ballots cast ÷ registered voters) by legislative district, congressional district and
-county, from OpenElections precinct results (county official canvasses).
+"""General election turnout (ballots cast ÷ registered voters) for 2022, 2024 and 2026, by legislative district,
+congressional district and county, from OpenElections precinct results (county official canvasses).
 
-Each precinct is placed in its LD and CD from the district on its own State Senate and U.S. House rows, the same way
-elections.py does it. Writes data/turnout.json: {ld|cd|co: {key: [ballots, registered]}, state: [ballots, registered]}.
+Each precinct is placed in its LD and CD from the district on its own State Senate and U.S. House rows (Arizona's 2022
+maps apply to all three elections). Precincts missing either count are left out, and each figure records the share of
+registered voters it covers. Writes data/turnout.json: {"years": {year: {"state", "ld", "cd", "co"}}} with values
+[ballots, registered, coverage] (coverage = share of top-of-ticket votes from precincts with both counts); the top-level ld/cd/co/state keep the 2026 figures.
 """
-import csv, io, json, re, sys, urllib.request
+import csv, glob, io, json, os, re, sys, urllib.parse, urllib.request
 from collections import defaultdict, Counter
 
-URL = "https://raw.githubusercontent.com/openelections/openelections-data-az/master/2026/20261103__az__general__precinct.csv"
+RAW = "https://raw.githubusercontent.com/openelections/openelections-data-az/master/"
+FILES = {
+    "2022": ["2022/20221108__az__general__precinct.csv"],
+    "2024": [f"2024/General/20241105__az__general__{c}__precinct.csv" for c in
+             ["apache", "cochise", "coconino", "gila", "graham", "greenlee", "la paz", "maricopa", "mohave", "navajo", "pima", "pinal", "santa_cruz", "yavapai", "yuma"]],
+    "2026": ["2026/20261103__az__general__precinct.csv"],
+}
 num = lambda s: (lambda m: int(m.group(1)) if m else None)(re.search(r"(\d+)", str(s or "")))
 val = lambda s: (lambda v: int(float(v)) if v else 0)(re.sub(r"[^\d.]", "", s or ""))
 
 
-def main(path=None):
-    raw = open(path, encoding="utf-8-sig").read() if path else urllib.request.urlopen(URL, timeout=300).read().decode("utf-8-sig")
+def read(rel, local):
+    if local and os.path.exists(os.path.join(local, rel)): return open(os.path.join(local, rel), encoding="utf-8-sig").read()
+    return urllib.request.urlopen(RAW + urllib.parse.quote(rel), timeout=300).read().decode("utf-8-sig")
+
+
+def year(files, local):
     t = defaultdict(lambda: [0, 0]); dist = defaultdict(lambda: {"ld": Counter(), "cd": Counter()})
-    for r in csv.DictReader(io.StringIO(raw)):
-        k = (r["county"].strip().title(), r["precinct"].strip()); off = (r["office"] or "").strip()
-        if off == "Ballots Cast": t[k][0] += val(r["votes"])
-        elif off == "Registered Voters": t[k][1] += val(r["votes"])
-        elif off in ("State Senate", "U.S. House") and num(r.get("district")):
-            dist[k]["ld" if off == "State Senate" else "cd"][num(r["district"])] += 1
-    out = {"ld": defaultdict(lambda: [0, 0]), "cd": defaultdict(lambda: [0, 0]), "co": defaultdict(lambda: [0, 0])}; state = [0, 0]; miss = 0
-    for k, (b, reg) in t.items():
-        if not reg: continue   # precincts without a registration count are left out so the rates stay comparable
-        state[0] += b; state[1] += reg
-        out["co"][k[0]][0] += b; out["co"][k[0]][1] += reg
-        for lv in ("ld", "cd"):
-            c = dist[k][lv]
-            if c: d = c.most_common(1)[0][0]; out[lv][str(d)][0] += b; out[lv][str(d)][1] += reg
-            else: miss += b
-    res = {"source": "OpenElections precinct results from county official canvasses, 2026 general election", "url": URL,
-           "state": state, **{lv: dict(v) for lv, v in out.items()}}
+    top = defaultdict(lambda: defaultdict(int))   # precinct -> votes in each top-of-ticket race, to measure coverage
+    TOP = ("President", "Governor", "U.S. Senate")
+    for rel in files:
+        for r in csv.DictReader(io.StringIO(read(rel, local))):
+            k = ((r.get("county") or "").strip().title(), (r.get("precinct") or "").strip()); off = (r.get("office") or "").strip()
+            if off == "Ballots Cast": t[k][0] += val(r["votes"])
+            elif off == "Registered Voters": t[k][1] += val(r["votes"])
+            elif off in TOP and (r.get("candidate") or "").strip() and not re.match(r"(?i)(total|under|over|write)", r.get("candidate") or ""):
+                top[k][off] += val(r["votes"])
+            if off in ("State Senate", "U.S. House") and num(r.get("district")):
+                dist[k]["ld" if off == "State Senate" else "cd"][num(r["district"])] += 1
+    acc = {lv: defaultdict(lambda: [0, 0, 0, 0, 0]) for lv in ("ld", "cd", "co", "state")}
+    for k in set(t) | set(top):
+        b, reg = t.get(k, (0, 0)); tv = max(top[k].values()) if top.get(k) else 0
+        ok = b > 0 and reg > 0   # precincts missing either count are left out of the rate
+        keys = [("co", k[0]), ("state", "AZ")] + [(lv, str(dist[k][lv].most_common(1)[0][0])) for lv in ("ld", "cd") if dist[k][lv]]
+        for lv, key in keys:
+            a = acc[lv][key]
+            a[3] += tv
+            if ok: a[0] += b; a[1] += reg; a[4] += tv
+    # coverage: share of the top-of-ticket votes that come from precincts with both counts
+    out = {lv: {k: [v[0], v[1], round(v[4] / v[3], 3) if v[3] else 0] for k, v in d.items()} for lv, d in acc.items()}
+    out["state"] = out["state"].get("AZ", [0, 0, 0])
+    return out
+
+
+def main(local=None):
+    res = {"source": "OpenElections precinct results from county official canvasses (2022, 2024, 2026 general elections)", "url": RAW, "years": {}}
+    for y, files in FILES.items():
+        try:
+            res["years"][y] = year(files, local); s = res["years"][y]["state"]
+            print(y, f"statewide {100 * s[0] / s[1]:.1f}% (coverage {s[2]:.3f})", "low-coverage counties:", {k: v[2] for k, v in res["years"][y]["co"].items() if v[2] < .97})
+        except Exception as e:
+            print("failed", y, e, file=sys.stderr)
+    if "2026" in res["years"]: res.update({k: res["years"]["2026"][k] for k in ("ld", "cd", "co", "state")})
     json.dump(res, open("data/turnout.json", "w"), separators=(",", ":"))
-    print("statewide", state, f"{100 * state[0] / state[1]:.1f}%", "ballots not placed in a district:", miss)
-    for lv in ("ld", "cd", "co"): print(lv, len(out[lv]), sorted((k, round(100 * v[0] / v[1], 1)) for k, v in out[lv].items())[:6])
 
 
 if __name__ == "__main__":
