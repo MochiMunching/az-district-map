@@ -141,6 +141,16 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   Superintendent, Mine Inspector, Corporation Commission, all eight propositions (Yes/No), and the 2024 presidential
   result matched by precinct name, so the precinct layer can colour by any of them or by the shift since 2024 (left grey
   where the precinct's registered voters changed by more than a third, a sign its boundary changed).
+- **Registration over time:** `scripts/registration.py` also reads the 2022, 2024 and 2026 general election reports
+  (`years` in `data/registration.json`); profiles show the Republican-minus-Democratic registration edge at each, and the
+  Rank table has its change since 2022.
+- **Ballot measures by district:** `scripts/measures.py` adds up the 2026 propositions' Yes and No votes by legislative
+  district, congressional district and county (`data/measures.json`, every county). Profiles list each measure's Yes
+  share there and statewide and whether it passed; the Rank table has a Yes-share measure for each proposition.
+- **My precinct:** "See my precinct" in the address card zooms to the precinct, outlines it, and opens every 2026 result
+  there (all statewide races and the eight propositions), its turnout and its 2024 presidential result, ready to print.
+- **Spanish profiles:** with Español on, a district or county profile's overview and election results (including
+  registration, turnout and ballot measures) are translated too.
 - **Rank summary:** "Copy summary" in the Rank table copies a short written summary (top three, bottom three, middle
   value) with a link to that ranking.
 - **Representatives in Spanish, and for all saved places:** the representatives card has an Español / English switch

@@ -194,7 +194,7 @@ ul.l li span:last-child{color:var(--mut);font-variant-numeric:tabular-nums;white
 .lnk{all:unset;cursor:pointer;color:var(--acc2);font-weight:600}
 ul.news{list-style:none;margin:4px 0;padding:0}ul.news li{padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.35}ul.news a{color:var(--ink);font-weight:600;text-decoration:none}ul.news a:hover{color:var(--acc2);text-decoration:underline}ul.news .meta{display:block;margin-top:2px}
 .rsel{padding:2px 0 6px 24px}.rsel select{font:inherit;font-size:12.5px;width:100%;max-width:260px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
-.bill-own{display:flex;margin:4px 0}.bill-own button{flex:1;font-size:11.5px;padding:4px 6px}.acmp-t td{white-space:normal}.acmp-t col.c1{width:28%}#acmp,#reps{position:fixed;inset:0;z-index:3000;background:#0007;display:flex;align-items:flex-start;justify-content:center;padding:28px 16px;overflow:auto}#acmp[hidden],#reps[hidden]{display:none}@media(max-width:700px){#acmp,#reps{padding:0}#acmp .cmp-card{border-radius:0;min-height:100vh;width:100%}}
+.bill-own{display:flex;margin:4px 0}.bill-own button{flex:1;font-size:11.5px;padding:4px 6px}.acmp-t td{white-space:normal}.acmp-t col.c1{width:28%}#acmp,#reps,#pctbox{position:fixed;inset:0;z-index:3000;background:#0007;display:flex;align-items:flex-start;justify-content:center;padding:28px 16px;overflow:auto}#acmp[hidden],#reps[hidden],#pctbox[hidden]{display:none}@media(max-width:700px){#acmp,#reps,#pctbox{padding:0}#acmp .cmp-card{border-radius:0;min-height:100vh;width:100%}}
 .bill-in{display:flex;align-items:center;gap:4px;font-size:12px;margin:3px 0}.bill-in input{font:inherit;font-size:13px;width:110px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}.bill-in span{color:var(--mut)}.realtg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);margin:2px 0 4px;cursor:pointer}
 .adx summary{cursor:pointer;font-size:12px;color:var(--acc2);margin:3px 0}.adx-r{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:2px 8px 2px 0;border-bottom:1px solid var(--line)}.adx-r span{min-width:0}.adx-r small{display:block;color:var(--mut);font-size:11px}.adx-r b{white-space:nowrap}.trt{display:inline-block;border:1.5px solid;border-radius:4px;padding:0 4px;font-size:11px;font-weight:600;margin:1px 0}
 .txt{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 2px}.txt th,.txt td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);font-weight:normal;vertical-align:top}.txt thead th{font-size:11.5px;color:var(--mut);font-weight:600}.txt tbody th{color:var(--ink)}.txt td{white-space:nowrap;text-align:right;width:1%}.txt tbody th{white-space:normal}.txmix .ebar{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 112px}.txmix .ev2{text-align:right}.txt thead th:not(:first-child){text-align:right}
@@ -447,11 +447,22 @@ const MODES = {
 function regRec(p) { const G = S.data.registration; if (!G) { need("registration"); return null; } const lv = txLv(p); return (G[lv] || {})[lv === "co" ? p.name : String(p.district)] || null; }
 const regShare = (p, k) => { const r = regRec(p); return r && r.T ? 100 * (r[k] || 0) / r.T : null; };
 const regLead = p => { const r = regRec(p); return r && r.T ? 100 * (r.R - r.D) / r.T : null; };   // Republican minus Democratic registration, points
+function measuresHTML(lv, key) {   // the 2026 ballot measures: Yes share here and statewide
+  const M = S.data.measures; if (!M) { need("measures"); return ""; }
+  const here = (M[lv] || {})[key]; if (!here) return "";
+  const yes = v => v && v[0] + v[1] ? 100 * v[0] / (v[0] + v[1]) : null;
+  return `<div style="font-weight:600;font-size:14px;margin-top:12px">Ballot measures, 2026</div><div class="scroll"><table style="margin-top:4px"><thead><tr><th>Measure</th><th>Yes here</th><th>Yes statewide</th><th>Result</th></tr></thead><tbody style="cursor:default">${M.props.map(pr => {
+    const a = yes(here[pr.k]), b = yes(M.state[pr.k]); return `<tr><td style="white-space:normal">Prop. ${esc(pr.k)}${pr.subject ? ` <span class="mut">${esc(pr.subject)}</span>` : ""}</td><td>${a == null ? "–" : a.toFixed(1) + "%"}</td><td>${b == null ? "–" : b.toFixed(1) + "%"}</td><td>${b == null ? "–" : b > 50 ? "Passed" : "Failed"}${a != null && b != null && (a > 50) !== (b > 50) ? ` <span class="mut">(${a > 50 ? "Yes" : "No"} won here)</span>` : ""}</td></tr>`; }).join("")}</tbody></table></div>`;
+}
+const propYes = (p, k) => { const M = S.data.measures; if (!M) { need("measures"); return null; } const lv = txLv(p), v = (M[lv] || {})[lv === "co" ? p.name : String(p.district)]; const q = v && v[k]; return q && q[0] + q[1] ? 100 * q[0] / (q[0] + q[1]) : null; };
 function regHTML(p, lv) {
   const r = regRec(p), G = S.data.registration; if (!r || !r.T) return "";
   const pc = k => (100 * (r[k] || 0) / r.T).toFixed(1) + "%", st = G.state, sp = k => st && st.T ? (100 * st[k] / st.T).toFixed(1) + "%" : "";
   const oth = (r.O || 0) + (r.L || 0) + (r.G || 0) + (r.NL || 0), soth = st ? st.O + st.L + st.G + st.NL : 0;
-  return `<p class="meta" style="margin:6px 0 0"><b>Active registered voters</b> (${fmt(r.T)}): Republican ${pc("R")} · Democratic ${pc("D")} · independent and other parties ${(100 * oth / r.T).toFixed(1)}%${st ? ` <span class="mut">(Arizona: R ${sp("R")} · D ${sp("D")} · other ${(100 * soth / st.T).toFixed(1)}%)</span>` : ""}. <span class="mut" style="font-size:12px">Secretary of State report, ${esc(G.as_of || "")}.</span></p>`;
+  const Y = G.years || {}, key = lv === "co" ? p.name : String(p.district), edge = y => { const q = ((Y[y] || {})[lv] || {})[key]; return q && q.T ? 100 * (q.R - q.D) / q.T : null; };
+  const yrs = ["2022", "2024", "2026"].filter(y => edge(y) != null), et = v => (v >= 0 ? "R+" : "D+") + Math.abs(v).toFixed(1);
+  const trend = yrs.length > 1 ? `<br><span style="font-size:12.5px">Registration edge at each general election: ${yrs.map(y => `${y} <b>${et(edge(y))}</b>`).join(" · ")}${(() => { const a = edge(yrs[0]), b = edge(yrs[yrs.length - 1]), d = b - a; return Math.abs(d) >= .05 ? ` (moved ${Math.abs(d).toFixed(1)} points toward ${d > 0 ? "Republicans" : "Democrats"} since ${yrs[0]})` : ""; })()}.</span>` : "";
+  return `<p class="meta" style="margin:6px 0 0"><b>Active registered voters</b> (${fmt(r.T)}): Republican ${pc("R")} · Democratic ${pc("D")} · independent and other parties ${(100 * oth / r.T).toFixed(1)}%${st ? ` <span class="mut">(Arizona: R ${sp("R")} · D ${sp("D")} · other ${(100 * soth / st.T).toFixed(1)}%)</span>` : ""}. <span class="mut" style="font-size:12px">Secretary of State report, ${esc(G.as_of || "")}.</span>${trend}</p>`;
 }
 function turnRec(p, yr = "2026") { const T = S.data.turnout; if (!T) { need("turnout"); return null; } const lv = txLv(p), Y = (T.years || {})[yr] || (yr === "2026" ? T : {});
   const r = (Y[lv] || {})[lv === "co" ? p.name : String(p.district)]; return r && r[1] && (r[2] == null || r[2] >= .95) ? r : null; }   // skip figures missing many precincts
@@ -1555,6 +1566,7 @@ function recentPanel(lv, d, p) {
   const own = p.el.own26;
   if (own) { const tot = own[own.length - 1].total, c = own.slice(0, -1);
     h += `<div style="font-weight:600;font-size:14px;margin-top:12px">${lv === "cd" ? "U.S. House" : "State Senate"} race, 2026</div><ul class="l">${c.map(x => `<li><span>${esc(x.n)}${x.p ? ` <span class="tag">${esc(x.p)}</span>` : ""}</span><span>${fmt(x.v)} · ${share(x.v, tot)}</span></li>`).join("")}</ul>`; }
+  h += measuresHTML(lv, lv === "co" ? p.name : String(d));
   return h + `<p class="note" style="margin:6px 0 0">Shares are of all votes cast for that office in the ${unit(lv)}, from certified county canvass results added up by precinct. Minor-party and write-in votes make up the rest. Margin is the Democrat's share minus the Republican's; the shift compares it with the 2024 presidential margin in the same ${unit(lv)}.</p>`;
 }
 
@@ -1650,6 +1662,8 @@ function summaryHTML() {
     return `<tr><th>${esc(r.label)}</th><td>${esc(r.d)} ${dS.toFixed(1)}%</td><td>${esc(r.r)} ${rS.toFixed(1)}%</td><td>${dS >= rS ? "D" : "R"} +${Math.abs(dS - rS).toFixed(1)}</td></tr>`; }).join("")}</table>`;
   // fact sheet extras: turnout, the 2024-to-2026 shift, representatives and taxes
   if (p.el) { const sh = shiftOf(p), tv = ["2022", "2024", "2026"].map(y => [y, turnOf(p, y)]);
+    { const M = S.data.measures, here = M && (M[lv] || {})[co ? p.name : String(d)];
+      if (here) h += `<p class="pv-p"><b>2026 ballot measures, Yes share here:</b> ${M.props.map(pr => { const v = here[pr.k]; return v && v[0] + v[1] ? `Prop. ${pr.k} ${(100 * v[0] / (v[0] + v[1])).toFixed(0)}%` : ""; }).filter(Boolean).join(" · ")}</p>`; }
     { const r = regRec(p); if (r && r.T) h += `<p class="pv-p"><b>Active registered voters</b> ${fmt(r.T)}: Republican ${(100 * r.R / r.T).toFixed(1)}% · Democratic ${(100 * r.D / r.T).toFixed(1)}% · independent and other ${(100 * (r.T - r.R - r.D) / r.T).toFixed(1)}%</p>`; }
     h += `<p class="pv-p">${sh != null ? `<b>Shift from President 2024 to Governor 2026:</b> ${Math.abs(sh).toFixed(1)} points toward ${sh >= 0 ? "Democrats" : "Republicans"}. ` : ""}${S.data.turnout ? `<b>Turnout:</b> ${tv.map(([y, v]) => `${y} ${v == null ? "–" : v.toFixed(1) + "%"}`).join(" · ")}` : ""}</p>`; }
   if (S.OH && (lv === "cd" || lv === "co")) {
@@ -1664,7 +1678,7 @@ function summaryHTML() {
   return h + `<p class="pv-src">Boundaries and 2020 population: Arizona Independent Redistricting Commission (2022 maps). Legislators: azleg.gov. Elections and turnout: ${esc(S.data.elections.meta.source)}. Federal officeholders: this site's hand-kept list. Income and taxes: IRS Statistics of Income.</p>`;
 }
 function printProfile(mode) {
-  const want = ["turnout", "taxes", "local_districts", "registration"].filter(n => !S.data[n]);   // the fact sheet waits for these small files
+  const want = ["turnout", "taxes", "local_districts", "registration", "measures"].filter(n => !S.data[n]);   // the fact sheet waits for these small files
   if (want.length) { want.forEach(n => need(n)); toast("Preparing the page…"); Promise.all(want.map(n => lazy[n])).then(() => printProfile(mode)); return; }
   const P = $("panel"), city = S.city, f = city ? cityData(city).f : feat(S.sel[0], S.sel[1]);
   const title = city ? city : dname(S.sel[0], f.properties);
@@ -2176,11 +2190,40 @@ Object.assign(ES_EXACT, {
 });
 ES_SUB.push([/^(\d+) on$/, "$1 activas"], [/^(\d+) headlines?$/, "$1 titulares"], [/^Look up address “(.+)”$/, "Buscar la dirección “$1”"], [/^Compare saved places \((\d+)\)$/, "Comparar lugares guardados ($1)"],
   [/^(\d+) sites$/, "$1 sitios"], [/^(\d+) open now$/, "$1 abiertos ahora"]);
+// ---------- Spanish for the profile overview and election results ----------
+Object.assign(ES_EXACT, {
+  "residents (2020 Census)": "residentes (Censo 2020)", "square miles": "millas cuadradas", "people per sq mi": "personas por milla cuadrada", "Senate": "Senado", "House": "Cámara",
+  "returning": "reelecto(a)", "switching": "cambia de cámara", "Demographics · share of population": "Demografía · proporción de la población", "NH white": "Blanco no hispano", "Black": "Negro",
+  "Asian / PI": "Asiático / isleño del Pacífico", "Native American": "Indígena", "Latino": "Latino",
+  "Recent election results in this district": "Resultados electorales recientes en este distrito", "Recent election results in this county": "Resultados electorales recientes en este condado",
+  "Statewide race": "Contienda estatal", "Margin": "Margen", "Shift vs. President 2024": "Cambio vs. presidente 2024", "baseline": "referencia",
+  "Governor 2026": "Gobernador(a) 2026", "Attorney General 2026": "Fiscal General 2026", "Secretary of State 2026": "Secretario(a) de Estado 2026", "President 2024": "Presidente 2024",
+  "U.S. Senate 2024": "Senado de EE. UU. 2024", "Governor 2022": "Gobernador(a) 2022", "U.S. Senate 2022": "Senado de EE. UU. 2022", "State Senate race, 2026": "Elección al Senado estatal, 2026",
+  "U.S. House race, 2026": "Elección a la Cámara de EE. UU., 2026", "Ballot measures, 2026": "Medidas electorales, 2026", "Measure": "Medida", "Yes here": "Sí aquí", "Yes statewide": "Sí en el estado",
+  "Result": "Resultado", "Passed": "Aprobada", "Failed": "Rechazada", "Cities and towns": "Ciudades y pueblos", "Counties · share of district area": "Condados · proporción del área del distrito",
+  "Overlapping congressional districts · share of area": "Distritos congresionales superpuestos · proporción del área", "Overlapping legislative districts · share of area": "Distritos legislativos superpuestos · proporción del área",
+  "Active registered voters": "Votantes inscritos activos", "Turnout": "Participación", "(Yes won here)": "(ganó el Sí aquí)", "(No won here)": "(ganó el No aquí)",
+  "vehicle-miles taxes": "impuestos por millas recorridas", "taxes on vehicle miles traveled": "impuestos por millas recorridas", "ban on preferential treatment (DEI)": "prohibición de trato preferencial (DEI)",
+  "voter ID and election rules": "identificación del votante y reglas electorales", "cap on food sales taxes": "tope al impuesto sobre alimentos", "drug cartels as terrorist organizations": "carteles como organizaciones terroristas",
+  "student athletics (transgender athletes)": "atletismo estudiantil (atletas transgénero)", "photo enforcement (speed and red-light cameras)": "cámaras de velocidad y semáforo", "school district classroom spending": "gasto escolar en el aula",
+});
+ES_SUB.push(
+  [/^(\d+(?:\.\d+)?) toward (D|R)$/, "$1 hacia $2"], [/^vs\. ideal ([\d,]+) \(([-+\d.]+%)\)$/, "vs. ideal $1 ($2)"],
+  [/^Current members · (\d+)th Legislature, (\d)nd Regular Session \((\d{4})\)$/, "Miembros actuales · $1.ª Legislatura, $2.ª sesión ordinaria ($3)"], [/^Members-elect · (\d+)th Legislature \(Jan (\d{4})\)$/, "Electos · $1.ª Legislatura (enero de $2)"],
+  [/^Citizen voting-age population · ([\d,]+)$/, "Población ciudadana en edad de votar · $1"], [/^Voting-age population \(18\+\): ([\d,]+)\.$/, "Población en edad de votar (18+): $1."],
+  [/^(\d+)% of city area · ([\d,]+)$/, "$1% del área de la ciudad · $2"], [/^All (legislative districts|congressional districts|counties)$/, (m, k) => ({ "legislative districts": "Todos los distritos legislativos", "congressional districts": "Todos los distritos congresionales", counties: "Todos los condados" }[k])],
+  [/\s?\(ballots ÷ registered voters\): /, " (boletas ÷ votantes inscritos): "], [/Registration edge at each general election: /, "Ventaja de registro en cada elección general: "],
+  [/\s?\(moved ([\d.]+) points toward (Republicans|Democrats) since (\d{4})\)\./, (m, a, b, c) => ` (se movió ${a} puntos hacia los ${b === "Republicans" ? "republicanos" : "demócratas"} desde ${c}).`],
+  [/Republican ([\d.]+%) · Democratic ([\d.]+%) · independent and other parties ([\d.]+%)/, "republicanos $1 · demócratas $2 · independientes y otros partidos $3"], [/\(Arizona: R /, "(Arizona: R "], [/ · other ([\d.]+%)\)/, " · otros $1)"],
+  [/^Secretary of State report, (.+)\.$/, "Informe de la Secretaría de Estado, $1."],
+  [/^– means the county results.*$/, "– significa que los resultados del condado de ese año no incluyen la participación de gran parte de esta zona."],
+  [/^Shares are of all votes cast for that office.*$/, "Los porcentajes son del total de votos para ese cargo, según los escrutinios oficiales de los condados sumados por precinto; terceros partidos y votos por escrito completan el resto. El margen es el porcentaje demócrata menos el republicano; el cambio lo compara con el margen presidencial de 2024 en la misma zona."],
+  [/^(Hobbs|Mayes|Fontes|Harris|Gallego|Kelly) \(D\) /, "$1 (D) "]);
 const ES_PH = { "Search an address, city, county, legislator or district": "Busque una dirección, ciudad, condado, legislador o distrito", "Find a layer (e.g. bus, heat, schools)": "Buscar una capa (p. ej., autobús, calor, escuelas)" };
 function watchSpanishUI() {
   document.documentElement.lang = "es";
   const roots = [document.querySelector("header"), $("layers"), $("dtdock"), $("legend"), $("hits")].filter(Boolean);
-  const run = () => { roots.forEach(toSpanish); document.querySelectorAll(".dtabs-in, .ptop").forEach(toSpanish);
+  const run = () => { roots.forEach(toSpanish); document.querySelectorAll(".dtabs-in, .ptop, #dp-overview, #panel .phead, #panel .back").forEach(toSpanish);
     document.querySelectorAll("[placeholder]").forEach(e => { if (ES_PH[e.placeholder]) e.placeholder = ES_PH[e.placeholder]; }); };
   run(); const ob = new MutationObserver(() => { ob.disconnect(); run(); [...roots, $("panel")].forEach(r => ob.observe(r, { childList: true, subtree: true })); });
   [...roots, $("panel")].forEach(r => ob.observe(r, { childList: true, subtree: true }));
@@ -2785,7 +2828,11 @@ const RANK = [
     ["regR", "Registered Republicans (share of active voters)", v => v.toFixed(1) + "%", x => x.p ? regShare(x.p, "R") : null],
     ["regD", "Registered Democrats (share of active voters)", v => v.toFixed(1) + "%", x => x.p ? regShare(x.p, "D") : null],
     ["regO", "Registered independent or other party", v => v.toFixed(1) + "%", x => { if (!x.p) return null; const r = regRec(x.p); return r && r.T ? 100 * (r.T - r.R - r.D) / r.T : null; }],
+    ["regChg", "Registration edge change, 2022 to 2026 (points toward R)", v => (v > 0 ? "+" : "") + v.toFixed(1), x => { if (!x.p) return null; const G = S.data.registration, Y = G && G.years; if (!Y || !Y["2022"]) return null;
+      const lv = txLv(x.p), k = lv === "co" ? x.p.name : String(x.p.district), a = (Y["2022"][lv] || {})[k], b = (G[lv] || {})[k]; return a && b && a.T && b.T ? 100 * ((b.R - b.D) / b.T - (a.R - a.D) / a.T) : null; }],
     ["regLead", "Registration edge: Republicans minus Democrats (points)", v => (v > 0 ? "R+" : v < 0 ? "D+" : "") + Math.abs(v).toFixed(1), x => x.p ? regLead(x.p) : null],
+    ...Object.entries({ 141: "vehicle-miles taxes", 142: "preferential treatment (DEI)", 144: "voter ID and election rules", 316: "food sales tax cap", 317: "cartels as terrorist groups", 318: "student athletics", 319: "speed and red-light cameras", 320: "school classroom spending" })
+      .map(([n, subj]) => ["prop" + n, `Prop. ${n} Yes share (${subj})`, v => v.toFixed(1) + "%", x => x.p ? propYes(x.p, n) : null]),
     ["turn26", "Turnout 2026 (ballots ÷ registered voters)", v => v.toFixed(1) + "%", x => x.p ? turnOf(x.p) : null],
     ["turn24", "Turnout 2024", v => v.toFixed(1) + "%", x => x.p ? turnOf(x.p, "2024") : null],
     ["turnchg", "Turnout change, 2022 to 2026 (points)", v => (v > 0 ? "+" : "") + v.toFixed(1), x => { if (!x.p) return null; const a = turnOf(x.p, "2026"), b = turnOf(x.p, "2022"); return a == null || b == null ? null : a - b; }]]],
@@ -2812,7 +2859,7 @@ const RLV = { cities: "Cities and towns", ld: "Legislative districts", cd: "Cong
 function openRank(metric, lvl) {
   S.rank = { k: metric && RANKF[metric] ? metric : (S.rank && S.rank.k) || "pop", dir: -1, q: "", lv: RLV[lvl] ? lvl : (S.rank && S.rank.lv) || "cities" };
   if (S.cmp) { S.cmp = null; const c = $("cmp"); if (c) c.hidden = true; }
-  for (const n of ["housing", "broadband", "safety_health", "energy", "heat", "commute", "taxes", "turnout", "registration"]) need(n);
+  for (const n of ["housing", "broadband", "safety_health", "energy", "heat", "commute", "taxes", "turnout", "registration", "measures"]) need(n);
   needTransport(); needTraffic();
   let box = $("rank");
   if (!box) { box = document.createElement("div"); box.id = "rank"; box.className = "cmpwrap"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-labelledby", "rankTitle"); document.body.append(box);
@@ -3328,7 +3375,9 @@ function addrCard(m, w) {
   svTxt(savedPlaces().some(x => samePlace(x, m))); sv.onclick = () => svTxt(toggleSaved(m));
   localReps(m.lat, m.lon, co && co.name, ci && ci.name).then(h => { const el = pe.querySelector(".ad-loc"); if (el) { el.innerHTML = h; grow(); } });
   { const el = pe.querySelector(".adpct"); el.innerHTML = `<p class="meta" style="font-size:11.5px;margin:0 0 4px">Finding your voting precinct…</p>`;
-    precinctAt(m.lat, m.lon).then(pc => { el.innerHTML = pc ? `<div class="ad-r ad-n"><b>Voting precinct ${esc(String(pc.num))}${pc.name ? " · " + esc(pc.name) : ""}</b>${pc.res ? `<span style="font-size:12px">2026 results in this precinct:<br>${pctResHTML(pc.res)}${turnTxt(pc.res) ? "<br>" + turnTxt(pc.res) : ""}${shiftTxt(pc.res) ? "<br>" + shiftTxt(pc.res) : ""}</span>${pctMoreHTML(pc.res) ? `<details style="font-size:12px;margin-top:2px"><summary>Other 2026 races and ballot measures here</summary>${pctMoreHTML(pc.res)}</details>` : ""}` : ""}<span>from ${esc(co.name)} County's ${pc.yr ? pc.yr + " " : ""}precinct map; your sample ballot and voter card show the official one</span></div>` : ""; grow(); }); }
+    precinctAt(m.lat, m.lon).then(pc => { el.innerHTML = pc ? `<div class="ad-r ad-n"><b>Voting precinct ${esc(String(pc.num))}${pc.name ? " · " + esc(pc.name) : ""}</b>${pc.res ? `<span style="font-size:12px">2026 results in this precinct:<br>${pctResHTML(pc.res)}${turnTxt(pc.res) ? "<br>" + turnTxt(pc.res) : ""}${shiftTxt(pc.res) ? "<br>" + shiftTxt(pc.res) : ""}</span>${pctMoreHTML(pc.res) ? `<details style="font-size:12px;margin-top:2px"><summary>Other 2026 races and ballot measures here</summary>${pctMoreHTML(pc.res)}</details>` : ""}` : ""}<span>from ${esc(co.name)} County's ${pc.yr ? pc.yr + " " : ""}precinct map; your sample ballot and voter card show the official one</span><button class="lnk adpctgo" style="margin-top:4px;font-size:12.5px">See my precinct: map and full results</button></div>` : "";
+      const b = el.querySelector(".adpctgo"); if (b) b.onclick = () => { map.closePopup(); openPrecinct(pc, m); };
+      grow(); }); }
   pe.querySelector(".adprint").onclick = () => { const c = pe.querySelector(".ic").cloneNode(true); c.querySelectorAll("button.adcmp,button.adprint,button.adreps,.adsave").forEach(x => x.remove());
     c.querySelectorAll("details").forEach(x => x.open = true); c.querySelectorAll("input").forEach(x => x.replaceWith(document.createTextNode(x.value))); c.querySelectorAll(".bill-own").forEach(x => x.remove());
     printHTML(m.label, c.innerHTML); };
@@ -3412,7 +3461,8 @@ function pctResHTML(res) {
   return PRACES.map(([k, race, dn, rn]) => { const [d, r, t] = res.v[k] || []; if (!t) return "";
     return `${race}: ${dn} ${(100 * d / t).toFixed(0)}% · ${rn} ${(100 * r / t).toFixed(0)}%`; }).filter(Boolean).join("<br>");
 }
-const PROP_NOTE = { p319: "speed and red-light cameras" };   // short subjects where known; the full text is in the state's publicity pamphlet
+const PROP_NOTE = { p141: "vehicle-miles taxes", p142: "preferential treatment (DEI)", p144: "voter ID and election rules", p316: "food sales tax cap",
+  p317: "cartels as terrorist groups", p318: "student athletics", p319: "speed and red-light cameras", p320: "school classroom spending" };   // short subjects; the full text is in the state's publicity pamphlet
 function pctMoreHTML(res) {   // the other 2026 statewide races and the ballot measures, two-party share or Yes share
   const R = ((S.data.precinct_results || {}).races || []); if (!res || !res.v) return "";
   const two = R.filter(r => !r.yesno && !PRACES.some(p => p[0] === r.k)).map(r => { const [d, x, t] = res.v[r.k] || []; return t ? `${esc(r.label)}: D ${(100 * d / t).toFixed(0)}% · R ${(100 * x / t).toFixed(0)}%` : ""; }).filter(Boolean);
@@ -3463,6 +3513,34 @@ function precinctLayer() {
     S.layers.precincts.eachLayer(pl => { const res = pctRes(pl.x), c = pctColour(res, mode);
       pl.setStyle({ fillColor: c || "#6b5b95", fillOpacity: c ? .55 : .03 }); }); }
   S.layers.precincts.addTo(map);
+}
+// ---------- my precinct: zoom to it and show every 2026 result there ----------
+function openPrecinct(pc, m) {
+  const P = S.data.precincts, x = (P.d || []).find(q => q.county === pc.county && q.n === pc.num); if (!x) return;
+  const cb = document.querySelector("#layers input[data-l=precincts]"); if (cb && !cb.checked) { cb.checked = true; applyLayers(); }
+  map.fitBounds([[x.bb[1], x.bb[0]], [x.bb[3], x.bb[2]]], { padding: [40, 40], maxZoom: 15 });
+  if (S.pctHi) S.pctHi.remove();
+  const polys = Array.isArray(x.r[0][0][0]) ? x.r : x.r.map(r => [r]);
+  S.pctHi = L.polygon(polys.map(p => p.map(r => r.map(([lo, la]) => [la, lo]))), { renderer: R.hi, interactive: false, color: "#6b5b95", weight: 4, fill: false }).addTo(map);
+  const res = pc.res || {}, R0 = (S.data.precinct_results || {}).races || [], v = res.v || {};
+  const pc1 = (a, t) => t ? (100 * a / t).toFixed(1) + "%" : "–";
+  const rows = R0.map(r => { const q = v[r.k]; if (!q || !q[2]) return "";
+    return r.yesno ? `<tr><th scope="row">${esc(r.label)}${PROP_NOTE[r.k] ? ` <span class="mut">${esc(PROP_NOTE[r.k])}</span>` : ""}</th><td>Yes ${fmt(q[0])} (${pc1(q[0], q[0] + q[1])})</td><td>No ${fmt(q[1])} (${pc1(q[1], q[0] + q[1])})</td></tr>`
+      : `<tr><th scope="row">${esc(r.label)}</th><td>Democrat ${fmt(q[0])} (${pc1(q[0], q[2])})</td><td>Republican ${fmt(q[1])} (${pc1(q[1], q[2])})</td></tr>`; }).join("");
+  const p24 = res.p24, sh = pctShift(res);
+  let box = $("pctbox");
+  if (!box) { box = document.createElement("div"); box.id = "pctbox"; box.className = "cmpwrap"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); document.body.append(box);
+    box.addEventListener("click", e => { if (e.target === box) box.hidden = true; }); addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) box.hidden = true; }); }
+  box.hidden = false;
+  const v1 = VOTE[pc.county];
+  box.innerHTML = `<div class="cmp-card" style="max-width:720px"><div class="cmp-top"><h2>Precinct ${esc(String(pc.num))}${pc.name ? " · " + esc(pc.name) : ""} <span class="mut" style="font-size:15px">${esc(pc.county)} County</span></h2><div class="cmp-act"><button class="pbtn" id="pctPrint">Print</button><button class="pbtn" id="pctClose">Show on map ✕</button></div></div>
+    <div class="cmp-scroll">
+      <p class="meta">${res.t && res.t[1] ? `<b>Turnout 2026:</b> ${fmt(res.t[0])} ballots from ${fmt(res.t[1])} registered voters (${pc1(res.t[0], res.t[1])}). ` : ""}${p24 && p24[2] ? `<b>President 2024 here:</b> Harris ${pc1(p24[0], p24[2])} · Trump ${pc1(p24[1], p24[2])}. ` : ""}${sh != null ? `<b>Shift to Governor 2026:</b> ${Math.abs(sh).toFixed(1)} points toward ${sh >= 0 ? "Democrats" : "Republicans"}.` : p24 ? "The precinct's size changed a lot since 2024, so no shift is shown." : ""}</p>
+      <table class="cmp-t reps-t"><thead><tr><th>2026 contest</th><th></th><th></th></tr></thead><tbody>${rows}</tbody></table>
+      <p class="meta" style="margin-top:10px"><b>Your ballot:</b> your county mails a sample ballot before each election and lists it online. <a href="https://my.arizona.vote/WhereToVote.aspx" target="_blank" rel="noopener">Arizona polling place lookup</a>${v1 ? ` · <a href="${v1[0]}" target="_blank" rel="noopener">${esc(v1[1])}</a> · ${v1[2]}` : ""}.</p>
+      <p class="note">Precinct boundaries: ${esc(pc.county)} County's ${pc.yr ? pc.yr + " " : ""}precinct map. Results: county official canvasses via OpenElections. Democrat and Republican columns are the two major-party candidates; Corporation Commission adds both seats. Measures: Yes and No votes.</p></div></div>`;
+  $("pctClose").onclick = () => box.hidden = true;
+  $("pctPrint").onclick = () => printHTML(`Precinct ${pc.num}${pc.name ? " · " + pc.name : ""}, ${pc.county} County`, box.querySelector(".cmp-scroll").innerHTML);
 }
 // ---------- where to vote: official lookup tools by county ----------
 const VOTE = {
