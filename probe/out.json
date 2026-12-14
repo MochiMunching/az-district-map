@@ -1,0 +1,662 @@
+{
+ "vm": {
+  "status": 200,
+  "len": 7210122,
+  "files": [
+   "trips.txt",
+   "agency.txt",
+   "areas.txt",
+   "calendar_dates.txt",
+   "directions.txt",
+   "feed_info.txt",
+   "frequencies.txt",
+   "routes.txt",
+   "shapes.txt",
+   "stop_areas.txt",
+   "stop_times.txt",
+   "stops.txt",
+   "transfers.txt"
+  ],
+  "routes.txt": [
+   "route_id,agency_id,route_short_name,route_long_name,route_desc,route_type,route_url,route_color,route_text_color,route_division,alt_route_type",
+   "0,1,0,\"Central Ave\",,3,,591769,FFFFFF,PHNS,704",
+   "1,1,1,\"Washington St\",,3,,591769,FFFFFF,PHNS,704",
+   "3,1,3,\"Van Buren St\",,3,,591769,FFFFFF,PHW,704",
+   "7,1,7,\"7th St\",,3,,591769,FFFFFF,PHNS,704",
+   "7s,1,7s,\"7th St\",,3,,591769,FFFFFF,PHNS,704"
+  ],
+  "feed_info.txt": [
+   "feed_publisher_name,feed_publisher_url,feed_lang,feed_start_date,feed_end_date,feed_version,feed_contact_email,feed_contact_url",
+   "City of Phoenix,https://www.phoenix.gov/publictransit,en,20261026,20270124,GTFS_v4.5_20260914,pubtrans@phoenix.gov,https://www.phoenix.gov/publictransit/contactus"
+  ],
+  "agency.txt": [
+   "agency_id,agency_name,agency_url,agency_timezone,agency_lang,agency_phone,agency_email",
+   "1,Valley Metro,https://www.valleymetro.org/,America/Phoenix,en,602-253-5000,csr@valleymetro.org",
+   "10,Phoenix Sky Harbor International Airport,https://www.skyharbor.com,America/Phoenix,en,602-273-3300,skyharbor@phoenix.gov"
+  ],
+  "trips_head": [
+   "route_id,service_id,trip_id,trip_headsign,direction_id,block_id,shape_id,short_trip_no",
+   "A,A_Saturday_30_2610-VMR_0000010,24693855,\"Gilbert Rd/Main St\",0,,A0022,54030",
+   "A,A_Saturday_30_2610-VMR_0000010,24693856,\"Gilbert Rd/Main St\",0,,A0023,54032"
+  ],
+  "st_head": [
+   "trip_id,arrival_time,departure_time,stop_id,stop_sequence,pickup_type,drop_off_type,timepoint,early_allowed",
+   "24395600,05:00:00,05:00:00,SKTR1,1,0,0,1,",
+   "24395600,05:03:00,05:03:20,SKTR2,2,0,0,1,"
+  ]
+ },
+ "st": {
+  "status": 404,
+  "len": 169217
+ },
+ "s:\"Supervisor Districts\" Maricopa": [
+  [
+   "Maricopa County Supervisor Districts (2012-2023)",
+   "MaricopaElectionsGIS",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Supervisor_Districts_(2012-2023)/FeatureServer",
+   1768589434000
+  ],
+  [
+   "Maricopa County Supervisor Districts (2002-2011)",
+   "MaricopaElectionsGIS",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Supervisor_Districts_(2002-2011)/FeatureServer",
+   1768589412000
+  ],
+  [
+   "Maricopa County Supervisor Districts (2023-)",
+   "MaricopaElectionsGIS",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Supervisor_Districts_(2024-)/FeatureServer",
+   1768589453000
+  ],
+  [
+   "Maricopa County Voting Precincts (2022-2025)",
+   "MaricopaElectionsGIS",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Voting_Precincts_(2022-)/FeatureServer",
+   1768589721000
+  ],
+  [
+   "Maricopa County Voting Precincts (2026-)",
+   "MaricopaElectionsGIS",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Voting_Precincts_(2026_)/FeatureServer",
+   1768589792000
+  ],
+  [
+   "Maricopa_Voting_Precincts_MWS_fa",
+   "mamostaf_asu",
+   "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/maricopa_voting_precincts_mws_fa/FeatureServer",
+   1795021525000
+  ],
+  [
+   "Maricopa_County_Voting_Precincts",
+   "mcmartinezaz",
+   "https://services6.arcgis.com/XXIBGXjuX5ynzm1i/arcgis/rest/services/Maricopa_County_Voting_Precincts/FeatureServer",
+   1758752320000
+  ],
+  [
+   "SupervisorDistricts2022",
+   "ENV_LopezA",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/SupervisorDistricts2022/FeatureServer",
+   1659470598000
+  ],
+  [
+   "Maricopa Supervisorial Districts",
+   "GIO_DamianD",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Supervisor_Districts/FeatureServer",
+   1597946541000
+  ],
+  [
+   "Maricopa County Voting Precints (2022-)___KLL",
+   "kleightn_asu",
+   "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/maricopa_county_voting_precincts_(2022-)_py_KLL/FeatureServer",
+   1780821089000
+  ],
+  [
+   "Maricopa Voting Precincts",
+   "jkrom_asu",
+   "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/Maricopa_Precincts_Krom_v2/FeatureServer",
+   1780098383000
+  ],
+  [
+   "SupervisorDistrict",
+   "William.McConahey@Maricopa.gov_Maricopa",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/SupervisorDistrict/FeatureServer",
+   1790869999000
+  ],
+  [
+   "Maricopa County Voting Precints___CJM",
+   "cjmcclu4_asu",
+   "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/Maricopa_County_Voting_Precincts_(2022-)_-5891854110106741735/FeatureServer",
+   1780283093000
+  ],
+  [
+   "Maricopa County Voting Precincts 2022___SKH",
+   "sharman5_asu",
+   "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/Maricopa_County_Voting_Precincts_2022_v2/FeatureServer",
+   1757730796000
+  ],
+  [
+   "Maricopa_County_Voting_Precincts_(2022_)__5891854110106741735",
+   "aschmi85_asu",
+   "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/Maricopa_County_Voting_Precincts_(2022_)__5891854110106741735/FeatureServer",
+   1780512601000
+  ]
+ ],
+ "s:\"Supervisor Districts\" Pima": [
+  [
+   "Pima_County_Board_of_Supervisors_Districts_2020_Election",
+   "nogara_uagis",
+   "https://services1.arcgis.com/Ezk9fcjSUkeadg6u/arcgis/rest/services/Pima_County_Board_of_Supervisors_Districts_2020_Election/FeatureServer",
+   1601585896000
+  ],
+  [
+   "Pima County Supervisor Districts",
+   "City_Of_Tucson",
+   "https://mapdata.tucsonaz.gov/arcgis/rest/services/IT/ZoomTucson/MapServer/12",
+   1701735913000
+  ],
+  [
+   "pc_ball_fields",
+   "AGONRPRpblsh",
+   "https://services2.arcgis.com/UTBp78iglGpbqp1B/arcgis/rest/services/pc_ball_fields/FeatureServer",
+   1715112071000
+  ],
+  [
+   "County Supervisor Districts - HFL",
+   "Daniel.Jackson_Reeves4@tucsonaz.gov_cotgis",
+   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/CountySupDist_HFL/FeatureServer",
+   1794344902000
+  ],
+  [
+   "EELS_Map_09_25_WFL1",
+   "chad.barnett@pima.gov_Pima",
+   "https://services2.arcgis.com/UTBp78iglGpbqp1B/arcgis/rest/services/EELS_Map_09_25_WFL1/FeatureServer",
+   1746057730000
+  ],
+  [
+   "EELS_Map_09_19_WFL1",
+   "chad.barnett@pima.gov_Pima",
+   "https://services2.arcgis.com/UTBp78iglGpbqp1B/arcgis/rest/services/EELS_Map_09_19_WFL1/FeatureServer",
+   1746057728000
+  ],
+  [
+   "2027_Proposed_Bonds_Nov12_Version view",
+   "olga.constantino@pima.gov_Pima",
+   "https://services2.arcgis.com/UTBp78iglGpbqp1B/arcgis/rest/services/2027_Proposed_Bonds_Nov12_Version_view/FeatureServer",
+   1796941609000
+  ],
+  [
+   "CPO_dist_BOS",
+   "julia.jones@pima.gov_Pima",
+   "https://services2.arcgis.com/UTBp78iglGpbqp1B/arcgis/rest/services/CPO_dist_BOS/FeatureServer",
+   1782919741000
+  ],
+  [
+   "Election Day Vote Centers",
+   "julia.jones@pima.gov_Pima",
+   "https://services2.arcgis.com/UTBp78iglGpbqp1B/arcgis/rest/services/Primary_2024_Vote_Centers/FeatureServer",
+   1782919569000
+  ],
+  [
+   "Pima County Supervisor Districts",
+   "AGO103881",
+   "https://utility.arcgis.com/usrsvcs/servers/f4e2c00e61d04170bc3f6edd04a4665f/rest/services/Boundaries/Districts/MapServer/8",
+   1504027961000
+  ],
+  [
+   "Board of Supervisor Districts - Pima County",
+   "City_Of_Tucson",
+   "https://utility.arcgis.com/usrsvcs/servers/94d6ec0fedbc49d7a5452aab2ca8d679/rest/services/PublicMaps/Boundaries/MapServer/11",
+   1788537451000
+  ]
+ ],
+ "s:\"Supervisorial Districts\" Arizona": [
+  [
+   "Maricopa County Supervisor Districts (2023-)",
+   "MaricopaElectionsGIS",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Supervisor_Districts_(2024-)/FeatureServer",
+   1768589453000
+  ],
+  [
+   "Maricopa County Supervisor Districts (2002-2011)",
+   "MaricopaElectionsGIS",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Supervisor_Districts_(2002-2011)/FeatureServer",
+   1768589412000
+  ],
+  [
+   "Maricopa County Supervisor Districts (2012-2023)",
+   "MaricopaElectionsGIS",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Supervisor_Districts_(2012-2023)/FeatureServer",
+   1768589434000
+  ],
+  [
+   "Maricopa Supervisorial Districts",
+   "GIO_DamianD",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Supervisor_Districts/FeatureServer",
+   1597946541000
+  ],
+  [
+   "Supervisor District Pre Redistrict",
+   "OET_SutterJ",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Supervisor_District_Pre_Redistrict/FeatureServer",
+   1735849711000
+  ],
+  [
+   "SupervisorDistricts2022",
+   "ENV_LopezA",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/SupervisorDistricts2022/FeatureServer",
+   1659470598000
+  ],
+  [
+   "Az Maricopa County Supervisor Districts (2023-)",
+   "Chelsea.George@trulieve.com_Trulieve",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Supervisor_Districts_(2024-)/FeatureServer",
+   1792191736000
+  ],
+  [
+   "TSP 2040 Data",
+   "mike.huff@burgessniple.com",
+   "https://services2.arcgis.com/jCPZmQjF0kIPAohC/arcgis/rest/services/TSP_2040_Data/FeatureServer",
+   1773248819000
+  ]
+ ],
+ "s:\"Council Districts\" Phoenix": [
+  [
+   "Council_Districts",
+   "City_of_Phoenix",
+   "https://services.arcgis.com/cfKakmeHE95cgeEK/arcgis/rest/services/Council_Districts/FeatureServer",
+   1792681727000
+  ],
+  [
+   "Council_Districts_OLD",
+   "City_of_Phoenix",
+   "https://services.arcgis.com/cfKakmeHE95cgeEK/arcgis/rest/services/Council_Districts_PF/FeatureServer",
+   1792681723000
+  ],
+  [
+   "Eviction Filings by Council Districts",
+   "City_of_Phoenix",
+   "https://maps.phoenix.gov/pub/rest/services/Public/Eviction_Filings_HSD/MapServer/1",
+   1792681695000
+  ],
+  [
+   "Council District",
+   "City_of_Phoenix",
+   "https://maps.phoenix.gov/pub/rest/services/Public/Council_Districts/MapServer/0",
+   1758821136000
+  ],
+  [
+   "Council_Districts_and_Members",
+   "lewatkin_asu",
+   "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/Council_Districts_and_Members/FeatureServer",
+   1634059579000
+  ],
+  [
+   "Maricopa County High School Wards",
+   "MaricopaElectionsGIS",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_High_School_Wards/FeatureServer",
+   1768588901000
+  ],
+  [
+   "Maricopa County City Council Districts",
+   "MaricopaElectionsGIS",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_City_Council_Districts/FeatureServer",
+   1768586782000
+  ],
+  [
+   "Eviction Filings",
+   "City_of_Phoenix",
+   "https://maps.phoenix.gov/pub/rest/services/Public/Eviction_Filings_HSD/MapServer/0",
+   1792681683000
+  ],
+  [
+   "Fataloverdosesbycouncildistrict_Phoenix",
+   "William.McConahey@Maricopa.gov_Maricopa",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Fataloverdosesbycouncildistrict_Phoenix/FeatureServer",
+   1790869752000
+  ],
+  [
+   "Nonfataloverdosesbycouncildistrict_Phoenix",
+   "William.McConahey@Maricopa.gov_Maricopa",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Nonfataloverdosesbycouncildistrict_Phoenix/FeatureServer",
+   1790870193000
+  ],
+  [
+   "Phoenix Council Districts",
+   "michael.schwartz",
+   "https://maps.phoenix.gov/pub/rest/services/Public/CD/MapServer/0",
+   1739487714000
+  ],
+  [
+   "ArtsNCulture",
+   "City_of_Phoenix",
+   "https://services.arcgis.com/cfKakmeHE95cgeEK/arcgis/rest/services/ArtsNCulture/FeatureServer",
+   1790259912000
+  ],
+  [
+   "Maricopa County High School Wards",
+   "joe.evans.aist",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_High_School_Wards/FeatureServer",
+   1772066383000
+  ],
+  [
+   "Phoenix City Council Districts",
+   "grs_asu",
+   "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/Phoenix_City_Council_Districts/FeatureServer",
+   1698693232000
+  ],
+  [
+   "AZ_Phoenix_Council_District",
+   "skitche4_asu",
+   "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/AZ_Phoenix_Council_District/FeatureServer",
+   1679506282000
+  ]
+ ],
+ "s:Tucson Wards": [
+  [
+   "Tucson Equity Priority Index (TEPI): Ward 3 Census Block Groups",
+   "lsharp1_cotgis",
+   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/TEPI_Ward3BlkGrps_20250131/FeatureServer",
+   1796673655000
+  ],
+  [
+   "Tucson Equity Priority Index (TEPI): Ward 2 Census Block Groups",
+   "lsharp1_cotgis",
+   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/TEPI_Ward2BlkGrps_20250131/FeatureServer",
+   1796673663000
+  ],
+  [
+   "Tucson Equity Priority Index (TEPI): Ward 6 Census Block Groups",
+   "lsharp1_cotgis",
+   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/TEPI_Ward6BlkGrps_20250203/FeatureServer",
+   1796761482000
+  ],
+  [
+   "Tucson Equity Priority Index (TEPI): Ward 4 Census Block Groups",
+   "lsharp1_cotgis",
+   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/TEPI_Ward4BlkGrps_20250203/FeatureServer",
+   1796673647000
+  ],
+  [
+   "Tucson Equity Priority Index (TEPI): Ward 1 Census Block Groups",
+   "lsharp1_cotgis",
+   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/TEPI_Ward1BlkGrps_20250130/FeatureServer",
+   1796673668000
+  ],
+  [
+   "Tucson Equity Priority Index (TEPI): Ward 5 Census Tracts",
+   "lsharp1_cotgis",
+   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/Ward5_CensusTracts_20250506/FeatureServer",
+   1746651700000
+  ],
+  [
+   "Tucson Equity Priority Index (TEPI): Ward 4 Census Tracts",
+   "lsharp1_cotgis",
+   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/Ward4_CensusTracts_20250506/FeatureServer",
+   1746651302000
+  ],
+  [
+   "Tucson Equity Priority Index (TEPI): Ward 2 Census Tracts",
+   "lsharp1_cotgis",
+   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/Ward2_TEPI_CensusTracts_20250506/FeatureServer",
+   1746650890000
+  ],
+  [
+   "Tucson Equity Priority Index (TEPI): Ward 6 Census Tracts",
+   "lsharp1_cotgis",
+   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/Ward6_CensusTracts_20250506/FeatureServer",
+   1746652051000
+  ],
+  [
+   "Tucson Equity Priority Index (TEPI): Ward 1 Census Tracts",
+   "lsharp1_cotgis",
+   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/Ward1_TEPI_CensusTracts_20250506/FeatureServer",
+   1746649919000
+  ],
+  [
+   "Tucson Equity Priority Index (TEPI): Ward 3 Census Tracts",
+   "lsharp1_cotgis",
+   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/Ward3_CensusTracts_20250506/FeatureServer",
+   1746650740000
+  ],
+  [
+   "Wards - City of Tucson",
+   "AGOopendata",
+   "https://gisdata.pima.gov/arcgis1/rest/services/GISOpenData/Boundaries2/MapServer/3",
+   1614185894000
+  ],
+  [
+   "Ward Boundaries 2000",
+   "lsharp1_cotgis",
+   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/Ward_Boundaries_2000/FeatureServer",
+   1670948048000
+  ],
+  [
+   "City of Tucson Ward Boundaries",
+   "tucsondata_cotgis",
+   "https://utility.arcgis.com/usrsvcs/servers/62f3e831a85e448aa17d1fbfb6710514/rest/services/PublicMaps/Boundaries/MapServer/15",
+   1791569077000
+  ],
+  [
+   "Wards_SubsidizedHousing",
+   "lsharp1_cotgis",
+   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/Wards_SubsidizedHousing/FeatureServer",
+   1601593204000
+  ]
+ ],
+ "s:\"Council Districts\" Mesa": [
+  [
+   "MESA COUNCIL DISTRICTS",
+   "mcmartinezaz",
+   "https://services6.arcgis.com/XXIBGXjuX5ynzm1i/arcgis/rest/services/MESA_COUNCIL_DISTRICTS/FeatureServer",
+   1738343046000
+  ],
+  [
+   "CouncilDistrict",
+   "ITDGIS",
+   "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/CouncilDistrict/FeatureServer",
+   1792499304000
+  ],
+  [
+   "Explore Mesa",
+   "MesaAz",
+   "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/Explore_Mesa/FeatureServer",
+   1793119301000
+  ],
+  [
+   "Maricopa County City Council Districts",
+   "MaricopaElectionsGIS",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_City_Council_Districts/FeatureServer",
+   1768586782000
+  ],
+  [
+   "MesaCouncilDistricts",
+   "MesaAz",
+   "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/MesaCouncilDistricts/FeatureServer",
+   1574200648000
+  ],
+  [
+   "Addresses",
+   "ITDGIS",
+   "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/Address/FeatureServer",
+   1792498696000
+  ],
+  [
+   "Mesa AZ iTree Inventory_WFL1",
+   "MesaAz",
+   "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/Mesa_AZ_iTree_Inventory_WFL1/FeatureServer",
+   1746035921000
+  ],
+  [
+   "Mesa AZ iTree Canopy Cover 2025_WFL1",
+   "MesaAz",
+   "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/Mesa_AZ_iTree_Canopy_Cover_2025_WFL1/FeatureServer",
+   1746035801000
+  ],
+  [
+   "West_Mesa_Heat_Action_Landbase_Data",
+   "nsmilovs_asu",
+   "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/West_Mesa_Heat_Action_Landbase_Data/FeatureServer",
+   1649707543000
+  ],
+  [
+   "WestMesaRiverCommunityHeatProject_WFL1",
+   "nsmilovs_asu",
+   "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/WestMesaRiverCommunityHeatProject_WFL1/FeatureServer",
+   1582659971000
+  ],
+  [
+   "Mesa_Neighborhoods_HOAs",
+   "ITDGIS",
+   "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/Mesa_Neighborhoods_HOAs/FeatureServer",
+   1792499513000
+  ],
+  [
+   "Address_1424300337393713068",
+   "ksadash1_asu",
+   "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/Address_1424300337393713068/FeatureServer",
+   1712087307000
+  ],
+  [
+   "City of Mesa - Key Facts by Council District",
+   "Joseph_Peters@esri.com_government",
+   "https://services7.arcgis.com/33Tmvrm3G2UZLFK9/arcgis/rest/services/Joseph_Peters_esri_com_government_BA_f5d5bad9d4e74ff1/FeatureServer",
+   1668108600000
+  ],
+  [
+   "International District Vacant Lots - Vacant_Lots_NMCDC_copy",
+   "EMcRae_NMCDC",
+   "https://services.arcgis.com/LGtNQDlIZBdntoA9/arcgis/rest/services/Vacant_Lots_NMCDC_copy/FeatureServer",
+   1701402406000
+  ],
+  [
+   "International District Abandoned Propertied - Abandoned_Properties_NMCDC_copy",
+   "EMcRae_NMCDC",
+   "https://services.arcgis.com/LGtNQDlIZBdntoA9/arcgis/rest/services/Abandoned_Properties_NMCDC_copy/FeatureServer",
+   1701402406000
+  ]
+ ],
+ "s:\"Board of Supervisors\" districts Arizona county": [
+  [
+   "BOS_District_4",
+   "teeben70",
+   "https://services7.arcgis.com/lmLFfg1NId9XINIK/arcgis/rest/services/BOS_District_4/FeatureServer",
+   1729630215000
+  ],
+  [
+   "BOS_District_3",
+   "teeben70",
+   "https://services7.arcgis.com/lmLFfg1NId9XINIK/arcgis/rest/services/BOS_District_3/FeatureServer",
+   1679936273000
+  ],
+  [
+   "BOS_District_2",
+   "teeben70",
+   "https://services7.arcgis.com/lmLFfg1NId9XINIK/arcgis/rest/services/BOS_District_2/FeatureServer",
+   1679937583000
+  ],
+  [
+   "BOS_District_5",
+   "teeben70",
+   "https://services7.arcgis.com/lmLFfg1NId9XINIK/arcgis/rest/services/BOS_District_5/FeatureServer",
+   1729630214000
+  ],
+  [
+   "BOS_District_1",
+   "teeben70",
+   "https://services7.arcgis.com/lmLFfg1NId9XINIK/arcgis/rest/services/BOS_District_1/FeatureServer",
+   1729630216000
+  ],
+  [
+   "Cochise County Election Precincts (2022)",
+   "TerryCouchenour",
+   "https://services6.arcgis.com/Yxem0VOcqSy8T6TE/arcgis/rest/services/Ele_Precinct2022/FeatureServer",
+   1765218056000
+  ],
+  [
+   "Board of Supervisors/Community College Districts",
+   "teeben70",
+   "https://mcgis.mohave.gov/arcgis/rest/services/BOUNDARIES/MapServer/0",
+   1776708169000
+  ],
+  [
+   "Maricopa County Voting Precincts (2026-)",
+   "MaricopaElectionsGIS",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Voting_Precincts_(2026_)/FeatureServer",
+   1768589792000
+  ],
+  [
+   "Maricopa County Supervisor Districts (2012-2023)",
+   "MaricopaElectionsGIS",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Supervisor_Districts_(2012-2023)/FeatureServer",
+   1768589434000
+  ],
+  [
+   "Maricopa County Supervisor Districts (2023-)",
+   "MaricopaElectionsGIS",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Supervisor_Districts_(2024-)/FeatureServer",
+   1768589453000
+  ],
+  [
+   "Maricopa County Supervisor Districts (2002-2011)",
+   "MaricopaElectionsGIS",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Supervisor_Districts_(2002-2011)/FeatureServer",
+   1768589412000
+  ],
+  [
+   "Election Districts",
+   "NavajoCounty",
+   "https://services.arcgis.com/cghC2lEIpJ2TRrs5/arcgis/rest/services/ElectionDistricts/FeatureServer",
+   1776185393000
+  ],
+  [
+   "Maricopa_County_Voting_Precincts",
+   "mcmartinezaz",
+   "https://services6.arcgis.com/XXIBGXjuX5ynzm1i/arcgis/rest/services/Maricopa_County_Voting_Precincts/FeatureServer",
+   1758752320000
+  ],
+  [
+   "Arizona",
+   "GarrettHerrin",
+   "https://services3.arcgis.com/Qne39nIcvgvt6Enm/arcgis/rest/services/Arizona/FeatureServer",
+   1668272237000
+  ],
+  [
+   "Yavapai County Election Precincts OpenData",
+   "yavgis_developers",
+   "https://services1.arcgis.com/BajuNXbtZNiBKFkx/ArcGIS/rest/services/Election_Districts_2024_WFL1/FeatureServer/0",
+   1782928980000
+  ]
+ ],
+ "s:\"Supervisor Districts\" Pinal": [
+  [
+   "SupervisorDistricts",
+   "drodriguez1_uagis",
+   "https://services1.arcgis.com/Ezk9fcjSUkeadg6u/arcgis/rest/services/SupervisorDistricts/FeatureServer",
+   1772142266000
+  ],
+  [
+   "fy25_fy26_gdb",
+   "Benjamin.Coker_Pinal",
+   "https://services6.arcgis.com/0Fva1mQQBFB0bwvx/arcgis/rest/services/fy25_fy26_gdb/FeatureServer",
+   1744922464000
+  ],
+  [
+   "Land_Ownership",
+   "Steven.Sifferman@mbakerintl.com_Baker",
+   "https://services1.arcgis.com/q8sarOko6mCDwiGm/arcgis/rest/services/Land_Ownership/FeatureServer",
+   1796411201000
+  ],
+  [
+   "Webmap_WFL1",
+   "Steven.Sifferman@mbakerintl.com_Baker",
+   "https://services1.arcgis.com/q8sarOko6mCDwiGm/arcgis/rest/services/Webmap_WFL1/FeatureServer",
+   1796411297000
+  ],
+  [
+   "Apache_Junction_Landfill",
+   "Steven.Sifferman@mbakerintl.com_Baker",
+   "https://services1.arcgis.com/q8sarOko6mCDwiGm/arcgis/rest/services/Apache_Junction_Landfill/FeatureServer",
+   1796411171000
+  ]
+ ]
+}
