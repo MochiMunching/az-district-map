@@ -1,0 +1,12 @@
+Maricopa sup bos 5 [(None, 1), (None, 2), (None, 3), (None, 4), (None, 5)]
+Maricopa council Ward 20 [('Buckeye', 1), ('Buckeye', 2), ('Buckeye', 3), ('Buckeye', 4), ('Buckeye', 5), ('Buckeye', 6), ('Mesa', 1), ('Mesa', 2), ('Mesa', 3), ('Mesa', 4), ('Mesa', 5), ('Mesa', 6)]
+Pima sup DISTRICT 5 [(None, 1), (None, 2), (None, 3), (None, 4), (None, 5)]
+Pima council WARD 6 [('Tucson', 1), ('Tucson', 2), ('Tucson', 3), ('Tucson', 4), ('Tucson', 5), ('Tucson', 6)]
+Pinal sup DISTRICT 5 [(None, 1), (None, 2), (None, 3), (None, 4), (None, 5)]
+Navajo sup Code 5 [(None, 1), (None, 2), (None, 3), (None, 4), (None, 5)]
+Mohave sup APRVD_DIST 5 [(None, 1), (None, 2), (None, 3), (None, 4), (None, 5)]
+Yavapai sup SUPER_DIST 5 [(None, 1), (None, 2), (None, 3), (None, 4), (None, 5)]
+Coconino sup DISTRICTUR 5 [(None, 106), (None, 107), (None, 110), (None, 2555), (None, 2558)]
+Cochise sup bos 3 [(None, 1), (None, 2), (None, 3)]
+vm 112 routes {'wkd': '20270113', 'sat': '20261219', 'sun': '20261220'}
+st 44 routes {'wkd': '20261216', 'sat': '20261219', 'sun': '20261220'}
