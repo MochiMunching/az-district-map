@@ -129,11 +129,13 @@ def locate(pt, regs, tree):
     return hits
 
 
-EQ = lambda g: shapely.transform(g, lambda c: c * [math.cos(math.radians(34)), 1])   # near-equal-area for AZ
+KX = math.cos(math.radians(34))   # degrees² -> near-equal-area units for Arizona (x scaled by cos latitude)
 
 
 def arizona():
-    return unary_union([geom(f) for f in json.loads((DATA / "co.json").read_text())["features"]]).buffer(0)
+    az = unary_union([geom(f) for f in json.loads((DATA / "co.json").read_text())["features"]])
+    print(f"  Arizona outline: {az.geom_type}, {az.area:.2f} sq degrees")
+    return az
 
 
 # ---------- utilities: EIA-861 ----------
@@ -258,7 +260,7 @@ def territories(az):
         except Exception as e:
             print(f"  ! territory {f['properties'].get('name')}: {e}"); continue
         p = f["properties"]
-        if g.is_empty or EQ(g).area < (1e-5 if str(p.get("state") or p.get("STATE") or "") == "AZ" else 2e-3):   # other states' utilities: only real Arizona service areas
+        if g.is_empty or g.area * KX < (1e-5 if str(p.get("state") or "") == "AZ" else 2e-3):   # other states' utilities: only real Arizona service areas
             continue; out.append((int(num(p["id"])), p["name"], g, p.get("year"), p.get("type")))
     print(f"  territories: {len(out)} utilities with a service area in Arizona")
     return out
@@ -266,10 +268,10 @@ def territories(az):
 
 def overlaps(terr, regs):
     res = {lv: {} for lv in ("ld", "cd", "co", "cities")}
-    eqt = [(uid, EQ(g).buffer(0)) for uid, _, g, _, _ in terr]
+    eqt = [(uid, g) for uid, _, g, _, _ in terr]
     tree = STRtree([g for _, g in eqt])
     for lv, key, g in regs:
-        ge = EQ(g).buffer(0); a = ge.area
+        ge = g; a = ge.area
         if not a:
             continue
         hits = []

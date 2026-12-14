@@ -95,7 +95,8 @@ def sb_file(queries, pattern):
             for f in it.get("files") or []:
                 if re.search(pattern, f.get("name", ""), re.I):
                     print(f"  found {f['name']} ({f.get('size')} bytes) in '{it['title'][:80]}': {json.dumps(f)[:900]}")
-                    url = f.get("url") if "/catalog/file/get/" in (f.get("url") or "") else f"https://www.sciencebase.gov/catalog/file/get/{it['id']}?name={requests.utils.quote(f['name'])}"
+                    url = f.get("url") if "/catalog/file/get/" in (f.get("url") or "") else (
+                        f"https://{f['bucket']}.s3.amazonaws.com/{f['key']}" if f.get("bucket") and f.get("key") else f.get("downloadUri"))
                     return url, f["name"]
     print(f"  ! no ScienceBase file matching {pattern}")
     return None, None
@@ -123,9 +124,12 @@ def huc_table(url, name, keep):
             n += 1
             for i, h in cols:
                 try:
-                    out[h][y] = out[h].get(y, 0) + float(row[i] or 0)
+                    v = float(row[i] or 0)
                 except ValueError:
-                    pass
+                    continue
+                if v < 0 or v in (999, 9999, -999):   # fill values for watersheds with no estimate
+                    continue
+                out[h][y] = out[h].get(y, 0) + v
         print(f"  {name}: wide by watershed, {len(cols)} Arizona columns{', monthly rows summed' if mi is not None else ''}")
     else:
         hi = next(i for i, h in enumerate(low) if "huc" in h)
