@@ -1,0 +1,2 @@
+trips 18577 timing patterns 5387 stop entries 356240
+raw 4490869 gz 312220

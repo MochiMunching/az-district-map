@@ -1,0 +1,141 @@
+{
+ "s:Pinal County Voting Precincts": [
+  [
+   "EPL_Public_Testing_Service",
+   "Rstanley_SanTan",
+   "https://services7.arcgis.com/taxrXv3wELVrPFY3/arcgis/rest/services/EPL_Public_Testing_Service/FeatureServer",
+   1796874348000
+  ]
+ ],
+ "s:Pinal Election Precincts": [
+  [
+   "EPL_Public_Testing_Service",
+   "Rstanley_SanTan",
+   "https://services7.arcgis.com/taxrXv3wELVrPFY3/arcgis/rest/services/EPL_Public_Testing_Service/FeatureServer",
+   1796874348000
+  ]
+ ],
+ "s:Yuma County Voting Precincts": [],
+ "s:Yuma Precincts": [
+  [
+   "Yuma Super Chase Precincts",
+   "TPActionGIS",
+   "https://services7.arcgis.com/tvkbivUX6bVxRsJi/arcgis/rest/services/Yuma_Super_Chase_Precincts/FeatureServer",
+   1770828650000
+  ]
+ ],
+ "s:Gila County Precincts": [
+  [
+   "GilaPrecincts_2022_12",
+   "thoman999",
+   "https://services1.arcgis.com/PEZ16KoOWXoETFQ5/arcgis/rest/services/GilaPrecincts_2022_12/FeatureServer",
+   1750365298000
+  ]
+ ],
+ "s:Graham County Voting Precincts": [
+  [
+   "Voting_WFL1",
+   "GC_Manager",
+   "https://services.arcgis.com/rr5PkYU3R3HXxyDH/arcgis/rest/services/Voting_WFL1/FeatureServer",
+   1788895815000
+  ],
+  [
+   "Election_Data_2023_11",
+   "LoudounCounty",
+   "https://services1.arcgis.com/MxjRokvPm7bjslyR/arcgis/rest/services/Election_Data_2023_11/FeatureServer",
+   1701272473000
+  ]
+ ],
+ "s:Greenlee County Precincts": [
+  [
+   "PRCT_04011_202254_VOTERPRECINCT",
+   "GreenleeUser1",
+   "https://services3.arcgis.com/RUEfB1MgvBVnXMHq/arcgis/rest/services/PRCT_04011_202254_VOTERPRECINCT/FeatureServer",
+   1651871172000
+  ],
+  [
+   "Voter_Precinct",
+   "GreenleeUser1",
+   "https://services3.arcgis.com/RUEfB1MgvBVnXMHq/arcgis/rest/services/Voter_Precinct/FeatureServer",
+   1646593763000
+  ],
+  [
+   "PRCT_04011_20240228_VOTERPRECINCT",
+   "GreenleeUser1",
+   "https://services3.arcgis.com/RUEfB1MgvBVnXMHq/arcgis/rest/services/PRCT_04011_20240228_VOTERPRECINCT/FeatureServer",
+   1709133836000
+  ],
+  [
+   "VoterPrecinct2282024",
+   "GreenleeUser1",
+   "https://services3.arcgis.com/RUEfB1MgvBVnXMHq/arcgis/rest/services/VoterPrecinct2282024/FeatureServer",
+   1709849422000
+  ],
+  [
+   "Voter Precincts",
+   "aadams_greenleeco",
+   "https://services3.arcgis.com/RUEfB1MgvBVnXMHq/arcgis/rest/services/VoterPrecinct2282024/FeatureServer",
+   1783960926000
+  ],
+  [
+   "GreenleeAppFinal",
+   "GreenleeUser1",
+   "https://services3.arcgis.com/RUEfB1MgvBVnXMHq/arcgis/rest/services/GreenleeAppFinal/FeatureServer",
+   1639505615000
+  ]
+ ],
+ "s:La Paz County Precincts": [],
+ "s:Santa Cruz County Arizona Precincts": [],
+ "s:Apache County Precincts": [],
+ "s:Arizona voting precincts statewide": [],
+ "s:Arizona precincts 2024": [
+  [
+   "Maricopa County Justice Precincts (2022-2025)",
+   "MaricopaElectionsGIS",
+   "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Justice_Precincts_(2022-)/FeatureServer",
+   1768589071000
+  ],
+  [
+   "Polling Places 2024",
+   "teeben70",
+   "https://mcgis.mohave.gov/arcgis/rest/services/ELECTIONS/MapServer/20",
+   1718718989000
+  ],
+  [
+   "Arizona2024 Precincts_WFL1",
+   "joe.wolf",
+   "https://services1.arcgis.com/T03ISdFS7lr4t2aJ/arcgis/rest/services/Arizona2024_Precincts_WFL1/FeatureServer",
+   1792521808000
+  ],
+  [
+   "2024 Arizona Primary D",
+   "austinjp@stanford.edu_Stanford",
+   "https://services.arcgis.com/7CRlmWNEbeCqEJ6a/arcgis/rest/services/2024_Arizona_Primary_D/FeatureServer",
+   1715050581000
+  ],
+  [
+   "2024 Arizona Primary R",
+   "austinjp@stanford.edu_Stanford",
+   "https://services.arcgis.com/7CRlmWNEbeCqEJ6a/arcgis/rest/services/2024_Arizona_Primary_R/FeatureServer",
+   1715053694000
+  ],
+  [
+   "Arizona2024_WFL1",
+   "joe.wolf",
+   "https://services1.arcgis.com/T03ISdFS7lr4t2aJ/arcgis/rest/services/Arizona2024_WFL1/FeatureServer",
+   1792521788000
+  ],
+  [
+   "Arizona 2024 Pres Results",
+   "TPActionGIS",
+   "https://services7.arcgis.com/tvkbivUX6bVxRsJi/arcgis/rest/services/Arizona_2024_Pres_Results/FeatureServer",
+   1794259227000
+  ],
+  [
+   "*ARCHIVED* Voter Registration Precinct Parts 2024 AVID",
+   "teeben70",
+   "https://mcgis.mohave.gov/arcgis/rest/services/ELECTIONS/MapServer/18",
+   1776373635000
+  ]
+ ]
+}
