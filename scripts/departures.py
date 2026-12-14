@@ -1,4 +1,4 @@
-"""Stop-by-stop timetables for Valley Metro and Sun Tran, so a bus stop card can show its next departures.
+"""Stop-by-stop timetables for every transit agency in schedules.py (Valley Metro, Sun Tran and smaller systems), so a bus stop card can show its next departures.
 
 Each trip is stored once as a start time plus a "timing pattern" (its stops and the minutes after the start that it
 reaches each one), for a typical weekday, Saturday and Sunday. Writes data/departures/<feed>.json.
@@ -7,7 +7,7 @@ import csv, io, json, os, sys, zipfile, datetime as dt, requests
 sys.path.insert(0, os.path.dirname(__file__))
 from schedules import FEEDS, UA, rows, secs, active_days, pick_days
 
-WANT = ["vm", "st"]
+WANT = list(FEEDS)   # Valley Metro, Sun Tran and the smaller agencies in schedules.py
 
 
 def build(key):
@@ -40,18 +40,21 @@ def build(key):
             if date in on.get(sid, ()): out[dk].append([pidx[k], start])
     for v in out.values(): v.sort(key=lambda x: x[1])
     return {"feed": key, "agency": agency, "name": name, "source": url, "feed_end": info.get("feed_end_date"), "days": days,
+            "stale": bool(days) and max(days.values()) < dt.date.today().strftime("%Y%m%d"),
             "updated": dt.date.today().isoformat(), "stops": stops, "pats": pats, "trips": out}
 
 
 def main():
-    os.makedirs("data/departures", exist_ok=True); ok = 0
+    os.makedirs("data/departures", exist_ok=True); ok = 0; index = {}
     for k in WANT:
         try:
             d = build(k); json.dump(d, open(f"data/departures/{k}.json", "w"), separators=(",", ":")); ok += 1
+            index[d["agency"]] = k
             print(k, len(d["stops"]), "stops", len(d["pats"]), "patterns", {a: len(b) for a, b in d["trips"].items()}, os.path.getsize(f"data/departures/{k}.json"))
         except Exception as e:
             print("failed", k, e, file=sys.stderr)
     if not ok: sys.exit("no feeds")
+    json.dump(index, open("data/departures/index.json", "w"), separators=(",", ":"))   # NTM agency key -> file
 
 
 if __name__ == "__main__":

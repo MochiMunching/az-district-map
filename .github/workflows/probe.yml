@@ -1,0 +1,13 @@
+name: Addons6 probe
+on: { push: { branches: [addons6-probe] } }
+permissions: { contents: write }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - run: python scripts/departures.py > probe/log.txt 2>&1 || true
+      - run: |
+          git config user.name "MochiMunching"; git config user.email "96800094+MochiMunching@users.noreply.github.com"
+          git add -f probe/log.txt data/departures; git commit -m "probe results" && git push
