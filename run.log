@@ -1,12 +1,16 @@
 IRS county file 2023: 15 counties, 3390720 returns statewide
 462 ZCTAs
-Traceback (most recent call last):
-  File "/home/runner/work/az-district-map/az-district-map/scripts/taxes.py", line 530, in <module>
-    main()
-  File "/home/runner/work/az-district-map/az-district-map/scripts/taxes.py", line 440, in main
-    blocks = query(f"{TW}/10", {"where": "STATE='04' AND POP100>0", "outFields": "GEOID,POP100,CENTLAT,CENTLON,INTPTLAT,INTPTLON", "returnGeometry": "false"})
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/az-district-map/az-district-map/scripts/taxes.py", line 62, in query
-    if "error" in j: raise RuntimeError(f"{url}: {j['error']}")
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-RuntimeError: https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/10: {'code': 503, 'message': 'Error handling service request :Wait timeout for the request exceeded.', 'details': []}
+107938 populated blocks
+IRS ZIPs with no 2020 ZCTA (left out): [('85144', 12410.0), ('85288', 10080.0)]
+residents in ZIPs the IRS didn't publish: 210,485
+ZIP 2023: 298 ZIPs, 99.3% of returns placed -> 30 LDs, 9 CDs, 84 cities
+abstract 2026: 16 average rates, 15 counties, 91 cities, 226 school districts
+Maricopa levy sections: {'COUNTYWIDE': 4, 'COLLEGE': 1, 'CITY': 25, 'E': 49, 'H': 6, 'OTHER': 1692, 'FIRE': 19} ['Phoenix #1', 'Riverside #2', 'Tempe #3', 'Mesa #4 (Unified)', 'Isaac #5', 'Washington #6', 'Wilson #7', 'Osborn #8']
+Maricopa 2026 levies: 8 countywide items, 25 cities, E 35, H 6, U 14, 19 fire districts
+Pima rates 2025: 16 school districts, college 1.2176, cities {'Tucson': 0.9963, 'South Tucson': 0.2193}; sane=True
+CPI annual averages: {'2025': 321.943, '2024': 313.689}
+collections: FY [2021, 2022, 2023, 2024, 2025, 2026, 2027], 91 cities; last full year FY2026; restaurants 72, hotels 49
+ADOR 12012026: 4665 rows, 149 regions
+sales tax: 15 counties, 91 cities matched; unmatched ADOR names: ['UNINCORPORATED AREAS OF PIMA COUNTY', 'SPECIAL TAX DISTRICT PHOENIX', 'SPECIAL TAXING DISTRICT QUEEN CREEK', 'SAN TAN VALLEY']
+cities with no ADOR rate: []
+taxes.json 194 KB
