@@ -19,7 +19,13 @@ def main(path=None):
     maps = defaultdict(dict)   # county -> {num: name}
     for x in P["d"]: maps[x["county"]][x["n"]] = x.get("name") or ""
     acc = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: [0, 0, 0])))   # county -> precinct label -> race -> [d, r, total]
+    turn = defaultdict(lambda: defaultdict(lambda: [0, 0]))   # county -> precinct -> [ballots cast, registered]
     for row in csv.DictReader(io.StringIO(raw)):
+        off = (row.get("office") or "").strip()
+        if off in ("Ballots Cast", "Registered Voters"):
+            vv = re.sub(r"[^\d.]", "", row["votes"] or "")
+            turn[row["county"].strip().title()][row["precinct"].strip()][0 if off == "Ballots Cast" else 1] += int(float(vv)) if vv else 0
+            continue
         cand = (row.get("candidate") or "").strip()
         if not cand or SKIP.match(cand): continue
         for k, office, dp, rp in RACES:
@@ -29,21 +35,24 @@ def main(path=None):
             if re.search(dp, cand, re.I): t[0] += v
             elif re.search(rp, cand, re.I): t[1] += v
             t[2] += v
-    out, report = {"source": "OpenElections precinct results from county official canvasses, 2026 general election", "url": URL, "races": [r[0] for r in RACES], "c": {}}, {}
+    out, report = {"source": "OpenElections precinct results from county official canvasses, 2026 general election", "url": URL, "races": [r[0] for r in RACES], "fields": "per precinct: [d, r, total] for each race, then [ballots cast, registered voters]", "c": {}}, {}
     for county, precs in acc.items():
         M = maps.get(county)
         if not M: continue
         by_name = {norm(nm): n for n, nm in M.items() if nm}
         got = {}
-        for label, r in precs.items():
+        for label in set(precs) | set(turn.get(county, {})):
+            r = precs.get(label, {})
             n = None
             m = re.search(r"\((\d+)(?:\.\d+)?\)", label) or re.match(r"^\s*(\d+)", label) or re.search(r"#\s*(\d+)\s*$", label) or re.search(r"(\d+)\s*$", label)
             if norm(label) in by_name: n = by_name[norm(label)]
             elif m and int(m.group(1)) in M: n = int(m.group(1))
             if n is None: continue
-            g = got.setdefault(n, {k: [0, 0, 0] for k, *_ in RACES})
+            g = got.setdefault(n, {**{k: [0, 0, 0] for k, *_ in RACES}, "t": [0, 0]})
             for k in r: g[k] = [a + b for a, b in zip(g[k], r[k])]
-        out["c"][county] = {str(n): [g[k] for k, *_ in RACES] for n, g in got.items()}
+            tv = turn.get(county, {}).get(label)
+            if tv: g["t"] = [a + b for a, b in zip(g["t"], tv)]
+        out["c"][county] = {str(n): [g[k] for k, *_ in RACES] + [g["t"]] for n, g in got.items()}
         report[county] = f"{len(got)}/{len(M)} map precincts matched, {len(precs)} result precincts"
     json.dump(out, open("data/precinct_results.json", "w"), separators=(",", ":"))
     for k, v in report.items(): print(k, v)

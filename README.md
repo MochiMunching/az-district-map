@@ -111,6 +111,15 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   (Maricopa supervisors; Phoenix, Glendale and some Mesa council members). Edit it on GitHub after an election: one row
   per seat with `county,kind,city,district,name,phone,link,as_of,source` (`kind` is `sup` or `council`; `district` is
   the number, or the name for Glendale and Peoria). Names from a county's own map take priority.
+- **Who represents this address:** a button in the address card opens a printable, shareable summary (link form
+  `#reps~lat,lon,label`): U.S. senators and House member, governor, attorney general, secretary of state, state
+  legislators (and members-elect), county supervisor, city council, school districts, voting precinct with its 2026
+  results and turnout, and where to vote. Federal and statewide names come from `data/officeholders.csv` (rows with
+  `kind` `us_senate`, `us_house` with the district number, or `state` with the office in `district`).
+- **Turnout by precinct:** `data/precinct_results.json` also carries ballots cast and registered voters per precinct;
+  the precinct layer's "Colour by" menu switches between the 2026 governor race and turnout.
+- **Full-day timetable:** the bus stop card's "Full day timetable" opens every scheduled departure at that stop for
+  weekdays, Saturday and Sunday, grouped by route and hour, ready to print or save as a PDF.
 - **City profiles:** a "Show on map" row near the top switches each section's map layers on and off.
 - **Next departures for smaller agencies:** `scripts/departures.py` now covers every agency in `schedules.py`
   (`data/departures/index.json` lists them); expired timetables are labeled in the stop card.
