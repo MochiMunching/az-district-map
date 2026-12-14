@@ -1,17 +1,10 @@
 IRS county file 2023: 15 counties, 3390720 returns statewide
 462 ZCTAs
 107938 populated blocks
-IRS ZIPs with no populated ZCTA: [('85144', 12410.0), ('85288', 10080.0)]
-populated ZCTAs with no IRS row: [('85349', 27971.0), ('85941', 10575.0), ('86040', 10179.0), ('85123', 9965.0), ('85336', 7878.0), ('86033', 7741.0), ('85147', 5390.0), ('86504', 5164.0), ('85734', 4855.0), ('86510', 4815.0), ('85550', 4660.0), ('85939', 4213.0), ('86021', 4133.0), ('85933', 3671.0), ('86511', 3619.0), ('85377', 3515.0), ('86011', 3499.0), ('86432', 3158.0), ('85346', 2803.0), ('85121', 2802.0), ('86515', 2545.0), ('85329', 2438.0), ('86023', 2420.0), ('86556', 2398.0), ('86520', 2361.0), ('86538', 2355.0), ('86320', 2111.0), ('85530', 2104.0), ('86512', 2093.0), ('86053', 2025.0), ('85608', 1983.0), ('85911', 1915.0), ('85332', 1912.0), ('86507', 1904.0), ('86020', 1852.0), ('86054', 1822.0), ('86031', 1705.0), ('86035', 1693.0), ('85646', 1653.0), ('85940', 1580.0)]
-  San Luis {'85349': 27971, '85336': 7286}
-  Page {'86040': 7432}
-  Hayden {'85135': 512}
-  Jerome {'86331': 464}
-  Quartzsite {'85346': 2413}
-  Colorado City {'86021': 2431}
-  Tusayan {'86023': 603}
+IRS ZIPs with no 2020 ZCTA (left out): [('85144', 12410.0), ('85288', 10080.0)]
+residents in ZIPs the IRS didn't publish: 210,485
 ZIP 2023: 298 ZIPs, 99.3% of returns placed -> 30 LDs, 9 CDs, 84 cities
 ADOR 12012026: 4665 rows, 149 regions
 sales tax: 15 counties, 91 cities matched; unmatched ADOR names: ['UNINCORPORATED AREAS OF PIMA COUNTY', 'SPECIAL TAX DISTRICT PHOENIX', 'SPECIAL TAXING DISTRICT QUEEN CREEK', 'SAN TAN VALLEY']
 cities with no ADOR rate: []
-taxes.json 91 KB
+taxes.json 92 KB
