@@ -185,6 +185,7 @@ ul.l{list-style:none;padding:0;margin:0}ul.l li{display:flex;justify-content:spa
 ul.l li span:last-child{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
 .lnk{all:unset;cursor:pointer;color:var(--acc2);font-weight:600}
 ul.news{list-style:none;margin:4px 0;padding:0}ul.news li{padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.35}ul.news a{color:var(--ink);font-weight:600;text-decoration:none}ul.news a:hover{color:var(--acc2);text-decoration:underline}ul.news .meta{display:block;margin-top:2px}
+.bill-own{display:flex;margin:4px 0}.bill-own button{flex:1;font-size:11.5px;padding:4px 6px}.acmp-t td{white-space:normal}.acmp-t col.c1{width:28%}#acmp{position:fixed;inset:0;z-index:3000;background:#0007;display:flex;align-items:flex-start;justify-content:center;padding:28px 16px;overflow:auto}#acmp[hidden]{display:none}@media(max-width:700px){#acmp{padding:0}#acmp .cmp-card{border-radius:0;min-height:100vh;width:100%}}
 .bill-in{display:flex;align-items:center;gap:4px;font-size:12px;margin:3px 0}.bill-in input{font:inherit;font-size:13px;width:110px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}.bill-in span{color:var(--mut)}.realtg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);margin:2px 0 4px;cursor:pointer}
 .adx summary{cursor:pointer;font-size:12px;color:var(--acc2);margin:3px 0}.adx-r{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:2px 8px 2px 0;border-bottom:1px solid var(--line)}.adx-r span{min-width:0}.adx-r small{display:block;color:var(--mut);font-size:11px}.adx-r b{white-space:nowrap}.trt{display:inline-block;border:1.5px solid;border-radius:4px;padding:0 4px;font-size:11px;font-weight:600;margin:1px 0}
 .txt{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 2px}.txt th,.txt td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);font-weight:normal;vertical-align:top}.txt thead th{font-size:11.5px;color:var(--mut);font-weight:600}.txt tbody th{color:var(--ink)}.txt td{white-space:nowrap;text-align:right;width:1%}.txt tbody th{white-space:normal}.txmix .ebar{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 112px}.txmix .ev2{text-align:right}.txt thead th:not(:first-child){text-align:right}
@@ -265,6 +266,7 @@ details.alld>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0
   <div class="lh" style="margin-top:6px">Transportation</div>
   <label><input type="checkbox" data-l="airports"><span class="sw" style="width:10px;height:10px;border-radius:50%;background:#1d4f8c;border:2px solid #fff;box-shadow:0 0 0 1px #1d4f8c"></span>Airports <span class="mut" style="margin-left:4px">sized by passengers</span></label>
   <label><input type="checkbox" data-l="transit"><span class="sw" style="height:4px;background:linear-gradient(90deg,#591769 50%,#e3a32b 50%)"></span>Transit routes &amp; rail stations</label>
+      <label><input type="checkbox" data-l="busstops"><span class="sw" style="width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid #3f6fb5"></span>Bus stops <small class="mut" id="bsHint">(zoom in to see them)</small></label>
   <label><input type="checkbox" data-l="rail"><span class="sw" style="height:3px;background:var(--rail)"></span>Railroads &amp; Amtrak</label>
   <label><input type="checkbox" data-l="traffic"><span class="sw" style="height:4px;background:linear-gradient(90deg,#f6c28b,#e0702c,#8f2d0b)"></span>Traffic volume <span class="mut" id="trafYr" style="margin-left:4px">state highways</span></label>
   <div class="mleg" id="trafLeg" style="margin:-2px 0 4px 26px" hidden></div>
@@ -521,7 +523,7 @@ function applyLayers() {
   energyLayers(map);
   // with the power plant layer on, its circle (with the full plant card) stands in for the facility pin on the same plant
   if (S.layers.fac) S.layers.fac.eachLayer(m => { const el = m.getElement(); if (el && m.options.isPlant) el.style.display = on("plants") && S.layers.plants ? "none" : ""; });
-  transportLayers(); broadbandLayer(); heatLayers(); heatRiskLayer();
+  transportLayers(); busStopLayer(); broadbandLayer(); heatLayers(); heatRiskLayer();
   if (on("schools")) { needSchools(); const sl = schoolLayer(); if (sl) sl.addTo(map); } else if (S.layers.schools) S.layers.schools.remove();
   if (on("fires")) fireLayer().then(l => { if (on("fires")) l.addTo(map); }); else if (S.layers.fires) S.layers.fires.remove();
   if (on("tiles") && !tiles) {
@@ -1745,6 +1747,78 @@ function cmBlock(lv, key, unitW) {
     <div style="margin-top:8px">${s.bands.map(([l, v]) => `<div class="ebar"><span class="en">${l}</span><span class="et"><i style="width:${(100 * v / mx).toFixed(1)}%;background:#7d766c"></i></span><span class="ev2">${v.toFixed(1)}%</span></div>`).join("")}</div>
     <p class="note" style="margin:4px 0 10px">${fmt(s.workers)} workers living in this ${unitW}. Census American Community Survey ${esc(C.vintage || "")} 5-year estimates (tables B08301, B08303)${lv === "co" ? "" : `, added up from census tracts whose centre is in this ${unitW}`}. The average is estimated from the Census time bands.</p>`;
 }
+// ---------- bus stops (BTS National Transit Map), drawn only at street zoom ----------
+const BS_ZOOM = 14;
+function busStopLayer() {
+  if (!on("busstops")) { if (S.layers.busstops) S.layers.busstops.remove(); return; }
+  if (!S.data.stops) { need("stops"); return; }
+  needTransport();
+  if (!S.layers.busstops) { S.layers.busstops = L.layerGroup(); map.on("moveend", drawBusStops); }
+  S.layers.busstops.addTo(map); drawBusStops();
+}
+function drawBusStops() {
+  const g = S.layers.busstops; if (!g || !map.hasLayer(g)) return; g.clearLayers();
+  const hint = $("bsHint"), z = map.getZoom(); if (hint) hint.textContent = z < BS_ZOOM ? "(zoom in to see them)" : "";
+  if (z < BS_ZOOM) return;
+  const b = map.getBounds().pad(.1), BS = S.data.stops, A = (S.data.transport && S.data.transport.transit || {}).agencies || {};
+  let n = 0;
+  for (const x of BS.stops) { if (!b.contains([x[0], x[1]])) continue; if (++n > 2500) break;
+    g.addLayer(L.circleMarker([x[0], x[1]], { pane: "trpt", renderer: S.trtR, radius: z >= 16 ? 4.5 : 3.5, color: "#3f6fb5", weight: 1.6, fillColor: "#fff", fillOpacity: 1 })
+      .bindTooltip(`<b>${esc(x[2])}</b><br>Bus stop`).on("click", e => { L.DomEvent.stopPropagation(e);
+        const T = S.data.transport || {}, rs = ((T.transit || {}).routes || []).filter(r => r.m === "Bus" && r.g.some(ln => ln.some((p, j) => j && segMi(x[0], x[1], ln[j - 1], p) < .04)));
+        const ag = A[BS.agencies[x[3]]] || {};
+        trCard(e.latlng, `<div class="ic-h">${esc(x[2])}</div><div class="ic-sub">Bus stop${ag.n ? " · " + esc(ag.n) : ""}</div>
+          ${rs.length ? `<div class="ic-l">Routes passing this stop</div><div class="ic-t">${rs.slice(0, 12).map(r => `<span class="trt" style="border-color:${esc(r.c || "#888")}">${esc(r.s || r.l)}</span>`).join(" ")}</div>` : ""}
+          ${trDistricts(x[0], x[1])}<p class="meta" style="font-size:11px;margin:6px 0 0">Stop from the agency's published schedule (GTFS), via the BTS National Transit Map. Routes are the ones whose path passes within about 200 feet.</p>`); }));
+  }
+}
+// ---------- download every place's measures at once ----------
+function rankAllCSV(lvl) {
+  const isC = lvl === "cities", HM = (S.data.safety_health && S.data.safety_health.health.measures) || {};
+  const base = isC ? S.data.cities.features.map(f => f.properties.name).map(n => { const c = cityData(n); return { n, co: c.idx.co.map(y => y.name).join("; "), x: cityVals(c, n) }; })
+    : S.data[lvl].features.map(f => f.properties).sort((a, b) => lvl === "co" ? a.name.localeCompare(b.name) : a.district - b.district).map(p => ({ n: lvl === "co" ? p.name + " County" : dname(lvl, p), co: lvl === "co" ? p.i.seat || "" : p.i.counties.map(c => c.name).join("; "), x: distVals(lvl, p) }));
+  const val = (m, x) => { try { const v = m[3](x); return v == null || Number.isNaN(v) ? null : Math.round(v * 1e4) / 1e4; } catch (e) { return null; } };
+  const ms = RANK.flatMap(([g, list]) => list).filter(m => base.some(r => val(m, r.x) != null));
+  const rows = [[isC ? "City or town" : lvl === "co" ? "County" : "District", isC || lvl !== "co" ? "County" : "County seat", ...ms.map(m => m[1] || (HM[m[0].slice(2)] || {}).label || m[0])]]
+    .concat(base.map(r => [r.n, r.co, ...ms.map(m => val(m, r.x))]));
+  csvDownload(rows, `arizona-${isC ? "cities" : lvl === "co" ? "counties" : lvl === "ld" ? "legislative-districts" : "congressional-districts"}-all-measures.csv`);
+}
+// ---------- compare two addresses ----------
+S.addrPick = null; S.addrLast = null;
+function openAddrCompare(A, B) {
+  let box = $("acmp");
+  if (!box) { box = document.createElement("div"); box.id = "acmp"; box.className = "cmpwrap"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); document.body.append(box);
+    box.addEventListener("click", e => { if (e.target === box) closeAddrCompare(); }); addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) closeAddrCompare(); }); }
+  box.hidden = false; document.body.classList.add("cmp-open");
+  const P = x => x.prop || {}, N = x => x.near || {}, nm = (w, k) => w[k] && w[k].properties;
+  const who = w => { const ld = nm(w, "ld"); return ld ? `LD ${ld.district}<br><span class="mut">${ld.i.members.map(x => `${x.chamber === "S" ? "Sen." : "Rep."} ${esc(x.name)}`).join(", ")}</span>` : "–"; };
+  const lvIn = +(P(A).lv || P(B).lv || 250000);
+  const bill = (x, v) => { const p = P(x); if (!p.total) return null; const av = v * .1, g = av * p.total / 100, reb = p.schoolP != null ? Math.min(600, av * .5 * p.schoolP / 100) : 0; return g - reb; };
+  const d = v => v == null ? "–" : v < .1 ? "next door" : v.toFixed(1) + " mi";
+  const row = (l, a, b) => `<tr><th scope="row">${l}</th><td>${a}</td><td>${b}</td></tr>`;
+  const render = v => {
+    const ba = bill(A, v), bb = bill(B, v);
+    box.querySelector("tbody").innerHTML =
+      row("Legislative district", who(A.w), who(B.w))
+      + row("Congressional district", nm(A.w, "cd") ? "CD " + nm(A.w, "cd").district : "–", nm(B.w, "cd") ? "CD " + nm(B.w, "cd").district : "–")
+      + row("County", nm(A.w, "co") ? esc(nm(A.w, "co").name) : "–", nm(B.w, "co") ? esc(nm(B.w, "co").name) : "–")
+      + row("City or town", nm(A.w, "city") ? esc(nm(A.w, "city").name) : "Unincorporated", nm(B.w, "city") ? esc(nm(B.w, "city").name) : "Unincorporated")
+      + row("School districts", esc((P(A).schools || []).join(", ") || "–"), esc((P(B).schools || []).join(", ") || "–"))
+      + row("Property tax rate per $100", P(A).total ? `<b>$${P(A).total.toFixed(2)}</b>${P(A).exact ? "" : " <span class='mut'>(county average)</span>"}` : "–", P(B).total ? `<b>$${P(B).total.toFixed(2)}</b>${P(B).exact ? "" : " <span class='mut'>(county average)</span>"}` : "–")
+      + row(`Yearly bill, owner-occupied home with a $${fmt(v)} limited value`, ba != null ? "$" + fmt(Math.round(ba)) : "–", bb != null ? "$" + fmt(Math.round(bb)) : "–")
+      + row("Nearest cooling center or water station", N(A).cool ? `${esc(N(A).cool.n)} · ${d(N(A).coolMi)}` : "–", N(B).cool ? `${esc(N(B).cool.n)} · ${d(N(B).coolMi)}` : "–")
+      + row("Nearest bus stop", N(A).stop ? `${esc(N(A).stop)} · ${d(N(A).stopMi)}` : "none within a mile", N(B).stop ? `${esc(N(B).stop)} · ${d(N(B).stopMi)}` : "none within a mile")
+      + row("Transit routes within ½ mile", N(A).routes ?? "–", N(B).routes ?? "–")
+      + row("Nearest light rail / streetcar", N(A).rail ? `${esc(N(A).rail)} · ${d(N(A).railMi)}` : "–", N(B).rail ? `${esc(N(B).rail)} · ${d(N(B).railMi)}` : "–");
+  };
+  box.innerHTML = `<div class="cmp-card"><div class="cmp-top"><h2>Compare two addresses</h2><div class="cmp-pick"><label class="bill-in">Limited value for the bill <span>$</span><input id="acmpV" type="text" inputmode="numeric" value="${fmt(lvIn)}"></label></div>
+      <div class="cmp-act"><button class="pbtn" id="acmpClose">Close ✕</button></div></div>
+    <div class="cmp-scroll"><table class="cmp-t acmp-t"><colgroup><col class="c1"><col><col></colgroup><thead><tr><th></th><th scope="col"><span class="ca-dot"></span>${esc(A.m.label)}</th><th scope="col"><span class="cb-dot"></span>${esc(B.m.label)}</th></tr></thead><tbody></tbody></table>
+    <p class="note">Same sources as the address card: Arizona IRC 2022 district maps; county and Maricopa/Pima adopted property tax rates with school districts from the Census geocoder; ADHS and MAG cooling sites; BTS National Transit Map. Bills subtract the state homeowner rebate where the school primary rate is known.</p></div></div>`;
+  const inp = $("acmpV"); inp.oninput = () => { const v = +inp.value.replace(/[^\d]/g, ""); if (v) render(v); }; render(lvIn);
+  $("acmpClose").onclick = closeAddrCompare;
+}
+function closeAddrCompare() { const b = $("acmp"); if (b) b.hidden = true; if (!S.cmp && !S.rank) document.body.classList.remove("cmp-open"); }
 // ---------- download a whole profile as a spreadsheet ----------
 function csvDownload(rows, name) {
   const q = v => v == null ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
@@ -1890,7 +1964,7 @@ async function propAt(lat, lon, w, el) {
   if (!S.data.housing) { need("housing"); await lazy.housing; }
   const P = PROP(), A = P.abstract, co = w.co && w.co.properties, ci = w.city && w.city.properties; if (!A || !co) { el.innerHTML = ""; return; }
   const avg = A.avg[co.name];
-  const fallback = () => { el.innerHTML = avg ? `<div class="ic-t">${esc(co.name)} County average: <b>$${avg[2].toFixed(2)}</b> per $100 of assessed value (${A.avg_year}, all taxing districts combined). Rates at a specific address vary with its school and special districts; exact rates here are available for Maricopa and Pima counties.</div>` + billBox(avg[2], null, ci, co, A) : ""; wireBill(el); };
+  const fallback = () => { el._prop = avg ? { total: avg[2], schoolP: null, exact: false, schools: [], lv: billDefault(ci, co, A) } : null; el.innerHTML = avg ? `<div class="ic-t">${esc(co.name)} County average: <b>$${avg[2].toFixed(2)}</b> per $100 of assessed value (${A.avg_year}, all taxing districts combined). Rates at a specific address vary with its school and special districts; exact rates here are available for Maricopa and Pima counties.</div>` + billBox(avg[2], null, ci, co, A) : ""; wireBill(el); };
   const M = co.name === "Maricopa" ? P.maricopa : co.name === "Pima" ? P.pima : null; if (!M) return fallback();
   let sds = []; try { sds = await schoolDistrictsAt(lat, lon); } catch (e) { console.warn("school districts", e); }
   if (!sds.length) return fallback();
@@ -1914,25 +1988,32 @@ async function propAt(lat, lon, w, el) {
     if (!ci) notes.push("fire districts outside city limits aren't included");
   }
   const total = parts.reduce((t, x) => t + x[1], 0);
+  el._prop = { total, schoolP: schoolKnown ? schoolP : null, exact: true, schools: sds.map(x => x.name.replace(/ District$/, "")), lv: billDefault(ci, co, A) };
   el.innerHTML = `<div class="ic-t">About <b>$${total.toFixed(2)}</b> per $100 of assessed value (${M.tax_year} rates)${avg ? `; county average $${avg[2].toFixed(2)}` : ""}.</div>
     <details class="adx"><summary>What adds up to that</summary>${parts.sort((a, b) => b[1] - a[1]).map(([n, r]) => `<div class="adx-r"><span>${esc(n)}</span><b>$${r.toFixed(2)}</b></div>`).join("")}</details>
     <p class="meta" style="font-size:11px;margin:4px 0 0">${notes.length ? notes.join("; ") + ". " : ""}${co.name === "Maricopa" ? "Career and technical districts (EVIT, West-MEC) and" : "Special"} improvement or lighting districts aren't included${miss.length ? `; no rate found for ${esc(miss.join(", "))}` : ""}.${co.name === "Pima" ? " Source: Pima County's annual financial report." : ""}</p>`
     + billBox(total, schoolKnown ? schoolP : null, ci, co, A);
   wireBill(el);
 }
+function billDefault(ci, co, A) { const hv = homeValue(ci, co), ratio = (A.lpv_fcv || {})[co.name] || .6; return hv ? Math.round(hv * ratio / 1000) * 1000 : 250000; }
 function billBox(rate, schoolP, ci, co, A) {
   const hv = homeValue(ci, co), ratio = (A.lpv_fcv || {})[co.name] || .6;
-  const lv = hv ? Math.round(hv * ratio / 1000) * 1000 : 250000;
+  const lv = billDefault(ci, co, A);
   return `<div class="bill" data-rate="${rate}" data-sp="${schoolP ?? ""}"><div class="ic-l">Estimated yearly bill for a home</div>
     <label class="bill-in">Limited value <span>$</span><input type="text" inputmode="numeric" value="${fmt(lv)}" aria-label="Limited property value"></label>
+    <div class="seg bill-own" role="group" aria-label="How the home is used"><button data-own="1" aria-pressed="true">I live there</button><button data-own="0" aria-pressed="false">Rental or second home</button></div>
     <div class="bill-out"></div>
     <p class="meta" style="font-size:11px;margin:2px 0 0">The limited value is on your county assessor's valuation notice${hv ? `; this starts at ${esc(ci ? ci.name : co.name + " County")}'s typical home ($${fmt(Math.round(hv / 1000) * 1000)} on Zillow) times ${Math.round(ratio * 100)}%, the county's ratio of limited to full cash value` : ""}. Owner-occupied homes are assessed at 10%.</p></div>`;
 }
 function wireBill(el) {
   const b = el.querySelector(".bill"); if (!b) return;
   const inp = b.querySelector("input"), out = b.querySelector(".bill-out"), rate = +b.dataset.rate, sp = b.dataset.sp === "" ? null : +b.dataset.sp;
+  let own = true;
+  b.querySelectorAll("[data-own]").forEach(x => x.onclick = () => { own = x.dataset.own === "1"; b.querySelectorAll("[data-own]").forEach(y => y.setAttribute("aria-pressed", y === x)); go(); });
   const go = () => { const v = +inp.value.replace(/[^\d.]/g, ""); if (!v) { out.innerHTML = ""; return; }
-    const av = v * .1, gross = av * rate / 100, reb = sp != null ? Math.min(600, av * .5 * sp / 100) : null;
+    const av = v * .1, gross = av * rate / 100;
+    if (!own) { out.innerHTML = `<div class="adx-r"><span>Assessed value (10%, class 4)</span><b>$${fmt(Math.round(av))}</b></div><div class="adx-r"><span><b>About</b><small>no homeowner rebate on rentals or second homes</small></span><b>$${fmt(Math.round(gross))} a year</b></div>`; return; }
+    const reb = sp != null ? Math.min(600, av * .5 * sp / 100) : null;
     out.innerHTML = `<div class="adx-r"><span>Assessed value (10%)</span><b>$${fmt(Math.round(av))}</b></div><div class="adx-r"><span>Tax at $${rate.toFixed(2)} per $100</span><b>$${fmt(Math.round(gross))}</b></div>`
       + (reb != null ? `<div class="adx-r"><span>State homeowner rebate<small>up to half the school districts' primary tax, at most $600</small></span><b>−$${fmt(Math.round(reb))}</b></div><div class="adx-r"><span><b>About</b></span><b>$${fmt(Math.round(gross - reb))} a year</b></div>`
         : `<div class="adx-r"><span>Owner-occupied homes also get a state rebate of up to $600</span><b></b></div>`); };
@@ -1962,6 +2043,7 @@ async function nearAt(lat, lon, el) {
   if (BS.stops && !stops.length) h += `<div class="ic-t mut">No bus stops within a mile.</div>`;
   if (st && st[1] < 15) h += `<div class="adx-r"><span>${esc(st[0].n)}<small>light rail / streetcar station</small></span><b>${d(st[1])}</b></div>`;
   if (am) h += `<div class="adx-r"><span>${esc(am[0].n)}<small>${am[0].type === "TRAIN" ? "Amtrak station" : "Amtrak bus stop"}</small></span><b>${d(am[1])}</b></div>`;
+  el._near = { cool: cool[0] && cool[0][0], coolMi: cool[0] && cool[0][1], stop: stops[0] && stops[0][0][2], stopMi: stops[0] && stops[0][1], routes: routes.length, rail: st && st[1] < 15 ? st[0].n : null, railMi: st && st[1] };
   el.innerHTML = h;
 }
 // ---------- taxes: IRS income tax returns and ADOR sales tax rates ----------
@@ -2188,7 +2270,7 @@ function rankRender() {
       <div class="cmp-pick"><label>By <select id="rankM" aria-label="Measure">${opt}</select></label><button class="pbtn" id="rankDir" title="Reverse the order">${S.rank.dir < 0 ? "Highest first ↓" : "Lowest first ↑"}</button>
       <input id="rankQ" type="search" placeholder="${isC ? "Find a city" : "Find"}" value="${esc(S.rank.q)}" aria-label="Find" style="font:inherit;font-size:14px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0;flex:1 1 140px">
       <div class="seg" role="group" aria-label="Rank what">${Object.entries(RLV).map(([k, l]) => `<button data-rlv="${k}" aria-pressed="${k === lvl}">${k === "cities" ? "Cities" : k === "co" ? "Counties" : SHORT[k] + "s"}</button>`).join("")}</div></div>
-      <div class="cmp-act"><button class="pbtn" id="rankCsv" title="Download this ranking as a spreadsheet (CSV)">Download CSV</button><button class="pbtn" id="rankPrint">Print</button><button class="pbtn" id="rankClose" aria-label="Close ranking">Close ✕</button></div></div>
+      <div class="cmp-act"><button class="pbtn" id="rankCsv" title="Download this ranking as a spreadsheet (CSV)">Download CSV</button><button class="pbtn" id="rankAll" title="Every measure for every ${esc(unitN)} in one spreadsheet">All measures</button><button class="pbtn" id="rankPrint">Print</button><button class="pbtn" id="rankClose" aria-label="Close ranking">Close ✕</button></div></div>
     <div class="cmp-scroll"><p class="meta" style="margin:8px 0">${esc(label)}: ${have.length} of ${rows.length} ${unitN} have data${med != null ? ` · middle value ${esc(M.f(med))}` : ""}.${loading ? " Loading more data…" : ""} Click a row to open its profile; ⇄ compares it with the top one.</p>
       <table class="rank-t"><thead><tr><th>#</th><th>${isC ? "City or town" : lvl === "co" ? "County" : "District"}</th><th>${esc(label)}</th><th class="rk-co">${isC || lvl !== "co" ? "County" : ""}</th><th></th></tr></thead><tbody>
       ${have.map((r, i) => ({ r, i })).filter(({ r }) => !q || r.n.toLowerCase().includes(q)).map(({ r, i }) => `<tr data-rid="${esc(String(r.id))}"><td class="rk-n">${i + 1}</td><td><b>${esc(r.n)}</b></td><td><span class="rk-v">${esc(M.f(r.v))}</span><span class="cbar"><i class="sa" style="width:${Math.max(1, 100 * Math.abs(r.v) / mx).toFixed(1)}%"></i></span></td><td class="rk-co mut">${esc(r.co)}</td><td><button class="lnk" data-rcmp="${esc(String(r.id))}" title="Compare with ${esc(have[0].n)}">⇄</button></td></tr>`).join("")}
@@ -2201,6 +2283,7 @@ function rankRender() {
   box.querySelectorAll("tr[data-rid]").forEach(tr => tr.onclick = e => { if (e.target.closest("[data-rcmp]")) return; const n = idv(tr.dataset.rid); closeRank(); if (isC) openCity(n, true); else select(lvl, n, true); });
   box.querySelectorAll("[data-rcmp]").forEach(b => b.onclick = () => { const n = idv(b.dataset.rcmp), top = have[0].id; S.rank = null; $("rank").hidden = true; openCompare(isC ? "city" : lvl, n, n === top ? (have[1] || have[0]).id : top); });
   box.querySelectorAll("[data-rlv]").forEach(b => b.onclick = () => { S.rank.lv = b.dataset.rlv; S.rank.q = ""; rankRender(); });
+  $("rankAll").onclick = () => rankAllCSV(lvl);
   $("rankCsv").onclick = () => {
     const q = v => /[",\n]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
     const lines = [["Rank", isC ? "City or town" : lvl === "co" ? "County" : "District", isC || lvl !== "co" ? "County" : "County seat", label, label + " (as shown)"].map(q).join(",")]
@@ -2635,12 +2718,15 @@ function addrCard(m, w) {
     <div class="ic-l">This week's HeatRisk · NWS forecast</div><div class="adhr"><p class="meta" style="font-size:11.5px;margin:0">Loading the forecast…</p></div>
     <div class="ic-l">Property tax rate here</div><div class="adpt"><p class="meta" style="font-size:11.5px;margin:0">Looking up…</p></div>
     <div class="adnear"></div>
+    <button class="pbtn adcmp" style="margin-top:8px;width:100%" disabled>${S.addrPick ? "Comparing with " + esc(S.addrPick.m.label.split(",")[0]) + "…" : "Compare with another address"}</button>
     <p class="meta" style="font-size:11px;margin:6px 0 0">Location from ${esc(m.src)}. Districts: Arizona IRC 2022 maps. A point right on a boundary can land on either side; check with your county recorder for voting.</p></div>`;
   const pop = L.popup({ maxWidth: 320, minWidth: 260, maxHeight: Math.max(220, map.getSize().y - 80), className: "icpop", autoPanPadding: L.point(20, 20), offset: L.point(0, -28) }).setLatLng([m.lat, m.lon]).setContent(html).openOn(map);
   const grow = () => { if (pop.isOpen()) { pop._updateLayout(); pop._updatePosition(); pop._adjustPan(); } };   // the card grew: keep it on screen
   hrPointBlock(m.lat, m.lon, pop.getElement().querySelector(".adhr")).then(grow);
-  propAt(m.lat, m.lon, w, pop.getElement().querySelector(".adpt")).catch(e => { console.warn(e); const x = pop.getElement().querySelector(".adpt"); if (x) x.innerHTML = ""; }).then(grow);
-  nearAt(m.lat, m.lon, pop.getElement().querySelector(".adnear")).catch(e => console.warn(e)).then(grow);
+  const pe = pop.getElement(), pp = propAt(m.lat, m.lon, w, pe.querySelector(".adpt")).catch(e => console.warn(e)).then(grow), pn = nearAt(m.lat, m.lon, pe.querySelector(".adnear")).catch(e => console.warn(e)).then(grow);
+  Promise.all([pp, pn]).then(() => { const cur = { m, w, prop: (pe.querySelector(".adpt") || {})._prop, near: (pe.querySelector(".adnear") || {})._near }; S.addrLast = cur; const cb = pe.querySelector(".adcmp"); if (cb) cb.disabled = false;
+    if (S.addrPick && S.addrPick.m !== m) { const A = S.addrPick; S.addrPick = null; $("q").placeholder = "Search an address, city, county, legislator or district"; map.closePopup(); openAddrCompare(A, cur); } });
+  pe.querySelector(".adcmp").onclick = () => { if (!S.addrLast || S.addrLast.m !== m) return; S.addrPick = S.addrLast; map.closePopup(); const q = $("q"); q.value = ""; q.placeholder = "Search the second address…"; q.focus(); };
   pop.getElement().querySelectorAll("[data-ad]").forEach(b => b.onclick = () => { const [lv, ...r] = b.dataset.ad.split(":"), d = r.join(":"); map.closePopup();
     if (lv === "city") openCity(d, true); else select(lv, +d, true); });
 }

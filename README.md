@@ -71,7 +71,7 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   and cargo counts, transit routes and rail stations (BTS National Transit Map), railroads and Amtrak stations (BTS), and
   ADOT average daily traffic on state highways and busy roads, and every bus stop (BTS National Transit Map) for the
   address card. Writes `data/transport.json`, `data/traffic.json` and `data/stops.json` (the traffic and stops files
-  load only when needed).
+  load only when needed). The bus stops also draw as a map layer once you zoom to street level.
 - **Broadband:** `.github/workflows/broadband.yml` runs `scripts/broadband.py` monthly. It reads the Arizona state
   broadband map (ConnectAllAZ): every home and business classed as served (100/20 Mbps+), underserved or unserved,
   as hexagons for the map and added up by district, county and city; FCC technology mix by census tract; and BEAD
