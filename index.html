@@ -31,6 +31,47 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 #hits{position:absolute;top:100%;right:0;left:0;z-index:1200;background:var(--bg);border:1px solid var(--line);border-radius:8px;margin-top:4px;max-height:320px;overflow:auto;box-shadow:0 8px 24px #0002;display:none}
 #hits button{all:unset;display:block;width:100%;box-sizing:border-box;padding:9px 12px;cursor:pointer;font-size:14px}
 #hits button:hover,#hits button.on{background:var(--soft)}#hits small{color:var(--mut);margin-left:6px}
+.ptop{gap:6px;align-items:center}.pmenu{position:relative}.pmenu summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer}.pmenu summary::-webkit-details-marker{display:none}.pmenu summary svg{width:15px;height:15px}
+.pmenu>div{position:absolute;right:0;top:calc(100% + 4px);z-index:1300;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0002;min-width:220px;padding:4px}
+.pmenu button{all:unset;display:block;box-sizing:border-box;width:100%;padding:8px 10px;border-radius:6px;cursor:pointer;font-size:14px;font-weight:600}.pmenu button:hover,.pmenu button:focus-visible{background:var(--soft)}.pmenu small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+#pvhead,#pvwrap{display:none}
+@media print{
+  @page{margin:14mm 13mm}
+  :root{color-scheme:light}
+  html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+  body.printing>header,body.printing .mapwrap,body.printing #dtdock,body.printing .ptop,body.printing .back,body.printing .dtabs-in,body.printing #hits,body.printing .leaflet-popup,
+  body.printing .bv-s,body.printing .bv-f,body.printing .bv-more,body.printing .bv-who,body.printing .tspan,body.printing button.ic-b,body.printing .noprint{display:none!important}
+  body.printing main{display:block!important;height:auto!important}
+  body.printing aside#panel{display:block!important;position:static!important;width:auto!important;height:auto!important;overflow:visible!important;border:0!important;padding:0!important;box-shadow:none!important}
+  body.printing aside .phead{border:0!important;padding:0!important}
+  body.printing aside .dbody{overflow:visible!important;padding:0!important}
+  body.printing .dpane[hidden]{display:none!important}
+  body.printing.pr-full .dpane{break-before:page}body.printing.pr-full .dpane:first-child{break-before:auto}
+  body.printing.pr-full .dpane::before{content:attr(data-title);display:block;font-size:17px;font-weight:700;margin:0 0 6px;padding-bottom:4px;border-bottom:2px solid #222}
+  body.printing.pr-summary>*:not(#pvwrap){display:none!important}
+  body.printing #pvwrap{display:block;font-size:12px;line-height:1.4;color:#111}
+  #pvwrap h3{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:#8a3b12;margin:12px 0 4px;border-bottom:1px solid #ddd;padding-bottom:2px}
+  .pv-k{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid #ddd;border-radius:6px;margin:8px 0}.pv-k div{padding:6px 8px;border-right:1px solid #ddd}.pv-k div:last-child{border:0}.pv-k b{display:block;font-size:15px}.pv-k span{font-size:10.5px;color:#555}
+  .pv-t{width:100%;border-collapse:collapse}.pv-t th,.pv-t td{text-align:left;padding:2px 6px 2px 0;vertical-align:top;font-size:11.5px;border-bottom:1px solid #eee}.pv-t th{font-weight:600;white-space:nowrap;width:1%}.pv-e th,.pv-e td{width:auto;white-space:nowrap}
+  .pv-p{margin:3px 0;font-size:11.5px}.pv-m{color:#666}.pv-src{margin-top:14px;font-size:9.5px;color:#666}
+  body.printing #pvhead{display:grid;grid-template-columns:1fr 210px;gap:16px;align-items:start;margin-bottom:6px}
+  body.printing #pvhead h1{font-size:22px;margin:0}body.printing #pvhead .pvsub{color:#555;font-size:12px;margin-top:4px}
+  body.printing #pvhead svg{width:210px;height:auto}
+  body.printing aside h2,body.printing aside h2+.meta{display:none!important}
+  body.printing .kpi,body.printing .m,body.printing .bv-b,body.printing .hr,body.printing .ebar,body.printing h3+*{break-inside:avoid}
+  body.printing h3{break-after:avoid}
+  body.printing a{color:inherit!important;text-decoration:none!important}
+  body.printing.pr-summary aside{font-size:12.5px}
+  body.printing *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+:root{--rail:#7d766c}
+.leaflet-trpt-pane>svg{pointer-events:none}.leaflet-trpt-pane>svg path.leaflet-interactive{pointer-events:auto;cursor:pointer}
+.leaflet-trpt-pane path:focus{outline:none}
+.tr-r{display:flex;gap:8px;padding:2px 0;font-size:12.5px}.tr-r span:first-child{color:var(--mut);min-width:92px;flex:none}
+.tr-g{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.tr-g button{font:inherit;font-size:12px;padding:3px 8px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);cursor:pointer}.tr-g button:hover{border-color:var(--acc2)}
+.bbbar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:8px 0 4px;background:var(--soft)}.bbbar i{display:block;height:100%}.bbkey{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mut)}.bbkey i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.apin i{position:absolute;left:3px;top:0;width:20px;height:20px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:light-dark(#1d4f8c,#7fb2ea);border:2px solid var(--bg);box-shadow:0 2px 6px #0005}.apin i::after{content:"";position:absolute;left:6px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--bg)}
+.ad-r{all:unset;box-sizing:border-box;display:block;width:100%;padding:7px 9px;margin-top:5px;border:1px solid var(--line);border-radius:7px;cursor:pointer;font-size:13.5px}.ad-r:hover,.ad-r:focus-visible{border-color:var(--acc2)}.ad-r span{display:block;color:var(--mut);font-size:12px;margin-top:2px}.ad-n{cursor:default;background:var(--soft)}.ad-n:hover{border-color:var(--line)}
 .lyr{position:relative}
 #layersBtn svg{width:16px;height:16px}#layersBtn .chev{width:12px;height:12px;transition:transform .15s}#layersBtn[aria-expanded=true] .chev{transform:rotate(180deg)}
 #layersBtn .cnt{font-size:12px;font-weight:600;color:var(--mut);background:var(--soft);border-radius:10px;padding:1px 7px}
@@ -188,6 +229,15 @@ details.alld>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0
   <label><input type="checkbox" data-l="fires"><span class="sw" style="width:9px;height:9px;border-radius:50%;background:#e25822;border:1px solid #fff;box-shadow:0 0 0 1px #e25822"></span>Active wildfires <span class="mut" id="fireCnt" style="margin-left:4px">live</span></label>
   <label><input type="checkbox" data-l="schools"><span class="sw" style="width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid #1f5f8b"></span>Schools</label>
   <label><input type="checkbox" data-l="crashes"><span class="sw" style="width:8px;height:8px;border-radius:50%;background:#c0392b;border:1px solid #fff;box-shadow:0 0 0 1px #c0392b"></span>Fatal crashes<span class="mut" id="crashYr" style="margin-left:4px"></span></label>
+  <div class="lh" style="margin-top:6px">Transportation</div>
+  <label><input type="checkbox" data-l="airports"><span class="sw" style="width:10px;height:10px;border-radius:50%;background:#1d4f8c;border:2px solid #fff;box-shadow:0 0 0 1px #1d4f8c"></span>Airports <span class="mut" style="margin-left:4px">sized by passengers</span></label>
+  <label><input type="checkbox" data-l="transit"><span class="sw" style="height:4px;background:linear-gradient(90deg,#591769 50%,#e3a32b 50%)"></span>Transit routes &amp; rail stations</label>
+  <label><input type="checkbox" data-l="rail"><span class="sw" style="height:3px;background:var(--rail)"></span>Railroads &amp; Amtrak</label>
+  <label><input type="checkbox" data-l="traffic"><span class="sw" style="height:4px;background:linear-gradient(90deg,#f6c28b,#e0702c,#8f2d0b)"></span>Traffic volume <span class="mut" id="trafYr" style="margin-left:4px">state highways</span></label>
+  <div class="mleg" id="trafLeg" style="margin:-2px 0 4px 26px" hidden></div>
+  <div class="lh" style="margin-top:6px">Internet</div>
+  <label><input type="checkbox" data-l="broadband"><span class="sw" style="background:linear-gradient(90deg,#efe9f6,#9b7fc4,#4b2a7b)"></span>Broadband coverage <span class="mut" style="margin-left:4px">homes without 100/20 Mbps</span></label>
+  <div class="mleg" id="bbLeg" style="margin:-2px 0 4px 26px" hidden></div>
   <label><input type="checkbox" data-l="tribal"><span class="sw" style="background:#7a5c9955;border:1px dashed #7a5c99"></span>Tribal lands</label>
   <label><input type="checkbox" data-l="major" checked><span class="sw" style="width:9px;height:9px;border-radius:50%;background:var(--lbl);border:2px solid var(--halo);box-shadow:0 0 0 1px var(--lbl)"></span>Major cities</label>
   <label><input type="checkbox" data-l="fac" checked><span class="sw" style="width:11px;height:11px;background:#b5541f;transform:rotate(45deg);border:2px solid #fff;box-shadow:0 0 0 1px #b5541f"></span>Major facilities</label>
@@ -198,9 +248,9 @@ details.alld>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0
     <div class="seg" role="group" aria-label="District level"><button id="bLD" aria-pressed="true">Legislative</button><button id="bCD" aria-pressed="false">Congressional</button><button id="bCO" aria-pressed="false">County</button></div>
     <select id="mode" aria-label="Colour districts by">
       <option value="district">Colour: district</option><option value="gov26">Governor 2026 result</option><option value="pres24">President 2024 result</option><option value="gov22">Governor 2022 result</option><option value="dev">Population deviation</option>
-      <option value="growth">Population growth (counties)</option><option value="density">People per sq mi</option><option value="latino">Latino share</option><option value="native">Native American share</option><option value="white">Non-Hispanic white share</option>
+      <option value="growth">Population growth (counties)</option><option value="density">People per sq mi</option><option value="broadband">Broadband: share without fast internet</option><option value="latino">Latino share</option><option value="native">Native American share</option><option value="white">Non-Hispanic white share</option>
     </select>
-    <div class="sbox"><input id="q" type="search" placeholder="Search city, county, legislator or district" autocomplete="off" aria-label="Search"><div id="hits" role="listbox"></div></div>
+    <div class="sbox"><input id="q" type="search" placeholder="Search an address, city, county, legislator or district" autocomplete="off" aria-label="Search"><div id="hits" role="listbox"></div></div>
   </div>
 </header>
 <main>
@@ -223,7 +273,7 @@ const LEVELS = ["ld", "cd", "co"];
 const dname = (lv, p) => lv === "co" ? p.name + " County" : NAME[lv] + " " + p.district;   // "Pima County" / "Legislative District 6"
 const sname = (lv, p) => lv === "co" ? p.name : SHORT[lv] + " " + p.district;              // "Pima" / "LD 6"
 const unit = lv => lv === "co" ? "county" : "district";
-const CO_MODES = ["district", "gov26", "pres24", "gov22", "density"];  // grows when Census estimates are loaded                                // colour modes with county data
+const CO_MODES = ["district", "gov26", "pres24", "gov22", "density", "broadband"];  // grows when Census estimates are loaded                                // colour modes with county data
 
 const map = L.map("map", { preferCanvas: true, minZoom: 3, maxZoom: 15, maxBoundsViscosity: 1, attributionControl: true, zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 140, wheelDebounceTime: 25, zoomAnimationThreshold: 8, inertiaDeceleration: 2500 }).setView([34.2, -111.7], 7);
 map.attributionControl.setPrefix(false).addAttribution("Boundaries: AZ IRC 2022 · Cities: AZ State Land Dept · States &amp; counties: Natural Earth");
@@ -244,7 +294,7 @@ function applyTheme(t) {
 $("themeBtn").onclick = () => { const t = isDark() ? "light" : "dark"; store("azmap-theme", t); applyTheme(t); };
 applyTheme(store("azmap-theme"));
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => applyTheme());
-const hideBtn = () => `<div class="ptop"><button class="pbtn" id="hidePanel" aria-label="Hide side panel">Hide panel<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3l5 5-5 5"/></svg></button></div>`;
+const hideBtn = pr => `<div class="ptop">${pr ? `<details class="pmenu"><summary class="pbtn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6V2h8v4M4 12H2.5V6.5h11V12H12M4 9.5h8V14H4z"/></svg>Print</summary><div><button data-print="summary">One-page summary<small>key facts, people and results</small></button>${pr === 2 ? `<button data-print="full">Full profile<small>every tab, several pages</small></button>` : ""}</div></details>` : ""}<button class="pbtn" id="hidePanel" aria-label="Hide side panel">Hide panel<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3l5 5-5 5"/></svg></button></div>`;
 function setPanel(open) {
   document.querySelector("main").classList.toggle("collapsed", !open); store("azmap-panel", open ? "open" : "closed");
   setTimeout(() => { map.invalidateSize(); if (S.layers.ld) { lockView(); labelVis(); } }, 280);
@@ -261,10 +311,11 @@ if (store("azmap-panel") === "closed") document.querySelector("main").classList.
 
 const pane = (n, z) => { map.createPane(n).style.zIndex = z; return L.canvas({ pane: n, padding: 0.4 }); };
 const R = { us: pane("us", 390), dist: pane("dist", 400), trib: pane("trib", 410), city: pane("city", 420), cnty: pane("cnty", 430), oth: pane("oth", 440), road: pane("road", 450), hi: pane("hi", 460) };
+R.dist.options.tolerance = 3;   // road, rail and transit lines share the district canvas, so thin lines are easier to click
 // only the district canvas takes clicks; decorative canvases above it let clicks through
 for (const n of ["us", "trib", "city", "cnty", "oth", "road", "hi"]) map.getPane(n).style.pointerEvents = "none";
 map.createPane("lbl").style.zIndex = 620; map.getPane("lbl").style.pointerEvents = "none";
-map.createPane("facp").style.zIndex = 640; map.createPane("plp").style.zIndex = 636; S.plR = L.svg({ pane: "plp" }); map.createPane("hubp").style.zIndex = 635; S.hubR = L.svg({ pane: "hubp" }); /* SVG, so only the hub circles catch clicks, not the whole map */ map.createPane("mcp").style.zIndex = 630; map.getPane("mcp").style.pointerEvents = "none";
+map.createPane("facp").style.zIndex = 640; map.createPane("plp").style.zIndex = 636; S.plR = L.svg({ pane: "plp" }); map.createPane("trpt").style.zIndex = 637; S.trtR = L.svg({ pane: "trpt" }); map.createPane("hubp").style.zIndex = 635; S.hubR = L.svg({ pane: "hubp" }); /* SVG, so only the hub circles catch clicks, not the whole map */ map.createPane("mcp").style.zIndex = 630; map.getPane("mcp").style.pointerEvents = "none";
 let tiles = null; window.azMap = map; window.azR = R;
 // the map measures itself once at load, before the header finishes laying out; re-measure whenever its box changes
 // Resizing in the middle of a fly-to stops the flight part-way, and Leaflet's max-bounds check then pans the
@@ -312,6 +363,9 @@ const lerp = (a, b, t) => "#" + [0, 2, 4].map(i => Math.round(parseInt(a.substr(
 const seq = (t) => t < .5 ? lerp("#fdf8f2", "#f0b48c", t * 2) : lerp("#f0b48c", "#c2652e", (t - .5) * 2);
 const div = (t, lo, hi) => t < .5 ? lerp(lo, "#f7f7f7", t * 2) : lerp("#f7f7f7", hi, (t - .5) * 2);
 const clamp = x => Math.max(0, Math.min(1, x));
+// broadband colour steps: share of homes and businesses without 100/20 Mbps
+const BBSTOPS = [[0, "#f3eff8"], [5, "#d9cceb"], [15, "#b39bd6"], [30, "#8a67bb"], [50, "#64409a"], [75, "#3f2168"]];
+function BBCOL(v) { let c = BBSTOPS[0][1]; for (const [t, col] of BBSTOPS) if (v >= t) c = col; return c; }
 const MODES = {
   district: { label: "District", color: p => PAL[p.c % PAL.length] },
   gov26: { label: "Governor 2026: two-party vote share (Hobbs D vs. Biggs R)", color: p => div(clamp((tp(p, "gov26") - 30) / 40), "#e58a80", "#7fa9d6"), ramp: ["#e58a80", "#f7f7f7", "#7fa9d6"], ends: ["R 70%", "50/50", "D 70%"], val: p => twoParty(p, "gov26"), key: p => tp(p, "gov26") },
@@ -322,6 +376,7 @@ const MODES = {
   density: { label: "Residents per square mile (log scale)", color: p => seq(clamp(Math.log10(p.pop / p.sqmi) / 4)), ramp: [seq(0), seq(.5), seq(1)], ends: ["1", "100", "10,000"], val: p => fmt(Math.round(p.pop / p.sqmi)), key: p => p.pop / p.sqmi },
   latino: { label: "Latino share of population (2020 Census)", color: p => seq(clamp(p.latino / 80)), ramp: [seq(0), seq(.5), seq(1)], ends: ["0%", "40%", "80%"], val: p => pct(p.latino), key: "latino" },
   native: { label: "Native American share of population (2020 Census)", color: p => seq(clamp(p.native / 50)), ramp: [seq(0), seq(.5), seq(1)], ends: ["0%", "25%", "50%"], val: p => pct(p.native), key: "native" },
+  broadband: { label: "Homes and businesses without 100/20 Mbps internet (state broadband map)", color: p => { const v = bbGap(p); return v == null ? "#d9d9d9" : seq(clamp(v / 30)); }, ramp: [seq(0), seq(.5), seq(1)], ends: ["0%", "15%", "30%+"], val: p => { const v = bbGap(p); return v == null ? "loading…" : v.toFixed(1) + "% without 100/20 Mbps"; }, key: p => bbGap(p) ?? -1 },
   white: { label: "Non-Hispanic white share of population (2020 Census)", color: p => seq(clamp(p.white / 90)), ramp: [seq(0), seq(.5), seq(1)], ends: ["0%", "45%", "90%"], val: p => pct(p.white), key: "white" },
 };
 const keyOf = (p, m = MODES[S.mode]) => m.key ? (typeof m.key === "function" ? m.key(p) : p[m.key]) : p.district;
@@ -390,7 +445,7 @@ function build() {
   document.addEventListener("click", e => { if (!lp.hidden && !e.target.closest(".lyr")) openL(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !lp.hidden) { openL(false); lb.focus(); } });
   $("bLD").onclick = () => setLevel("ld"); $("bCD").onclick = () => setLevel("cd"); $("bCO").onclick = () => setLevel("co");
-  $("mode").onchange = e => { S.mode = e.target.value; restyle(); panel(); };
+  $("mode").onchange = e => { S.mode = e.target.value; if (S.mode === "broadband") need("broadband"); restyle(); panel(); };
   map.on("zoomend moveend", labelVis);
   buildSearch(); setLevel("ld", true);
   lockView(true);
@@ -421,6 +476,7 @@ function applyLayers() {
   energyLayers(map);
   // with the power plant layer on, its circle (with the full plant card) stands in for the facility pin on the same plant
   if (S.layers.fac) S.layers.fac.eachLayer(m => { const el = m.getElement(); if (el && m.options.isPlant) el.style.display = on("plants") && S.layers.plants ? "none" : ""; });
+  transportLayers(); broadbandLayer();
   if (on("schools")) { needSchools(); const sl = schoolLayer(); if (sl) sl.addTo(map); } else if (S.layers.schools) S.layers.schools.remove();
   if (on("fires")) fireLayer().then(l => { if (on("fires")) l.addTo(map); }); else if (S.layers.fires) S.layers.fires.remove();
   if (on("tiles") && !tiles) {
@@ -595,6 +651,7 @@ function panel() {
     ["housing", "Housing", "home values & rents", districtHousing(lv, d, i, p)],
     ["water", "Water", "groundwater, use & drought", waterPanel(lv, d, i, p)],
     ["health", "Health & safety", "crashes & health", healthPanel(lv, d, i, p)],
+    ["internet", "Internet", "broadband coverage", bbTab(lv, lv === "co" ? p.name : String(d), dname(lv, p))],
     ["energy", "Energy", "utilities, power & use", energyPanel(lv, lv === "co" ? p.name : String(d), dname(lv, p))],
     ["schools", "Schools", "districts, schools & grades", schoolsPanel(lv, lv === "co" ? p.name : String(d), dname(lv, p))],
     ["env", "Environment", "air, heat & fires · live", envShell("envBox")],
@@ -604,14 +661,14 @@ function panel() {
   const tabBtns = id => TABS.map(([k, label, sub]) =>
       `<button class="dtab" role="tab" ${id ? `id="dt-${k}" aria-controls="dp-${k}"` : ""} data-dtab="${k}" aria-selected="${S.dtab === k}" tabindex="${S.dtab === k ? 0 : -1}">${esc(label)}<small>${esc(sub)}</small></button>`).join("");
   $("dtdock").innerHTML = tabBtns(true);                                     // desktop: folder tabs on the panel's edge
-  h = `<div class="phead">${hideBtn()}${head}<nav class="dtabs-in" role="tablist" aria-label="District profile">${tabBtns(false)}</nav></div>`   // phones: a tab row
-    + `<div class="dbody">${TABS.map(([k, , , html]) => `<div class="dpane" role="tabpanel" id="dp-${k}" aria-labelledby="dt-${k}"${S.dtab === k ? "" : " hidden"}>${html}</div>`).join("")}</div>`;
+  h = `<div class="phead">${hideBtn(2)}${head}<nav class="dtabs-in" role="tablist" aria-label="District profile">${tabBtns(false)}</nav></div>`   // phones: a tab row
+    + `<div class="dbody">${TABS.map(([k, label, , html]) => `<div class="dpane" role="tabpanel" id="dp-${k}" aria-labelledby="dt-${k}" data-title="${esc(label)}"${S.dtab === k ? "" : " hidden"}>${html}</div>`).join("")}</div>`;
   P.classList.add("profile"); P.innerHTML = h;
   const body = P.querySelector(".dbody"); body.scrollTop = 0;
   { const row = P.querySelector(".dtabs-in"), on = row.querySelector("[aria-selected=true]"); if (on) row.scrollLeft = on.offsetLeft - 8; }
   const all = [...document.querySelectorAll("#dtdock .dtab, .dtabs-in .dtab")];
   const pick = (k, focus, from) => { S.dtab = k; all.forEach(t => { const on = t.dataset.dtab === k; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; if (on && focus && t.parentNode === from) t.focus(); });
-    P.querySelectorAll(".dpane").forEach(x => x.hidden = x.id !== "dp-" + k); body.scrollTop = 0; setHash(); if (k === "env") envGo(); if (k === "votes" && !S.data.bills) need("bills"); };
+    P.querySelectorAll(".dpane").forEach(x => x.hidden = x.id !== "dp-" + k); body.scrollTop = 0; setHash(); if (k === "env") envGo(); if (k === "votes" && !S.data.bills) need("bills"); if (k === "internet") need("broadband"); };
   const envGo = () => fillEnv($("envBox"), { lv, key: lv === "co" ? d : d, pt: p.lbl, counties: lv === "co" ? [p.name] : i.counties.map(c => c.name), label: dname(lv, p) });
   if (S.dtab === "env") envGo();
   for (const nav of [$("dtdock"), P.querySelector(".dtabs-in")]) { const tabs = [...nav.children];
@@ -1341,12 +1398,315 @@ function buildSearch() {
   const draw = () => { hits.innerHTML = cur.map((h, j) => `<button role="option" class="${j === hiI ? "on" : ""}" data-j="${j}">${esc(h.t)}<small>${esc(h.sub)}</small></button>`).join(""); hits.style.display = cur.length ? "block" : "none"; };
   const pick = j => { const h = cur[j]; if (!h) return; q.value = ""; cur = []; draw(); h.go(); };
   q.addEventListener("input", () => { const v = q.value.trim().toLowerCase().replace(/^(ld|cd)(\d)/, "$1 $2"); hiI = 0;
-    cur = v.length < 2 && !/^\d/.test(v) ? [] : IDX.filter(h => h.s.toLowerCase().includes(v)).sort((a, b) => a.s.toLowerCase().indexOf(v) - b.s.toLowerCase().indexOf(v)).slice(0, 12); draw(); });
+    cur = v.length < 2 && !/^\d/.test(v) ? [] : IDX.filter(h => h.s.toLowerCase().includes(v)).sort((a, b) => a.s.toLowerCase().indexOf(v) - b.s.toLowerCase().indexOf(v)).slice(0, 12);
+    // an address ("123 Main St, Mesa") gets an address lookup on top; anything else gets one at the bottom
+    const raw = q.value.trim(), addr = { t: `Look up address “${raw}”`, sub: "find its districts", go: () => lookupAddress(raw) };
+    if (raw.length >= 4) { if (/^\d+\s+\S/.test(raw) || /,/.test(raw)) cur.unshift(addr); else cur.push(addr); }
+    if (!raw) cur = [{ t: "Use my current location", sub: "find the districts where you are", go: locateMe }];
+    draw(); });
+  q.addEventListener("focus", () => { if (!q.value.trim()) { cur = [{ t: "Use my current location", sub: "or type an address", go: locateMe }]; hiI = -1; draw(); } });
+  S.showHits = list => { cur = list; hiI = 0; draw(); q.focus(); };
   q.addEventListener("keydown", e => { if (e.key === "ArrowDown") { hiI = Math.min(cur.length - 1, hiI + 1); draw(); e.preventDefault(); } else if (e.key === "ArrowUp") { hiI = Math.max(0, hiI - 1); draw(); e.preventDefault(); } else if (e.key === "Enter") pick(hiI); else if (e.key === "Escape") { cur = []; draw(); } });
   hits.addEventListener("mousedown", e => { const b = e.target.closest("button"); if (b) { e.preventDefault(); pick(+b.dataset.j); } });
   q.addEventListener("blur", () => setTimeout(() => { cur = []; draw(); }, 150));
 }
 function showCity(name) { openCity(name, true); }
+
+// ---------- printing: a one-page summary or the full profile, with an outline map ----------
+function outlineSVG(f, dots) {
+  const g = f.geometry, polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates, bb = L.geoJSON(f).getBounds();
+  const k = Math.cos(bb.getCenter().lat * Math.PI / 180), W = 210, w0 = (bb.getEast() - bb.getWest()) * k, h0 = bb.getNorth() - bb.getSouth();
+  const sc = (W - 16) / Math.max(w0, h0 * 0.85), H = Math.round(h0 * sc + 16), X = lon => 8 + (lon - bb.getWest()) * k * sc, Y = lat => 8 + (bb.getNorth() - lat) * sc;
+  const d = polys.map(p => p.map(r => "M" + r.map(([x, y]) => X(x).toFixed(1) + "," + Y(y).toFixed(1)).join("L") + "Z").join("")).join("");
+  const pts = []; for (const c of (dots || []).filter(c => bb.contains([c.lat, c.lon]))) {   // skip labels that would collide
+    if (pts.length < 7 && !pts.some(o => Math.abs(X(o.lon) - X(c.lon)) < 46 && Math.abs(Y(o.lat) - Y(c.lat)) < 11)) pts.push(c); }
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Outline map"><path d="${d}" fill="#f3e2d8" stroke="#8a3b12" stroke-width="1.4" fill-rule="evenodd"/>
+    ${pts.map(c => `<circle cx="${X(c.lon).toFixed(1)}" cy="${Y(c.lat).toFixed(1)}" r="2.4" fill="#222"/><text x="${(X(c.lon) + 4).toFixed(1)}" y="${(Y(c.lat) + 3).toFixed(1)}" font-size="8.5" fill="#222" font-family="system-ui,sans-serif">${esc(c.n)}</text>`).join("")}</svg>`;
+}
+function summaryHTML() {
+  const pc = v => v == null ? "–" : (v < 1 && v > 0 ? (100 * v).toFixed(1) : (+v).toFixed(1)) + "%";
+  const kpis = a => `<div class="pv-k">${a.filter(Boolean).map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>`;
+  const parts = l => l.map(c => `${esc(c.name)}${c.share != null && c.share < .99 ? ` <span class="pv-m">(part)</span>` : ""}`).join(", ");
+  if (S.city) {
+    const c = cityData(S.city), D = c.idx, cp = cityPop(c), e = cityEco(S.city), web = c.web;
+    let h = kpis([[fmt(cp.pop), `residents (${esc(cp.label)})`], cp.growth != null && [`${cp.growth > 0 ? "+" : ""}${cp.growth}%`, "since the 2020 Census"],
+      c.sqmi && [fmt(Math.round(c.sqmi)), "square miles"], c.sqmi && [fmt(Math.round(cp.pop / c.sqmi)), "people per sq mi"], e && [fmt(e.jobs), `jobs located here (${S.data.city_economy.year})`]]);
+    h += `<h3>Representation</h3><table class="pv-t"><tr><th>Legislative</th><td>${D.ld.map(x => `LD ${x.d}`).join(", ")}</td></tr><tr><th>Congressional</th><td>${D.cd.map(x => `CD ${x.d}`).join(", ")}</td></tr><tr><th>County</th><td>${D.co.map(x => esc(x.name)).join(", ")}</td></tr>${web ? `<tr><th>Website</th><td>${esc(web)}</td></tr>` : ""}</table>`;
+    const lds = D.ld.map(x => feat("ld", x.d).properties.i.members.map(m => `${m.chamber === "S" ? "Sen." : "Rep."} ${esc(m.name)} (${esc(m.party)}, LD ${x.d})`).join(" · ")).join("<br>");
+    if (lds) h += `<h3>State legislators</h3><p class="pv-p">${lds}</p>`;
+    if (e) h += `<h3>Largest industries · jobs located in ${esc(S.city)}</h3><table class="pv-t">${e.sectors.slice(0, 6).map(x => `<tr><th>${esc(SHORTSEC[x.code])}</th><td>${fmt(x.jobs)} jobs · ${Math.round(x.share)}%${x.lq >= 1.25 && x.jobs >= 50 ? ` · ${x.lq.toFixed(1)}× Arizona's share` : ""}</td></tr>`).join("")}</table>`;
+    return h + `<p class="pv-src">Population: Census Bureau estimates; jobs: Census LEHD; districts: Arizona IRC 2022 maps.</p>`;
+  }
+  const [lv, d] = S.sel, p = feat(lv, d).properties, i = p.i, co = lv === "co";
+  let h = kpis([[fmt(p.pop), "residents (2020 Census)"], co && p.pop_est && [fmt(p.pop_est), `${esc(estLabel("counties"))}`], [fmt(p.sqmi), "square miles"], [fmt(Math.round(p.pop / p.sqmi)), "people per sq mi"],
+    !co && [`${p.dev > 0 ? "+" : ""}${fmt(p.dev)}`, `vs. ideal size (${(p.dev_p > 0 ? "+" : "") + (+p.dev_p).toFixed(2)}%)`], co && i.seat && [esc(i.seat), "county seat"]]);
+  if (lv === "ld") {
+    const ord = m => m.chamber === "S" ? 0 : 1;
+    h += `<h3>Legislators · ${esc(S.data.meta.legislators.session)}</h3><table class="pv-t">${[...i.members].sort((a, b) => ord(a) - ord(b)).map(m => `<tr><th>${m.chamber === "S" ? "Sen." : "Rep."} ${esc(m.name)} (${esc(m.party)})</th><td>${esc(m.email)} · ${esc(m.phone)}</td></tr>`).join("")}</table>`;
+    if (i.elect && i.elect.length) h += `<p class="pv-p"><b>Members-elect, 58th Legislature (Jan 2027):</b> ${[...i.elect].sort((a, b) => ord(a) - ord(b)).map(m => `${m.chamber === "S" ? "Sen." : "Rep."} ${esc(m.name)} (${esc(m.party)}${m.status ? ", " + esc(m.status) : ""})`).join(" · ")}</p>`;
+  }
+  const own = ((S.data.elections[lv] || {})[co ? p.name : d] || {}).own26;
+  if (lv === "cd" && own) { const tot = (own.find(c => c.total) || {}).total; h += `<h3>U.S. House race 2026</h3><p class="pv-p">${own.filter(c => c.n).sort((a, b) => b.v - a.v).map(c => `${esc(c.n)} (${esc(c.p.slice(0, 1))}) ${fmt(c.v)}${tot ? ` · ${(100 * c.v / tot).toFixed(1)}%` : ""}`).join("  ·  ")}</p>`; }
+  if (co && (i.ld || i.cd)) h += `<p class="pv-p"><b>Districts:</b> ${(i.ld || []).map(x => `LD ${x.d || x.district || x}`).join(", ")}${i.cd ? " · " + i.cd.map(x => `CD ${x.d || x.district || x}`).join(", ") : ""}</p>`;
+  if (p.el) h += `<h3>Election results in this ${co ? "county" : "district"}</h3><table class="pv-t pv-e"><tr><th>Race</th><th>Democrat</th><th>Republican</th><th>Margin</th></tr>${RACES().filter(r => p.el[r.k]).map(r => { const v = p.el[r.k], dS = 100 * v[0] / v[2], rS = 100 * v[1] / v[2];
+    return `<tr><th>${esc(r.label)}</th><td>${esc(r.d)} ${dS.toFixed(1)}%</td><td>${esc(r.r)} ${rS.toFixed(1)}%</td><td>${dS >= rS ? "D" : "R"} +${Math.abs(dS - rS).toFixed(1)}</td></tr>`; }).join("")}</table>`;
+  if (p.latino != null) h += `<h3>Who lives here</h3><p class="pv-p">${[["Latino", p.latino], ["Non-Hispanic white", p.white], ["Black", p.black], ["Asian / Pacific Islander", p.asian], ["Native American", p.native]].map(([k, v]) => `${k} <b>${pc(v)}</b>`).join(" · ")}</p>`;
+  if (i.cities && i.cities.length) h += `<h3>Cities and towns</h3><p class="pv-p">${parts(i.cities.slice(0, 14))}${i.cities.length > 14 ? ` and ${i.cities.length - 14} more` : ""}</p>`;
+  if (!co && i.counties) h += `<p class="pv-p"><b>Counties:</b> ${parts(i.counties)}</p>`;
+  if (i.tribal && i.tribal.length) h += `<p class="pv-p"><b>Tribal lands:</b> ${parts(i.tribal.slice(0, 8))}</p>`;
+  return h + `<p class="pv-src">Boundaries and 2020 population: Arizona Independent Redistricting Commission (2022 maps). Legislators: azleg.gov. Elections: ${esc(S.data.elections.meta.source)}.</p>`;
+}
+function printProfile(mode) {
+  const P = $("panel"), city = S.city, f = city ? cityData(city).f : feat(S.sel[0], S.sel[1]);
+  const title = city ? city : dname(S.sel[0], f.properties);
+  const sub = (P.querySelector("h2 + .meta") || {}).textContent || "";
+  const dots = S.data.cities.features.filter(c => (c.properties.pop || 0) >= 2000 && (city ? c.properties.name === city : featHas(f, c.properties.lbl[0], c.properties.lbl[1])))
+    .sort((a, b) => b.properties.pop - a.properties.pop).map(c => ({ n: c.properties.name, lat: c.properties.lbl[0], lon: c.properties.lbl[1] }));
+  const head = document.createElement("div"); head.id = "pvhead";
+  head.innerHTML = `<div><h1>${esc(title)}</h1><div class="pvsub">${esc(sub.trim())}</div><div class="pvsub">${mode === "full" ? "Full profile" : "Summary"} · printed ${new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })} · ${esc(location.href.replace(/^https?:\/\//, ""))}</div></div>${outlineSVG(f, dots)}`;
+  let wrap = null;
+  if (mode === "summary") { wrap = document.createElement("div"); wrap.id = "pvwrap"; wrap.append(head); wrap.insertAdjacentHTML("beforeend", summaryHTML()); document.body.append(wrap); }
+  else (P.querySelector(".phead") || P).prepend(head);
+  const panes = [...P.querySelectorAll(".dpane")], was = panes.map(x => x.hidden), shut = [...P.querySelectorAll("details:not([open])")];
+  if (mode === "full") { panes.forEach(x => x.hidden = x.id === "dp-env" || (x.id === "dp-votes" && !(S.data.bills && S.data.bills.bills))); shut.forEach(d => d.open = true); }
+  document.body.classList.add("printing", "pr-" + mode);
+  const done = () => { head.remove(); if (wrap) wrap.remove(); panes.forEach((x, j) => x.hidden = was[j]); shut.forEach(d => d.open = false);
+    document.body.classList.remove("printing", "pr-summary", "pr-full"); window.removeEventListener("afterprint", done); };
+  window.addEventListener("afterprint", done);
+  setTimeout(() => window.print(), 60);
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-print]"); if (b) { b.closest("details").open = false; printProfile(b.dataset.print); }
+  else document.querySelectorAll("details.pmenu[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
+// ---------- broadband: who can get fast internet ----------
+function bbGap(p) {   // % of locations without 100/20 Mbps, for a district or county feature
+  const B = S.data.broadband; if (!B || !B.areas) return null;
+  const lv = p.name ? "co" : (S.data.cd.features.some(f => f.properties === p) ? "cd" : "ld");
+  const a = B.areas[lv][lv === "co" ? p.name : String(p.district)]; if (!a) return null;
+  const t = a[0] + a[1] + a[2]; return t ? 100 * (a[1] + a[2]) / t : null;
+}
+function bbBar(a) {
+  const t = a[0] + a[1] + a[2] || 1, seg = (v, c, l) => v ? `<i style="width:${(100 * v / t).toFixed(2)}%;background:${c}" title="${l}: ${fmt(v)}"></i>` : "";
+  return `<div class="bbbar">${seg(a[0], "#5f8fc9", "Served")}${seg(a[1], "#e6a23c", "Underserved")}${seg(a[2], "#b2453b", "Unserved")}</div>
+    <div class="bbkey"><span><i style="background:#5f8fc9"></i>Served ${(100 * a[0] / t).toFixed(1)}%</span><span><i style="background:#e6a23c"></i>Underserved ${(100 * a[1] / t).toFixed(1)}%</span><span><i style="background:#b2453b"></i>Unserved ${(100 * a[2] / t).toFixed(1)}%</span></div>`;
+}
+function bbCity(name) {
+  if (!need("broadband")) return "";
+  const a = ((S.data.broadband.areas || {}).city || {})[name]; if (!a) return "";
+  const t = a[0] + a[1] + a[2];
+  return `<h3>Internet access</h3><p class="meta" style="margin:0">${(100 * a[0] / t).toFixed(1)}% of ${fmt(t)} homes and businesses can get 100/20 Mbps or faster; ${fmt(a[1] + a[2])} can't.</p>${bbBar(a)}<p class="note" style="margin:4px 0 10px">Arizona state broadband map (ConnectAllAZ). Underserved: 25/3 to 100/20 Mbps; unserved: below 25/3.</p>`;
+}
+function bbTab(lv, key, label) {
+  const B = S.data.broadband;
+  if (!B) { if (S.dtab === "internet") need("broadband"); return `<p class="meta" style="margin-top:14px">Loading broadband coverage…</p>`; }
+  if (!B.areas) return `<h3>Broadband coverage</h3><p class="meta">Broadband data appears here after the first data update.</p>`;
+  const a = B.areas[lv][key]; if (!a) return `<h3>Broadband coverage</h3><p class="meta">No broadband locations recorded here.</p>`;
+  const t = a[0] + a[1] + a[2], st = Object.values(B.areas.co).reduce((x, v) => [x[0] + v[0], x[1] + v[1], x[2] + v[2]], [0, 0, 0]), stT = st[0] + st[1] + st[2];
+  const gap = 100 * (a[1] + a[2]) / t, stGap = 100 * (st[1] + st[2]) / stT;
+  const rank = Object.values(B.areas[lv]).map(v => (v[1] + v[2]) / (v[0] + v[1] + v[2] || 1)).sort((x, y) => y - x).indexOf((a[1] + a[2]) / t) + 1, n = Object.keys(B.areas[lv]).length;
+  let h = `<h3>Broadband coverage · ${esc(label)}</h3>
+    <div class="kpi"><div><b>${fmt(t)}</b><span>homes and businesses (broadband locations)</span></div><div><b>${(100 * a[0] / t).toFixed(1)}%</b><span>can get 100/20 Mbps or faster</span></div>
+    <div><b>${fmt(a[1] + a[2])}</b><span>can't (${gap.toFixed(1)}%; Arizona ${stGap.toFixed(1)}%)</span></div><div><b>${rank} of ${n}</b><span>${lv === "co" ? "counties" : "districts"}, ranked by share without it</span></div></div>
+    ${bbBar(a)}
+    <p class="note" style="margin:6px 0 10px"><b>Served</b>: ${esc(B.classes.served)}. <b>Underserved</b>: ${esc(B.classes.underserved)}. <b>Unserved</b>: ${esc(B.classes.unserved)}. These are the federal BEAD grant definitions, based on the fastest reliable wired or licensed fixed wireless service offered at each address (satellite doesn't count).</p>`;
+  const T = B.tech && B.tech[lv] && B.tech[lv][key], F = B.tech_fields;
+  if (T) { const v = k => T[F.indexOf(k)] || 0, sv = v("served") || 1;
+    const rows = [["Fiber", v("fiber")], ["Cable", v("cable")], ["Fixed wireless (licensed)", v("licensed_fixed_wireless")], ["Fixed wireless (unlicensed)", v("unlicensed_fixed_wireless")], ["DSL / copper", v("copper")]].filter(r => r[1]);
+    const mx = Math.max(...rows.map(r => r[1]), 1);
+    h += `<h3>How served places get it · FCC data</h3>` + rows.map(([k, n]) => `<div class="ebar"><span class="en">${k}</span><span class="et"><i style="width:${(100 * n / mx).toFixed(1)}%"></i></span><span class="ev2">${fmt(n)} · ${Math.round(100 * n / sv)}%</span></div>`).join("")
+      + `<p class="meta" style="margin:6px 0 0">Locations served at 100/20 by each technology (a place can have more than one). Over the year before this FCC release, served locations went from ${fmt(v("served_year_before"))} to ${fmt(v("served"))} (${v("served_year_before") ? (v("served") >= v("served_year_before") ? "+" : "") + fmt(v("served") - v("served_year_before")) : "–"}).</p>
+      <p class="note" style="margin:4px 0 10px">FCC Broadband Data Collection by census tract${B.tech_as_of ? `, as published ${esc(B.tech_as_of)}` : ""}; tracts are counted in the ${lv === "co" ? "county" : "district"} that holds their centre. It's older than the state map above, so the totals differ.</p>`;
+  }
+  const f = feat(lv, lv === "co" ? coNumOf(key) : +key), bead = (B.bead || []).filter(b => b.g.some(r => r.some(([x, y], i) => i % 3 === 0 && featHas(f, y, x))));
+  if (bead.length) h += `<h3>BEAD grant project areas · ${bead.length}</h3><p class="meta" style="margin:0 0 4px">Areas where the federal Broadband Equity, Access, and Deployment program is paying to build new service, at least partly inside this ${lv === "co" ? "county" : "district"}: ${bead.map(b => esc(b.id)).join(", ")}.</p>`;
+  return h + `<p class="note">Source: Arizona Commerce Authority broadband office (ConnectAllAZ) state broadband map${B.as_of ? `, updated ${esc(B.as_of)}` : ""}, added up from small hexagons (about 0.7 sq km) that fall in this ${lv === "co" ? "county" : "district"}. Turn on <b>Map layers → Broadband coverage</b> to see where the gaps are.</p>`;
+}
+function broadbandLayer() {
+  if (on("broadband")) need("broadband");
+  const B = S.data.broadband;
+  if (B && B.hex && !S.layers.broadband) {
+    $("bbLeg").innerHTML = BBSTOPS.map(([t, c], i) => `<span><i style="background:${c}"></i>${i === BBSTOPS.length - 1 ? t + "%+" : t + "–" + BBSTOPS[i + 1][0] + "%"}</span>`).join("") + `<span><i style="background:none;border:1.5px dashed #2a7a5a"></i>BEAD project</span>`;
+    const g = L.layerGroup();
+    B.hex.forEach(([ring, sv, un, uns]) => { const t = sv + un + uns; if (!t) return; const gap = 100 * (un + uns) / t;
+      g.addLayer(L.polygon(ring.map(([x, y]) => [y, x]), { renderer: R.dist, color: BBCOL(gap), weight: .4, opacity: .9, fillColor: BBCOL(gap), fillOpacity: .78 })
+        .on("click", e => { L.DomEvent.stopPropagation(e);
+          trCard(e.latlng, `<div class="ic-h">Broadband in this area</div><div class="ic-sub">Hexagon of about 14 sq mi · ${fmt(t)} homes and businesses</div>
+            <div class="ic-k"><div><b>${(100 * sv / t).toFixed(0)}%</b><span>can get 100/20 Mbps+</span></div><div><b>${fmt(un)}</b><span>underserved (25/3–100/20)</span></div><div><b>${fmt(uns)}</b><span>unserved (under 25/3)</span></div></div>
+            ${bbBar([sv, un, uns])}${trDistricts(e.latlng.lat, e.latlng.lng)}<p class="meta" style="font-size:11px;margin:6px 0 0">Arizona state broadband map (ConnectAllAZ)${B.as_of ? `, ${esc(B.as_of)}` : ""}.</p>`); })); });
+    (B.bead || []).forEach(b => g.addLayer(L.polyline(b.g.map(r => r.map(([x, y]) => [y, x])), { renderer: R.dist, color: "#2a7a5a", weight: 1.8, dashArray: "5 4", opacity: .95 })   // a line, so the hexagons inside still take clicks
+      .bindTooltip(`<b>BEAD project area</b><br>${esc(b.id)}`, { sticky: true })));
+    S.layers.broadband = g;
+  }
+  $("bbLeg").hidden = !on("broadband");
+  if (S.layers.broadband) { S.layers.broadband.remove(); if (on("broadband")) S.layers.broadband.addTo(map); }
+}
+// ---------- transportation: airports, transit, rail and Amtrak, traffic volumes ----------
+let trLoading = null, tfLoading = null;
+function needTransport() { if (S.data.transport || trLoading) return; trLoading = load("transport").then(d => S.data.transport = d).catch(() => S.data.transport = {}).finally(applyLayers); }
+function needTraffic() { if (S.data.traffic || tfLoading) return; tfLoading = load("traffic").then(d => S.data.traffic = d).catch(() => S.data.traffic = {}).finally(applyLayers); }
+const TRAF = [[0, "under 10k", "#f6c28b", 1.4], [10000, "10–25k", "#f09a52", 2], [25000, "25–50k", "#e0702c", 2.8], [50000, "50–100k", "#c04a17", 3.6], [100000, "100–200k", "#8f2d0b", 4.6], [200000, "200k+", "#5c1a05", 5.6]];
+const trafCls = v => TRAF.filter(c => v >= c[0]).pop();
+const pct1 = (a, b) => b ? `${a >= b ? "+" : ""}${(100 * (a - b) / b).toFixed(1)}%` : "";
+function trDistricts(lat, lon) {
+  const w = whereIs(lat, lon), b = [];
+  if (w.ld) b.push(`<button data-tg="ld:${w.ld.properties.district}">LD ${w.ld.properties.district}</button>`);
+  if (w.cd) b.push(`<button data-tg="cd:${w.cd.properties.district}">CD ${w.cd.properties.district}</button>`);
+  if (w.co) b.push(`<button data-tg="co:${w.co.properties.district}">${esc(w.co.properties.name)} County</button>`);
+  if (w.city) b.push(`<button data-tg="city:${esc(w.city.properties.name)}">${esc(w.city.properties.name)}</button>`);
+  return b.length ? `<div class="tr-g">${b.join("")}</div>` : "";
+}
+function trCard(at, html) {
+  const pop = L.popup({ maxWidth: 320, minWidth: 260, maxHeight: Math.max(180, map.getSize().y - 60), className: "icpop", autoPanPadding: L.point(20, 20) }).setLatLng(at).setContent(`<div class="ic">${html}</div>`).openOn(map);
+  pop.getElement().querySelectorAll("[data-tg]").forEach(b => b.onclick = () => { const [lv, ...r] = b.dataset.tg.split(":"), d = r.join(":"); map.closePopup(); lv === "city" ? openCity(d, true) : select(lv, +d, true); });
+  return pop;
+}
+const trRow = (k, v) => v || v === 0 ? `<div class="tr-r"><span>${k}</span><span>${v}</span></div>` : "";
+function airportCard(a, at) {
+  const T = S.data.transport, ey = (T.faa || {}).enplanements_year, cy = (T.faa || {}).cargo_year;
+  const kind = a.hub && a.hub !== "General aviation" ? `Commercial airport · ${a.hub}` : a.own && /Air Force|Navy|Army/.test(a.own) ? `Military airfield (${a.own})` : "General aviation airport";
+  const k = a.enp && a.enp[0] ? `<div class="ic-k"><div><b>${fmt(a.enp[0])}</b><span>passengers boarded, ${ey}</span></div><div><b>${a.enp[1] ? pct1(a.enp[0], a.enp[1]) : "–"}</b><span>vs. ${ey - 1}</span></div>${a.cargo && a.cargo[0] ? `<div><b>${fmt(Math.round(a.cargo[0] / 1e6))}M</b><span>lbs of all-cargo planes landed</span></div>` : `<div><b>${a.elev != null ? fmt(Math.round(a.elev)) : "–"}</b><span>ft elevation</span></div>`}</div>`
+    : `<div class="ic-k"><div><b>${a.elev != null ? fmt(Math.round(a.elev)) : "–"}</b><span>ft elevation</span></div><div><b>${a.acres ? fmt(a.acres) : "–"}</b><span>acres</span></div><div><b>${a.tower ? "Yes" : "No"}</b><span>control tower</span></div></div>`;
+  return trCard(at || [a.lat, a.lon], `<div class="ic-h">${esc(a.n)}</div><div class="ic-sub">${esc(kind)} · ${esc(a.id)}${a.icao ? " / " + esc(a.icao) : ""}</div>${k}
+    <div class="ic-l">Details</div>${trRow("Serves", esc([a.city, a.co && a.co + " County"].filter(Boolean).join(", ")))}${trRow("Owner", esc(a.own || "–") + (a.joint ? " · shared civil–military" : ""))}
+    ${trRow("Airline service", a.cert ? "FAA-certificated for scheduled airline flights (Part 139)" : "")}${trRow("Control tower", a.tower ? "Yes" : "No")}${a.enp && a.enp[0] ? trRow("Elevation", fmt(Math.round(a.elev)) + " ft" + (a.acres ? ` · ${fmt(a.acres)} acres` : "")) : ""}${trRow("Fuel", a.fuel ? esc(a.fuel.replace(/,/g, ", ")) : "")}
+    ${a.enp && a.enp[0] ? `<p class="meta" style="font-size:11.5px;margin:6px 0 0">Passengers boarded counts each person getting on a plane here (FAA "enplanements"); a round trip from this airport counts once.</p>` : ""}
+    ${trDistricts(a.lat, a.lon)}<p class="meta" style="font-size:11px;margin:6px 0 0">FAA airport records and ${ey} passenger and cargo counts.</p>`);
+}
+function transportLayers() {
+  const want = ["airports", "transit", "rail"].some(on);
+  if (want) needTransport();
+  const T = S.data.transport, dk = isDark();
+  if (T && T.airports && !S.layers.airports) S.layers.airports = L.layerGroup(T.airports.filter(a => a.use === "Public use" || a.enp).sort((a, b) => ((a.enp || [0])[0]) - ((b.enp || [0])[0])).map(a => {
+    const p = (a.enp || [0])[0], big = p > 0 && a.hub !== "General aviation";
+    return L.circleMarker([a.lat, a.lon], { pane: "trpt", renderer: S.trtR, radius: big ? 6 + Math.min(12, Math.sqrt(p) / 450) : 4, color: "#fff", weight: 1.5, fillColor: big ? "#1d4f8c" : "#5f86b3", fillOpacity: .95 })
+      .bindTooltip(`<b>${esc(a.n)}</b><br>${p ? fmt(p) + " passengers boarded" : "General aviation"} · click for details`).on("click", e => { L.DomEvent.stopPropagation(e); airportCard(a, e.latlng); });
+  }));
+  if (T && T.transit && !S.layers.transit) {
+    const A = T.transit.agencies, g = L.layerGroup();
+    [...T.transit.routes].sort((a, b) => (a.m === "Bus") - (b.m === "Bus")).reverse().forEach(r => {
+      const rail = r.m !== "Bus", col = r.c && !/^#(fff|ffffff)$/i.test(r.c) ? r.c : "#3f6fb5";
+      const pl = L.polyline(r.g.map(p => p.map(([x, y]) => [y, x])), { renderer: R.dist, color: col, weight: rail ? 4.5 : 2, opacity: rail ? .95 : .7, smoothFactor: 1.2 });
+      pl.bindTooltip(`<b>${esc([r.s, r.l].filter(Boolean).join(" · "))}</b><br>${esc(r.m)} · ${esc((A[r.a] || {}).n || "")}`, { sticky: true });
+      pl.on("click", e => { L.DomEvent.stopPropagation(e); pl.setStyle({ weight: rail ? 7 : 5, opacity: 1 }); pl.bringToFront();
+        const ag = A[r.a] || {}, pop = trCard(e.latlng, `<div class="ic-h">${esc(r.s ? `Route ${r.s}` : r.l)}${r.s && r.l ? ` · ${esc(r.l)}` : ""}</div><div class="ic-sub"><span style="display:inline-block;width:18px;height:4px;border-radius:2px;background:${col};vertical-align:3px;margin-right:6px"></span>${esc(r.m)} · ${esc(ag.n || "")}</div>
+          <div class="ic-k"><div><b>${r.mi}</b><span>miles end to end</span></div><div><b>${T.transit.routes.filter(x => x.a === r.a).length}</b><span>routes run by this agency</span></div></div>
+          ${trRow("Agency area", esc((ag.cities || []).join(", ") || "–"))}${trRow("NTD ID", esc(ag.ntd || r.a))}
+          ${trDistricts(e.latlng.lat, e.latlng.lng)}<p class="meta" style="font-size:11px;margin:6px 0 0">Route shapes from the agency's published schedule (GTFS), via the BTS National Transit Map.</p>`);
+        pop.once("remove", () => pl.setStyle({ weight: rail ? 4.5 : 2, opacity: rail ? .95 : .7 })); });
+      g.addLayer(pl);
+    });
+    T.transit.stations.forEach(st => g.addLayer(L.circleMarker([st.lat, st.lon], { pane: "trpt", renderer: S.trtR, radius: 4, color: "#222", weight: 1.5, fillColor: "#fff", fillOpacity: 1 })
+      .bindTooltip(`<b>${esc(st.n)}</b><br>${esc((A[st.a] || {}).n || "")} rail station`).on("click", e => { L.DomEvent.stopPropagation(e);
+        trCard(e.latlng, `<div class="ic-h">${esc(st.n)}</div><div class="ic-sub">Light rail / streetcar station · ${esc((A[st.a] || {}).n || "")}</div>${trDistricts(st.lat, st.lon)}<p class="meta" style="font-size:11px;margin:6px 0 0">BTS National Transit Map.</p>`); })));
+    S.layers.transit = g;
+  }
+  if (T && T.rail && !S.layers.rail) {
+    const g = L.layerGroup(), rc = "#7d766c";
+    T.rail.lines.forEach(l => { const main = l.net === "Main line";
+      const pl = L.polyline(l.g.map(p => p.map(([x, y]) => [y, x])), { renderer: R.dist, color: rc, weight: main ? 2.6 : 1.4, opacity: .9, dashArray: main ? null : "4 3", smoothFactor: 1.2 });
+      pl.bindTooltip(`<b>${esc(l.on)}</b><br>${esc(l.net)}${l.sub ? " · " + esc(l.sub) + " Subdivision" : ""}`, { sticky: true });
+      pl.on("click", e => { L.DomEvent.stopPropagation(e);
+        trCard(e.latlng, `<div class="ic-h">${esc(l.on)}</div><div class="ic-sub">${esc(l.net)}${l.sub ? ` · ${esc(l.sub)} Subdivision` : ""}</div>
+          <div class="ic-k"><div><b>${fmt(Math.round(l.mi))}</b><span>miles in Arizona</span></div><div><b>${l.tracks || "–"}</b><span>most tracks side by side</span></div><div><b>${l.amtrak ? "Yes" : l.tourist ? "Tourist" : "No"}</b><span>passenger trains</span></div></div>
+          ${l.amtrak ? trRow("Amtrak", T.rail.amtrak.some(s => s.route === "Southwest Chief") && /Seligman|Gallup/.test(l.sub || "") ? "Southwest Chief runs on this line" : "Sunset Limited / Texas Eagle runs on this line") : ""}
+          ${trRow("Owner code", esc(l.o))}${trDistricts(e.latlng.lat, e.latlng.lng)}<p class="meta" style="font-size:11px;margin:6px 0 0">BTS North American Rail Network (FRA).</p>`); });
+      g.addLayer(pl); });
+    T.rail.amtrak.forEach(s => { const train = s.type === "TRAIN";
+      g.addLayer(L.circleMarker([s.lat, s.lon], { pane: "trpt", renderer: S.trtR, radius: train ? 6 : 4, color: train ? "#fff" : "#1f4e79", weight: 2, fillColor: train ? "#1f4e79" : "#fff", fillOpacity: 1 })
+        .bindTooltip(`<b>${esc(s.n)}${s.fac ? " · " + esc(s.fac) : ""}</b><br>Amtrak ${train ? "train station" : "Thruway bus stop"}`).on("click", e => { L.DomEvent.stopPropagation(e);
+          trCard(e.latlng, `<div class="ic-h">${esc(s.n)} (${esc(s.code)})</div><div class="ic-sub">Amtrak ${train ? "train station" : "Thruway bus stop"}${s.fac ? " · " + esc(s.fac) : ""}</div>
+            ${trRow("Service", esc(s.route || "–"))}${trRow("Station", esc(s.kind || "–"))}${trRow("Address", esc(s.addr || "–"))}
+            ${trDistricts(s.lat, s.lon)}<p class="meta" style="font-size:11px;margin:6px 0 0">Amtrak station list (BTS NTAD).</p>`); })); });
+    S.layers.rail = g;
+  }
+  // traffic volumes: their own file, loaded only when switched on
+  if (on("traffic")) needTraffic();
+  const F = S.data.traffic;
+  if (F && F.segments && !S.layers.traffic) {
+    $("trafYr").textContent = `ADOT ${F.year}`;
+    $("trafLeg").innerHTML = TRAF.map(c => `<span><i style="background:${c[2]};height:4px;width:12px;border-radius:1px"></i>${c[1]}</span>`).join("") + `<span>vehicles a day</span>`;
+    const sorted = F.segments.map(s => s.v).sort((a, b) => a - b), rank = v => { let lo = 0, hi = sorted.length; while (lo < hi) { const m = lo + hi >> 1; sorted[m] < v ? lo = m + 1 : hi = m; } return lo / sorted.length; };
+    S.layers.traffic = L.layerGroup([...F.segments].sort((a, b) => a.v - b.v).map(s => { const c = trafCls(s.v);
+      const pl = L.polyline(s.g.map(p => p.map(([x, y]) => [y, x])), { renderer: R.dist, color: c[2], weight: c[3], opacity: .95, smoothFactor: 1.5 });
+      pl.bindTooltip(`<b>${esc(s.r)}</b> · ${fmt(s.v)} vehicles a day`, { sticky: true });
+      pl.on("click", e => { L.DomEvent.stopPropagation(e);
+        trCard(e.latlng, `<div class="ic-h">${esc(s.r)}</div><div class="ic-sub">${s.st ? "State highway" : "Major road"} · mileposts ${s.mp[0]}–${s.mp[1]}</div>
+          <div class="ic-k"><div><b>${fmt(s.v)}</b><span>vehicles a day (${F.year} average)</span></div><div><b>${s.p ? pct1(s.v, s.p) : "–"}</b><span>vs. ${F.year - 1}${s.p ? ` (${fmt(s.p)})` : ""}</span></div><div><b>${Math.round(100 * rank(s.v))}</b><span>percentile of the roads shown</span></div></div>
+          ${trRow("Per hour", `about ${fmt(Math.round(s.v / 24))} vehicles on average, more at rush hour`)}
+          ${trDistricts(e.latlng.lat, e.latlng.lng)}<p class="meta" style="font-size:11px;margin:6px 0 0">Average annual daily traffic (AADT) from ADOT's Highway Performance Monitoring System: state highways, plus any road counted at 10,000+ vehicles a day.</p>`); });
+      return pl; }));
+  }
+  $("trafLeg").hidden = !on("traffic");
+  // re-stack so traffic sits lowest and airports on top
+  for (const k of ["traffic", "rail", "transit", "airports"]) if (S.layers[k]) { S.layers[k].remove(); if (on(k)) S.layers[k].addTo(map); }
+}
+// ---------- address lookup: geocode, then find every boundary the point falls in ----------
+function ringHas(r, x, y) { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }
+function featHas(f, lat, lon) {
+  const g = f.geometry; if (!g) return false;
+  const bb = f._bb || (f._bb = L.geoJSON(f).getBounds()); if (!bb.contains([lat, lon])) return false;
+  const polys = g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : [];
+  return polys.some(p => ringHas(p[0], lon, lat) && !p.slice(1).some(h => ringHas(h, lon, lat)));
+}
+const whereIs = (lat, lon) => { const D = S.data, at = fc => fc.features.find(f => featHas(f, lat, lon));
+  return { ld: at(D.ld), cd: at(D.cd), co: at(D.co), city: at(D.cities), tribal: D.tribal ? at(D.tribal) : null }; };
+const AZBOX = "-114.82,37.01,-109.04,31.33";
+function jsonp(url, ms = 9000) {   // the Census geocoder has no CORS headers but does offer JSONP
+  return new Promise((ok, no) => { const cb = "azgc" + Math.random().toString(36).slice(2), sc = document.createElement("script"), t = setTimeout(() => done(no, new Error("timeout")), ms);
+    const done = (fn, v) => { clearTimeout(t); delete window[cb]; sc.remove(); fn(v); };
+    window[cb] = d => done(ok, d); sc.onerror = () => done(no, new Error("network")); sc.src = url + "&callback=" + cb; document.head.appendChild(sc); });
+}
+async function geocode(text) {
+  const out = [], az = /\b(az|arizona)\b/i.test(text) ? text : text + ", AZ";
+  try { // U.S. Census Bureau geocoder: street addresses, public domain
+    const d = await jsonp("https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?benchmark=Public_AR_Current&format=jsonp&address=" + encodeURIComponent(az));
+    for (const m of (d.result || {}).addressMatches || []) out.push({ lat: m.coordinates.y, lon: m.coordinates.x, label: m.matchedAddress, src: "U.S. Census Bureau geocoder" });
+  } catch (e) { console.warn("census geocoder", e); }
+  if (!out.length) try { // OpenStreetMap Nominatim: places, landmarks, partial addresses
+    const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=us&bounded=1&viewbox=${AZBOX}&q=` + encodeURIComponent(text));
+    for (const m of await r.json()) out.push({ lat: +m.lat, lon: +m.lon, label: m.display_name.replace(/, United States$/, ""), src: "OpenStreetMap Nominatim" });
+  } catch (e) { console.warn("nominatim", e); }
+  return out.filter(m => S.data.ld.features.some(f => featHas(f, m.lat, m.lon)));   // Arizona only
+}
+async function lookupAddress(text) {
+  S.showHits([{ t: "Looking up…", sub: text, go: () => {} }]);
+  const ms = await geocode(text);
+  if (!ms.length) return S.showHits([{ t: "No Arizona match", sub: "try adding the city or ZIP code", go: () => {} }]);
+  if (ms.length === 1) { S.showHits([]); return showAddress(ms[0]); }
+  S.showHits(ms.slice(0, 6).map(m => ({ t: m.label, sub: "pick this address", go: () => showAddress(m) })));
+}
+function locateMe() {
+  if (!navigator.geolocation) return S.showHits([{ t: "Location isn't available in this browser", sub: "", go: () => {} }]);
+  S.showHits([{ t: "Finding your location…", sub: "allow location access if asked", go: () => {} }]);
+  navigator.geolocation.getCurrentPosition(p => { S.showHits([]); const { latitude: lat, longitude: lon } = p.coords;
+    if (!S.data.ld.features.some(f => featHas(f, lat, lon))) return S.showHits([{ t: "You seem to be outside Arizona", sub: "search an Arizona address instead", go: () => {} }]);
+    showAddress({ lat, lon, label: "Your location", src: "your device" }); },
+    e => S.showHits([{ t: "Couldn't get your location", sub: e.code === 1 ? "permission was denied" : "try again or type an address", go: () => {} }]), { enableHighAccuracy: true, timeout: 12000 });
+}
+function showAddress(m) {
+  const w = whereIs(m.lat, m.lon), E = S.data.elections || {};
+  if (S.addrPin) S.addrPin.remove();
+  S.addrPin = L.marker([m.lat, m.lon], { pane: "facp", icon: L.divIcon({ className: "apin", html: "<i></i>", iconSize: [26, 34], iconAnchor: [13, 33], popupAnchor: [0, -30] }), keyboard: false, title: m.label }).addTo(map)
+    .on("click", () => addrCard(m, w));
+  if (w.ld) select("ld", w.ld.properties.district, false);
+  map.flyTo([m.lat, m.lon], Math.max(map.getZoom(), 13), { duration: 0.8 });
+  map.once("moveend", () => addrCard(m, w));
+}
+function addrCard(m, w) {
+  const E = S.data.elections || {}, ld = w.ld && w.ld.properties, cd = w.cd && w.cd.properties, co = w.co && w.co.properties, ci = w.city && w.city.properties;
+  const pty = p => `<span class="pty p${p === "DEM" ? "D" : p === "REP" ? "R" : "I"}">${p === "DEM" ? "D" : p === "REP" ? "R" : p.slice(0, 1)}</span>`;
+  const house = cd && ((E.cd || {})[cd.district] || {}).own26, lead = house && house.filter(c => c.n).sort((a, b) => b.v - a.v)[0], tot = house && (house.find(c => c.total) || {}).total;
+  const row = (go, label, sub) => `<button class="ad-r" data-ad="${go}"><b>${label}</b>${sub ? `<span>${sub}</span>` : ""}</button>`;
+  const html = `<div class="ic"><div class="ic-h" style="font-size:15px">${esc(m.label)}</div><div class="ic-sub">This spot is in</div>
+    ${ld ? row("ld:" + ld.district, `Legislative District ${ld.district}`, ld.i.members.map(x => `${x.chamber === "S" ? "Sen." : "Rep."} ${esc(x.name)}`).join(" · ")) : ""}
+    ${cd ? row("cd:" + cd.district, `Congressional District ${cd.district}`, lead ? `2026 U.S. House race: ${esc(lead.n)} (${lead.p === "DEM" ? "D" : lead.p === "REP" ? "R" : esc(lead.p)}) had the most votes${tot ? `, ${(100 * lead.v / tot).toFixed(1)}%` : ""}` : "") : ""}
+    ${co ? row("co:" + co.district, `${esc(co.name)} County`, "") : ""}
+    ${ci ? row("city:" + esc(ci.name), esc(ci.name), "city or town profile") : `<div class="ad-r ad-n"><b>Unincorporated${co ? " " + esc(co.name) + " County" : ""}</b><span>not inside a city or town</span></div>`}
+    ${w.tribal ? `<div class="ad-r ad-n"><b>${esc(w.tribal.properties.name || "Tribal land")}</b><span>tribal land</span></div>` : ""}
+    <p class="meta" style="font-size:11px;margin:6px 0 0">Location from ${esc(m.src)}. Districts: Arizona IRC 2022 maps. A point right on a boundary can land on either side; check with your county recorder for voting.</p></div>`;
+  const pop = L.popup({ maxWidth: 320, minWidth: 260, className: "icpop", autoPanPadding: L.point(20, 20), offset: L.point(0, -28) }).setLatLng([m.lat, m.lon]).setContent(html).openOn(map);
+  pop.getElement().querySelectorAll("[data-ad]").forEach(b => b.onclick = () => { const [lv, ...r] = b.dataset.ad.split(":"), d = r.join(":"); map.closePopup();
+    if (lv === "city") openCity(d, true); else select(lv, +d, true); });
+}
 
 // ---------- city economy: industries and where the jobs are ----------
 S.ecoSel = "C000";
@@ -1599,7 +1959,7 @@ function cityPanel(name) {
   let h = `<button class="back" id="back">← All ${back}</button><h2>${esc(name)}</h2>
   <div class="meta" style="color:var(--mut);font-size:14px">${p.inc ? `Incorporated ${p.inc} · ` : ""}${D.co.map(x => `<button class="lnk" data-go="co-${x.d}">${esc(x.name)} County</button>`).join(", ")}${c.web ? ` · <a href="${esc(c.web)}" target="_blank" rel="noopener" style="color:var(--acc2)">Official website</a>` : ""}</div>
   <div class="kpi"><div><b>${fmt(cp.pop)}</b><span>residents (${esc(cp.label)})</span></div>${cp.growth != null ? `<div><b>${cp.growth > 0 ? "+" : ""}${cp.growth}%</b><span>growth since the 2020 Census (${fmt(cp.base)})</span></div>` : ""}
-  <div><b>${c.sqmi ? fmt(Math.round(c.sqmi)) : "–"}</b><span>square miles</span></div><div><b>${c.sqmi ? fmt(Math.round(cp.pop / c.sqmi)) : "–"}</b><span>people per sq mi</span></div>${cp.growth == null ? `<div><b>${D.ld.length} · ${D.cd.length}</b><span>legislative · congressional districts</span></div>` : ""}</div>`;
+  <div><b>${c.sqmi ? fmt(Math.round(c.sqmi)) : "–"}</b><span>square miles</span></div><div><b>${c.sqmi ? fmt(Math.round(cp.pop / c.sqmi)) : "–"}</b><span>people per sq mi</span></div>${cp.growth == null ? `<div><b>${D.ld.length} · ${D.cd.length}</b><span>legislative · congressional districts</span></div>` : ""}</div>${bbCity(name)}`;
   // only the districts of the level picked at the top (Legislative, Congressional or County)
   const lvl = S.level, rows = D[lvl], title = lvl === "ld" ? "Legislative districts" : lvl === "cd" ? "Congressional districts" : "Counties";
   h += `<h3>${title} · share of the city's area</h3><ul class="l">${rows.map(x => `<li><button class="lnk" data-go="${lvl}-${lvl === "co" ? coNumOf(x.name) : x.d}">${lvl === "co" ? esc(x.name) + " County" : `${NAME[lvl]} ${x.d}`}</button><span>${pctArea(x.share)}</span></li>`).join("")}</ul>`;
@@ -1627,7 +1987,7 @@ function cityPanel(name) {
   const E = S.data.econ.cities[name];
   if (E && (E.tax || E.emp)) h += `<h3>Largest taxpayers and employers</h3>` + (E.tax ? econList(E.tax, "tax") : "") + (E.emp ? econList(E.emp, "emp") : "");
   h += `<p class="note">Population: ${cp.growth != null ? `U.S. Census Bureau estimate as of July 1, ${esc(S.data.population.cities_vintage)}` : "AZ State Land Dept 2017 estimate"}. Area from the city's incorporated boundary; district shares are by area. City meetings come from the Legistar Web API for cities that use it.</p>`;
-  P.innerHTML = hideBtn() + h; P.scrollTop = 0;
+  P.innerHTML = hideBtn(1) + h; P.scrollTop = 0;
   $("back").onclick = () => { map.closePopup(); clearSel(); }; $("hidePanel").onclick = () => setPanel(false);
   wireTrends(name); wireEco(name);
   { const c = cityData(name); if (c) fillEnv($("envCity"), { lv: "cities", key: name, pt: c.p.lbl, counties: c.idx.co.map(x => x.name), label: name }); }

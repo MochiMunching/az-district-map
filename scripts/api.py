@@ -269,6 +269,30 @@ if (DATA / "bills.json").exists():
                                "note": "Floor votes only. with_party / crossed count party-line votes, where most Democrats and most Republicans voted opposite ways.",
                                "count": len(rows), "legislators": sorted(rows, key=lambda r: r["name"])})
 
+# transportation: airports, transit, rail and Amtrak (geometry stays in data/transport.json and data/traffic.json)
+if (DATA / "transport.json").exists():
+    TR = load("transport")
+    write("transportation.json", {"updated": TR.get("updated"), "sources": TR.get("sources"), "faa_years": TR.get("faa"),
+        "note": "Airport passengers are FAA enplanements (people boarding). Route and line shapes, and highway traffic volumes by segment, are in "
+                "https://mochimunching.github.io/az-district-map/data/transport.json and data/traffic.json.",
+        "airports": TR.get("airports", []),
+        "transit_agencies": list((TR.get("transit") or {}).get("agencies", {}).values()),
+        "transit_routes": [{k: r[k] for k in ("a", "s", "l", "m", "mi")} | {"agency_ntd_id": r["a"]} for r in (TR.get("transit") or {}).get("routes", [])],
+        "rail_stations": (TR.get("transit") or {}).get("stations", []),
+        "railroads": [{k: l[k] for k in ("o", "on", "net", "sub", "amtrak", "tourist", "mi", "tracks")} for l in (TR.get("rail") or {}).get("lines", [])],
+        "amtrak_stations": (TR.get("rail") or {}).get("amtrak", [])})
+
+# broadband coverage by district, county and city (hexagon shapes stay in data/broadband.json)
+if (DATA / "broadband.json").exists():
+    BB = load("broadband")
+    row = lambda v: {"served": v[0], "underserved": v[1], "unserved": v[2], "total": sum(v), "percent_served": round(100 * v[0] / sum(v), 2) if sum(v) else None}
+    write("broadband.json", {"as_of": BB.get("as_of"), "classes": BB.get("classes"), "sources": BB.get("sources"),
+        "note": "Counts of broadband serviceable locations (homes and businesses) by the fastest reliable service offered, added up from the state map's small hexagons.",
+        "legislative": {k: row(v) for k, v in sorted(BB["areas"]["ld"].items(), key=lambda kv: int(kv[0]))},
+        "congressional": {k: row(v) for k, v in sorted(BB["areas"]["cd"].items(), key=lambda kv: int(kv[0]))},
+        "counties": {k: row(v) for k, v in sorted(BB["areas"]["co"].items())}, "cities": {k: row(v) for k, v in sorted(BB["areas"]["city"].items())},
+        "bead_project_areas": [b["id"] for b in BB.get("bead", [])]})
+
 # boundaries as GeoJSON with clean properties
 def geo(fc, props):
     return {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": props(f["properties"]), "geometry": f["geometry"]} for f in fc["features"]]}
@@ -284,7 +308,7 @@ write("index.json", {
         "legislative_districts": f"{BASE}/legislative/index.json", "legislative_district": f"{BASE}/legislative/{{1-30}}.json",
         "congressional_districts": f"{BASE}/congressional/index.json", "congressional_district": f"{BASE}/congressional/{{1-9}}.json",
         "counties": f"{BASE}/counties/index.json", "county": f"{BASE}/counties/{{slug}}.json",
-        "legislators": f"{BASE}/legislators.json", "bills_and_votes": f"{BASE}/bills/index.json", "capitol_hearings": f"{BASE}/hearings.json", "city_trends": f"{BASE}/city_trends.json", "city_economy": f"{BASE}/city_economy.json", "housing": f"{BASE}/housing.json", "county_economy": f"{BASE}/county_economy.json", "water": f"{BASE}/water.json", "safety_health": f"{BASE}/safety_health.json", "schools": f"{BASE}/schools.json", "energy": f"{BASE}/energy.json", "water_use": f"{BASE}/water_use.json", "boundaries_electric_utilities": f"{BASE}/geo/utility_territories.json", "boundaries_groundwater_areas": f"{BASE}/geo/groundwater_areas.json", "news": f"{BASE}/news.json", "local_government": f"{BASE}/local_government.json", "cities": f"{BASE}/cities.json", "elections": f"{BASE}/elections.json", "economy": f"{BASE}/economy.json",
+        "legislators": f"{BASE}/legislators.json", "bills_and_votes": f"{BASE}/bills/index.json", "transportation": f"{BASE}/transportation.json", "broadband": f"{BASE}/broadband.json", "capitol_hearings": f"{BASE}/hearings.json", "city_trends": f"{BASE}/city_trends.json", "city_economy": f"{BASE}/city_economy.json", "housing": f"{BASE}/housing.json", "county_economy": f"{BASE}/county_economy.json", "water": f"{BASE}/water.json", "safety_health": f"{BASE}/safety_health.json", "schools": f"{BASE}/schools.json", "energy": f"{BASE}/energy.json", "water_use": f"{BASE}/water_use.json", "boundaries_electric_utilities": f"{BASE}/geo/utility_territories.json", "boundaries_groundwater_areas": f"{BASE}/geo/groundwater_areas.json", "news": f"{BASE}/news.json", "local_government": f"{BASE}/local_government.json", "cities": f"{BASE}/cities.json", "elections": f"{BASE}/elections.json", "economy": f"{BASE}/economy.json",
         "boundaries_legislative": f"{BASE}/geo/legislative.json", "boundaries_congressional": f"{BASE}/geo/congressional.json", "boundaries_counties": f"{BASE}/geo/counties.json"},
     "county_slugs": sorted(CO_SLUG.values()),
     "data_dates": {"legislators_retrieved": meta["legislators"]["retrieved"], "members_elect_status": meta["members_elect"]["status"]},

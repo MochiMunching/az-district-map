@@ -67,6 +67,14 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   its members' bills, key votes, every floor vote (searchable) and voting stats. **Setup:** get a free API key at
   https://open.pluralpolicy.com/accounts/profile/ and save it as the repository secret `OPENSTATES_API_KEY`
   (Settings → Secrets and variables → Actions → New repository secret), then run "Bills and votes" from the Actions tab.
+- **Transportation:** `.github/workflows/transport.yml` runs `scripts/transport.py` monthly: airports with FAA passenger
+  and cargo counts, transit routes and rail stations (BTS National Transit Map), railroads and Amtrak stations (BTS), and
+  ADOT average daily traffic on state highways and busy roads. Writes `data/transport.json` and `data/traffic.json`
+  (the traffic file loads only when that layer is switched on).
+- **Broadband:** `.github/workflows/broadband.yml` runs `scripts/broadband.py` monthly. It reads the Arizona state
+  broadband map (ConnectAllAZ): every home and business classed as served (100/20 Mbps+), underserved or unserved,
+  as hexagons for the map and added up by district, county and city; FCC technology mix by census tract; and BEAD
+  grant project areas. Writes `data/broadband.json`.
 - **Local news:** `.github/workflows/news.yml` runs `scripts/news.py` three times a day. For each legislative district
   (its legislators), congressional district (its representative) and county, it searches Google News and GDELT and
   matches Arizona newsroom RSS feeds by name, keeping headlines, outlets, dates and links in `data/news.json`.
@@ -130,6 +138,8 @@ Turn on **Street basemap** in the layer row to see the streets. District fills t
 | `scripts/city_trends.py` | Builds `data/city_trends.json` for the city charts (runs on GitHub) |
 | `scripts/city_economy.py` | Builds `data/city_economy.json`: jobs by industry and job hubs (runs on GitHub) |
 | `scripts/bills.py` | Bills, sponsors and floor votes for each legislator from Open States (runs on GitHub) |
+| `scripts/transport.py` | Airports, transit, rail, Amtrak and traffic volumes (runs on GitHub) |
+| `scripts/broadband.py` | Broadband coverage by area and district (runs on GitHub) |
 | `scripts/news.py` | Collects local headlines for districts and counties (runs on GitHub) |
 | `scripts/cities.py` | Builds `data/city_info.json`: city areas and council meeting links |
 | `scripts/council.py` | Reads upcoming council meetings from Legistar (runs on GitHub) |

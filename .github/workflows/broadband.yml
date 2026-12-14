@@ -1,0 +1,39 @@
+name: Broadband
+
+# Broadband coverage from the Arizona state broadband map (ConnectAllAZ) and FCC data -> data/broadband.json,
+# then refreshes the JSON API. Runs on the 11th of each month at 6:37 AM Arizona time (13:37 UTC);
+# run it by hand from the Actions tab any time.
+on:
+  schedule:
+    - cron: "37 13 11 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-updates
+  cancel-in-progress: false
+
+jobs:
+  broadband:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Download broadband coverage
+        run: python scripts/broadband.py
+      - name: Refresh the JSON API
+        run: python scripts/api.py
+      - name: Commit if anything changed
+        run: |
+          git config user.name "MochiMunching"
+          git config user.email "96800094+MochiMunching@users.noreply.github.com"
+          git add data/broadband.json api/
+          git diff --cached --quiet || git commit -m "Update broadband coverage $(date -u +%F)"
+          git pull --rebase --quiet || true
+          git push
