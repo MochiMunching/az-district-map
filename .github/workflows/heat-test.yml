@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install requests openpyxl pypdf
-      - run: if [ -f scripts/heat.py ]; then python scripts/heat.py; else python probe/heat_probe.py; fi
+      - run: if [ -f scripts/heat.py ]; then HEAT_DEBUG=1 python scripts/heat.py; else python probe/heat_probe.py; fi
       - run: |
           git config user.name "MochiMunching"
           git config user.email "96800094+MochiMunching@users.noreply.github.com"
