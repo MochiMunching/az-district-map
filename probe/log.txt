@@ -1,0 +1,14 @@
+vm 8018 stops 5274 patterns {'wkd': 7892, 'sun': 4815, 'sat': 5476} 3406880
+st 2226 stops 423 patterns {'wkd': 2192, 'sat': 1222, 'sun': 978} 282967
+yuma 93 stops 39 patterns {'wkd': 136, 'sat': 56} 9480
+flag 176 stops 37 patterns {'sun': 241, 'sat': 241, 'wkd': 427} 21511
+bull 70 stops 4 patterns {'wkd': 52, 'sat': 28} 4773
+cott 121 stops 5 patterns {'sun': 16, 'wkd': 64, 'sat': 16} 9050
+bens 23 stops 1 patterns {'wkd': 5} 1624
+king 108 stops 5 patterns {'wkd': 52, 'sat': 28} 8411
+cool 37 stops 4 patterns {'wkd': 46} 2900
+bisb 8 stops 12 patterns {'wkd': 10, 'sat': 4} 1547
+sedo 8 stops 3 patterns {'sun': 71, 'sat': 71} 1959
+copp 26 stops 7 patterns {'wkd': 14} 3184
+show 53 stops 9 patterns {'wkd': 42, 'sat': 36} 4116
+doug 46 stops 14 patterns {'wkd': 31, 'sat': 13} 4359
