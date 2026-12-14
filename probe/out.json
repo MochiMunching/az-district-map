@@ -1,0 +1,690 @@
+{
+ "mcp": [
+  [
+   0,
+   "VotingPrecincts2026"
+  ]
+ ],
+ "mcp_f": [
+  "OBJECTID",
+  "BdVal",
+  "PctNum",
+  "BdName",
+  "DistrictFullName"
+ ],
+ "mcp_cors": "*",
+ "mcp_r": [
+  {
+   "OBJECTID": 937,
+   "BdVal": "0798",
+   "PctNum": 798,
+   "BdName": "SUN DEVIL",
+   "DistrictFullName": "Sun Devil Voting Precinct"
+  }
+ ],
+ "mcp_count": {
+  "count": 956
+ },
+ "pima": [
+  [
+   5,
+   "DISTVOTE"
+  ]
+ ],
+ "pima_f": [
+  "OBJECTID",
+  "PRECINCT",
+  "DIST_CON",
+  "DIST_LEG",
+  "URL",
+  "DATASOURCE",
+  "Shape__Area",
+  "Shape__Length"
+ ],
+ "pima_cors": "*",
+ "pima_r": [
+  {
+   "OBJECTID": 1,
+   "PRECINCT": 62,
+   "DIST_CON": 7,
+   "DIST_LEG": 20,
+   "URL": "http://www.tucsonaz.gov/clerks/elections",
+   "DATASOURCE": "DISTVOTE"
+  }
+ ],
+ "pima_count": {
+  "count": 265
+ },
+ "yav_f": [
+  "OBJECTID",
+  "PRECINCT",
+  "PREC_NUM",
+  "SQ_MILES",
+  "LEG_DIST",
+  "SUPER_DIST",
+  "COLL_DIST",
+  "JP_DIST",
+  "CONG_DIST",
+  "PRECID_NAME",
+  "POP1990",
+  "POP2000",
+  "POP2010",
+  "POP2020",
+  "COUNTY",
+  "DISTRICTURL",
+  "USSen1",
+  "USSen1Con",
+  "USSen2",
+  "USSen2Con",
+  "USRep1",
+  "USRep1Con",
+  "AZSen1",
+  "AZSen1Con",
+  "AZRep1_1",
+  "AZRep1_2",
+  "AZRep1_1Con",
+  "AZRep6_2Con",
+  "BOS",
+  "GlobalID",
+  "created_user",
+  "created_date",
+  "last_edited_user",
+  "last_edited_date",
+  "EFFECTIVE_YEAR",
+  "Shape__Area",
+  "Shape__Length"
+ ],
+ "yav_cors": "*",
+ "yav_r": [
+  {
+   "OBJECTID": 25,
+   "PRECINCT": "COURT",
+   "PREC_NUM": 303,
+   "SQ_MILES": 11,
+   "LEG_DIST": 1,
+   "SUPER_DIST": 1,
+   "COLL_DIST": 1,
+   "JP_DIST": "PRESCOTT",
+   "CONG_DIST": 2,
+   "PRECID_NAME": "303 - COURT",
+   "POP1990": 9712,
+   "POP2000": 10275,
+   "POP2010": 10083,
+   "POP2020": 10268,
+   "COUNTY": "Yavapai",
+   "DISTRICTURL": "http://www.yavapaiaz.gov/district1",
+   "USSen1": "Ruben Gallego",
+   "USSen1Con": "https://www.gallego.senate.gov/",
+   "USSen2": "Mark Kelly",
+   "USSen2Con": "https://www.kelly.senate.gov/",
+   "USRep1": "Elijah Crane",
+   "USRep1Con": "https://crane.house.gov/",
+   "AZSen1": "Ken Bennett",
+   "AZSen1Con": "https://www.azleg.gov/senate-member/?legislature=56&legislator=2117",
+   "AZRep1_1": "Selina Bliss",
+   "AZRep1_2": "Quang Nguyens",
+   "AZRep1_1Con": "https://www.azleg.gov/house-member/?legislature=56&session=128&legislator=2149",
+   "AZRep6_2Con": "https://www.azleg.gov/house-member/?legislature=56&session=128&legislator=2184",
+   "BOS": "Brooks L. Compton",
+   "created_user": null,
+   "created_date": null,
+   "last_edited_user": "C08956",
+   "last_edited_date": 1703671170000,
+   "EFFECTIVE_YEAR": 2024
+  }
+ ],
+ "yav_count": {
+  "count": 57
+ },
+ "coch": [
+  [
+   0,
+   "Election_Precinct_2022"
+  ]
+ ],
+ "coch_f": [
+  "OBJECTID",
+  "globalid",
+  "prct_num",
+  "prct_name",
+  "bos",
+  "college",
+  "jp",
+  "lg",
+  "cd"
+ ],
+ "coch_cors": "*",
+ "coch_r": [
+  {
+   "OBJECTID": 28,
+   "prct_num": 28,
+   "prct_name": "SV BUSBY",
+   "bos": 3,
+   "college": 4,
+   "jp": 5,
+   "lg": 19,
+   "cd": 6
+  }
+ ],
+ "coch_count": {
+  "count": 55
+ },
+ "s:Pinal County voting precincts": [
+  [
+   "EPL_Public_Testing_Service",
+   "Rstanley_SanTan",
+   "https://services7.arcgis.com/taxrXv3wELVrPFY3/arcgis/rest/services/EPL_Public_Testing_Service/FeatureServer",
+   1796874348000
+  ]
+ ],
+ "s:Pima County voting precincts": [
+  [
+   "Pima County Supervisor Districts",
+   "City_Of_Tucson",
+   "https://mapdata.tucsonaz.gov/arcgis/rest/services/IT/ZoomTucson/MapServer/12",
+   1701735913000
+  ],
+  [
+   "Voter Precincts - City of Tucson - ZT",
+   "City_Of_Tucson",
+   "https://mapdata.tucsonaz.gov/arcgis/rest/services/IT/ZoomTucson/MapServer/16",
+   1709592380000
+  ],
+  [
+   "Election Polygons App View",
+   "julia.jones@pima.gov_Pima",
+   "https://services2.arcgis.com/UTBp78iglGpbqp1B/arcgis/rest/services/election_polys_20241004_view/FeatureServer",
+   1782920041000
+  ],
+  [
+   "County Supervisor Districts - HFL",
+   "Daniel.Jackson_Reeves4@tucsonaz.gov_cotgis",
+   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/CountySupDist_HFL/FeatureServer",
+   1794344902000
+  ],
+  [
+   "RTA Next Election Results 2026",
+   "dweatherly_pagregion",
+   "https://services7.arcgis.com/c7auENSOuNDDkLeY/arcgis/rest/services/RTA_Next_Election_Results_2026/FeatureServer",
+   1774392915000
+  ],
+  [
+   "Wards_SubsidizedHousing",
+   "lsharp1_cotgis",
+   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/Wards_SubsidizedHousing/FeatureServer",
+   1601593204000
+  ],
+  [
+   "City of Tucson Ward Boundaries",
+   "tucsondata_cotgis",
+   "https://utility.arcgis.com/usrsvcs/servers/62f3e831a85e448aa17d1fbfb6710514/rest/services/PublicMaps/Boundaries/MapServer/15",
+   1791569077000
+  ],
+  [
+   "City of Tucson Wards - HFL",
+   "Daniel.Jackson_Reeves4@tucsonaz.gov_cotgis",
+   "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/COTWards_HFL/FeatureServer",
+   1794345072000
+  ]
+ ],
+ "s:Coconino precincts": [
+  [
+   "County Voting Precincts",
+   "CoconinoCountyGIS",
+   "https://services1.arcgis.com/Rlvx5g8pKeK13apH/arcgis/rest/services/Voting_Precincts/FeatureServer",
+   1766530389000
+  ],
+  [
+   "COCONINO COUNTY PRECINCTS",
+   "mcmartinezaz",
+   "https://services6.arcgis.com/XXIBGXjuX5ynzm1i/arcgis/rest/services/COCONINO_COUNTY_PRECINCTS/FeatureServer",
+   1750870361000
+  ],
+  [
+   "2024 Voting Precincts Coconino County",
+   "manone",
+   "https://services1.arcgis.com/QweyPk0HoFrLzJR6/arcgis/rest/services/2024_Voting_Precincts_Coconino_County/FeatureServer",
+   1733854566000
+  ],
+  [
+   "County_Voting_Precincts_Results",
+   "cjp254_GRAIL",
+   "https://services1.arcgis.com/QweyPk0HoFrLzJR6/arcgis/rest/services/County_Voting_Precincts_Results/FeatureServer",
+   1679520391000
+  ],
+  [
+   "2024_Voting_Precincts_Flagstaff",
+   "manone",
+   "https://services1.arcgis.com/QweyPk0HoFrLzJR6/arcgis/rest/services/2024_Voting_Precincts_Flagstaff/FeatureServer",
+   1733855106000
+  ],
+  [
+   "Justice of the Peace Precincts",
+   "CoconinoCountyGIS",
+   "https://services1.arcgis.com/Rlvx5g8pKeK13apH/arcgis/rest/services/Justice_of_the_Peace_Districts_AGO/FeatureServer",
+   1764017714000
+  ],
+  [
+   "Voting Precinct",
+   "hcostello@coconino.az.gov_CoconinoCounty",
+   "https://services1.arcgis.com/Rlvx5g8pKeK13apH/arcgis/rest/services/Voting_Precinct/FeatureServer",
+   1557783358000
+  ],
+  [
+   "Coconino Super Chase Precincts",
+   "TPActionGIS",
+   "https://services7.arcgis.com/tvkbivUX6bVxRsJi/arcgis/rest/services/Coconino_Super_Chase_Precincts/FeatureServer",
+   1770828759000
+  ]
+ ],
+ "s:Mohave precincts": [
+  [
+   "Justice Precincts, Mohave County, Arizona",
+   "teeben70",
+   "https://services7.arcgis.com/lmLFfg1NId9XINIK/arcgis/rest/services/JusticePrecinctsMohaveCountyArizona/FeatureServer",
+   1716906995000
+  ],
+  [
+   "Voting Precincts 2024",
+   "teeben70",
+   "https://services7.arcgis.com/lmLFfg1NId9XINIK/arcgis/rest/services/Voting_Precincts_2023/FeatureServer",
+   1781714734000
+  ],
+  [
+   "**ARCHIVED** - 2022 Voting Precinct Boundaries for Mohave County Arizona",
+   "teeben70",
+   "https://mcgis.mohave.gov/arcgis/rest/services/ELECTIONS/MapServer/19",
+   1709576773000
+  ],
+  [
+   "Voting Precinct Parts 2026 AVID",
+   "teeben70",
+   "https://services7.arcgis.com/lmLFfg1NId9XINIK/arcgis/rest/services/PrecinctParts_2026/FeatureServer",
+   1781725059000
+  ],
+  [
+   "**ARCHIVED** - 2022 Voter Registration Precinct Part Boundaries",
+   "teeben70",
+   "https://mcgis.mohave.gov/arcgis/rest/services/ELECTIONS/MapServer/15",
+   1709571665000
+  ],
+  [
+   "Polling Places 2024",
+   "teeben70",
+   "https://mcgis.mohave.gov/arcgis/rest/services/ELECTIONS/MapServer/20",
+   1718718989000
+  ],
+  [
+   "ARCHIVED 2012-2015 Voting Precincts Boundaries",
+   "teeben70",
+   "https://mcgis.mohave.gov/arcgis/rest/services/ELECTIONS/MapServer/1",
+   1704751229000
+  ],
+  [
+   "Mohave Super Chase Precincts",
+   "TPActionGIS",
+   "https://services7.arcgis.com/tvkbivUX6bVxRsJi/arcgis/rest/services/Mohave_Super_Chase_Precincts/FeatureServer",
+   1770828501000
+  ]
+ ],
+ "s:Yuma County precincts": [],
+ "s:Navajo County precincts": [
+  [
+   "Vote Precincts",
+   "NavajoCounty",
+   "https://services.arcgis.com/cghC2lEIpJ2TRrs5/arcgis/rest/services/VotePrecincts/FeatureServer",
+   1782419469000
+  ],
+  [
+   "Justice Precincts",
+   "NavajoCounty",
+   "https://services.arcgis.com/cghC2lEIpJ2TRrs5/arcgis/rest/services/JusticePrecincts/FeatureServer",
+   1776205199000
+  ],
+  [
+   "Vote Precinct Parts",
+   "NavajoCounty",
+   "https://services.arcgis.com/cghC2lEIpJ2TRrs5/arcgis/rest/services/VotePrecinctParts/FeatureServer",
+   1771610436000
+  ],
+  [
+   "Justice Precincts",
+   "NavajoCounty",
+   "https://services.arcgis.com/cghC2lEIpJ2TRrs5/arcgis/rest/services/JP/FeatureServer",
+   1776200349000
+  ],
+  [
+   "Vote Precincts '11-'15",
+   "NavajoCounty",
+   "https://services.arcgis.com/cghC2lEIpJ2TRrs5/arcgis/rest/services/VotePrecincts1115/FeatureServer",
+   1776180731000
+  ],
+  [
+   "Vote Precincts '07-'11",
+   "NavajoCounty",
+   "https://services.arcgis.com/cghC2lEIpJ2TRrs5/arcgis/rest/services/VotePrecincts0711/FeatureServer",
+   1773333559000
+  ],
+  [
+   "Vote Precincts '15-'22",
+   "NavajoCounty",
+   "https://services.arcgis.com/cghC2lEIpJ2TRrs5/arcgis/rest/services/VotePrecincts1522/FeatureServer",
+   1793750881000
+  ],
+  [
+   "Vote Precincts '22-'23",
+   "NavajoCounty",
+   "https://services.arcgis.com/cghC2lEIpJ2TRrs5/arcgis/rest/services/VotePrecincts2223/FeatureServer",
+   1772557993000
+  ]
+ ],
+ "mdb_cols": [
+  "mdb_source_id",
+  "data_type",
+  "entity_type",
+  "location.country_code",
+  "location.subdivision_name",
+  "location.municipality",
+  "provider",
+  "is_official",
+  "is_producer_url_unstable",
+  "is_seasonal",
+  "name",
+  "note",
+  "feed_contact_email",
+  "static_reference",
+  "urls.direct_download",
+  "urls.authentication_type",
+  "urls.authentication_info",
+  "urls.api_key_parameter_name",
+  "urls.latest",
+  "urls.license",
+  "location.bounding_box.minimum_latitude",
+  "location.bounding_box.maximum_latitude",
+  "location.bounding_box.minimum_longitude",
+  "location.bounding_box.maximum_longitude",
+  "location.bounding_box.extracted_on",
+  "status",
+  "features",
+  "redirect.id",
+  "redirect.comment"
+ ],
+ "mdb_az": [
+  {
+   "mdb_source_id": "17",
+   "data_type": "gtfs",
+   "location.subdivision_name": "Arizona",
+   "location.municipality": "Yuma",
+   "provider": "Yuma County Intergovernmental Public Transportation Authority (YCIPTA)",
+   "name": "",
+   "urls.direct_download": "http://www.ycipta.org/gtfs/google_transit.zip",
+   "urls.latest": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-arizona-yuma-county-intergovernmental-public-transportation-authority-ycipta-gtfs-17.zip?alt=media",
+   "status": "",
+   "redirect.id": ""
+  },
+  {
+   "mdb_source_id": "109",
+   "data_type": "gtfs",
+   "location.subdivision_name": "Arizona",
+   "location.municipality": "Bullhead City",
+   "provider": "Bullhead Area Transit System",
+   "name": "",
+   "urls.direct_download": "http://data.trilliumtransit.com/gtfs/bullheadareatransit-az-us/bullheadareatransit-az-us.zip",
+   "urls.latest": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-arizona-bullhead-area-transit-system-gtfs-109.zip?alt=media",
+   "status": "",
+   "redirect.id": ""
+  },
+  {
+   "mdb_source_id": "144",
+   "data_type": "gtfs",
+   "location.subdivision_name": "Arizona",
+   "location.municipality": "Tucson",
+   "provider": "SunTran",
+   "name": "",
+   "urls.direct_download": "https://www.suntran.com/wp-content/uploads/2021/08/SunTranGTFS.zip",
+   "urls.latest": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-arizona-suntran-gtfs-144.zip?alt=media",
+   "status": "deprecated",
+   "redirect.id": "2354"
+  },
+  {
+   "mdb_source_id": "145",
+   "data_type": "gtfs",
+   "location.subdivision_name": "Arizona",
+   "location.municipality": "Sierra Vista",
+   "provider": "City of Sierra Vista",
+   "name": "",
+   "urls.direct_download": "http://demopro.nationalrtap.org/admin/GTFSzipFiles/3746/google_transit.zip",
+   "urls.latest": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-arizona-city-of-sierra-vista-gtfs-145.zip?alt=media",
+   "status": "deprecated",
+   "redirect.id": "tld-679"
+  },
+  {
+   "mdb_source_id": "146",
+   "data_type": "gtfs",
+   "location.subdivision_name": "Arizona",
+   "location.municipality": "Tucson",
+   "provider": "Cat Tran Shuttle",
+   "name": "",
+   "urls.direct_download": "http://data.trilliumtransit.com/gtfs/cattran-az-us/cattran-az-us.zip",
+   "urls.latest": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-arizona-cat-tran-shuttle-gtfs-146.zip?alt=media",
+   "status": "deprecated",
+   "redirect.id": "2206"
+  },
+  {
+   "mdb_source_id": "147",
+   "data_type": "gtfs",
+   "location.subdivision_name": "Arizona",
+   "location.municipality": "Phoenix",
+   "provider": "Valley Metro (VM)",
+   "name": "",
+   "urls.direct_download": "https://phoenixopendata.com/dataset/3eae9a4a-98b9-40c8-8df7-8c00c1756235/resource/28ccc0a5-49c8-495c-b91f-193de5ce2cb7/download/googletransit.zip",
+   "urls.latest": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-arizona-valley-metro-vm-gtfs-147.zip?alt=media",
+   "status": "",
+   "redirect.id": ""
+  },
+  {
+   "mdb_source_id": "156",
+   "data_type": "gtfs",
+   "location.subdivision_name": "Arizona",
+   "location.municipality": "",
+   "provider": "Groome Transportation - Arizona Shuttle",
+   "name": "",
+   "urls.direct_download": "http://data.trilliumtransit.com/gtfs/arizonashuttle-az-us/arizonashuttle-az-us.zip",
+   "urls.latest": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-arizona-groome-transportation-arizona-shuttle-gtfs-156.zip?alt=media",
+   "status": "",
+   "redirect.id": ""
+  },
+  {
+   "mdb_source_id": "158",
+   "data_type": "gtfs",
+   "location.subdivision_name": "Arizona",
+   "location.municipality": "Cottonwood",
+   "provider": "Cottonwood Area Transit (CAT)",
+   "name": "",
+   "urls.direct_download": "http://data.trilliumtransit.com/gtfs/cottonwood-az-us/cottonwood-az-us.zip",
+   "urls.latest": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-arizona-cottonwood-area-transit-cat-gtfs-158.zip?alt=media",
+   "status": "",
+   "redirect.id": ""
+  },
+  {
+   "mdb_source_id": "159",
+   "data_type": "gtfs",
+   "location.subdivision_name": "Arizona",
+   "location.municipality": "Cottonwood",
+   "provider": "Verde Lynx",
+   "name": "",
+   "urls.direct_download": "http://data.trilliumtransit.com/gtfs/verdelynx-az-us/verdelynx-az-us.zip",
+   "urls.latest": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-arizona-verde-lynx-gtfs-159.zip?alt=media",
+   "status": "inactive",
+   "redirect.id": ""
+  },
+  {
+   "mdb_source_id": "229",
+   "data_type": "gtfs",
+   "location.subdivision_name": "Arizona",
+   "location.municipality": "Benson",
+   "provider": "Benson Area Transit",
+   "name": "",
+   "urls.direct_download": "http://data.trilliumtransit.com/gtfs/benson-az-us/benson-az-us.zip",
+   "urls.latest": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-arizona-benson-area-transit-gtfs-229.zip?alt=media",
+   "status": "",
+   "redirect.id": ""
+  },
+  {
+   "mdb_source_id": "644",
+   "data_type": "gtfs",
+   "location.subdivision_name": "Arizona",
+   "location.municipality": "Sedona",
+   "provider": "RoadRunner",
+   "name": "",
+   "urls.direct_download": "http://data.trilliumtransit.com/gtfs/naipta-az-us/naipta-az-us.zip",
+   "urls.latest": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-arizona-roadrunner-gtfs-644.zip?alt=media",
+   "status": "inactive",
+   "redirect.id": ""
+  },
+  {
+   "mdb_source_id": "1148",
+   "data_type": "gtfs",
+   "location.subdivision_name": "Arizona",
+   "location.municipality": "Flagstaff",
+   "provider": "Mountain Line",
+   "name": "",
+   "urls.direct_download": "https://transitfeeds.com/p/mountain-line/243/latest/download",
+   "urls.latest": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-arizona-mountain-line-gtfs-1148.zip?alt=media",
+   "status": "deprecated",
+   "redirect.id": "1979"
+  },
+  {
+   "mdb_source_id": "1905",
+   "data_type": "gtfs",
+   "location.subdivision_name": "Arizona",
+   "location.municipality": "",
+   "provider": "Grand Canyon National Park",
+   "name": "South Rim Shuttle",
+   "urls.direct_download": "https://www.nps.gov/external-resources/gtfs/grca/south-rim-shuttle-service.zip",
+   "urls.latest": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-arizona-national-park-service-gtfs-1905.zip?alt=media",
+   "status": "",
+   "redirect.id": ""
+  },
+  {
+   "mdb_source_id": "1979",
+   "data_type": "gtfs",
+   "location.subdivision_name": "Arizona",
+   "location.municipality": "Flagstaff",
+   "provider": "Mountain Line Transit",
+   "name": "",
+   "urls.direct_download": "http://mountainline.syncromatics.com/gtfs",
+   "urls.latest": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-arizona-mountain-line-transit-gtfs-1979.zip?alt=media",
+   "status": "",
+   "redirect.id": ""
+  },
+  {
+   "mdb_source_id": "2206",
+   "data_type": "gtfs",
+   "location.subdivision_name": "Arizona",
+   "location.municipality": "Tucson",
+   "provider": "Cat Tran Shuttle",
+   "name": "",
+   "urls.direct_download": "https://api.transloc.com/gtfs/arizona.zip",
+   "urls.latest": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-arizona-cat-tran-shuttle-gtfs-2206.zip?alt=media",
+   "status": "",
+   "redirect.id": ""
+  },
+  {
+   "mdb_source_id": "2354",
+   "data_type": "gtfs",
+   "location.subdivision_name": "Arizona",
+   "location.municipality": "",
+   "provider": "SunTran",
+   "name": "",
+   "urls.direct_download": "https://www.suntran.com/wp-content/uploads/2024/07/SunTranGTFS.zip",
+   "urls.latest": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-arizona-suntran-gtfs-2354.zip?alt=media",
+   "status": "",
+   "redirect.id": ""
+  },
+  {
+   "mdb_source_id": "2855",
+   "data_type": "gtfs",
+   "location.subdivision_name": "Arizona",
+   "location.municipality": "Kingman",
+   "provider": "Kingman Area Regional Transit",
+   "name": "",
+   "urls.direct_download": "https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/5565/KART_AZ_GTFS.zip",
+   "urls.latest": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-arizona-kingman-kingman-area-re-gtfs-2855.zip?alt=media",
+   "status": "active",
+   "redirect.id": ""
+  },
+  {
+   "mdb_source_id": "2856",
+   "data_type": "gtfs",
+   "location.subdivision_name": "Arizona",
+   "location.municipality": "Coolidge",
+   "provider": "City of Coolidge",
+   "name": "Cotton Express and Central Arizona Regional Transit",
+   "urls.direct_download": "https://coolidgeaz.govoffice2.com/vertical/Sites/%7BAE188E70-DD7F-47BE-99EF-B58B70641DF9%7D/uploads/coolidge_gtfs.zip",
+   "urls.latest": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-arizona-coolidge-city-of-coolidg-gtfs-2856.zip?alt=media",
+   "status": "active",
+   "redirect.id": ""
+  },
+  {
+   "mdb_source_id": "2857",
+   "data_type": "gtfs",
+   "location.subdivision_name": "Arizona",
+   "location.municipality": "Bisbee",
+   "provider": "Bisbee Bus",
+   "name": "",
+   "urls.direct_download": "https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/11816/Bisbee_AZ_GTFS.zip",
+   "urls.latest": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-arizona-bisbee-bisbee-bus-gtfs-2857.zip?alt=media",
+   "status": "active",
+   "redirect.id": ""
+  },
+  {
+   "mdb_source_id": "2858",
+   "data_type": "gtfs",
+   "location.subdivision_name": "Arizona",
+   "location.municipality": "Sedona",
+   "provider": "Sedona Shuttle",
+   "name": "",
+   "urls.direct_download": "https://sedonashuttle.com/gtfs/Sedona_Shuttle_Transit_Feed.zip",
+   "urls.latest": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-arizona-sedona-sedona-shuttle-gtfs-2858.zip?alt=media",
+   "status": "active",
+   "redirect.id": ""
+  },
+  {
+   "mdb_source_id": "2860",
+   "data_type": "gtfs",
+   "location.subdivision_name": "Arizona",
+   "location.municipality": "Town of Miami",
+   "provider": "Copper Mountain Transit",
+   "name": "",
+   "urls.direct_download": "https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/11492/CMT_gtfs.zip",
+   "urls.latest": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-arizona-town-of-miami-copper-mountain-gtfs-2860.zip?alt=media",
+   "status": "active",
+   "redirect.id": ""
+  },
+  {
+   "mdb_source_id": "2863",
+   "data_type": "gtfs",
+   "location.subdivision_name": "Arizona",
+   "location.municipality": "Show Low",
+   "provider": "City of Show Low",
+   "name": "",
+   "urls.direct_download": "https://mjcaction.com/MJC_GTFS_Public/showlow_gtfs.zip",
+   "urls.latest": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-arizona-show-low-city-of-show-lo-gtfs-2863.zip?alt=media",
+   "status": "active",
+   "redirect.id": ""
+  },
+  {
+   "mdb_source_id": "2864",
+   "data_type": "gtfs",
+   "location.subdivision_name": "Arizona",
+   "location.municipality": "Douglas",
+   "provider": "City of Douglas",
+   "name": "",
+   "urls.direct_download": "https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/13058/douglas_az_gtfs.zip",
+   "urls.latest": "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/us-arizona-douglas-city-of-douglas-gtfs-2864.zip?alt=media",
+   "status": "active",
+   "redirect.id": ""
+  }
+ ]
+}
