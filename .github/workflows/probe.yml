@@ -7,7 +7,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install requests shapely
-      - run: (python scripts/local_districts.py; python scripts/schedules.py) > probe/log.txt 2>&1 || true
+      - run: (python scripts/local_districts.py) > probe/log.txt 2>&1 || true
       - run: |
           git config user.name "MochiMunching"; git config user.email "96800094+MochiMunching@users.noreply.github.com"
           git add -f probe/log.txt data/local_districts.json data/schedules.json; git commit -m "probe results" && git push

@@ -55,7 +55,7 @@ def num_field(fields, rows, given):
     names = [f["name"] for f in fields]
     for pat in (r"^(dist|district|bos|ward|supdist|sup_dist|district_n|distnum|dist_num)$", r"dist|ward|bos", r"name|label"):
         for n in names:
-            if re.search(pat, n, re.I) and not re.search(r"shape|globalid|objectid|area|len", n, re.I):
+            if re.search(pat, n, re.I) and not re.search(r"shape|globalid|objectid|area|len|url|link|web", n, re.I):
                 vals = [str(r.get(n) or "") for r in rows]
                 if any(re.search(r"\d", v) for v in vals): return n
     raise RuntimeError("no district number field in " + ", ".join(names))
@@ -87,15 +87,17 @@ def fetch(src):
         if not fs or not j.get("exceededTransferLimit"): break
     rows = [f["attributes"] for f in feats]
     nf = num_field(meta.get("fields", []), rows, src.get("num"))
+    print("  fields:", [f["name"] for f in meta.get("fields", [])][:25], "| sample:", {k: v for k, v in (rows[0] if rows else {}).items() if not re.search("shape|globalid", k, re.I)} if src["kind"] == "sup" else sorted({str(r.get(nf)) for r in rows})[:80])
     groups = {}
     for f in feats:
         a = f["attributes"]; raw = str(a.get(nf) or "").strip()
         m = re.search(r"\d+", raw)
-        if not m: continue
+        if not raw: continue
+        n = int(m.group()) if m else raw.title()   # some cities name their districts (Glendale, Peoria)
         city = src.get("city_fixed") or (a.get(src["city"]) if src.get("city") else None)
-        groups.setdefault((city, int(m.group())), []).extend(polys(f.get("geometry") or {}))
+        groups.setdefault((city, n), []).extend(polys(f.get("geometry") or {}))
     out = []
-    for (city, n), ps in sorted(groups.items(), key=lambda kv: (kv[0][0] or "", kv[0][1])):
+    for (city, n), ps in sorted(groups.items(), key=lambda kv: (kv[0][0] or "", str(kv[0][1]).zfill(4))):
         g = unary_union(ps).simplify(0.0004, preserve_topology=True)
         if g.is_empty: continue
         geoms = list(g.geoms) if isinstance(g, MultiPolygon) else [g]
