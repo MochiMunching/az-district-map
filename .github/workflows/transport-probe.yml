@@ -1,19 +1,19 @@
-name: Transport probe (temporary)
+name: Transport test (temporary)
 on:
   push:
     branches: [transport-probe]
-    paths: [probe/transport_probe.py, .github/workflows/transport-probe.yml]
+    paths: [scripts/transport.py, .github/workflows/transport-probe.yml]
 permissions:
   contents: write
 jobs:
-  probe:
+  test:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - run: pip install requests openpyxl
-      - run: python probe/transport_probe.py
+      - run: python scripts/transport.py
       - run: |
           git config user.name "MochiMunching"
           git config user.email "96800094+MochiMunching@users.noreply.github.com"
-          git add probe/*.json && git commit -m "Probe results" && git push
+          git add data/transport.json data/traffic.json && git commit -m "Test transport data" && git push
