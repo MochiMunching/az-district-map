@@ -61,6 +61,15 @@ for f in json.loads((DATA / "cities.json").read_text())["features"]:
     g = f["geometry"]; polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
     xs = [x for p in polys for x, _ in p[0]]; ys = [y for p in polys for _, y in p[0]]
     CITIES.append((f["properties"]["name"], polys, (min(xs), min(ys), max(xs), max(ys))))
+TRIBAL = []
+for f in json.loads((DATA / "tribal.json").read_text())["features"]:
+    g = f["geometry"]; polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
+    xs = [x for p in polys for x, _ in p[0]]; ys = [y for p in polys for _, y in p[0]]
+    TRIBAL.append((f["properties"]["name"], polys, (min(xs), min(ys), max(xs), max(ys))))
+def tribal_at(x, y):
+    for n, polys, (a, b, c, d) in TRIBAL:
+        if a <= x <= c and b <= y <= d and any(ring_has(p[0], x, y) for p in polys): return n
+    return None
 def city_at(x, y):
     for n, polys, (a, b, c, d) in CITIES:
         if a <= x <= c and b <= y <= d and any(ring_has(p[0], x, y) for p in polys): return n
@@ -120,7 +129,7 @@ AGENCY = {"90032;90034;90131;90136;90209": "Valley Metro", "90033": "Sun Tran / 
 MODE = {"0": "Light rail / streetcar", "1": "Subway", "2": "Rail", "3": "Bus", "4": "Ferry", "5": "Cable car", "11": "Trolleybus"}
 def transit():
     fs = query(f"{NTAD}/NTAD_National_Transit_Map_Routes/FeatureServer/0", offset=0.0003)
-    routes, area = {}, defaultdict(Counter)
+    routes, area, tarea = {}, defaultdict(Counter), defaultdict(Counter)
     for f in fs:
         a = f["attributes"]; ps = paths(f.get("geometry"))
         if not ps: continue
@@ -134,10 +143,14 @@ def transit():
             for x, y in p[:: max(1, len(p) // 6)]:
                 c = city_at(x, y)
                 if c: area[a["ntd_id"]][c] += 1
+                else:
+                    t = tribal_at(x, y)
+                    if t: tarea[a["ntd_id"]][t] += 1
     agencies = {}
     for nid in {r["a"] for r in routes.values()}:
         top = [c for c, _ in area[nid].most_common(3)]
-        agencies[nid] = {"n": AGENCY.get(nid) or (f"{top[0]} area transit" if top else f"Transit agency {nid}"), "cities": top, "ntd": nid}
+        trib = [t for t, _ in tarea[nid].most_common(1)]
+        agencies[nid] = {"n": AGENCY.get(nid) or (f"{top[0]} area transit" if top else f"{trib[0]} transit" if trib else f"Rural transit (NTD {nid})"), "cities": top, "ntd": nid}
     for r in routes.values(): r["mi"] = round(max(plen(p) for p in r["g"]), 1)
     st = query(f"{NTAD}/NTAD_National_Transit_Map_Stops/FeatureServer/0", where="stop_type IN ('0','1','2')", fields="ntd_id,stop_name,stop_lat,stop_lon,location_type,parent_station")
     seen, stations = set(), []
@@ -165,7 +178,7 @@ def rail():
     for f in fs:
         a = f["attributes"]; ps = paths(f.get("geometry"))
         if not ps: continue
-        k = (a.get("RROWNER1") or "?", a.get("NET"), (a.get("SUBDIV") or "").title(), a.get("PASSNGR") or "")
+        k = (a.get("RROWNER1") or "?", a.get("NET"), re.sub(r"\((\w+)\)", lambda m: "(" + m.group(1).upper() + ")", (a.get("SUBDIV") or "").title()), a.get("PASSNGR") or "")
         g = groups[k]; g["g"] += ps; g["mi"] += a.get("MILES") or 0; g["tracks"] = max(g["tracks"], a.get("TRACKS") or 0)
     lines = [{"o": k[0], "on": RR.get(k[0], k[0]), "net": NET.get(k[1], k[1]), "sub": k[2] or None, "amtrak": k[3] == "A", "tourist": k[3] == "T",
               "mi": round(v["mi"], 1), "tracks": v["tracks"] or None, "g": v["g"]} for k, v in groups.items()]
@@ -179,13 +192,19 @@ def rail():
 
 # ---------- traffic ----------
 def route_name(rid):
+    """ADOT route IDs: "I 010" -> I-10, "U 060" -> US 60, "S 087" -> SR 87, "07 BROADWAY RD" -> Broadway Rd."""
     r = re.sub(r"\s+", " ", (rid or "").strip())
-    m = re.match(r"^(I|US|SR|B|L)\s*0*(\d+)\s*([A-Z]?)\b(.*)$", r)
+    m = re.match(r"^(I|U|US|S|SR|B|L)\s*0*(\d+)\s*([A-Z]?)\b", r)
     if m:
-        kind = {"I": "I-", "US": "US ", "SR": "SR ", "B": "Business ", "L": "Loop "}[m.group(1)]
+        kind = {"I": "I-", "U": "US ", "US": "US ", "S": "SR ", "SR": "SR ", "B": "Business ", "L": "Loop "}[m.group(1)]
+        if m.group(2) in ("101", "202", "303"): return f"Loop {m.group(2)}"
         return f"{kind}{m.group(2)}{m.group(3)}".strip()
-    m = re.match(r"^\d+\s*[A-Z]?\s*-\s*(.+)$", r)
-    return (m.group(1) if m else r).title().strip()
+    r = re.sub(r"^\d{1,2}[NSEW]?\s+", "", r)
+    r = re.sub(r"^\d+\s*[A-Z]?\s*-\s*", "", r)
+    r = " ".join(w if re.fullmatch(r"\d+(st|nd|rd|th)", w, re.I) is None else w.lower() for w in r.title().split())
+    r = re.sub(r"\b(Nb|Sb|Eb|Wb)$", lambda m: m.group(1).upper(), r)
+    return "Unnamed road" if r.lower() in ("unknown", "") else r
+STATE_ROUTE = re.compile(r"^(I|U|US|S|SR|B|L)\s*0*\d")
 def traffic():
     year, fs = None, []
     for y in range(datetime.now().year, datetime.now().year - 4, -1):
@@ -201,6 +220,7 @@ def traffic():
     for f in fs:
         a = f["attributes"]; ps = paths(f.get("geometry"))
         if not ps: continue
+        if not (STATE_ROUTE.match(a["RouteId"].strip()) or a["AADT"] >= 10000): continue   # state highways, plus any road carrying 10,000+ vehicles a day
         pm = re.search(r"Previous AADT\s*=\s*(\d+)", a.get("SourceDataset") or "")
         segs.append({"r": a["RouteId"].strip(), "m0": a.get("FromMeasure") or 0, "m1": a.get("ToMeasure") or 0, "v": int(a["AADT"]), "p": int(pm.group(1)) if pm else None, "g": ps})
     # join neighbouring pieces of the same road whose volume is within 10% (fewer, longer lines)
@@ -212,7 +232,7 @@ def traffic():
             o["v"] = round((o["v"] * w0 + s["v"] * w1) / max(w0 + w1, 1e-6)); o["p"] = round((o["p"] * w0 + s["p"] * w1) / max(w0 + w1, 1e-6)) if o["p"] and s["p"] else None
             o["g"][0] += s["g"][0][1:]; o["m1"] = s["m1"]; continue
         out.append(s)
-    res = [{"r": route_name(s["r"]), "mp": [round(s["m0"], 1), round(s["m1"], 1)], "v": s["v"], "p": s["p"], "g": s["g"]} for s in out]
+    res = [{"r": route_name(s["r"]), "st": bool(STATE_ROUTE.match(s["r"])), "mp": [round(s["m0"], 1), round(s["m1"], 1)], "v": s["v"], "p": s["p"], "g": s["g"]} for s in out]
     print(f"traffic: {len(fs)} ADOT segments for {year} joined into {len(res)} lines")
     return {"year": year, "segments": res}
 
