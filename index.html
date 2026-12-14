@@ -111,7 +111,7 @@ body.cmp-open{overflow:hidden}
 .lgrp>summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(-45deg);transition:transform .15s;margin:0 4px 0 auto}.lgrp[open]>summary::after{transform:rotate(45deg)}
 .lgrp>summary span{flex:1}.lgc{font-size:11.5px;font-weight:600;color:var(--acc2);background:var(--soft);border-radius:10px;padding:0 7px}.lgc:empty{display:none}.lgb{display:flex;flex-direction:column;gap:2px;padding:0 0 6px}
 #layers .lfind{display:block;width:100%;height:auto;min-height:32px;appearance:none;-webkit-appearance:none;box-sizing:border-box;margin:2px 0 6px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:inherit;font:inherit;font-size:13px}
-.lfh{display:none!important}.coolf{display:inline-flex;align-items:center;gap:4px}.coolf input{width:13px!important;height:13px!important;margin:0}.lclbl{font:600 11px/1.2 system-ui,sans-serif;color:#2c5a4f;text-shadow:0 0 3px var(--halo),0 0 3px var(--halo);white-space:nowrap;text-align:center}.lclbl.cc{color:#8a3d5e;font-weight:600}.onow{font-weight:600;color:#2e7d4f}.onow.off{color:var(--mut);font-weight:500}#layers .lgoff{align-self:flex-end;margin-left:auto;width:auto;font-size:12px;margin:-2px 0 2px}.lgoff[hidden]{display:none}.lnone{font-size:12.5px;color:var(--mut);padding:6px 2px}
+.lfh{display:none!important}.cmapsw{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 4px;font-size:13px}.cmapsw>span{color:var(--mut);font-weight:600;margin-right:2px}.cmapsw button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:14px;padding:3px 10px;font-size:12.5px;font-weight:600;color:var(--mut)}.cmapsw button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}.coolf{display:inline-flex;align-items:center;gap:4px}.coolf input{width:13px!important;height:13px!important;margin:0}.lclbl{font:600 11px/1.2 system-ui,sans-serif;color:#2c5a4f;text-shadow:0 0 3px var(--halo),0 0 3px var(--halo);white-space:nowrap;text-align:center}.lclbl.cc{color:#8a3d5e;font-weight:600}.onow{font-weight:600;color:#2e7d4f}.onow.off{color:var(--mut);font-weight:500}#layers .lgoff{align-self:flex-end;margin-left:auto;width:auto;font-size:12px;margin:-2px 0 2px}.lgoff[hidden]{display:none}.lnone{font-size:12.5px;color:var(--mut);padding:6px 2px}
 .adsave{display:flex;gap:6px;margin-top:6px}.adsave .pbtn{flex:1}.advote a{color:var(--acc2)}.advote p{margin:2px 0;font-size:12.5px}.ad-loc .ad-r{cursor:default}
 .layers .lh{font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;padding:2px 0 4px}
 .layers label{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:32px;border-radius:6px;padding:0 4px;margin:0 -4px}.layers label:hover{background:var(--soft)}.layers .sw{flex:none}
@@ -293,6 +293,7 @@ details.alld>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0
   <label><input type="checkbox" data-l="tribal"><span class="sw" style="background:#7a5c9955;border:1px dashed #7a5c99"></span>Tribal lands</label>
   <label><input type="checkbox" data-l="supdist"><span class="sw" style="background:none;border:2px solid #3d7a6b"></span>County supervisor districts</label>
   <label><input type="checkbox" data-l="precincts"><span class="sw" style="background:#6b5b9511;border:1px solid #6b5b95"></span>Voting precincts <span class="mut" style="margin-left:4px">10 counties</span></label>
+  <div class="mleg" id="pctLeg" style="margin:-2px 0 4px 26px" hidden><span class="coolf"><input type="checkbox" id="pctCol" checked aria-label="Colour precincts by the 2026 governor race"><span class="lnk" id="pctColT">Colour by 2026 governor race</span></span><span><i style="background:#2b6cb0"></i>Hobbs</span><span><i style="background:#d9d4cc"></i>close</span><span><i style="background:#c0392b"></i>Biggs</span></div>
   <label><input type="checkbox" data-l="council"><span class="sw" style="background:#a0527222;border:1.5px dashed #a05272"></span>City council districts</label>
   <label><input type="checkbox" data-l="major" checked><span class="sw" style="width:9px;height:9px;border-radius:50%;background:var(--lbl);border:2px solid var(--halo);box-shadow:0 0 0 1px var(--lbl)"></span>Major cities</label>
   <label><input type="checkbox" data-l="fac" checked><span class="sw" style="width:11px;height:11px;background:#b5541f;transform:rotate(45deg);border:2px solid #fff;box-shadow:0 0 0 1px #b5541f"></span>Major facilities</label>
@@ -589,7 +590,9 @@ function tabLayers(k, same) {
   }
   applyLayers();
 }
-function tabLyrMark() { document.querySelectorAll(".dtab.haslyr").forEach(t => { const ls = TABLAYERS[t.dataset.dtab]; t.classList.toggle("lyron", !!ls && ls.some(on)); }); }
+const CITYSW = [["water", "Water"], ["health", "Crashes"], ["transport", "Transportation"], ["heat", "Heat"], ["internet", "Internet"], ["energy", "Energy"], ["schools", "Schools"], ["env", "Wildfires"]];
+function tabLyrMark() { document.querySelectorAll(".dtab.haslyr").forEach(t => { const ls = TABLAYERS[t.dataset.dtab]; t.classList.toggle("lyron", !!ls && ls.some(on)); });
+  document.querySelectorAll("[data-tabl]").forEach(b => b.setAttribute("aria-pressed", TABLAYERS[b.dataset.tabl].some(on))); }
 function layerCount() { tabLyrMark(); groupCounts(); $("layersCnt").textContent = [...document.querySelectorAll("#layers label")].filter(l => l.style.display !== "none" && l.querySelector("input").checked).length + " on"; }
 function applyLayers() {
   const co = S.level === "co"; // the county level draws its own county shapes, so the reference county lines step aside
@@ -610,6 +613,7 @@ function applyLayers() {
   // with the power plant layer on, its circle (with the full plant card) stands in for the facility pin on the same plant
   if (S.layers.fac) S.layers.fac.eachLayer(m => { const el = m.getElement(); if (el && m.options.isPlant) el.style.display = on("plants") && S.layers.plants ? "none" : ""; });
   localLayers(); precinctLayer();
+  if ($("pctColT") && !$("pctColT").onclick) $("pctColT").onclick = () => { const i = $("pctCol"); i.checked = !i.checked; applyLayers(); };
   transportLayers(); routePicker(); busStopLayer(); broadbandLayer(); heatLayers(); heatRiskLayer();
   if (on("schools")) { needSchools(); const sl = schoolLayer(); if (sl) sl.addTo(map); } else if (S.layers.schools) S.layers.schools.remove();
   if (on("fires")) fireLayer().then(l => { if (on("fires")) l.addTo(map); }); else if (S.layers.fires) S.layers.fires.remove();
@@ -1879,9 +1883,9 @@ async function showRoute(i) {
   toast(`${r.s ? "Route " + r.s : r.l}: ${g.getLayers().length - 1} ${r.m === "Bus" ? "stops" : "stations"} · ${r.mi} miles${ev ? ` · about every ${ev} min on weekdays` : ""}${sc && sc.e.first ? ` · ${sc.e.first} to ${sc.e.last}` : ""}`);
 }
 // ---------- next departures at a stop (data/departures/<feed>.json, from the agency's timetable) ----------
-const DEPFEEDS = { "90032;90034;90131;90136;90209": "vm", "90033": "st" };
+async function depIndex() { if (!S.data["departures/index"]) { need("departures/index"); await lazy["departures/index"]; } return S.data["departures/index"] || {}; }
 async function departuresAt(lat, lon, agency, radiusM) {
-  const k = DEPFEEDS[agency]; if (!k) return null;
+  const k = (await depIndex())[agency]; if (!k) return null;
   const nm = "departures/" + k; if (!S.data[nm]) { need(nm); await lazy[nm]; }
   const D = S.data[nm]; if (!D || !D.stops) return null;
   const mine = new Set(); D.stops.forEach((p, i) => { if (miAway(lat, lon, p[0], p[1]) * 1609.34 <= radiusM) mine.add(i); });
@@ -1892,8 +1896,8 @@ async function departuresAt(lat, lon, agency, radiusM) {
     if (t >= n.min - 1 && t <= n.min + 180) out.push({ t, r: D.pats[pi][0], h: D.pats[pi][1] }); }
   return { D, dk, now: n.min, list: out.sort((a, b) => a.t - b.t) };
 }
-function fillDepartures(pop, lat, lon, agency, radiusM) {
-  if (!DEPFEEDS[agency]) return;
+async function fillDepartures(pop, lat, lon, agency, radiusM) {
+  if (!(await depIndex())[agency]) return;
   const el = () => pop.getElement() && pop.getElement().querySelector(".bsdep");
   if (el()) el().innerHTML = `<p class="meta" style="font-size:11.5px;margin:6px 0 0">Loading the timetable…</p>`;
   departuresAt(lat, lon, agency, radiusM).then(res => { const box = el(); if (!box) return;
@@ -1904,7 +1908,7 @@ function fillDepartures(pop, lat, lon, agency, radiusM) {
       return `<div class="adx-r"><span><span class="trt">${esc(r)}</span> ${h ? "to " + esc(h) : ""}<small>${ts.map(hm).join(" · ")}</small></span><b>${w <= 0 ? "now" : w < 60 ? w + " min" : hm(ts[0])}</b></div>`; });
     const dayW = { wkd: "a typical weekday", sat: "a typical Saturday", sun: "a typical Sunday" }[res.dk];
     box.innerHTML = `<div class="ic-l">Next departures · scheduled</div>${rows.length ? rows.join("") : `<p class="meta" style="font-size:12px;margin:2px 0">No scheduled departures in the next 3 hours.</p>`}
-      <p class="meta" style="font-size:11px;margin:4px 0 0">${esc(res.D.name)} timetable for ${dayW}, Arizona time. Holidays, detours and delays aren't included; check the agency's app for live arrivals.</p>`;
+      <p class="meta" style="font-size:11px;margin:4px 0 0">${res.D.stale ? "<b>From the agency's last published timetable, which has expired; service may have changed.</b> " : ""}${esc(res.D.name)} timetable for ${dayW}, Arizona time. Holidays, detours and delays aren't included; check the agency's app for live arrivals.</p>`;
     if (pop.isOpen()) { pop._updateLayout(); pop._updatePosition(); pop._adjustPan(); } });
 }
 // ---------- route schedules (agency GTFS feeds, summarized in schedules.json) ----------
@@ -3026,7 +3030,7 @@ function addrCard(m, w) {
   svTxt(savedPlaces().some(x => samePlace(x, m))); sv.onclick = () => svTxt(toggleSaved(m));
   localReps(m.lat, m.lon, co && co.name, ci && ci.name).then(h => { const el = pe.querySelector(".ad-loc"); if (el) { el.innerHTML = h; grow(); } });
   { const el = pe.querySelector(".adpct"); el.innerHTML = `<p class="meta" style="font-size:11.5px;margin:0 0 4px">Finding your voting precinct…</p>`;
-    precinctAt(m.lat, m.lon).then(pc => { el.innerHTML = pc ? `<div class="ad-r ad-n"><b>Voting precinct ${esc(String(pc.num))}${pc.name ? " · " + esc(pc.name) : ""}</b><span>from ${esc(co.name)} County's ${pc.yr ? pc.yr + " " : ""}precinct map; your sample ballot and voter card show the official one</span></div>` : ""; grow(); }); }
+    precinctAt(m.lat, m.lon).then(pc => { el.innerHTML = pc ? `<div class="ad-r ad-n"><b>Voting precinct ${esc(String(pc.num))}${pc.name ? " · " + esc(pc.name) : ""}</b>${pc.res ? `<span style="font-size:12px">2026 results in this precinct:<br>${pctResHTML(pc.res)}</span>` : ""}<span>from ${esc(co.name)} County's ${pc.yr ? pc.yr + " " : ""}precinct map; your sample ballot and voter card show the official one</span></div>` : ""; grow(); }); }
   pe.querySelector(".adprint").onclick = () => { const c = pe.querySelector(".ic").cloneNode(true); c.querySelectorAll("button.adcmp,button.adprint,.adsave").forEach(x => x.remove());
     c.querySelectorAll("details").forEach(x => x.open = true); c.querySelectorAll("input").forEach(x => x.replaceWith(document.createTextNode(x.value))); c.querySelectorAll(".bill-own").forEach(x => x.remove());
     printHTML(m.label, c.innerHTML); };
@@ -3040,17 +3044,31 @@ function inRings(rings, lat, lon) { let c = false; if (Array.isArray(rings[0][0]
   for (const r of rings) for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j];
     if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) c = !c; }
   return c; }
+function parseCSV(t) {   // small CSV reader: quoted fields, commas inside quotes
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < t.length; i++) { const c = t[i];
+    if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true; else if (c === ",") { row.push(f); f = ""; } else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; } else f += c; }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  const [h, ...b] = rows.filter(r => r.some(x => x.trim())); return b.map(r => Object.fromEntries(h.map((k, i) => [k.trim(), (r[i] || "").trim()])));
+}
+let ohLoad = null;
+function officeholders() { return ohLoad ||= fetch("data/officeholders.csv").then(r => r.ok ? r.text() : "").then(parseCSV).catch(() => []); }
 async function localAt(lat, lon) {
   if (!S.data.local_districts) { need("local_districts"); await lazy.local_districts; }
   const D = S.data.local_districts || {}, hit = (D.d || []).filter(x => lon >= x.bb[0] && lon <= x.bb[2] && lat >= x.bb[1] && lat <= x.bb[3] && inRings(x.r, lat, lon));
-  return { sup: hit.find(x => x.kind === "sup"), council: hit.find(x => x.kind === "council"), D };
+  const OH = await officeholders();
+  const fill = x => { if (!x || x.rep) return x;   // the hand-kept list (data/officeholders.csv) fills in names the maps don't carry
+    const o = OH.find(o => o.county === x.county && o.kind === x.kind && (o.city || null) === (x.kind === "council" ? x.city : null) && o.district.toLowerCase() === String(x.n).toLowerCase());
+    return o && o.name ? { ...x, rep: o.name, phone: o.phone || x.phone, link: o.link || x.link, repSrc: `${o.source || "officeholders list"}${o.as_of ? ", as of " + o.as_of : ""}` } : x; };
+  return { sup: fill(hit.find(x => x.kind === "sup")), council: fill(hit.find(x => x.kind === "council")), D };
 }
 async function localReps(lat, lon, county, city) {
   const { sup, council, D } = await localAt(lat, lon).catch(() => ({ D: {} }));
   const has = k => (D.sources || []).some(s => s.county === county && s.kind === k), cityHasMap = city && (D.d || []).some(x => x.kind === "council" && x.city === city);
   const dn = x => typeof x.n === "number" ? (x.county === "Pima" && x.kind === "council" ? "Ward " : "District ") + x.n : esc(x.n) + " District";
   const r = [];
-  const who = x => x.rep ? `<span>${esc(x.rep)}${x.phone ? ` · <a href="tel:${esc(x.phone.replace(/[^\d+]/g, ""))}">${esc(x.phone)}</a>` : ""}${x.link ? ` · <a href="${esc(x.link)}" target="_blank" rel="noopener">page</a>` : ""} <i class="mut">(as listed on the ${esc(x.county === "Pima" && x.kind === "council" ? "city" : "county")}'s map)</i></span>` : "";
+  const who = x => x.rep ? `<span>${esc(x.rep)}${x.phone ? ` · <a href="tel:${esc(x.phone.replace(/[^\d+]/g, ""))}">${esc(x.phone)}</a>` : ""}${x.link ? ` · <a href="${esc(x.link)}" target="_blank" rel="noopener">page</a>` : ""} <i class="mut">(${x.repSrc ? esc(x.repSrc) : `as listed on the ${x.county === "Pima" && x.kind === "council" ? "city" : "county"}'s map`})</i></span>` : "";
   if (sup) r.push(`<div class="ad-r ad-n"><b>${esc(county || sup.county)} County Supervisor ${dn(sup)}</b>${who(sup)}<span>Board of Supervisors: county budget, sheriff and jails, roads and services outside cities</span></div>`);
   else if (county) r.push(`<div class="ad-r ad-n"><b>${esc(county)} County Board of Supervisors</b><span>${has("sup") ? "district not found for this point" : "district map not published online; ask the county"}</span></div>`);
   if (council) r.push(`<div class="ad-r ad-n"><b>${esc(council.city)} City Council ${dn(council)}</b>${who(council)}<span>your council member; the mayor is elected citywide</span></div>`);
@@ -3082,20 +3100,41 @@ function localLabels() { for (const k of ["supdist", "council"]) { const L0 = S.
 // ---------- voting precincts (data/precincts.json, from each county's precinct map) ----------
 async function precinctAt(lat, lon) {
   if (!S.data.precincts) { need("precincts"); await lazy.precincts; }
+  if (!S.data.precinct_results) { need("precinct_results"); await lazy.precinct_results; }
   const P = S.data.precincts || {}, x = (P.d || []).find(x => lon >= x.bb[0] && lon <= x.bb[2] && lat >= x.bb[1] && lat <= x.bb[3] && inRings(x.r, lat, lon));
   if (!x) return null;
   const src = (P.sources || []).find(s => s.county === x.county) || {};
-  return { num: x.n, name: x.name, county: x.county, yr: src.year };
+  return { num: x.n, name: x.name, county: x.county, yr: src.year, res: pctRes(x) };
+}
+const pctRes = x => ((((S.data.precinct_results || {}).c || {})[x.county] || {})[String(x.n)]) || null;   // [[d, r, total] per race]
+const PRACES = [["Governor", "Hobbs", "Biggs"], ["Attorney General", "Mayes", "Petersen"], ["Secretary of State", "Fontes", "Kolodin"]];
+function pctResHTML(res) {
+  if (!res) return "";
+  return PRACES.map(([race, dn, rn], i) => { const [d, r, t] = res[i] || []; if (!t) return "";
+    return `${race}: ${dn} ${(100 * d / t).toFixed(0)}% · ${rn} ${(100 * r / t).toFixed(0)}%`; }).filter(Boolean).join("<br>");
+}
+function marginCol(res) {   // 2026 governor margin: blue for Hobbs, red for Biggs, grey when close
+  if (!res || !res[0] || !res[0][2]) return "#999";
+  const m = (res[0][0] - res[0][1]) / res[0][2], a = Math.min(1, Math.abs(m) / .4);
+  const mix = (c1, c2, k) => "#" + [0, 1, 2].map(j => Math.round(parseInt(c1.substr(1 + 2 * j, 2), 16) * (1 - k) + parseInt(c2.substr(1 + 2 * j, 2), 16) * k).toString(16).padStart(2, "0")).join("");
+  return mix("#d9d4cc", m > 0 ? "#2b6cb0" : "#c0392b", a);
 }
 function precinctLayer() {
-  if (!on("precincts")) { if (S.layers.precincts) S.layers.precincts.remove(); return; }
+  if (!on("precincts")) { if (S.layers.precincts) S.layers.precincts.remove(); $("pctLeg").hidden = true; return; }
+  $("pctLeg").hidden = false;
   if (!S.data.precincts) { need("precincts"); return; }
+  if (!S.data.precinct_results) { need("precinct_results"); return; }
   if (!S.layers.precincts) {
     const P = S.data.precincts; S.layers.precincts = L.layerGroup();
     (P.d || []).forEach(x => { const polys = Array.isArray(x.r[0][0][0]) ? x.r : x.r.map(r => [r]);
-      S.layers.precincts.addLayer(L.polygon(polys.map(p => p.map(r => r.map(([lo, la]) => [la, lo]))), { renderer: R.trib, color: "#6b5b95", weight: .9, opacity: .8, fillColor: "#6b5b95", fillOpacity: .03 })
-        .bindTooltip(`<b>Precinct ${esc(String(x.n))}${x.name ? " · " + esc(x.name) : ""}</b><br>${esc(x.county)} County`, { sticky: true })); });
+      const res = pctRes(x), col = $("pctCol").checked;
+      const pl = L.polygon(polys.map(p => p.map(r => r.map(([lo, la]) => [la, lo]))), { renderer: R.trib, color: "#6b5b95", weight: .9, opacity: .8, fillColor: col && res ? marginCol(res) : "#6b5b95", fillOpacity: col && res ? .55 : .03 });
+      pl.x = x; pl.bindTooltip(`<b>Precinct ${esc(String(x.n))}${x.name ? " · " + esc(x.name) : ""}</b><br>${esc(x.county)} County${res ? `<br><span style="font-size:11.5px">2026: ${pctResHTML(res)}</span>` : ""}`, { sticky: true });
+      S.layers.precincts.addLayer(pl); });
+    S.pctColOn = $("pctCol").checked;
   }
+  if (S.pctColOn !== $("pctCol").checked) { S.pctColOn = $("pctCol").checked;   // recolour without rebuilding
+    S.layers.precincts.eachLayer(pl => { const res = pctRes(pl.x); pl.setStyle({ fillColor: S.pctColOn && res ? marginCol(res) : "#6b5b95", fillOpacity: S.pctColOn && res ? .55 : .03 }); }); }
   S.layers.precincts.addTo(map);
 }
 // ---------- where to vote: official lookup tools by county ----------
@@ -3364,6 +3403,7 @@ function cityPanel(name) {
   // only the districts of the level picked at the top (Legislative, Congressional or County)
   const lvl = S.level, rows = D[lvl], title = lvl === "ld" ? "Legislative districts" : lvl === "cd" ? "Congressional districts" : "Counties";
   h += `<h3>${title} · share of the city's area</h3><ul class="l">${rows.map(x => `<li><button class="lnk" data-go="${lvl}-${lvl === "co" ? coNumOf(x.name) : x.d}">${lvl === "co" ? esc(x.name) + " County" : `${NAME[lvl]} ${x.d}`}</button><span>${pctArea(x.share)}</span></li>`).join("")}</ul>`;
+  h += `<div class="cmapsw"><span>Show on map:</span>${CITYSW.map(([k, l]) => `<button data-tabl="${k}" aria-pressed="${TABLAYERS[k].some(on)}">${l}</button>`).join("")}</div>`;
   h += trendsBlock(name);
   h += cityHousing(name);
   h += cityWater(name);
@@ -3393,6 +3433,7 @@ function cityPanel(name) {
   P.innerHTML = hideBtn(1) + h; P.scrollTop = 0;
   $("back").onclick = () => { map.closePopup(); clearSel(); }; $("hidePanel").onclick = () => setPanel(false);
   wireTrends(name); wireEco(name);
+  P.querySelectorAll("[data-tabl]").forEach(b => b.onclick = () => { const ls = TABLAYERS[b.dataset.tabl], anyOn = ls.some(on); setTabLayers(ls, !anyOn); applyLayers(); });
   { const cb = $("cmpBtn"); if (cb) cb.onclick = () => openCompare("city", name); }
   P.querySelectorAll("[data-trl]").forEach(b => b.onclick = () => { const i = document.querySelector(`#layers input[data-l=${b.dataset.trl}]`); i.checked = !i.checked; b.setAttribute("aria-pressed", i.checked); applyLayers(); });
   { const c = cityData(name); if (c) fillEnv($("envCity"), { lv: "cities", key: name, pt: c.p.lbl, counties: c.idx.co.map(x => x.name), label: name }); }

@@ -103,6 +103,17 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   Environment in a district profile turns on that section's map layers; clicking the same tab again turns them off.
   Moving to another tab hands the map over (the previous tab's layers go off). A small dot on the tab shows whether its
   layers are on.
+- **Precinct results:** `scripts/precinct_results.py` matches the 2026 general election precinct results (OpenElections,
+  from county canvasses) to the precinct map and writes `data/precinct_results.json`: governor, attorney general and
+  secretary of state by precinct. The precinct layer can be coloured by the governor race, and the address card shows
+  the precinct's results.
+- **Officeholders kept by hand:** `data/officeholders.csv` lists officeholders the county and city maps don't carry
+  (Maricopa supervisors; Phoenix, Glendale and some Mesa council members). Edit it on GitHub after an election: one row
+  per seat with `county,kind,city,district,name,phone,link,as_of,source` (`kind` is `sup` or `council`; `district` is
+  the number, or the name for Glendale and Peoria). Names from a county's own map take priority.
+- **City profiles:** a "Show on map" row near the top switches each section's map layers on and off.
+- **Next departures for smaller agencies:** `scripts/departures.py` now covers every agency in `schedules.py`
+  (`data/departures/index.json` lists them); expired timetables are labeled in the stop card.
 - **Cooling sites:** "Open now only" under the cooling layer hides places that are closed at this moment.
 - **Saved places** can be copied as a link (open it on another device to add them there), downloaded as a file and
   imported again.
