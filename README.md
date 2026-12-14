@@ -82,6 +82,17 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - **Commuting:** `.github/workflows/commute.yml` runs `scripts/commute.py` monthly (the ACS updates each December):
   how people get to work and how long it takes, from Census ACS 5-year tables B08301 and B08303 via Esri Living Atlas
   (no API key), by county, district and city. Writes `data/commute.json`.
+- **Taxes:** `.github/workflows/taxes.yml` runs `scripts/taxes.py` monthly: IRS Statistics of Income individual income
+  tax data (Form 1040, newest tax year) and the Arizona Department of Revenue's sales tax (TPT) rate table. Counties come
+  straight from the IRS county file. The IRS's own congressional district file uses the pre-2022 districts, so
+  legislative and congressional districts and cities are built from the IRS ZIP code file, splitting each ZIP between
+  areas by 2020 Census block population (TIGERweb). Each area records the share of its residents the IRS figures cover
+  (the IRS doesn't publish small or mostly P.O.-box ZIP codes); areas under 50% are shown as not published.
+  The same job adds IRS trends back to tax year 2018; property tax from the ADOR State and County Abstract of the
+  Assessment Roll (county average rates and limited values for every county, city and school district) and Maricopa
+  County's adopted levies and rates (every jurisdiction, used for the combined rate at a Maricopa County address, with
+  school districts looked up live from the Census geocoder); and city sales tax collections by fiscal year (ADOR figures
+  compiled by NAU's Arizona Hospitality Research and Resource Center). Writes `data/taxes.json`.
 - **Local news:** `.github/workflows/news.yml` runs `scripts/news.py` three times a day. For each legislative district
   (its legislators), congressional district (its representative) and county, it searches Google News and GDELT and
   matches Arizona newsroom RSS feeds by name, keeping headlines, outlets, dates and links in `data/news.json`.
@@ -149,6 +160,7 @@ Turn on **Street basemap** in the layer row to see the streets. District fills t
 | `scripts/broadband.py` | Broadband coverage by area and district (runs on GitHub) |
 | `scripts/heat.py` | Heat deaths, ER visits, heat-wave risk and cooling centers (runs on GitHub) |
 | `scripts/commute.py` | Commuting mode and travel time by area (runs on GitHub) |
+| `scripts/taxes.py` | IRS income tax statistics and sales tax rates by area (runs on GitHub) |
 | `scripts/news.py` | Collects local headlines for districts and counties (runs on GitHub) |
 | `scripts/cities.py` | Builds `data/city_info.json`: city areas and council meeting links |
 | `scripts/council.py` | Reads upcoming council meetings from Legistar (runs on GitHub) |

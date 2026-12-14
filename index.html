@@ -93,6 +93,12 @@ body.cmp-open{overflow:hidden}
 .adhr .hrweek{gap:2px}.adhr .hrweek b{width:26px;height:26px;line-height:26px;font-size:13px}.hrweek{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:6px 0 2px}.hrweek div{text-align:center;font-size:11px;color:var(--mut)}.hrweek b{display:block;margin:3px auto;width:30px;height:30px;line-height:30px;border-radius:50%;font-size:14px;border:1px solid #0002}.hrweek small{display:block;font-size:10px}
 .tr-show{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12.5px;color:var(--mut);margin:8px 0 2px}.tr-show button{font:inherit;font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);cursor:pointer}.tr-show button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:20px;font-size:14px;box-shadow:0 6px 20px #0004;opacity:0;pointer-events:none;transition:.2s;z-index:4000}#toast.on{opacity:1;transform:translate(-50%,0)}
+#rank{position:fixed;inset:0;z-index:3000;background:#0007;display:flex;align-items:flex-start;justify-content:center;padding:28px 16px;overflow:auto}#rank[hidden]{display:none}
+.rankbtn{all:unset;box-sizing:border-box;display:flex;gap:8px;align-items:center;width:100%;margin:12px 0 4px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-weight:600;font-size:14px;color:var(--ink);background:var(--soft)}.rankbtn:hover{border-color:var(--acc2)}.rankbtn svg{width:16px;height:16px;flex:none}
+.rank-t{width:100%;border-collapse:collapse;font-size:13.5px}.rank-t th,.rank-t td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:normal;vertical-align:middle}.rank-t thead th{position:sticky;top:0;background:var(--bg);font-size:12.5px;color:var(--mut);z-index:1}
+.rank-t tbody tr{cursor:pointer}.rank-t tbody tr:hover{background:var(--soft)}.rk-n{color:var(--mut);width:36px;font-variant-numeric:tabular-nums}.rk-v{font-variant-numeric:tabular-nums}.rank-t td:nth-child(3){width:34%}
+#rank #rankM{max-width:340px}@media(max-width:700px){#rank .cmp-pick label,#rank .cmp-pick .seg,#rank #rankQ,#rank #rankDir{flex:1 1 100%}#rank .seg{display:flex}#rank .seg button{flex:1}#rank .cmp-act{width:100%}#rank .cmp-act .pbtn{flex:1}#rank .cmp-pick label{flex:1 1 100%}#rank #rankM{flex:1;max-width:none;min-width:0}#rank{padding:0}#rank .cmp-card{border-radius:0;max-height:none;min-height:100vh;width:100%}.rk-co{display:none}}
+@media print{body.printing.pr-rank>*:not(#rank){display:none!important}body.printing.pr-rank #rank{position:static;background:none;padding:0;display:block}body.printing.pr-rank .cmp-card{box-shadow:none;max-height:none;width:100%}body.printing.pr-rank .cmp-scroll{overflow:visible}body.printing.pr-rank .cmp-act,body.printing.pr-rank #rankDir,body.printing.pr-rank #rankQ,body.printing.pr-rank [data-rcmp]{display:none!important}body.printing.pr-rank .rank-t thead th{position:static}body.printing.pr-rank .rank-t tr{break-inside:avoid}}
 .apin i{position:absolute;left:3px;top:0;width:20px;height:20px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:light-dark(#1d4f8c,#7fb2ea);border:2px solid var(--bg);box-shadow:0 2px 6px #0005}.apin i::after{content:"";position:absolute;left:6px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--bg)}
 .ad-r{all:unset;box-sizing:border-box;display:block;width:100%;padding:7px 9px;margin-top:5px;border:1px solid var(--line);border-radius:7px;cursor:pointer;font-size:13.5px}.ad-r:hover,.ad-r:focus-visible{border-color:var(--acc2)}.ad-r span{display:block;color:var(--mut);font-size:12px;margin-top:2px}.ad-n{cursor:default;background:var(--soft)}.ad-n:hover{border-color:var(--line)}
 .lyr{position:relative}
@@ -153,7 +159,7 @@ aside{border-left:1px solid var(--line);overflow:auto;padding:16px 18px 28px}
 h2{font-size:24px;line-height:1.1;margin:2px 0 4px;letter-spacing:-.01em}
 h3{font-size:13px;font-weight:700;margin:20px 0 6px;color:var(--mut)}
 .back{all:unset;cursor:pointer;color:var(--acc2);font-weight:600;font-size:14px;padding:6px 0}
-.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:10px}
+.kpi>div:last-child:nth-child(odd){grid-column:1/-1}.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:10px}
 .kpi div{background:var(--bg);padding:9px 11px}.kpi b{display:block;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}.kpi span{font-size:12.5px;color:var(--mut)}
 .m{padding:8px 0;border-bottom:1px solid var(--line)}.m:last-child{border:0}
 .bv-who{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}.bv-who button{font:inherit;font-size:13px;display:flex;align-items:center;gap:2px;padding:5px 10px 5px 6px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);cursor:pointer}
@@ -179,6 +185,8 @@ ul.l{list-style:none;padding:0;margin:0}ul.l li{display:flex;justify-content:spa
 ul.l li span:last-child{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
 .lnk{all:unset;cursor:pointer;color:var(--acc2);font-weight:600}
 ul.news{list-style:none;margin:4px 0;padding:0}ul.news li{padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.35}ul.news a{color:var(--ink);font-weight:600;text-decoration:none}ul.news a:hover{color:var(--acc2);text-decoration:underline}ul.news .meta{display:block;margin-top:2px}
+.adx summary{cursor:pointer;font-size:12px;color:var(--acc2);margin:3px 0}.adx-r{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:2px 8px 2px 0;border-bottom:1px solid var(--line)}.adx-r span{min-width:0}.adx-r small{display:block;color:var(--mut);font-size:11px}.adx-r b{white-space:nowrap}.trt{display:inline-block;border:1.5px solid;border-radius:4px;padding:0 4px;font-size:11px;font-weight:600;margin:1px 0}
+.txt{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 2px}.txt th,.txt td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);font-weight:normal;vertical-align:top}.txt thead th{font-size:11.5px;color:var(--mut);font-weight:600}.txt tbody th{color:var(--ink)}.txt td{white-space:nowrap;text-align:right;width:1%}.txt tbody th{white-space:normal}.txmix .ebar{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 112px}.txmix .ev2{text-align:right}.txt thead th:not(:first-child){text-align:right}
 .ebars{display:flex;flex-direction:column;gap:2px}.ebar{all:unset;cursor:default;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;padding:4px 6px;margin:0 -6px;border-radius:6px}
 .ebar[aria-pressed=true]{background:var(--soft);font-weight:600}.ebar:focus-visible{outline:2px solid var(--acc2)}.ebar:disabled{cursor:default}.ebar:disabled:hover{background:none}
 .ebar .en{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ebar .et{height:10px;background:var(--line);border-radius:4px;overflow:hidden}.ebar .et i{display:block;height:100%;background:var(--acc2);border-radius:0 4px 4px 0}.ebar .ev2{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -279,7 +287,7 @@ details.alld>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0
     <div class="seg" role="group" aria-label="District level"><button id="bLD" aria-pressed="true">Legislative</button><button id="bCD" aria-pressed="false">Congressional</button><button id="bCO" aria-pressed="false">County</button></div>
     <select id="mode" aria-label="Colour districts by">
       <option value="district">Colour: district</option><option value="gov26">Governor 2026 result</option><option value="pres24">President 2024 result</option><option value="gov22">Governor 2022 result</option><option value="dev">Population deviation</option>
-      <option value="growth">Population growth (counties)</option><option value="density">People per sq mi</option><option value="broadband">Broadband: share without fast internet</option><option value="heatrisk">Heat-wave risk (FEMA)</option><option value="commute">Average commute time</option><option value="latino">Latino share</option><option value="native">Native American share</option><option value="white">Non-Hispanic white share</option>
+      <option value="growth">Population growth (counties)</option><option value="density">People per sq mi</option><option value="broadband">Broadband: share without fast internet</option><option value="heatrisk">Heat-wave risk (FEMA)</option><option value="commute">Average commute time</option><option value="agi">Average income per tax return (IRS)</option><option value="taxrate">Average federal income tax rate (IRS)</option><option value="eitc">Tax returns claiming the EITC (IRS)</option><option value="latino">Latino share</option><option value="native">Native American share</option><option value="white">Non-Hispanic white share</option>
     </select>
     <div class="sbox"><input id="q" type="search" placeholder="Search an address, city, county, legislator or district" autocomplete="off" aria-label="Search"><div id="hits" role="listbox"></div></div>
   </div>
@@ -304,7 +312,7 @@ const LEVELS = ["ld", "cd", "co"];
 const dname = (lv, p) => lv === "co" ? p.name + " County" : NAME[lv] + " " + p.district;   // "Pima County" / "Legislative District 6"
 const sname = (lv, p) => lv === "co" ? p.name : SHORT[lv] + " " + p.district;              // "Pima" / "LD 6"
 const unit = lv => lv === "co" ? "county" : "district";
-const CO_MODES = ["district", "gov26", "pres24", "gov22", "density", "broadband", "heatrisk", "commute"];  // grows when Census estimates are loaded                                // colour modes with county data
+const CO_MODES = ["district", "gov26", "pres24", "gov22", "density", "broadband", "heatrisk", "commute", "agi", "taxrate", "eitc"];  // grows when Census estimates are loaded                                // colour modes with county data
 
 const map = L.map("map", { preferCanvas: true, minZoom: 3, maxZoom: 15, maxBoundsViscosity: 1, attributionControl: true, zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 140, wheelDebounceTime: 25, zoomAnimationThreshold: 8, inertiaDeceleration: 2500 }).setView([34.2, -111.7], 7);
 map.attributionControl.setPrefix(false).addAttribution("Boundaries: AZ IRC 2022 · Cities: AZ State Land Dept · States &amp; counties: Natural Earth");
@@ -407,6 +415,9 @@ const MODES = {
   density: { label: "Residents per square mile (log scale)", color: p => seq(clamp(Math.log10(p.pop / p.sqmi) / 4)), ramp: [seq(0), seq(.5), seq(1)], ends: ["1", "100", "10,000"], val: p => fmt(Math.round(p.pop / p.sqmi)), key: p => p.pop / p.sqmi },
   latino: { label: "Latino share of population (2020 Census)", color: p => seq(clamp(p.latino / 80)), ramp: [seq(0), seq(.5), seq(1)], ends: ["0%", "40%", "80%"], val: p => pct(p.latino), key: "latino" },
   native: { label: "Native American share of population (2020 Census)", color: p => seq(clamp(p.native / 50)), ramp: [seq(0), seq(.5), seq(1)], ends: ["0%", "25%", "50%"], val: p => pct(p.native), key: "native" },
+  agi: { label: "Average income per federal tax return (IRS adjusted gross income)", color: p => { const t = txOf(p); return !t ? "#d9d9d9" : seq(clamp(Math.log(t.agi / 45000) / Math.log(4))); }, ramp: [seq(0), seq(.5), seq(1)], ends: ["$45k", "$90k", "$180k+"], val: p => { if (!S.data.taxes) return "loading…"; const t = txOf(p); return t ? "$" + fmt(Math.round(t.agi)) + " average income per return" : "not published"; }, key: p => (txOf(p) || {}).agi ?? -1 },
+  taxrate: { label: "Average federal income tax rate (income tax after credits ÷ income, IRS)", color: p => { const t = txOf(p); return !t || t.eff == null ? "#d9d9d9" : seq(clamp((t.eff - 6) / 14)); }, ramp: [seq(0), seq(.5), seq(1)], ends: ["6%", "13%", "20%+"], val: p => { if (!S.data.taxes) return "loading…"; const t = txOf(p); return t && t.eff != null ? t.eff.toFixed(1) + "% average federal income tax rate" : "not published"; }, key: p => (txOf(p) || {}).eff ?? -1 },
+  eitc: { label: "Share of tax returns claiming the Earned Income Tax Credit (IRS)", color: p => { const t = txOf(p); return !t ? "#d9d9d9" : seq(clamp((t.eitc - 5) / 25)); }, ramp: [seq(0), seq(.5), seq(1)], ends: ["5%", "17%", "30%+"], val: p => { if (!S.data.taxes) return "loading…"; const t = txOf(p); return t ? t.eitc.toFixed(1) + "% of returns claim the EITC" : "not published"; }, key: p => (txOf(p) || {}).eitc ?? -1 },
   commute: { label: "Average one-way commute, minutes (Census ACS, estimated from time bands)", color: p => { const v = cmMean(p); return v == null ? "#d9d9d9" : seq(clamp((v - 15) / 20)); }, ramp: [seq(0), seq(.5), seq(1)], ends: ["15 min", "25", "35+"], val: p => { const v = cmMean(p); return v == null ? "loading…" : Math.round(v) + " min average commute"; }, key: p => cmMean(p) ?? -1 },
   heatrisk: { label: "Heat-wave risk score, population-weighted (FEMA National Risk Index; 0–100, higher is riskier)", color: p => { const v = heatRisk(p); return v == null ? "#d9d9d9" : seq(clamp(v / 100)); }, ramp: [seq(0), seq(.5), seq(1)], ends: ["0", "50", "100"], val: p => { const v = heatRisk(p); return v == null ? "loading…" : "heat-wave risk " + v.toFixed(0) + " of 100"; }, key: p => heatRisk(p) ?? -1 },
   broadband: { label: "Homes and businesses without 100/20 Mbps internet (state broadband map)", color: p => { const v = bbGap(p); return v == null ? "#d9d9d9" : seq(clamp(v / 30)); }, ramp: [seq(0), seq(.5), seq(1)], ends: ["0%", "15%", "30%+"], val: p => { const v = bbGap(p); return v == null ? "loading…" : v.toFixed(1) + "% without 100/20 Mbps"; }, key: p => bbGap(p) ?? -1 },
@@ -478,7 +489,7 @@ function build() {
   document.addEventListener("click", e => { if (!lp.hidden && !e.target.closest(".lyr")) openL(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !lp.hidden) { openL(false); lb.focus(); } });
   $("bLD").onclick = () => setLevel("ld"); $("bCD").onclick = () => setLevel("cd"); $("bCO").onclick = () => setLevel("co");
-  $("mode").onchange = e => { S.mode = e.target.value; if (S.mode === "broadband") need("broadband"); if (S.mode === "heatrisk") need("heat"); if (S.mode === "commute") need("commute"); restyle(); panel(); };
+  $("mode").onchange = e => { S.mode = e.target.value; if (S.mode === "broadband") need("broadband"); if (S.mode === "heatrisk") need("heat"); if (S.mode === "commute") need("commute"); if (["agi", "taxrate", "eitc"].includes(S.mode)) need("taxes"); restyle(); panel(); };
   map.on("zoomend moveend", labelVis);
   buildSearch(); setLevel("ld", true);
   lockView(true);
@@ -629,8 +640,11 @@ map.on("popupopen", e => { document.body.classList.add("pop"); const b = e.popup
 function clearSel() { S.city = null; clearHubs(); S.sel = null; S.hi.clearLayers(); restyle(); setHash(); panel(); }
 function setHash() { const h = S.city ? "city-" + citySlug(S.city) : S.sel ? `${S.sel[0]}-${S.sel[1]}${S.dtab && S.dtab !== "overview" ? "~" + S.dtab : ""}` : S.level !== "ld" ? S.level : ""; if (location.hash.slice(1) !== h) history.replaceState(null, "", h ? "#" + h : location.pathname); }
 function route() {
+  if (S.rank && !/^#rank-/.test(hashPath())) { S.rank = null; const b = $("rank"); if (b) b.hidden = true; if (!S.cmp) document.body.classList.remove("cmp-open"); }
   const c = hashPath().match(/^#city-([a-z0-9-]+)$/);
   if (c) { const f = S.data.cities.features.find(x => citySlug(x.properties.name) === c[1]); if (f && S.city !== f.properties.name) openCity(f.properties.name, true); return; }
+  const rk = hashPath().match(/^#rank-(cities|ld|cd|co)(?:~(\w+))?$/);
+  if (rk) { openRank(rk[2], rk[1]); return; }
   const cc = hashPath().match(/^#compare-city-([a-z0-9-]+)~([a-z0-9-]+)$/);
   if (cc) { const nm = sl => (S.data.cities.features.find(x => citySlug(x.properties.name) === sl) || {}).properties; const pa = nm(cc[1]), pb = nm(cc[2]); if (pa && pb) openCompare("city", pa.name, pb.name); return; }
   const cm = hashPath().match(/^#compare-(ld|cd|co)-(\d+)-(\d+)$/);
@@ -646,7 +660,7 @@ function panel() {
   $("dtdock").innerHTML = ""; $("panel").classList.remove("profile");
   if (S.city) return cityPanel(S.city);
   const P = $("panel");
-  if (!S.sel) { P.innerHTML = hideBtn() + overview(); P.querySelector("details.alld").ontoggle = e => S.allOpen = e.target.open; $("hidePanel").onclick = () => setPanel(false); P.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => { const k = th.dataset.k; S.sort = [k, S.sort[0] === k ? -S.sort[1] : (k === "district" ? 1 : -1)]; panel(); });
+  if (!S.sel) { P.innerHTML = hideBtn() + overview(); $("rankBtn").onclick = () => openRank(); P.querySelector("details.alld").ontoggle = e => S.allOpen = e.target.open; $("hidePanel").onclick = () => setPanel(false); P.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => { const k = th.dataset.k; S.sort = [k, S.sort[0] === k ? -S.sort[1] : (k === "district" ? 1 : -1)]; panel(); });
     P.querySelectorAll("tbody tr").forEach(tr => tr.onclick = () => select(S.level, +tr.dataset.d, true)); return; }
   const [lv, d] = S.sel, p = feat(lv, d).properties, i = p.i;
   const co = lv === "co", ideal = Math.round(p.pop - p.dev), azPop = S.data.co.features.reduce((t, f) => t + f.properties.pop, 0);
@@ -690,6 +704,7 @@ function panel() {
     ["health", "Health & safety", "crashes & health", healthPanel(lv, d, i, p)],
     ["transport", "Transportation", "airports, transit & roads", trTab(lv, lv === "co" ? p.name : String(d), dname(lv, p))],
     ["heat", "Heat", "deaths, risk & cooling", heatTab(lv, lv === "co" ? p.name : String(d), dname(lv, p), p)],
+    ["taxes", "Taxes", "income tax returns & sales tax", taxTab(lv, lv === "co" ? p.name : String(d), dname(lv, p), i, p)],
     ["internet", "Internet", "broadband coverage", bbTab(lv, lv === "co" ? p.name : String(d), dname(lv, p))],
     ["energy", "Energy", "utilities, power & use", energyPanel(lv, lv === "co" ? p.name : String(d), dname(lv, p))],
     ["schools", "Schools", "districts, schools & grades", schoolsPanel(lv, lv === "co" ? p.name : String(d), dname(lv, p))],
@@ -1133,7 +1148,7 @@ function schoolLayer() {
 const lazy = {};
 function need(name, layer) {
   if (S.data[name]) return true;
-  if (!lazy[name]) lazy[name] = load(name).then(d => { S.data[name] = d; }).catch(() => { S.data[name] = {}; }).finally(() => { if (S.sel || S.city) panel(); applyLayers(); if (S.cmp) cmpRender(); });
+  if (!lazy[name]) lazy[name] = load(name).then(d => { S.data[name] = d; }).catch(() => { S.data[name] = {}; }).finally(() => { if (S.sel || S.city) panel(); applyLayers(); if (S.cmp) cmpRender(); if (S.rank) rankRender(); });
   return false;
 }
 const FCOL = { Nuclear: "#8e6bbf", Coal: "#5b4636", "Natural gas": "#e08a3c", Solar: "#f2c12e", Wind: "#4fa8a8", Hydro: "#2f6fb0", Geothermal: "#b5541f", Oil: "#7a7a7a", Biomass: "#6a9f3a", "Battery storage": "#c94f7c", Other: "#b0b0b0" };
@@ -1417,6 +1432,7 @@ function overview() {
   const pop = F.reduce((s, p) => s + p.pop, 0);
   const co = lv === "co", plural = co ? "counties" : NAME[lv].toLowerCase() + "s";
   return `<h2>${co ? "Counties" : NAME[lv] + "s"}</h2><p style="margin:4px 0 0;color:var(--mut)">${co ? `${F.length} counties` : `${F.length} districts · ideal population ${fmt(Math.round(pop / F.length))}`} · ${fmt(pop)} Arizonans. Click a ${unit(lv)} on the map or a row below.</p>
+  <button class="rankbtn" id="rankBtn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13V8M8 13V3M13 13v-7"/></svg>Rank cities, districts or counties by any measure</button>
   <details class="alld"${S.allOpen ? " open" : ""}><summary>All ${F.length} ${plural} (table)</summary><div class="scroll"><table><thead><tr><th data-k="district">${co ? "County" : "District"}</th><th data-k="pop">Population</th><th data-k="sqmi">Sq mi</th>${["gov26", "pres24"].map(r => `<th data-k="${r}">${r === "gov26" ? "Gov 2026" : "Pres 2024"}</th>`).join("")}${m.val && !["gov26", "pres24"].includes(S.mode) ? `<th data-k="metric">${esc(m.label.split(" (")[0].split(":")[0])}</th>` : ""}</tr></thead>
   <tbody>${F.map(p => `<tr data-d="${p.district}"><td><span class="dot" style="background:${m.color(p)}"></span>${esc(sname(lv, p))}</td><td>${fmt(p.pop)}</td><td>${fmt(p.sqmi)}</td><td>${twoParty(p, "gov26")}</td><td>${twoParty(p, "pres24")}</td>${m.val && !["gov26", "pres24"].includes(S.mode) ? `<td>${esc(m.val(p))}</td>` : ""}</tr>`).join("")}</tbody></table></div></details>` + sources();
 }
@@ -1588,6 +1604,13 @@ function cmpRender() {
   if (A.bb != null || Bd.bb != null) { const st = Object.values(D.broadband.areas.co).reduce((x, v) => [x[0] + v[0], x[1] + v[1], x[2] + v[2]], [0, 0, 0]);
     h += row("Can get 100/20 Mbps", A.bb, Bd.bb, P1, { max: 100, diffFmt: PP, az: 100 * st[0] / (st[0] + st[1] + st[2]) }) + row("Homes and businesses that can't", A.bbN, Bd.bbN, N); }
   else h += `<tr><td colspan="5" class="mut">Loading broadband…</td></tr>`;
+  if (D.taxes && D.taxes.state) { const ts = r => txStats(txRec(lv, r.key)) || {}, az = txStats(D.taxes.state), $$ = v => "$" + N(v);
+    h += sec(`Taxes · IRS tax year ${co ? D.taxes.year : D.taxes.zip_year}`) + row("Average income per return", ts(A).agi, ts(Bd).agi, $$, { az: az.agi })
+      + row("Average federal income tax per return", ts(A).tax, ts(Bd).tax, $$, { az: az.tax }) + row("Average federal income tax rate", ts(A).eff, ts(Bd).eff, P1, { diffFmt: PP, az: az.eff })
+      + row("Claim the Earned Income Tax Credit", ts(A).eitc, ts(Bd).eitc, P1, { diffFmt: PP, az: az.eitc }) + row("Income of $200,000 or more", ts(A).high, ts(Bd).high, P1, { diffFmt: PP, az: az.high })
+      + row("Itemize deductions", ts(A).item, ts(Bd).item, P1, { diffFmt: PP, az: az.item });
+    if (co) h += row("Sales tax outside cities", (D.taxes.sales.co[A.p.name] || {}).retail, (D.taxes.sales.co[Bd.p.name] || {}).retail, v => pctx(v), { bar: false, diffFmt: v => v.toFixed(2) + " pts", tiny: .1 }); }
+  else if (!D.taxes) { need("taxes"); h += sec("Taxes") + `<tr><td colspan="5" class="mut">Loading taxes…</td></tr>`; }
   h += sec("Household energy and income");
   if (A.hh || Bd.hh) h += row("Median household income", A.hh && A.hh.income, Bd.hh && Bd.hh.income, v => "$" + N(v)) + row("Yearly electricity bill (average)", A.hh && A.hh.elec, Bd.hh && Bd.hh.elec, v => "$" + N(v))
     + row("Energy burden", A.hh && A.hh.burden, Bd.hh && Bd.hh.burden, v => v.toFixed(1) + "%", { note: "share of income spent on home energy", diffFmt: PP });
@@ -1720,6 +1743,246 @@ function cmBlock(lv, key, unitW) {
     <div style="margin-top:8px">${s.bands.map(([l, v]) => `<div class="ebar"><span class="en">${l}</span><span class="et"><i style="width:${(100 * v / mx).toFixed(1)}%;background:#7d766c"></i></span><span class="ev2">${v.toFixed(1)}%</span></div>`).join("")}</div>
     <p class="note" style="margin:4px 0 10px">${fmt(s.workers)} workers living in this ${unitW}. Census American Community Survey ${esc(C.vintage || "")} 5-year estimates (tables B08301, B08303)${lv === "co" ? "" : `, added up from census tracts whose centre is in this ${unitW}`}. The average is estimated from the Census time bands.</p>`;
 }
+// ---------- taxes: trends, property tax, sales tax collections ----------
+function miniLine(series, f, label, o = {}) {   // series: [[name, [[x, y|null]...], colour, dashed]]
+  const W = 340, H = o.h || 118, Lp = 46, R = 10, T = 10, B = 20, xs = series[0][1].map(p => p[0]);
+  const ys = series.flatMap(s => s[1].map(p => p[1])).filter(v => v != null); if (!ys.length) return "";
+  let lo = Math.min(...ys), hi = Math.max(...ys); const pad = (hi - lo) * .12 || Math.abs(hi) * .1 || 1; lo -= pad; hi += pad; if (o.zero) lo = 0;
+  const X = j => Lp + (W - Lp - R) * (xs.length > 1 ? j / (xs.length - 1) : .5), Y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  const path = pts => pts.map((p, j) => p[1] == null ? null : `${X(j).toFixed(1)},${Y(p[1]).toFixed(1)}`).filter(Boolean).join(" ");
+  return `<svg class="tsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">
+    ${(o.zero ? [0, (hi - pad) / 2, hi - pad] : [lo + pad, (lo + hi) / 2, hi - pad]).map(v => `<line x1="${Lp}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" class="tg"/><text x="${Lp - 5}" y="${(Y(v) + 4).toFixed(1)}" class="ty">${esc(f(v))}</text>`).join("")}
+    ${xs.map((x, j) => xs.length < 9 || j % 2 === 0 || j === xs.length - 1 ? `<text x="${X(j).toFixed(1)}" y="${H - 5}" class="tx">${esc(String(x))}</text>` : "").join("")}
+    ${series.map(([n, pts, c, dash]) => `<polyline class="tl" style="stroke:${c}${dash ? ";stroke-dasharray:4 3;stroke-width:1.5" : ""}" points="${path(pts)}"/>` + (dash ? "" : pts.map((p, j) => p[1] == null ? "" : `<circle cx="${X(j).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="3" style="fill:${c};stroke:var(--bg);stroke-width:1.5"><title>${esc(n)}, ${esc(String(p[0]))}: ${esc(f(p[1]))}</title></circle>`).join(""))).join("")}</svg>
+    ${series.length > 1 ? `<div class="bbkey">${series.map(([n, , c, dash]) => `<span><i style="background:${c}${dash ? ";opacity:.6" : ""}"></i>${esc(n)}</span>`).join("")}</div>` : ""}`;
+}
+function txTrendRec(lv, key) { const T = S.data.taxes && S.data.taxes.trend; if (!T) return null; return lv === "state" ? T.state : (T[lv] || {})[key]; }
+function txTrendBlock(lv, key, name) {
+  const T = S.data.taxes && S.data.taxes.trend, r = txTrendRec(lv, key); if (!T || !r || T.years.length < 2) return "";
+  const az = T.state, yrs = T.years, $k = v => "$" + (v >= 1e5 ? Math.round(v / 1000) + "k" : fmt(Math.round(v)));
+  const ser = (rec, fn) => yrs.map((y, j) => [y, rec && rec[j] && rec[j][0] ? fn(rec[j]) : null]);
+  const agi = x => 1000 * x[1] / x[0], eff = x => x[1] > 0 ? 100 * x[2] / x[1] : null, eitc = x => 100 * x[3] / x[0];
+  const first = r.find(x => x), last = r[r.length - 1]; if (!first || !last) return "";
+  const ch = 100 * (agi(last) / agi(first) - 1);
+  return `<div class="meta" style="margin:12px 0 2px;font-weight:600">Since ${yrs[r.indexOf(first)]}: average income per return ${ch >= 0 ? "up" : "down"} ${Math.abs(ch).toFixed(0)}%</div>
+    ${miniLine([[name, ser(r, agi), "#3d8b5a"], ["Arizona", ser(az, agi), "#8a8f96", lv !== "state"]].slice(0, lv === "state" ? 1 : 2), $k, "Average income per tax return by year")}
+    <div class="meta" style="margin:8px 0 2px;font-weight:600">Average federal income tax rate</div>
+    ${miniLine([[name, ser(r, eff), "#2f6fb0"], ["Arizona", ser(az, eff), "#8a8f96", true]].slice(0, lv === "state" ? 1 : 2), v => v.toFixed(1) + "%", "Average federal income tax rate by year")}
+    <div class="meta" style="margin:8px 0 2px;font-weight:600">Returns claiming the EITC</div>
+    ${miniLine([[name, ser(r, eitc), "#c0622b"], ["Arizona", ser(az, eitc), "#8a8f96", true]].slice(0, lv === "state" ? 1 : 2), v => v.toFixed(1) + "%", "Share of returns claiming the EITC by year")}
+    <p class="note" style="margin:2px 0 10px">Same IRS sources, tax years ${yrs[0]}–${yrs[yrs.length - 1]}, in current dollars (not adjusted for inflation).${lv === "co" || lv === "state" ? "" : " Districts and cities use the same 2020 population split every year."}</p>`;
+}
+// property tax
+const PROP = () => (S.data.taxes && S.data.taxes.property) || {};
+const $big = v => v >= 1e9 ? "$" + (v / 1e9).toFixed(v >= 1e11 ? 0 : 1) + " billion" : v >= 1e6 ? "$" + (v / 1e6).toFixed(v >= 1e8 ? 0 : 1) + " million" : "$" + fmt(Math.round(v));
+function propCounty(name) { const A = PROP().abstract; return A && A.co && A.co[name]; }
+function propCity(name) { const A = PROP().abstract; return A && A.city && A.city[name]; }
+function maricopaCity(name) { const M = PROP().maricopa; return M && M.cities ? M.cities[name] || M.cities[Object.keys(M.cities).find(k => norm(k) === norm(name))] : null; }
+const norm = s => String(s || "").toLowerCase().replace(/[^a-z]/g, "");
+function propBlock(lv, i, p) {
+  const P = PROP(), A = P.abstract; if (!A || !A.avg) return "";
+  const cos = lv === "co" ? [p.name] : i.counties.map(c => c.name), az = A.avg.Arizona, tot = r => r[2];
+  let h = `<h3>Property tax · average rates for tax year ${A.avg_year}</h3><p class="meta" style="margin:2px 0 6px">Rates are dollars per $100 of a property's assessed (limited) value. A home's assessed value is 10% of its limited value, which the state caps at 5% growth a year. The average adds up every taxing district (county, city, schools, college and special districts), weighted by property value.</p>`;
+  h += `<div class="kpi">${cos.filter(n => A.avg[n]).map(n => { const r = A.avg[n]; return `<div><b>$${tot(r).toFixed(2)}</b><span>${esc(n)} County average per $100 (primary $${r[0].toFixed(2)} + secondary $${r[1].toFixed(2)})${az ? `; Arizona $${tot(az).toFixed(2)}` : ""}</span></div>`; }).join("")}</div>`;
+  if (lv === "co") { const c = propCounty(p.name), v = c && c.lpv;
+    if (v) h += `<table class="txt"><tbody>
+      <tr><th scope="row">Limited property value, all property (${A.tax_year})</th><td>${$big(v.value)}</td></tr>
+      <tr><th scope="row">Net assessed value (what rates apply to)</th><td>${$big(v.net)}</td></tr>
+      <tr><th scope="row">Net assessed value per resident</th><td>$${fmt(Math.round(v.net / p.pop))}</td></tr>
+      <tr><th scope="row">Share from owner-occupied homes</th><td>${v.res ? (100 * v.res / v.net).toFixed(0) + "%" : "–"}</td></tr>
+      <tr><th scope="row">Share from rented homes and second homes</th><td>${v.rent ? (100 * v.rent / v.net).toFixed(0) + "%" : "–"}</td></tr>
+      <tr><th scope="row">Parcels</th><td>${fmt(v.parcels || 0)}</td></tr></tbody></table>`; }
+  const M = P.maricopa, mc = (i.cities || []).map(c => [c.name, maricopaCity(c.name)]).filter(x => x[1]);
+  if (M && mc.length && cos.includes("Maricopa")) h += `<div class="meta" style="margin:10px 0 2px;font-weight:600">City and town property tax rates · Maricopa County, ${M.tax_year}</div>
+    <table class="txt"><thead><tr><th scope="col">City or town</th><th scope="col">Primary</th><th scope="col">Secondary</th><th scope="col">Total</th></tr></thead><tbody>${mc.sort((a, b) => (b[1].p + b[1].s) - (a[1].p + a[1].s)).map(([n, r]) =>
+      `<tr><th scope="row"><button class="lnk" data-city="${esc(n)}">${esc(n)}</button></th><td>$${r.p.toFixed(2)}</td><td>$${r.s.toFixed(2)}</td><td><b>$${(r.p + r.s).toFixed(2)}</b></td></tr>`).join("")}</tbody></table>
+    <p class="note" style="margin:2px 0 6px">Just the city's own share; schools, the county and other districts add more. Several towns levy no property tax at all.</p>`;
+  return h + `<p class="note" style="margin:4px 0 10px">Arizona Department of Revenue, State and County Abstract of the Assessment Roll${M ? "; Maricopa County adopted levies and rates" : ""}. Search an address to see the combined rate there.</p>`;
+}
+function cityProp(name, pop) {
+  const P = PROP(), A = P.abstract; if (!A) return "";
+  const c = propCity(name), v = c && c.lpv, m = maricopaCity(name), cos = c ? c.counties : [];
+  if (!v && !m) return "";
+  let h = `<h3>Property tax</h3><div class="kpi">`;
+  if (m) h += `<div><b>$${(m.p + m.s).toFixed(2)}</b><span>city's own rate per $100 of assessed value, ${PROP().maricopa.tax_year} (primary $${m.p.toFixed(2)} + secondary $${m.s.toFixed(2)})</span></div>`;
+  for (const n of cos) if (A.avg[n]) h += `<div><b>$${A.avg[n][2].toFixed(2)}</b><span>${esc(n)} County average, all taxing districts combined (${A.avg_year})</span></div>`;
+  if (v) h += `<div><b>$${fmt(Math.round(v.net / pop))}</b><span>net assessed property value per resident (${A.tax_year})</span></div><div><b>${v.res ? (100 * v.res / v.net).toFixed(0) + "%" : "–"}</b><span>of the city's assessed value is owner-occupied homes</span></div>`;
+  return h + `</div><p class="note" style="margin:4px 0 10px">Arizona Department of Revenue assessment roll${m ? " and Maricopa County adopted rates" : ""}. Search an address in ${esc(name)} for the combined rate there.</p>`;
+}
+// sales tax collections
+const COLL = () => (S.data.taxes && S.data.taxes.collections) || null;
+function collCity(name) { const C = COLL(); if (!C || !C.retail[name]) return null; const r = C.retail[name], j = C.fy.indexOf(C.full_fy); return { C, r, last: j >= 0 ? r[j] : null, prev: j > 0 ? r[j - 1] : null, fy: C.full_fy }; }
+function collBlock(name, pop) {
+  const x = collCity(name); if (!x || !x.last) return "";
+  const { C, r, last, prev, fy } = x, ch = prev && prev[0] && prev[1] === 12 && last[1] === 12 ? 100 * (last[0] / prev[0] - 1) : null;
+  const pts = C.fy.map((y, j) => ["FY" + String(y).slice(2), r[j] && r[j][1] === 12 ? r[j][0] : null]); while (pts.length && pts[pts.length - 1][1] == null) pts.pop(); while (pts.length && pts[0][1] == null) pts.shift();
+  const rest = (C.restaurant || {})[name], hot = (C.hotel || {})[name];
+  return `<h3>Sales tax collected · fiscal year ${fy - 1}–${String(fy).slice(2)}</h3><div class="kpi">
+      <div><b>${$big(last[0])}</b><span>city retail sales tax collected${ch != null ? ` (${ch >= 0 ? "+" : ""}${ch.toFixed(1)}% vs. the year before${prev[3] !== last[3] ? `; the city's rate went from ${prev[3]}% to ${last[3]}%` : ""})` : ""}</span></div>
+      <div><b>$${fmt(Math.round(last[0] / pop))}</b><span>per resident</span></div>
+      <div><b>${$big(last[2])}</b><span>taxable retail sales, estimated from the city's ${last[3]}% rate</span></div>
+      ${rest ? `<div><b>${$big(rest)}</b><span>from restaurants and bars</span></div>` : ""}${hot ? `<div><b>${$big(hot)}</b><span>from hotels and motels</span></div>` : ""}</div>
+    ${pts.filter(p => p[1] != null).length > 1 ? `<div class="meta" style="margin:8px 0 2px;font-weight:600">City retail sales tax collected, by fiscal year</div>${miniLine([[name, pts, "#3d8b5a"]], v => $big(v).replace(" million", "M").replace(" billion", "B"), "Retail sales tax collected by fiscal year", { zero: true })}` : ""}
+    <p class="note" style="margin:4px 0 10px">City share only (the state and county collect their own on top). Arizona Department of Revenue figures compiled by Northern Arizona University's Arizona Hospitality Research and Resource Center; fiscal years run July–June. Rate changes during a year make the sales estimate approximate. Years with a month missing from the published tables are left off the chart.</p>`;
+}
+function collList(i) {
+  const C = COLL(); if (!C || !C.full_fy) return "";
+  const rows = (i.cities || []).map(c => [c.name, collCity(c.name)]).filter(x => x[1] && x[1].last).sort((a, b) => b[1].last[0] - a[1].last[0]); if (!rows.length) return "";
+  return `<div class="meta" style="margin:10px 0 2px;font-weight:600">City retail sales tax collected, FY ${C.full_fy - 1}–${String(C.full_fy).slice(2)}</div><table class="txt"><thead><tr><th scope="col">City or town</th><th scope="col">Collected</th><th scope="col">Per resident</th></tr></thead><tbody>${rows.map(([n, x]) => { const pp = cityPop(cityData(n)).pop;
+    return `<tr><th scope="row"><button class="lnk" data-city="${esc(n)}">${esc(n)}</button></th><td>${$big(x.last[0])}</td><td>$${fmt(Math.round(x.last[0] / pp))}</td></tr>`; }).join("")}</tbody></table><p class="note" style="margin:2px 0 10px">The whole city's collections, even where only part of it is in this area. ADOR via NAU.</p>`;
+}
+// address card: combined property tax rate (Maricopa County) and what's nearby
+const SDT = { "Unified School Districts": "U", "Secondary School Districts": "H", "Elementary School Districts": "E" };
+const sdBase = n => norm(String(n).replace(/#\s*\d+/g, "").replace(/\((unified|accommodation)\)/ig, "").replace(/\b(school|district|unified|elementary|union|high|accommodation|public|schools)\b/ig, ""));
+async function schoolDistrictsAt(lat, lon) {
+  const d = await jsonp(`https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=${lon}&y=${lat}&benchmark=Public_AR_Current&vintage=Current_Current&layers=${encodeURIComponent(Object.keys(SDT).join(","))}&format=jsonp`);
+  const g = (d.result || {}).geographies || {}, out = [];
+  for (const [k, t] of Object.entries(SDT)) for (const x of g[k] || []) out.push({ t, name: x.NAME, geoid: x.GEOID });
+  return out;
+}
+async function propAt(lat, lon, w, el) {
+  if (!el) return; if (!S.data.taxes) { need("taxes"); await lazy.taxes; }
+  const P = PROP(), A = P.abstract, co = w.co && w.co.properties, ci = w.city && w.city.properties; if (!A || !co) { el.innerHTML = ""; return; }
+  const avg = A.avg[co.name];
+  const fallback = () => { el.innerHTML = avg ? `<div class="ic-t">${esc(co.name)} County average: <b>$${avg[2].toFixed(2)}</b> per $100 of assessed value (${A.avg_year}, all taxing districts combined). Rates at a specific address vary with its school and special districts.</div>` : ""; };
+  const M = P.maricopa; if (co.name !== "Maricopa" || !M) return fallback();
+  let sds = []; try { sds = await schoolDistrictsAt(lat, lon); } catch (e) { console.warn("school districts", e); }
+  const parts = M.countywide.map(([n, r]) => [n, r]);
+  if (M.college) parts.push(["Maricopa Community Colleges", M.college.p + M.college.s]);
+  const cr = ci && maricopaCity(ci.name); if (cr) parts.push([`${ci.name} (city)`, cr.p + cr.s]);
+  let miss = [];
+  for (const sd of sds) { const b = sdBase(sd.name), order = sd.t === "H" ? ["H"] : sd.t === "U" ? ["U", "E"] : ["E", "U"];   // some unified districts are listed with the elementary ones
+    let hit = null; for (const t of order) { const tbl = M.schools[t] || {}, k = Object.keys(tbl).find(x => sdBase(x) === b); if (k) { hit = tbl[k]; break; } }
+    if (hit) parts.push([sd.name.replace(/ District$/, ""), hit.p + hit.s]); else miss.push(sd.name); }
+  if (!sds.length) return fallback();
+  const total = parts.reduce((t, x) => t + x[1], 0);
+  el.innerHTML = `<div class="ic-t">About <b>$${total.toFixed(2)}</b> per $100 of assessed value (${M.tax_year} rates)${avg ? `; county average $${avg[2].toFixed(2)}` : ""}.</div>
+    <details class="adx"><summary>What adds up to that</summary>${parts.sort((a, b) => b[1] - a[1]).map(([n, r]) => `<div class="adx-r"><span>${esc(n)}</span><b>$${r.toFixed(2)}</b></div>`).join("")}</details>
+    <p class="meta" style="font-size:11px;margin:4px 0 0">${!ci ? "Outside city limits a fire district usually adds more. " : ""}Career and technical districts (EVIT, West-MEC) and special improvement or lighting districts aren't included${miss.length ? `; no rate found for ${esc(miss.join(", "))}` : ""}. Example: a home with a $300,000 limited value is assessed at $30,000, so about $${fmt(Math.round(300 * total))} a year before rebates.</p>`;
+}
+const miAway = (la1, lo1, la2, lo2) => { const k = Math.cos((la1 + la2) / 2 * Math.PI / 180); return 69.05 * Math.hypot(la2 - la1, (lo2 - lo1) * k); };
+function segMi(la, lo, a, b) { const k = Math.cos(la * Math.PI / 180), px = lo * k, ax = a[0] * k, bx = b[0] * k, dx = bx - ax, dy = b[1] - a[1], L = dx * dx + dy * dy, t = L ? Math.max(0, Math.min(1, ((px - ax) * dx + (la - a[1]) * dy) / L)) : 0; return 69.05 * Math.hypot(px - (ax + t * dx), la - (a[1] + t * dy)); }
+async function nearAt(lat, lon, el) {
+  if (!el) return;
+  if (!S.data.heat) { need("heat"); await lazy.heat; }
+  if (!S.data.transport) { needTransport(); await trLoading; }
+  const H = S.data.heat || {}, T = S.data.transport || {}, d = v => v < .1 ? "next door" : v < 10 ? v.toFixed(1) + " mi" : Math.round(v) + " mi";
+  const cool = (H.cooling || []).map(c => [c, miAway(lat, lon, c.lat, c.lon)]).sort((a, b) => a[1] - b[1]).slice(0, 3);
+  const st = ((T.transit || {}).stations || []).map(c => [c, miAway(lat, lon, c.lat, c.lon)]).sort((a, b) => a[1] - b[1])[0];
+  const am = ((T.rail || {}).amtrak || []).map(c => [c, miAway(lat, lon, c.lat, c.lon)]).sort((a, b) => a[1] - b[1])[0];
+  const routes = ((T.transit || {}).routes || []).map(r => { let m = 1e9; for (const ln of r.g) for (let j = 1; j < ln.length; j++) { const v = segMi(lat, lon, ln[j - 1], ln[j]); if (v < m) m = v; } return [r, m]; }).filter(x => x[1] <= .5).sort((a, b) => a[1] - b[1]);
+  const ag = T.transit && T.transit.agencies || {};
+  let h = "";
+  if (cool.length) h += `<div class="ic-l">Nearest cooling centers and water stations</div>${cool.map(([c, m]) => `<div class="adx-r"><span>${esc(c.n)}<small>${esc(c.kind || "")}${c.hours ? " · " + esc(c.hours) : ""}</small></span><b>${d(m)}</b></div>`).join("")}${H.cooling && cool[0] && cool[0][0].season ? `<p class="meta" style="font-size:11px;margin:2px 0 0">Open in heat season (${esc(cool[0][0].season)}); call ahead.</p>` : ""}`;
+  h += `<div class="ic-l">Transit nearby</div>`;
+  h += routes.length ? `<div class="ic-t">${routes.slice(0, 6).map(([r, m]) => `<span class="trt" style="border-color:${esc(r.c || "#888")}">${esc(r.s || r.l)}</span>`).join(" ")}${routes.length > 6 ? ` +${routes.length - 6} more` : ""} <span class="mut">within ½ mile${routes[0] ? ` (${esc((ag[routes[0][0].a] || {}).n || "")})` : ""}</span></div>` : `<div class="ic-t mut">No transit routes within ½ mile.</div>`;
+  if (st && st[1] < 15) h += `<div class="adx-r"><span>${esc(st[0].n)}<small>light rail / streetcar station</small></span><b>${d(st[1])}</b></div>`;
+  if (am) h += `<div class="adx-r"><span>${esc(am[0].n)}<small>${am[0].type === "TRAIN" ? "Amtrak station" : "Amtrak bus stop"}</small></span><b>${d(am[1])}</b></div>`;
+  el.innerHTML = h;
+}
+// ---------- taxes: IRS income tax returns and ADOR sales tax rates ----------
+const TXB = ["Under $25,000", "$25,000–50,000", "$50,000–75,000", "$75,000–100,000", "$100,000–200,000", "$200,000 or more"];
+function txRec(lv, key) { const T = S.data.taxes; const r = T && T[lv] ? T[lv][key] : null; return r && r.N1 && (r.cov == null || r.cov >= .5) ? r : null; }
+function txStats(r) {
+  if (!r || !r.N1) return null; const n = r.N1, B = r.b.reduce((a, b) => a + b, 0) || 1, k = v => 1000 * v;
+  return { n, agi: k(r.A00100) / n, tax: k(r.A06500) / n, eff: r.A00100 > 0 ? 100 * r.A06500 / r.A00100 : null, eitc: 100 * r.N59660 / n, eitcAvg: r.N59660 ? k(r.A59660) / r.N59660 : null,
+    ctc: 100 * r.N07225 / n, actc: 100 * r.N11070 / n, item: 100 * r.N04470 / n, re: r.N18500 ? k(r.A18500) / r.N18500 : null, wages: r.A00100 > 0 ? 100 * r.A00200 / r.A00100 : null,
+    senior: 100 * r.ELDERLY / n, refund: r.N11902 ? k(r.A11902) / r.N11902 : null, refundN: 100 * r.N11902 / n, owe: 100 * r.N11901 / n, oweAvg: r.N11901 ? k(r.A11901) / r.N11901 : null,
+    mix: r.b.map(x => 100 * x / B), low: 100 * r.b[0] / B, high: 100 * r.b[5] / B, cov: r.cov };
+}
+function txLv(p) { return p.name ? "co" : (S.data.cd.features.some(f => f.properties === p) ? "cd" : "ld"); }
+function txOf(p) { const lv = txLv(p); return txStats(txRec(lv, lv === "co" ? p.name : String(p.district))); }
+function salesCity(name) {
+  const s = S.data.taxes && S.data.taxes.sales, c = s && s.city[name]; if (!c || !c.rates || c.rates.retail == null) return null;
+  const co = s.co[c.county] || {}, base = co.retail ?? s.state_rate, r = c.rates;
+  return { state: s.state_rate, county: base - s.state_rate, countyName: c.county, city: r.retail, total: base + r.retail,
+    rest: r.restaurant != null ? (co.restaurant ?? base) + r.restaurant : null, hotel: r.hotel, hotelX: r.hotel_extra || 0, food: r.food ?? null };
+}
+const fmtDate = iso => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+const pctx = v => (Math.round(v * 1000) / 1000).toString() + "%";
+function txBlock(lv, key, unitW) {
+  const T = S.data.taxes; if (!T) { need("taxes"); return `<p class="meta">Loading tax data…</p>`; }
+  if (!T.state) return `<p class="meta">Tax data isn't available right now.</p>`;
+  const raw = T[lv] && T[lv][key], s = txStats(txRec(lv, key)), az = txStats(T.state), $$ = v => "$" + fmt(Math.round(v));
+  const yr = lv === "co" ? T.year : T.zip_year;
+  if (!s) return `<h3>Federal income tax returns · ${yr}</h3><p class="meta">The IRS doesn't publish figures for ${raw && raw.cov != null ? `most of this ${unitW} (it covers only ${Math.round(100 * raw.cov)}% of residents here)` : `this ${unitW}`}. It leaves out small ZIP codes and ones mostly made of P.O. boxes, which covers much of rural and tribal Arizona.</p>`;
+  const vs = (v, f) => az && v != null ? ` (Arizona ${f(v)})` : "";
+  let h = `<h3>Federal income tax returns · tax year ${yr}</h3><div class="kpi">
+      <div><b>${$$(s.agi)}</b><span>average income per return (AGI)${vs(az.agi, $$)}</span></div>
+      <div><b>${$$(s.tax)}</b><span>average federal income tax per return${vs(az.tax, $$)}</span></div>
+      <div><b>${s.eff != null ? s.eff.toFixed(1) + "%" : "–"}</b><span>average federal income tax rate${vs(az.eff, v => v.toFixed(1) + "%")}</span></div>
+      <div><b>${s.eitc.toFixed(1)}%</b><span>of returns claim the Earned Income Tax Credit${vs(az.eitc, v => v.toFixed(1) + "%")}</span></div></div>`;
+  const mx = Math.max(...s.mix, ...(az ? az.mix : []));
+  h += `<div class="meta" style="margin:8px 0 2px;font-weight:600">Returns by income (AGI)</div><div class="txmix">${s.mix.map((v, i) => `<div class="ebar"><span class="en">${TXB[i]}</span><span class="et"><i style="width:${(100 * v / mx).toFixed(1)}%;background:#3d8b5a"></i></span><span class="ev2">${v.toFixed(1)}%${az ? ` <span class="mut">· AZ ${az.mix[i].toFixed(0)}%</span>` : ""}</span></div>`).join("")}</div>`;
+  const li = (l, v, a, f) => v == null ? "" : `<tr><th scope="row">${l}</th><td>${f(v)}</td><td class="mut">${a != null ? f(a) : ""}</td></tr>`, P = v => v.toFixed(1) + "%";
+  h += `<table class="txt"><thead><tr><th></th><th scope="col">Here</th><th scope="col">Arizona</th></tr></thead><tbody>
+      ${li("Tax returns filed", s.n, az && az.n, v => fmt(Math.round(v)))}
+      ${li("Average EITC, for those who claim it", s.eitcAvg, az && az.eitcAvg, $$)}
+      ${li("Claim the child and other dependent credit", s.ctc, az && az.ctc, P)}
+      ${li("Get the refundable additional child tax credit", s.actc, az && az.actc, P)}
+      ${li("Itemize deductions", s.item, az && az.item, P)}
+      ${li("Property taxes deducted, per itemizer", s.re, az && az.re, $$)}
+      ${li("Wages and salaries, share of income", s.wages, az && az.wages, P)}
+      ${li("Returns from someone 60 or older", s.senior, az && az.senior, P)}
+      ${li("Get a refund", s.refundN, az && az.refundN, P)}
+      ${li("Average refund", s.refund, az && az.refund, $$)}
+      ${li("Owe money when they file", s.owe, az && az.owe, P)}</tbody></table>`;
+  h += txTrendBlock(lv, key, unitW === "city" ? key : unitW === "county" ? key + " County" : "This " + unitW);
+  h += `<p class="note" style="margin:4px 0 10px">IRS Statistics of Income, individual returns (Form 1040) for tax year ${yr}.${lv === "co" ? " County totals come straight from the IRS county file." : ` Built from the IRS ZIP code file: each ZIP code is split between ${unitW}s by where its residents live (2020 Census blocks).`}${s.cov != null && s.cov < .97 ? ` The IRS doesn't publish small or mostly P.O.-box ZIP codes, so these figures cover the ${Math.round(100 * s.cov)}% of residents who live in ZIP codes it does publish.` : ""} "Income tax" is federal income tax after credits; Arizona's own income tax is a flat 2.5% for everyone.</p>`;
+  return h;
+}
+function salesBlock(lv, i, coName) {
+  const T = S.data.taxes, s = T && T.sales; if (!s) return "";
+  const cos = (lv === "co" ? [coName] : i.counties.map(c => c.name)).filter(n => s.co[n]);
+  const cs = (i.cities || []).map(c => [c.name, salesCity(c.name)]).filter(x => x[1]).sort((a, b) => b[1].total - a[1].total);
+  let h = `<h3>Sales tax · rates as of ${esc(fmtDate(s.as_of))}</h3><p class="meta" style="margin:2px 0 6px">Arizona's state rate is ${s.state_rate}%. Counties add their own, and cities add theirs on top. Outside city limits you pay the state and county rate.</p>`;
+  h += `<div class="kpi">${cos.map(n => `<div><b>${pctx(s.co[n].retail)}</b><span>${esc(n)} County, outside cities (state ${s.state_rate}% + county ${pctx(s.co[n].retail - s.state_rate)})</span></div>`).join("")}</div>`;
+  if (cs.length) { const mx = Math.max(...cs.map(x => x[1].total));
+    h += `<table class="txt"><thead><tr><th scope="col">City or town</th><th scope="col">Total</th><th scope="col">City part</th><th scope="col">Groceries</th></tr></thead><tbody>${cs.map(([n, r]) =>
+      `<tr><th scope="row"><button class="lnk" data-city="${esc(n)}">${esc(n)}</button></th><td><b>${pctx(r.total)}</b></td><td>${pctx(r.city)}</td><td>${r.food ? pctx(r.food) + " city tax" : "not taxed"}</td></tr>`).join("")}</tbody></table>`; }
+  return h + `<p class="note" style="margin:4px 0 10px">Retail rates from the Arizona Department of Revenue's transaction privilege tax (TPT) rate table. Groceries ("food for home consumption") are exempt from the state and county tax; some cities still tax them. Special districts and tribal lands can differ.</p>`;
+}
+function taxTab(lv, key, label, i, p) {
+  if (!S.data.taxes) { need("taxes"); return `<p class="meta">Loading tax data…</p>`; }
+  return txBlock(lv, key, lv === "co" ? "county" : "district") + salesBlock(lv, i, p.name) + collList(i) + propBlock(lv, i, p);
+}
+function cityTax(name) {
+  if (!S.data.taxes) { need("taxes"); return `<h3>Taxes</h3><p class="meta">Loading tax data…</p>`; }
+  const r = salesCity(name); let h = "";
+  if (r) h += `<h3>Sales tax · as of ${esc(fmtDate(S.data.taxes.sales.as_of))}</h3><div class="kpi">
+      <div><b>${pctx(r.total)}</b><span>on most purchases: state ${r.state}% + ${esc(r.countyName || "")} County ${pctx(r.county)} + city ${pctx(r.city)}</span></div>
+      ${r.rest != null && Math.abs(r.rest - r.total) > 1e-6 ? `<div><b>${pctx(r.rest)}</b><span>at restaurants and bars</span></div>` : ""}
+      <div><b>${r.food ? pctx(r.food) : "None"}</b><span>${r.food ? "city tax on groceries (the state and county don't tax them)" : "tax on groceries; the city doesn't tax them either"}</span></div>
+      ${r.hotel != null ? `<div><b>${pctx(r.hotel + r.hotelX)}</b><span>city tax on hotel stays${r.hotelX ? ` (${pctx(r.hotel)} + ${pctx(r.hotelX)} extra)` : ""}, on top of state and county</span></div>` : ""}</div>`;
+  const cp = cityPop(cityData(name)).pop;
+  return h + collBlock(name, cp) + cityProp(name, cp) + txBlock("city", name, "city");
+}
+function cityVals(c, name) {   // every comparable figure for one city (null where the data isn't loaded)
+  const D = S.data; const pp = cityPop(c), T = D.city_trends && D.city_trends.cities[name], last = s => s && s.length ? s[s.length - 1][1] : null, ago = (s, k) => s && s.length > k ? s[s.length - 1 - k][1] : null;
+    const eco = (D.city_economy || {}).cities && D.city_economy.cities[name], hh = ((D.energy || {}).household || {}).cities && D.energy.household.cities[name], H = (D.housing || {}).cities && D.housing.cities[name];
+    const bb = D.broadband && D.broadband.areas && D.broadband.areas.city[name], cm = cmStats(cmRec("city", name)), sh = D.safety_health, cr = sh && sh.crashes.cities[name], hl = sh && sh.health.cities[name];
+    const fe = D.heat && D.heat.fema && D.heat.fema.city[name], f = c.f, inn = (la, lo) => featHas(f, la, lo), Tt = D.transport, F = D.traffic;
+    return { pp, sq: c.sqmi, inc: c.p.inc, idx: c.idx, jobs: eco && eco.jobs, top: eco && eco.sectors[0], jobs5: T && T.jobs ? [last(T.jobs), ago(T.jobs, 60)] : null, unemp: T && last(T.unemployment),
+      hv: H && H.home_value && H.home_value.length ? H.home_value[H.home_value.length - 1][1] : null, rent: H && H.rent && H.rent.length ? H.rent[H.rent.length - 1][1] : null, permits: H && H.permits && H.permits.length ? H.permits[H.permits.length - 1][2] : null, pyr: H && H.permits && H.permits.length ? H.permits[H.permits.length - 1][0] : null, hh, bb: bb ? 100 * bb[0] / (bb[0] + bb[1] + bb[2]) : null, cm, cr, hl, fe,
+      cool: D.heat && D.heat.cooling ? D.heat.cooling.filter(x => inn(x.lat, x.lon)).length : null,
+      ap: Tt && Tt.airports ? Tt.airports.filter(x => (x.use === "Public use" || x.enp) && inn(x.lat, x.lon)) : null, rail: Tt && Tt.transit ? Tt.transit.stations.filter(x => inn(x.lat, x.lon)).length : null,
+      tx: D.taxes ? txStats(txRec("city", name)) : null, st: D.taxes ? salesCity(name) : null,
+      ...(() => { const v = D.taxes && propCity(name), m = D.taxes && maricopaCity(name), cc = D.taxes && collCity(name);
+        return { nav: v && v.lpv ? v.lpv.net : null, res: v && v.lpv ? v.lpv.res : null, cprate: m ? m.p + m.s : null, coll: cc && cc.last && cc.last[1] === 12 ? cc.last : null, collPrev: cc && cc.prev && cc.prev[1] === 12 ? cc.prev : null }; })(),
+      busy: F && F.segments ? F.segments.reduce((m, sg) => { const g = sg.g[0], md = g[g.length >> 1]; return !rampOf(sg.r) && sg.v > m && inn(md[1], md[0]) ? sg.v : m; }, 0) : null };
+}
+function distVals(lv, p) {   // the same shape as cityVals, for a legislative or congressional district or a county
+  const D = S.data, key = lv === "co" ? p.name : String(p.district), f = feat(lv, p.district), r = cmpData(lv, p.district);
+  const ec = D.co.features.reduce((t, x) => t + x.properties.pop, 0);
+  const pc = lv === "co" && D.taxes ? propCounty(p.name) : null;
+  return { p, lvl: lv, pp: { pop: p.pop, growth: p.growth ?? null }, sq: p.sqmi, hh: r.hh, cm: cmStats(cmRec(lv, key)), bb: r.bb,
+    cr: r.crash, hl: r.health, fe: D.heat && D.heat.fema ? (D.heat.fema[lv] || {})[key] : null,
+    cool: D.heat && D.heat.cooling ? D.heat.cooling.filter(c => featHas(f, c.lat, c.lon)).length : null,
+    ap: D.transport && D.transport.airports ? D.transport.airports.filter(a => (a.use === "Public use" || a.enp) && featHas(f, a.lat, a.lon)) : null, rail: r.rail ?? null,
+    busy: D.traffic && D.traffic.segments ? D.traffic.segments.reduce((m, sg) => { const g = sg.g[0], md = g[g.length >> 1]; return !rampOf(sg.r) && sg.v > m && featHas(f, md[1], md[0]) ? sg.v : m; }, 0) || null : null,
+    tx: D.taxes ? txStats(txRec(lv, key)) : null, st: lv === "co" && D.taxes && D.taxes.sales.co[p.name] ? { total: D.taxes.sales.co[p.name].retail, city: null } : null,
+    nav: pc && pc.lpv ? pc.lpv.net : null, res: pc && pc.lpv ? pc.lpv.res : null, prate: lv === "co" && D.taxes && PROP().abstract ? (PROP().abstract.avg[p.name] || [])[2] ?? null : null, ec };
+}
 function cmpRenderCity(box) {
   const { a, b } = S.cmp, D = S.data, ca = cityData(a), cb = cityData(b); if (!ca || !cb) return;
   const N = v => fmt(Math.round(v)), P1 = v => v.toFixed(1) + "%", PP = v => v.toFixed(1) + " pts", nmA = esc(a), nmB = esc(b);
@@ -1731,15 +1994,7 @@ function cmpRenderCity(box) {
     return `<tr><th scope="row">${label}${o.note ? `<small>${o.note}</small>` : ""}</th>${cell(va, "a")}${cell(vb, "b")}<td class="caz">${o.az != null ? num(o.az, f) : ""}</td><td class="cdf">${diff}</td></tr>`; };
   const txt = (label, va, vb) => `<tr><th scope="row">${label}</th><td>${va}</td><td>${vb}</td><td class="caz"></td><td></td></tr>`;
   const sec = t => `<tr class="csec"><th colspan="5" scope="colgroup">${t}</th></tr>`;
-  const X = (c, name) => { const pp = cityPop(c), T = D.city_trends && D.city_trends.cities[name], last = s => s && s.length ? s[s.length - 1][1] : null, ago = (s, k) => s && s.length > k ? s[s.length - 1 - k][1] : null;
-    const eco = (D.city_economy || {}).cities && D.city_economy.cities[name], hh = ((D.energy || {}).household || {}).cities && D.energy.household.cities[name], H = (D.housing || {}).cities && D.housing.cities[name];
-    const bb = D.broadband && D.broadband.areas && D.broadband.areas.city[name], cm = cmStats(cmRec("city", name)), sh = D.safety_health, cr = sh && sh.crashes.cities[name], hl = sh && sh.health.cities[name];
-    const fe = D.heat && D.heat.fema && D.heat.fema.city[name], f = c.f, inn = (la, lo) => featHas(f, la, lo), Tt = D.transport, F = D.traffic;
-    return { pp, sq: c.sqmi, inc: c.p.inc, idx: c.idx, jobs: eco && eco.jobs, top: eco && eco.sectors[0], jobs5: T && T.jobs ? [last(T.jobs), ago(T.jobs, 60)] : null, unemp: T && last(T.unemployment),
-      hv: H && H.home_value && H.home_value.length ? H.home_value[H.home_value.length - 1][1] : null, rent: H && H.rent && H.rent.length ? H.rent[H.rent.length - 1][1] : null, permits: H && H.permits && H.permits.length ? H.permits[H.permits.length - 1][2] : null, pyr: H && H.permits && H.permits.length ? H.permits[H.permits.length - 1][0] : null, hh, bb: bb ? 100 * bb[0] / (bb[0] + bb[1] + bb[2]) : null, cm, cr, hl, fe,
-      cool: D.heat && D.heat.cooling ? D.heat.cooling.filter(x => inn(x.lat, x.lon)).length : null,
-      ap: Tt && Tt.airports ? Tt.airports.filter(x => (x.use === "Public use" || x.enp) && inn(x.lat, x.lon)) : null, rail: Tt && Tt.transit ? Tt.transit.stations.filter(x => inn(x.lat, x.lon)).length : null,
-      busy: F && F.segments ? F.segments.reduce((m, sg) => { const g = sg.g[0], md = g[g.length >> 1]; return !rampOf(sg.r) && sg.v > m && inn(md[1], md[0]) ? sg.v : m; }, 0) : null }; };
+  const X = cityVals;
   const A = X(ca, a), B = X(cb, b), sh = D.safety_health, az = { cm: D.commute ? cmStats(D.commute.state.Arizona) : null, hl: sh && sh.health.state, cr: sh && sh.crashes.state && sh.crashes.state.Arizona };
   let h = sec("People") + row(`Residents (${esc(A.pp.label)})`, A.pp.pop, B.pp.pop, N) + row("Growth since 2020", A.pp.growth, B.pp.growth, v => (v > 0 ? "+" : "") + v.toFixed(1) + "%", { bar: false, diffFmt: PP })
     + row("Square miles", A.sq, B.sq, N) + row("People per sq mi", A.sq ? A.pp.pop / A.sq : null, B.sq ? B.pp.pop / B.sq : null, N) + txt("Incorporated", A.inc || "–", B.inc || "–");
@@ -1750,6 +2005,13 @@ function cmpRenderCity(box) {
     + row("Employed residents, change over 5 years", A.jobs5 && A.jobs5[1] ? 100 * (A.jobs5[0] - A.jobs5[1]) / A.jobs5[1] : null, B.jobs5 && B.jobs5[1] ? 100 * (B.jobs5[0] - B.jobs5[1]) / B.jobs5[1] : null, v => (v > 0 ? "+" : "") + v.toFixed(1) + "%", { bar: false, diffFmt: PP })
     + row("Unemployment rate (latest month)", A.unemp, B.unemp, P1, { bar: false, diffFmt: PP });
   if (A.hh || B.hh) h += row("Median household income", A.hh && A.hh.income, B.hh && B.hh.income, v => "$" + N(v)) + row("Energy burden", A.hh && A.hh.burden, B.hh && B.hh.burden, v => v.toFixed(1) + "%", { note: "share of income spent on home energy", diffFmt: PP });
+  if (D.taxes && D.taxes.state) { const az = txStats(D.taxes.state), $$ = v => "$" + N(v), t = x => x.tx || {};
+    h += sec("Taxes") + row("Sales tax rate, total", A.st && A.st.total, B.st && B.st.total, v => pctx(v), { bar: false, diffFmt: v => v.toFixed(2) + " pts", note: "state + county + city" })
+      + row("City sales tax rate", A.st && A.st.city, B.st && B.st.city, v => pctx(v), { bar: false, diffFmt: v => v.toFixed(2) + " pts" })
+      + txt("City tax on groceries", A.st ? (A.st.food ? pctx(A.st.food) : "None") : "–", B.st ? (B.st.food ? pctx(B.st.food) : "None") : "–")
+      + row(`Average income per tax return (${D.taxes.zip_year})`, t(A).agi, t(B).agi, $$, { az: az.agi }) + row("Average federal income tax rate", t(A).eff, t(B).eff, P1, { diffFmt: PP, az: az.eff })
+      + row("Claim the Earned Income Tax Credit", t(A).eitc, t(B).eitc, P1, { diffFmt: PP, az: az.eitc }); }
+  else if (!D.taxes) need("taxes");
   if (D.housing) h += sec("Housing") + row("Typical home value (Zillow)", A.hv, B.hv, v => "$" + N(v)) + row("Typical rent (Zillow)", A.rent, B.rent, v => "$" + N(v)) + row(`New homes permitted (${esc(A.pyr || B.pyr || "latest year")})`, A.permits, B.permits, N);
   if (D.commute) h += sec(`Commuting · ACS ${esc(D.commute.vintage || "")}`) + row("Average commute, minutes", A.cm && A.cm.mean, B.cm && B.cm.mean, v => v.toFixed(0), { az: az.cm && az.cm.mean, higher: "longer" })
     + row("Public transit", A.cm && A.cm.transit, B.cm && B.cm.transit, P1, { diffFmt: PP, az: az.cm && az.cm.transit }) + row("Work from home", A.cm && A.cm.home, B.cm && B.cm.home, P1, { diffFmt: PP, az: az.cm && az.cm.home });
@@ -1777,6 +2039,94 @@ function cmpRenderCity(box) {
   $("cmpClose").onclick = closeCompare;
   $("cmpPrint").onclick = () => { document.body.classList.add("printing", "pr-cmp"); const done = () => { document.body.classList.remove("printing", "pr-cmp"); removeEventListener("afterprint", done); }; addEventListener("afterprint", done); setTimeout(() => print(), 60); };
   const h2 = `compare-city-${citySlug(a)}~${citySlug(b)}`; if (location.hash.slice(1) !== h2) history.replaceState(null, "", "#" + h2);
+}
+// ---------- rank every city and town by any measure ----------
+const RANK = [
+  ["People", [["pop", "Population", v => fmt(Math.round(v)), x => x.pp.pop], ["growth", "Growth since 2020", v => (v > 0 ? "+" : "") + v.toFixed(1) + "%", x => x.pp.growth],
+    ["sqmi", "Area, square miles", v => fmt(Math.round(v)), x => x.sq], ["density", "People per square mile", v => fmt(Math.round(v)), x => x.sq ? x.pp.pop / x.sq : null]]],
+  ["Economy", [["jobs", "Jobs located in the city", v => fmt(v), x => x.jobs], ["jobspr", "Jobs per resident", v => v.toFixed(2), x => x.jobs ? x.jobs / x.pp.pop : null],
+    ["jobs5", "Employed residents, 5-year change", v => (v > 0 ? "+" : "") + v.toFixed(1) + "%", x => x.jobs5 && x.jobs5[1] ? 100 * (x.jobs5[0] - x.jobs5[1]) / x.jobs5[1] : null],
+    ["unemp", "Unemployment rate", v => v.toFixed(1) + "%", x => x.unemp], ["income", "Median household income", v => "$" + fmt(Math.round(v)), x => x.hh && x.hh.income],
+    ["burden", "Energy burden (share of income)", v => v.toFixed(1) + "%", x => x.hh && x.hh.burden]]],
+  ["Housing", [["hv", "Typical home value", v => "$" + fmt(Math.round(v)), x => x.hv], ["rent", "Typical rent", v => "$" + fmt(Math.round(v)), x => x.rent],
+    ["permits", "New homes permitted, latest year", v => fmt(v), x => x.permits], ["permitspk", "New homes per 1,000 residents", v => v.toFixed(1), x => x.permits != null ? 1000 * x.permits / x.pp.pop : null]]],
+  ["Commuting", [["commute", "Average commute, minutes", v => v.toFixed(0), x => x.cm && x.cm.mean], ["transit", "Take public transit", v => v.toFixed(1) + "%", x => x.cm && x.cm.transit],
+    ["wfh", "Work from home", v => v.toFixed(1) + "%", x => x.cm && x.cm.home], ["long", "Commute 45+ minutes", v => v.toFixed(1) + "%", x => x.cm && x.cm.long]]],
+  ["Elections (districts and counties)", [["gov26", "Governor 2026: Democratic share of two-party vote", v => v.toFixed(1) + "%", x => x.p ? tp(x.p, "gov26") : null],
+    ["pres24", "President 2024: Democratic share of two-party vote", v => v.toFixed(1) + "%", x => x.p ? tp(x.p, "pres24") : null]]],
+  ["Property tax", [["navpr", "Net assessed property value per resident", v => "$" + fmt(Math.round(v)), x => x.nav != null ? x.nav / x.pp.pop : null],
+    ["proptax", "Average property tax rate, per $100 (counties)", v => "$" + v.toFixed(2), x => x.prate], ["cityprop", "City's own property tax rate, per $100 (Maricopa County)", v => "$" + v.toFixed(2), x => x.cprate],
+    ["ownshare", "Assessed value from owner-occupied homes", v => v.toFixed(0) + "%", x => x.res != null && x.nav ? 100 * x.res / x.nav : null]]],
+  ["Sales tax collections", [["retailpr", "City retail sales tax collected per resident", v => "$" + fmt(Math.round(v)), x => x.coll ? x.coll[0] / x.pp.pop : null],
+    ["salespr", "Taxable retail sales per resident (estimate)", v => "$" + fmt(Math.round(v)), x => x.coll ? x.coll[2] / x.pp.pop : null],
+    ["retailch", "Retail sales tax collected, 1-year change", v => (v > 0 ? "+" : "") + v.toFixed(1) + "%", x => x.collPrev && x.collPrev[0] ? 100 * (x.coll[0] / x.collPrev[0] - 1) : null]]],
+  ["Taxes", [["sales", "Sales tax rate, total", v => pctx(v), x => x.st && x.st.total], ["citysales", "City sales tax rate", v => pctx(v), x => x.st && x.st.city],
+    ["agi", "Average income per tax return", v => "$" + fmt(Math.round(v)), x => x.tx && x.tx.agi], ["fedtax", "Average federal income tax per return", v => "$" + fmt(Math.round(v)), x => x.tx && x.tx.tax],
+    ["taxrate", "Average federal income tax rate", v => v.toFixed(1) + "%", x => x.tx && x.tx.eff], ["eitc", "Returns claiming the EITC", v => v.toFixed(1) + "%", x => x.tx && x.tx.eitc],
+    ["high", "Returns with income of $200,000+", v => v.toFixed(1) + "%", x => x.tx && x.tx.high]]],
+  ["Internet", [["bb", "Can get 100/20 Mbps", v => v.toFixed(1) + "%", x => x.bb]]],
+  ["Safety", [["deaths", "Traffic deaths per 100,000 (2020–24)", v => v.toFixed(0), x => x.cr ? 1e5 * x.cr.deaths / x.pp.pop : null], ["ped", "Pedestrian crashes (2020–24)", v => fmt(v), x => x.cr && x.cr.ped_crashes]]],
+  ["Health (share of adults)", ["ACCESS2", "OBESITY", "DIABETES", "DEPRESSION", "FOODINSECU", "CHECKUP", "LACKTRPT"].map(k => ["h_" + k, null, v => v.toFixed(1) + "%", x => x.hl && x.hl[k]])],
+  ["Heat", [["heatrisk", "FEMA heat-wave risk, 0–100", v => v.toFixed(0), x => x.fe && x.fe.risk_score], ["heatwaves", "Heat waves a year", v => v.toFixed(1), x => x.fe && x.fe.per_year],
+    ["cooling", "Cooling centers and water stations", v => fmt(v), x => x.cool], ["coolpk", "Cooling sites per 100,000 residents", v => v.toFixed(1), x => x.cool != null ? 1e5 * x.cool / x.pp.pop : null]]],
+  ["Transportation", [["busy", "Busiest road, vehicles a day", v => fmt(v), x => x.busy || null], ["rail", "Light rail / streetcar stations", v => fmt(v), x => x.rail],
+    ["pax", "Airline passengers boarded", v => fmt(v), x => x.ap ? x.ap.reduce((s, a) => s + ((a.enp || [0])[0] || 0), 0) : null]]],
+];
+const RANKF = Object.fromEntries(RANK.flatMap(([g, ms]) => ms.map(m => [m[0], { g, k: m[0], f: m[2], get: m[3], label: m[1] }])));
+const RLV = { cities: "Cities and towns", ld: "Legislative districts", cd: "Congressional districts", co: "Counties" };
+function openRank(metric, lvl) {
+  S.rank = { k: metric && RANKF[metric] ? metric : (S.rank && S.rank.k) || "pop", dir: -1, q: "", lv: RLV[lvl] ? lvl : (S.rank && S.rank.lv) || "cities" };
+  if (S.cmp) { S.cmp = null; const c = $("cmp"); if (c) c.hidden = true; }
+  for (const n of ["housing", "broadband", "safety_health", "energy", "heat", "commute", "taxes"]) need(n);
+  needTransport(); needTraffic();
+  let box = $("rank");
+  if (!box) { box = document.createElement("div"); box.id = "rank"; box.className = "cmpwrap"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-labelledby", "rankTitle"); document.body.append(box);
+    box.addEventListener("click", e => { if (e.target === box) closeRank(); }); addEventListener("keydown", e => { if (e.key === "Escape" && S.rank) closeRank(); }); }
+  box.hidden = false; document.body.classList.add("cmp-open"); rankRender(); $("rankClose").focus();
+}
+function closeRank() { S.rank = null; const b = $("rank"); if (b) b.hidden = true; document.body.classList.remove("cmp-open"); history.replaceState(null, "", location.pathname); setHash(); }
+function rankRender() {
+  const box = $("rank"); if (!box || !S.rank) return;
+  const HM = (S.data.safety_health && S.data.safety_health.health.measures) || {};
+  const lvl = S.rank.lv, isC = lvl === "cities";
+  const safe = (fn, x) => { try { const v = fn(x); return v == null || Number.isNaN(v) ? null : v; } catch (e) { return null; } };
+  const base = isC ? S.data.cities.features.map(f => f.properties.name).map(n => { const c = cityData(n); return { n, id: n, x: cityVals(c, n), co: c.idx.co.map(y => y.name).join(", ") }; })
+    : S.data[lvl].features.map(f => f.properties).map(p => ({ n: lvl === "co" ? p.name + " County" : dname(lvl, p), id: p.district, x: distVals(lvl, p), co: lvl === "co" ? (p.i.seat ? "seat: " + p.i.seat : "") : p.i.counties.map(c => c.name).join(", ") }));
+  const avail = new Set(Object.keys(RANKF).filter(k => base.some(r => safe(RANKF[k].get, r.x) != null)));
+  if (!avail.has(S.rank.k) && avail.size && !["housing", "broadband", "safety_health", "energy", "heat", "commute", "taxes"].some(n => !S.data[n])) S.rank.k = avail.has("pop") ? "pop" : [...avail][0];
+  const rows = base.map(r => ({ ...r, v: safe(RANKF[S.rank.k].get, r.x) }));
+  const M = RANKF[S.rank.k], label = M.label || (HM[M.k.slice(2)] || {}).label || M.k, unitN = isC ? "cities and towns" : RLV[lvl].toLowerCase();
+  const have = rows.filter(r => r.v != null).sort((a, b) => (b.v - a.v) * -S.rank.dir), none = rows.filter(r => r.v == null);
+  const q = S.rank.q.trim().toLowerCase(), mx = Math.max(...have.map(r => Math.abs(r.v)), 1), vals = have.map(r => r.v).sort((a, b) => a - b), med = vals.length ? vals[vals.length >> 1] : null;
+  const loading = ["housing", "broadband", "safety_health", "energy", "heat", "commute", "taxes", "transport", "traffic"].some(n => !S.data[n]);
+  const opt = RANK.map(([g, ms]) => { const mm = ms.filter(m => avail.has(m[0]) || m[0] === S.rank.k); return mm.length ? `<optgroup label="${esc(g)}">${mm.map(m => `<option value="${m[0]}"${m[0] === S.rank.k ? " selected" : ""}>${esc(m[1] || (HM[m[0].slice(2)] || {}).label || m[0])}</option>`).join("")}</optgroup>` : ""; }).join("");
+  box.innerHTML = `<div class="cmp-card"><div class="cmp-top"><h2 id="rankTitle">Rank ${esc(unitN)}</h2>
+      <div class="cmp-pick"><label>By <select id="rankM" aria-label="Measure">${opt}</select></label><button class="pbtn" id="rankDir" title="Reverse the order">${S.rank.dir < 0 ? "Highest first ↓" : "Lowest first ↑"}</button>
+      <input id="rankQ" type="search" placeholder="${isC ? "Find a city" : "Find"}" value="${esc(S.rank.q)}" aria-label="Find" style="font:inherit;font-size:14px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0;flex:1 1 140px">
+      <div class="seg" role="group" aria-label="Rank what">${Object.entries(RLV).map(([k, l]) => `<button data-rlv="${k}" aria-pressed="${k === lvl}">${k === "cities" ? "Cities" : k === "co" ? "Counties" : SHORT[k] + "s"}</button>`).join("")}</div></div>
+      <div class="cmp-act"><button class="pbtn" id="rankCsv" title="Download this ranking as a spreadsheet (CSV)">Download CSV</button><button class="pbtn" id="rankPrint">Print</button><button class="pbtn" id="rankClose" aria-label="Close ranking">Close ✕</button></div></div>
+    <div class="cmp-scroll"><p class="meta" style="margin:8px 0">${esc(label)}: ${have.length} of ${rows.length} ${unitN} have data${med != null ? ` · middle value ${esc(M.f(med))}` : ""}.${loading ? " Loading more data…" : ""} Click a row to open its profile; ⇄ compares it with the top one.</p>
+      <table class="rank-t"><thead><tr><th>#</th><th>${isC ? "City or town" : lvl === "co" ? "County" : "District"}</th><th>${esc(label)}</th><th class="rk-co">${isC || lvl !== "co" ? "County" : ""}</th><th></th></tr></thead><tbody>
+      ${have.map((r, i) => ({ r, i })).filter(({ r }) => !q || r.n.toLowerCase().includes(q)).map(({ r, i }) => `<tr data-rid="${esc(String(r.id))}"><td class="rk-n">${i + 1}</td><td><b>${esc(r.n)}</b></td><td><span class="rk-v">${esc(M.f(r.v))}</span><span class="cbar"><i class="sa" style="width:${Math.max(1, 100 * Math.abs(r.v) / mx).toFixed(1)}%"></i></span></td><td class="rk-co mut">${esc(r.co)}</td><td><button class="lnk" data-rcmp="${esc(String(r.id))}" title="Compare with ${esc(have[0].n)}">⇄</button></td></tr>`).join("")}
+      </tbody></table>${none.length ? `<p class="meta" style="margin:8px 0 0">No data: ${none.map(r => esc(r.n)).join(", ")}.</p>` : ""}
+      <p class="note">${isC ? "Each figure covers the city's incorporated limits. Sources are the same as each city profile: Census, BLS, Zillow, ACS, Arizona state broadband map, ADOT/FARS, CDC PLACES, FEMA, ADHS and MAG, FAA, BTS, ADOT, IRS, ADOR and NAU." : "Same sources as each profile; district figures are added up from census tracts, blocks or ZIP codes as each profile explains. Population is the 2020 Census."}</p></div></div>`;
+  $("rankM").onchange = e => { S.rank.k = e.target.value; rankRender(); };
+  $("rankDir").onclick = () => { S.rank.dir *= -1; rankRender(); };
+  const qi = $("rankQ"); let t; qi.oninput = () => { clearTimeout(t); t = setTimeout(() => { S.rank.q = qi.value; rankRender(); const n = $("rankQ"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 200); };
+  const idv = v => isC ? v : +v;
+  box.querySelectorAll("tr[data-rid]").forEach(tr => tr.onclick = e => { if (e.target.closest("[data-rcmp]")) return; const n = idv(tr.dataset.rid); closeRank(); if (isC) openCity(n, true); else select(lvl, n, true); });
+  box.querySelectorAll("[data-rcmp]").forEach(b => b.onclick = () => { const n = idv(b.dataset.rcmp), top = have[0].id; S.rank = null; $("rank").hidden = true; openCompare(isC ? "city" : lvl, n, n === top ? (have[1] || have[0]).id : top); });
+  box.querySelectorAll("[data-rlv]").forEach(b => b.onclick = () => { S.rank.lv = b.dataset.rlv; S.rank.q = ""; rankRender(); });
+  $("rankCsv").onclick = () => {
+    const q = v => /[",\n]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
+    const lines = [["Rank", isC ? "City or town" : lvl === "co" ? "County" : "District", isC || lvl !== "co" ? "County" : "County seat", label, label + " (as shown)"].map(q).join(",")]
+      .concat(have.map((r, i) => [i + 1, r.n, r.co.replace(/^seat: /, ""), Math.round(r.v * 1e4) / 1e4, M.f(r.v)].map(q).join(",")), none.map(r => ["", r.n, r.co.replace(/^seat: /, ""), "", "no data"].map(q).join(",")));
+    const blob = new Blob(["\ufeff" + lines.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" }), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = `arizona-${lvl === "cities" ? "cities" : lvl === "co" ? "counties" : lvl === "ld" ? "legislative-districts" : "congressional-districts"}-${S.rank.k}.csv`; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  };
+  $("rankClose").onclick = closeRank;
+  $("rankPrint").onclick = () => { document.body.classList.add("printing", "pr-rank"); const done = () => { document.body.classList.remove("printing", "pr-rank"); removeEventListener("afterprint", done); }; addEventListener("afterprint", done); setTimeout(() => print(), 60); };
+  const h2 = `rank-${lvl}~${S.rank.k}`; if (hashPath().slice(1) !== h2) history.replaceState(null, "", "#" + h2);
 }
 // ---------- broadband: who can get fast internet ----------
 function bbGap(p) {   // % of locations without 100/20 Mbps, for a district or county feature
@@ -1999,8 +2349,8 @@ async function hrWeekBlock(f, boxId) {
 }
 // ---------- transportation: airports, transit, rail and Amtrak, traffic volumes ----------
 let trLoading = null, tfLoading = null;
-function needTransport() { if (S.data.transport || trLoading) return; trLoading = load("transport").then(d => S.data.transport = d).catch(() => S.data.transport = {}).finally(() => { applyLayers(); if (S.cmp) cmpRender(); if (S.city || (S.sel && S.dtab === "transport")) panel(); }); }
-function needTraffic() { if (S.data.traffic || tfLoading) return; tfLoading = load("traffic").then(d => S.data.traffic = d).catch(() => S.data.traffic = {}).finally(() => { applyLayers(); if (S.city || (S.sel && S.dtab === "transport")) panel(); if (S.cmp) cmpRender(); }); }
+function needTransport() { if (S.data.transport || trLoading) return; trLoading = load("transport").then(d => S.data.transport = d).catch(() => S.data.transport = {}).finally(() => { applyLayers(); if (S.cmp) cmpRender(); if (S.rank) rankRender(); if (S.city || (S.sel && S.dtab === "transport")) panel(); }); }
+function needTraffic() { if (S.data.traffic || tfLoading) return; tfLoading = load("traffic").then(d => S.data.traffic = d).catch(() => S.data.traffic = {}).finally(() => { applyLayers(); if (S.city || (S.sel && S.dtab === "transport")) panel(); if (S.cmp) cmpRender(); if (S.rank) rankRender(); }); }
 const TRAF = [[0, "under 10k", "#f6c28b", 1.4], [10000, "10–25k", "#f09a52", 2], [25000, "25–50k", "#e0702c", 2.8], [50000, "50–100k", "#c04a17", 3.6], [100000, "100–200k", "#8f2d0b", 4.6], [200000, "200k+", "#5c1a05", 5.6]];
 const trafCls = v => TRAF.filter(c => v >= c[0]).pop();
 const pct1 = (a, b) => b ? `${a >= b ? "+" : ""}${(100 * (a - b) / b).toFixed(1)}%` : "";
@@ -2199,9 +2549,14 @@ function addrCard(m, w) {
     ${ci ? row("city:" + esc(ci.name), esc(ci.name), "city or town profile") : `<div class="ad-r ad-n"><b>Unincorporated${co ? " " + esc(co.name) + " County" : ""}</b><span>not inside a city or town</span></div>`}
     ${w.tribal ? `<div class="ad-r ad-n"><b>${esc(w.tribal.properties.name || "Tribal land")}</b><span>tribal land</span></div>` : ""}
     <div class="ic-l">This week's HeatRisk · NWS forecast</div><div class="adhr"><p class="meta" style="font-size:11.5px;margin:0">Loading the forecast…</p></div>
+    <div class="ic-l">Property tax rate here</div><div class="adpt"><p class="meta" style="font-size:11.5px;margin:0">Looking up…</p></div>
+    <div class="adnear"></div>
     <p class="meta" style="font-size:11px;margin:6px 0 0">Location from ${esc(m.src)}. Districts: Arizona IRC 2022 maps. A point right on a boundary can land on either side; check with your county recorder for voting.</p></div>`;
-  const pop = L.popup({ maxWidth: 320, minWidth: 260, className: "icpop", autoPanPadding: L.point(20, 20), offset: L.point(0, -28) }).setLatLng([m.lat, m.lon]).setContent(html).openOn(map);
-  hrPointBlock(m.lat, m.lon, pop.getElement().querySelector(".adhr")).then(() => { if (pop.isOpen()) { pop._updateLayout(); pop._updatePosition(); pop._adjustPan(); } });   // the card grew: keep it on screen
+  const pop = L.popup({ maxWidth: 320, minWidth: 260, maxHeight: Math.max(220, map.getSize().y - 80), className: "icpop", autoPanPadding: L.point(20, 20), offset: L.point(0, -28) }).setLatLng([m.lat, m.lon]).setContent(html).openOn(map);
+  const grow = () => { if (pop.isOpen()) { pop._updateLayout(); pop._updatePosition(); pop._adjustPan(); } };   // the card grew: keep it on screen
+  hrPointBlock(m.lat, m.lon, pop.getElement().querySelector(".adhr")).then(grow);
+  propAt(m.lat, m.lon, w, pop.getElement().querySelector(".adpt")).catch(e => { console.warn(e); const x = pop.getElement().querySelector(".adpt"); if (x) x.innerHTML = ""; }).then(grow);
+  nearAt(m.lat, m.lon, pop.getElement().querySelector(".adnear")).catch(e => console.warn(e)).then(grow);
   pop.getElement().querySelectorAll("[data-ad]").forEach(b => b.onclick = () => { const [lv, ...r] = b.dataset.ad.split(":"), d = r.join(":"); map.closePopup();
     if (lv === "city") openCity(d, true); else select(lv, +d, true); });
 }
@@ -2485,6 +2840,7 @@ function cityPanel(name) {
   const E = S.data.econ.cities[name];
   if (E && (E.tax || E.emp)) h += `<h3>Largest taxpayers and employers</h3>` + (E.tax ? econList(E.tax, "tax") : "") + (E.emp ? econList(E.emp, "emp") : "");
   { const cf = cityData(name); if (cf) h += `<div class="ctr">${cityTransport(name, cf.f)}</div>`; }
+  h += `<div class="ctx">${cityTax(name)}</div>`;
   h += `<p class="note">Population: ${cp.growth != null ? `U.S. Census Bureau estimate as of July 1, ${esc(S.data.population.cities_vintage)}` : "AZ State Land Dept 2017 estimate"}. Area from the city's incorporated boundary; district shares are by area. City meetings come from the Legistar Web API for cities that use it.</p>`;
   P.innerHTML = hideBtn(1) + h; P.scrollTop = 0;
   $("back").onclick = () => { map.closePopup(); clearSel(); }; $("hidePanel").onclick = () => setPanel(false);

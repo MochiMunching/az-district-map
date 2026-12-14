@@ -1,0 +1,39 @@
+name: Taxes
+
+# IRS income tax statistics (by ZIP code and county) and Arizona sales tax rates -> data/taxes.json, then refreshes the
+# JSON API. The IRS posts a new tax year once a year and ADOR posts a new rate table each month, so this runs on the
+# 3rd of each month at 5:53 AM Arizona time (12:53 UTC); run it by hand from the Actions tab any time.
+on:
+  schedule:
+    - cron: "53 12 3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-updates
+  cancel-in-progress: false
+
+jobs:
+  taxes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests shapely pypdf
+      - name: Download tax data
+        run: python scripts/taxes.py
+      - name: Refresh the JSON API
+        run: python scripts/api.py
+      - name: Commit if anything changed
+        run: |
+          git config user.name "MochiMunching"
+          git config user.email "96800094+MochiMunching@users.noreply.github.com"
+          git add data/taxes.json api/
+          git diff --cached --quiet || git commit -m "Update tax data $(date -u +%F)"
+          git pull --rebase --quiet || true
+          git push

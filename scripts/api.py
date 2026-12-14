@@ -316,6 +316,39 @@ if (DATA / "commute.json").exists():
                            "congressional": {k: cm(v) for k, v in sorted(CM["cd"].items(), key=lambda kv: int(kv[0]))},
                            "cities": {k: cm(v) for k, v in sorted(CM["city"].items())}})
 
+# taxes: IRS individual income tax statistics and ADOR sales tax rates
+if (DATA / "taxes.json").exists():
+    TX = load("taxes")
+    def tx(r):
+        n = r.get("N1") or 0
+        if not n: return None
+        if r.get("cov") is not None and r["cov"] < .5: return {"not_published": True, "share_of_residents_covered": r["cov"]}
+        k = lambda v: round(1000 * v)
+        o = {"returns": round(n), "avg_agi": k(r["A00100"] / n), "avg_federal_income_tax": k(r["A06500"] / n),
+             "avg_federal_income_tax_rate_pct": round(100 * r["A06500"] / r["A00100"], 2) if r["A00100"] > 0 else None,
+             "pct_eitc": round(100 * r["N59660"] / n, 1), "pct_child_dependent_credit": round(100 * r["N07225"] / n, 1), "pct_itemize": round(100 * r["N04470"] / n, 1),
+             "returns_by_agi": dict(zip(["under_25k", "25k_50k", "50k_75k", "75k_100k", "100k_200k", "200k_plus"], [round(x) for x in r["b"]])),
+             "irs_fields": {kk: v for kk, v in r.items() if kk not in ("b", "cov")}}
+        if r.get("cov") is not None: o["share_of_residents_covered"] = r["cov"]
+        return o
+    def sales(name, c):
+        S_ = TX["sales"]; co = S_["co"].get(c.get("county"), {}); base = co.get("retail", S_["state_rate"]); r = c["rates"]
+        return {"county": c.get("county"), "city_rates": r, "combined_retail": round(base + r.get("retail", 0), 3)}
+    write("taxes.json", {"tax_year": TX.get("year"), "zip_tax_year": TX.get("zip_year"), "source": TX.get("source"),
+        "note": "IRS figures: counties from the IRS county file; districts and cities built from the ZIP code file, each ZIP split by 2020 Census block population. share_of_residents_covered < 1 means the IRS doesn't publish some ZIP codes there. irs_fields keeps the IRS field names: N = number of returns, A = amount in thousands of dollars. Where less than half of an area's residents are covered, figures are left out (not_published).",
+        "arizona": tx(TX["state"]), "counties": {k: tx(v) for k, v in sorted(TX["co"].items())},
+        "legislative": {k: tx(v) for k, v in sorted(TX["ld"].items(), key=lambda kv: int(kv[0]))},
+        "congressional": {k: tx(v) for k, v in sorted(TX["cd"].items(), key=lambda kv: int(kv[0]))},
+        "cities": {k: tx(v) for k, v in sorted(TX["city"].items())},
+        "trend": TX.get("trend") and {"years": TX["trend"]["years"], "fields": "[returns, AGI $ thousands, income tax after credits $ thousands, EITC returns] per year",
+                  "arizona": TX["trend"]["state"], "counties": TX["trend"]["co"], "legislative": TX["trend"].get("ld"), "congressional": TX["trend"].get("cd"),
+                  "cities": {k: v for k, v in (TX["trend"].get("city") or {}).items() if (TX["city"].get(k) or {}).get("cov", 1) >= .5}},
+        "property_tax": TX.get("property") and {"note": "abstract: ADOR State and County Abstract of the Assessment Roll (lpv = limited property values; net = net assessed value; res = owner-occupied class 03; rent = class 04). avg: county average [primary, secondary, total] per $100. maricopa: Maricopa County adopted rates by jurisdiction (p = primary, s = secondary per $100).",
+                         "abstract": TX["property"].get("abstract"), "maricopa": TX["property"].get("maricopa")},
+        "sales_tax_collections": TX.get("collections") and {"note": "City retail (business code 017) sales tax collected, ADOR figures compiled by NAU AHRRC. Per city and fiscal year: [collected $, months reported, estimated taxable sales $, rate %]. restaurant/hotel: totals for full_fy.", **TX["collections"]},
+        "sales_tax": {"as_of": (TX.get("sales") or {}).get("as_of"), "state_rate": (TX.get("sales") or {}).get("state_rate"),
+                      "counties": (TX.get("sales") or {}).get("co"), "cities": {k: sales(k, v) for k, v in sorted(((TX.get("sales") or {}).get("city") or {}).items())}}})
+
 # boundaries as GeoJSON with clean properties
 def geo(fc, props):
     return {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": props(f["properties"]), "geometry": f["geometry"]} for f in fc["features"]]}
@@ -331,7 +364,7 @@ write("index.json", {
         "legislative_districts": f"{BASE}/legislative/index.json", "legislative_district": f"{BASE}/legislative/{{1-30}}.json",
         "congressional_districts": f"{BASE}/congressional/index.json", "congressional_district": f"{BASE}/congressional/{{1-9}}.json",
         "counties": f"{BASE}/counties/index.json", "county": f"{BASE}/counties/{{slug}}.json",
-        "legislators": f"{BASE}/legislators.json", "bills_and_votes": f"{BASE}/bills/index.json", "transportation": f"{BASE}/transportation.json", "broadband": f"{BASE}/broadband.json", "heat": f"{BASE}/heat.json", "commute": f"{BASE}/commute.json", "capitol_hearings": f"{BASE}/hearings.json", "city_trends": f"{BASE}/city_trends.json", "city_economy": f"{BASE}/city_economy.json", "housing": f"{BASE}/housing.json", "county_economy": f"{BASE}/county_economy.json", "water": f"{BASE}/water.json", "safety_health": f"{BASE}/safety_health.json", "schools": f"{BASE}/schools.json", "energy": f"{BASE}/energy.json", "water_use": f"{BASE}/water_use.json", "boundaries_electric_utilities": f"{BASE}/geo/utility_territories.json", "boundaries_groundwater_areas": f"{BASE}/geo/groundwater_areas.json", "news": f"{BASE}/news.json", "local_government": f"{BASE}/local_government.json", "cities": f"{BASE}/cities.json", "elections": f"{BASE}/elections.json", "economy": f"{BASE}/economy.json",
+        "legislators": f"{BASE}/legislators.json", "bills_and_votes": f"{BASE}/bills/index.json", "transportation": f"{BASE}/transportation.json", "broadband": f"{BASE}/broadband.json", "heat": f"{BASE}/heat.json", "commute": f"{BASE}/commute.json", "taxes": f"{BASE}/taxes.json", "capitol_hearings": f"{BASE}/hearings.json", "city_trends": f"{BASE}/city_trends.json", "city_economy": f"{BASE}/city_economy.json", "housing": f"{BASE}/housing.json", "county_economy": f"{BASE}/county_economy.json", "water": f"{BASE}/water.json", "safety_health": f"{BASE}/safety_health.json", "schools": f"{BASE}/schools.json", "energy": f"{BASE}/energy.json", "water_use": f"{BASE}/water_use.json", "boundaries_electric_utilities": f"{BASE}/geo/utility_territories.json", "boundaries_groundwater_areas": f"{BASE}/geo/groundwater_areas.json", "news": f"{BASE}/news.json", "local_government": f"{BASE}/local_government.json", "cities": f"{BASE}/cities.json", "elections": f"{BASE}/elections.json", "economy": f"{BASE}/economy.json",
         "boundaries_legislative": f"{BASE}/geo/legislative.json", "boundaries_congressional": f"{BASE}/geo/congressional.json", "boundaries_counties": f"{BASE}/geo/counties.json"},
     "county_slugs": sorted(CO_SLUG.values()),
     "data_dates": {"legislators_retrieved": meta["legislators"]["retrieved"], "members_elect_status": meta["members_elect"]["status"]},
