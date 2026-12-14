@@ -1,0 +1,4 @@
+general 2022 2022 General Election - November 08, 2022 {'D': 1270544, 'L': 32148, 'R': 1436852, 'O': 1404385, 'T': 4143929}
+general 2024 2024 General Election - November 05, 2024 {'D': 1266536, 'G': 4187, 'L': 31132, 'NL': 32338, 'R': 1562091, 'O': 1471309, 'T': 4367593}
+general 2026 2026 General Election - November 03, 2026 {'D': 1239489, 'G': 5577, 'L': 30150, 'NL': 49203, 'R': 1522925, 'O': 1527483, 'T': 4374827}
+2026 General Election - November 03, 2026 https://apps.azsos.gov/election/VoterReg/2026/State-Voter-Registration-November-2026.csv {'ld': 30, 'cd': 9, 'co': 15, 'state': 7} {'D': 1239489, 'G': 5577, 'L': 30150, 'NL': 49203, 'R': 1522925, 'O': 1527483, 'T': 4374827}
