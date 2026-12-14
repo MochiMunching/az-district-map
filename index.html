@@ -92,6 +92,16 @@ h3{font-size:13px;font-weight:700;margin:20px 0 6px;color:var(--mut)}
 .kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:10px}
 .kpi div{background:var(--bg);padding:9px 11px}.kpi b{display:block;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}.kpi span{font-size:12.5px;color:var(--mut)}
 .m{padding:8px 0;border-bottom:1px solid var(--line)}.m:last-child{border:0}
+.bv-who{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}.bv-who button{font:inherit;font-size:13px;display:flex;align-items:center;gap:2px;padding:5px 10px 5px 6px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);cursor:pointer}
+.bv-who button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.bv-who small{color:var(--mut);margin-left:4px}
+.bv-f{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.bv-f button{font:inherit;font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);cursor:pointer}.bv-f button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bv-b{padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.4}.bv-b a{font-weight:600;color:var(--ink)}.bv-b .meta{font-size:12px}
+.bst{display:inline-block;font-size:11px;font-weight:600;border-radius:9px;padding:1px 7px;margin-right:6px;white-space:nowrap;vertical-align:1px}
+.bst0{background:var(--soft);color:var(--mut)}.bst1{background:light-dark(#e7edf3,#253240);color:light-dark(#3a5770,#a9c2dc)}.bst2{background:light-dark(#dde8f7,#1f3550);color:light-dark(#1d4f8c,#9cc3ee)}.bst3{background:light-dark(#dcf0e1,#1d3a26);color:light-dark(#1d6b35,#8fd3a3)}.bst4{background:light-dark(#f8dedb,#4a2220);color:light-dark(#a3261b,#f0a49b)}
+.vch{display:inline-block;min-width:34px;text-align:center;font-size:11px;font-weight:700;border-radius:4px;padding:1px 5px;margin-right:6px}.vY{background:light-dark(#dcf0e1,#1d3a26);color:light-dark(#1d6b35,#8fd3a3)}.vN{background:light-dark(#f8dedb,#4a2220);color:light-dark(#a3261b,#f0a49b)}.vA,.vE,.vV{background:var(--soft);color:var(--mut)}
+.bv-x{color:light-dark(#8a3b12,#e08a55);font-weight:600}
+.bv-s{display:flex;gap:6px;margin:6px 0}.bv-s input,.bv-s select{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}.bv-s input{flex:1;min-width:0}
+.bv-more{font:inherit;font-size:13px;margin-top:8px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--ink);cursor:pointer}
 .m b{font-weight:600}.m .meta{font-size:13px;color:var(--mut)}.m a{color:var(--acc2)}
 .pty{display:inline-block;width:20px;text-align:center;border-radius:4px;color:#fff;font-size:11.5px;font-weight:700;margin-right:6px}
 .pD{background:var(--d)}.pR{background:var(--r)}.pI{background:#6b7280}
@@ -579,6 +589,7 @@ function panel() {
   const ecoN = facIn(lv, d).length + i.cities.filter(c => S.data.econ.cities[c.name]).length + i.counties.filter(c => S.data.econ.counties[c.name]).length;
   const TABS = [
     ["overview", "Overview", "people & results", h],
+    ...(lv === "ld" ? [["votes", "Bills & votes", "sponsored bills & floor votes", billsTab(d, i)]] : []),
     ["legislation", "Legislation", up ? `${up} upcoming hearing${up > 1 ? "s" : ""}` : "hearings & meetings", (lv === "ld" ? hearingsPanel(d) : hearingsMulti(lds, lv)) + localGovPanel(lv, i, p)],
     ["economy", "Economy", "jobs, pay & employers", econPanel(lv, d, i, p)],
     ["housing", "Housing", "home values & rents", districtHousing(lv, d, i, p)],
@@ -600,7 +611,7 @@ function panel() {
   { const row = P.querySelector(".dtabs-in"), on = row.querySelector("[aria-selected=true]"); if (on) row.scrollLeft = on.offsetLeft - 8; }
   const all = [...document.querySelectorAll("#dtdock .dtab, .dtabs-in .dtab")];
   const pick = (k, focus, from) => { S.dtab = k; all.forEach(t => { const on = t.dataset.dtab === k; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; if (on && focus && t.parentNode === from) t.focus(); });
-    P.querySelectorAll(".dpane").forEach(x => x.hidden = x.id !== "dp-" + k); body.scrollTop = 0; setHash(); if (k === "env") envGo(); };
+    P.querySelectorAll(".dpane").forEach(x => x.hidden = x.id !== "dp-" + k); body.scrollTop = 0; setHash(); if (k === "env") envGo(); if (k === "votes" && !S.data.bills) need("bills"); };
   const envGo = () => fillEnv($("envBox"), { lv, key: lv === "co" ? d : d, pt: p.lbl, counties: lv === "co" ? [p.name] : i.counties.map(c => c.name), label: dname(lv, p) });
   if (S.dtab === "env") envGo();
   for (const nav of [$("dtdock"), P.querySelector(".dtabs-in")]) { const tabs = [...nav.children];
@@ -609,6 +620,88 @@ function panel() {
   $("back").onclick = clearSel; $("hidePanel").onclick = () => setPanel(false);
   P.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { const [l, n] = b.dataset.go.split("-"); select(l, +n, true); });
   P.querySelectorAll("[data-city]").forEach(b => b.onclick = () => showCity(b.dataset.city));
+  if (lv === "ld") wireBills(d, i);
+}
+// ---------- bills and floor votes (Open States, 57th Legislature) ----------
+const BST = ["Introduced", "Passed one chamber", "Passed both chambers", "Became law", "Vetoed"];
+const VLBL = { Y: "Yes", N: "No", A: "Absent", E: "Excused", V: "No vote" };
+const azId = u => ((u || "").match(/legislator=(\d+)/) || [])[1];
+const nameKey = n => (n || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/["“”][^"”]*["”]/g, " ").replace(/\b[a-z]\b\.?/g, " ").replace(/[^a-z ]/g, " ").split(/\s+/).filter(Boolean);
+function bvPeople(i) {
+  const B = S.data.bills, ppl = B.people, out = [], seen = new Set();
+  const find = m => { const a = azId(m.profile_url); let k = a ? ppl.findIndex(p => p.az.includes(a)) : -1;
+    if (k < 0) { const w = nameKey(m.name); k = ppl.findIndex(p => { const q = nameKey(p.n); return q[q.length - 1] === w[w.length - 1] && q[0] === w[0]; }); }
+    return k; };
+  const add = (m, kind) => { const k = find(m); if (k >= 0 && B.stats[k] && !seen.has(k)) { seen.add(k); out.push({ k, m, kind }); } };
+  [...i.members].sort((a, b) => (a.chamber === "S" ? 0 : 1) - (b.chamber === "S" ? 0 : 1)).forEach(m => add(m, "current"));
+  (i.elect || []).forEach(m => add(m, "elect"));
+  return out;
+}
+function billsTab(d, i) {
+  if (!S.data.bills) { if (S.dtab === "votes") need("bills"); return `<p class="meta" style="margin-top:14px">Loading bills and votes…</p>`; }
+  const B = S.data.bills;
+  if (!B || !B.bills) return `<h3>Bills & floor votes</h3><p class="meta">Bills and votes appear here after the first data update (Open States, weekly).</p>`;
+  const who = bvPeople(i);
+  if (!who.length) return `<h3>Bills & floor votes</h3><p class="meta">No record for this district's members in the ${esc(B.legislature)} Legislature.</p>`;
+  if (!S.bv || !who.some(w => w.k === S.bv.k)) S.bv = { k: who[0].k, bf: "all", vq: "", vf: "all", vn: 40 };
+  const yrs = B.sessions.map(s => (s[2] || "").slice(0, 4)).filter(Boolean);
+  return `<h3>Bills & floor votes · ${esc(B.legislature)} Legislature (${yrs[0]}${yrs.length > 1 ? "–" + yrs[yrs.length - 1].slice(2) : ""})</h3>
+    <p class="meta" style="margin:2px 0 0">Bills each member introduced as a lead sponsor, and how they voted on every bill that reached the House or Senate floor.</p>
+    <div class="bv-who" role="group" aria-label="Legislator">${who.map(w => { const p = B.people[w.k];
+      return `<button data-bvk="${w.k}" aria-pressed="${w.k === S.bv.k}"><span class="pty p${esc(p.p)}">${esc(p.p)}</span>${esc(p.n)}<small>${(w.m.chamber || p.ch) === "S" ? "Sen." : "Rep."}${w.kind === "elect" ? " · member-elect" : ""}</small></button>`; }).join("")}</div>
+    <div id="bvBody">${bvBody()}</div>
+    <p class="note">Source: <a href="https://openstates.org/az/" target="_blank" rel="noopener" style="color:var(--acc2)">Open States</a> (Plural Policy), from azleg.gov records; updated ${esc(B.updated)}. "With party" counts only party-line votes, where most Democrats and most Republicans voted opposite ways. Committee votes aren't included.</p>`;
+}
+function bvParty(v) {   // each party's yes/no count on one roll call
+  const B = S.data.bills, r = B.rosters[v[2]], t = { D: [0, 0], R: [0, 0] };
+  for (let j = 0; j < v[8].length; j++) { const l = v[8][j], p = B.people[r[j]].p; if (t[p] && (l === "Y" || l === "N")) t[p][l === "Y" ? 0 : 1]++; }
+  return t;
+}
+function bvBody() {
+  const B = S.data.bills, k = S.bv.k, p = B.people[k], st = B.stats[k], yr = si => (B.sessions[si][2] || "").slice(0, 4);
+  const pc = (a, b) => b ? Math.round(100 * a / b) + "%" : "–";
+  let h = `<div class="kpi"><div><b>${st.primary}</b><span>bills introduced as lead sponsor</span></div><div><b>${st.law}${st.vetoed ? ` <span style="font-size:13px;font-weight:500;color:var(--mut)">· ${st.vetoed} vetoed</span>` : ""}</b><span>became law</span></div>
+    <div><b>${fmt(st.cast)}</b><span>floor votes cast</span></div><div><b>${pc(st.missed, st.votes)}</b><span>of votes missed (${st.missed})</span></div>
+    <div><b>${pc(st.with_party, st.party_line_votes)}</b><span>with own party on ${fmt(st.party_line_votes)} party-line votes</span></div><div><b>${fmt(st.crossed)}</b><span>party-line votes against own party</span></div></div>`;
+  // bills
+  const mine = B.bills.map((b, n) => [b, n]).filter(([b]) => b[5].includes(k)).sort((a, c) => c[0][3] - a[0][3] || (c[0][7] > a[0][7] ? 1 : -1));
+  const BF = { all: ["All", () => 1], law: ["Became law", b => b[3] === 3], vetoed: ["Vetoed", b => b[3] === 4], both: ["Passed both", b => b[3] === 2], stalled: ["Didn't pass", b => b[3] <= 1] };
+  const bill = b => `<div class="bv-b"><span class="bst bst${b[3]}">${BST[b[3]]}</span><a href="${esc(b[4] || "#")}" target="_blank" rel="noopener">${esc(b[0])}</a> <span class="meta" style="display:inline">· ${yr(b[1])}</span><div>${esc(b[2])}</div>${b[8] ? `<div class="meta">${esc(b[8])}${b[7] ? " · " + esc(b[7]) : ""}</div>` : ""}</div>`;
+  const shown = mine.filter(([b]) => BF[S.bv.bf][1](b));
+  h += `<h3>Bills ${esc(p.n.split(" ").slice(-1)[0])} sponsored · ${mine.length}</h3>`
+    + (mine.length ? `<div class="bv-f" role="group" aria-label="Filter bills">${Object.entries(BF).map(([f, [l, fn]]) => `<button data-bvbf="${f}" aria-pressed="${S.bv.bf === f}">${l} ${mine.filter(([b]) => fn(b)).length}</button>`).join("")}</div>`
+      + (shown.map(([b]) => bill(b)).join("") || `<p class="meta">None.</p>`) : `<p class="meta">No bills as lead sponsor.</p>`);
+  const co = B.bills.filter(b => b[6].includes(k));
+  if (co.length) h += `<details class="ev"><summary>Co-sponsored ${co.length} more bill${co.length > 1 ? "s" : ""}</summary>${co.sort((a, b) => b[3] - a[3]).map(bill).join("")}</details>`;
+  // votes this member took part in
+  const r = B.rosters[p.ch] || [], j = r.indexOf(k);
+  const mv = j < 0 ? [] : B.votes.filter(v => v[2] === p.ch && v[8][j] && v[8][j] !== ".");
+  const row = v => { const b = B.bills[v[0]], l = v[8][j], t = bvParty(v), m = t[p.p] ? (t[p.p][0] > t[p.p][1] ? "Y" : t[p.p][1] > t[p.p][0] ? "N" : null) : null;
+    const cross = m && (l === "Y" || l === "N") && l !== m;
+    return `<div class="bv-b"><span class="vch v${l}">${VLBL[l]}</span><a href="${esc(b[4] || "#")}" target="_blank" rel="noopener">${esc(b[0])}</a> <span class="meta" style="display:inline">· ${esc(v[3] || "Floor vote")} · ${esc(v[1])}</span>${cross ? ` <span class="bv-x">· against party</span>` : ""}
+      <div>${esc(b[2])}</div><div class="meta">${v[4] ? "Passed" : "Failed"} ${v[5]}–${v[6]} · Democrats ${t.D[0]}–${t.D[1]} · Republicans ${t.R[0]}–${t.R[1]}${b[3] >= 3 ? ` · bill ${BST[b[3]].toLowerCase()}` : ""}</div></div>`; };
+  const key = mv.filter(v => v[9]).sort((a, b) => Math.abs(a[5] - a[6]) - Math.abs(b[5] - b[6]));
+  h += `<h3>Key votes · ${key.length}</h3><p class="meta" style="margin:0 0 4px">The closest final votes in the ${p.ch === "S" ? "Senate" : "House"} each session.</p>` + (key.slice(0, 8).map(row).join("") || `<p class="meta">None.</p>`) + (key.length > 8 ? `<details class="ev"><summary>${key.length - 8} more key votes</summary>${key.slice(8).map(row).join("")}</details>` : "");
+  // every floor vote, searchable
+  const q = S.bv.vq.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean);
+  const VF = { all: v => 1, Y: v => v[8][j] === "Y", N: v => v[8][j] === "N", miss: v => !"YN".includes(v[8][j]), cross: v => { const t = bvParty(v)[p.p], l = v[8][j]; return t && "YN".includes(l) && t[0] !== t[1] && l !== (t[0] > t[1] ? "Y" : "N"); } };
+  const list = mv.filter(VF[S.bv.vf]).filter(v => !words.length || words.every(w => (B.bills[v[0]][0] + " " + B.bills[v[0]][2]).toLowerCase().replace(/\s+/g, " ").includes(w) || B.bills[v[0]][0].replace(/\s/g, "").toLowerCase().includes(w))).reverse();
+  h += `<h3>Every floor vote · ${fmt(mv.length)}</h3><div class="bv-s"><input id="bvq" type="search" placeholder="Search bill number or topic" value="${esc(S.bv.vq)}" aria-label="Search votes"><select id="bvf" aria-label="Filter votes">${[["all", "All votes"], ["Y", "Voted yes"], ["N", "Voted no"], ["miss", "Missed"], ["cross", "Against own party"]].map(([v, l]) => `<option value="${v}"${S.bv.vf === v ? " selected" : ""}>${l}</option>`).join("")}</select></div>
+    <div id="bvList">${list.slice(0, S.bv.vn).map(row).join("") || `<p class="meta">No votes match.</p>`}</div>${list.length > S.bv.vn ? `<button class="bv-more" id="bvMore">Show more (${fmt(list.length - S.bv.vn)} left)</button>` : ""}`;
+  return h;
+}
+function wireBills(d, i) {
+  const pane = $("dp-votes"); if (!pane) return;
+  const redo = keepFocus => { const box = $("bvBody"); if (!box) return; box.innerHTML = bvBody(); wire(); if (keepFocus) { const q = $("bvq"); q.focus(); q.setSelectionRange(q.value.length, q.value.length); } };
+  const wire = () => {
+    pane.querySelectorAll("[data-bvbf]").forEach(b => b.onclick = () => { S.bv.bf = b.dataset.bvbf; redo(); });
+    const q = $("bvq"); if (q) { let t; q.oninput = () => { clearTimeout(t); t = setTimeout(() => { S.bv.vq = q.value; S.bv.vn = 40; redo(true); }, 200); }; }
+    const f = $("bvf"); if (f) f.onchange = () => { S.bv.vf = f.value; S.bv.vn = 40; redo(); };
+    const m = $("bvMore"); if (m) m.onclick = () => { S.bv.vn += 60; redo(); };
+  };
+  pane.querySelectorAll("[data-bvk]").forEach(b => b.onclick = () => { S.bv = { k: +b.dataset.bvk, bf: "all", vq: "", vf: "all", vn: 40 };
+    pane.querySelectorAll("[data-bvk]").forEach(x => x.setAttribute("aria-pressed", x === b)); redo(); });
+  wire();
 }
 // ---------- local news ----------
 function ago(iso) {

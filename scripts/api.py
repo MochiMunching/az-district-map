@@ -7,7 +7,7 @@ GitHub Pages serves them as files (with CORS open to any site), so anyone can fe
 
 Run after build.py, county.py, elections.py and econ.py:  python3 scripts/api.py
 """
-import json, re, shutil, datetime
+import json, re, shutil, datetime, unicodedata
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data"
@@ -248,6 +248,27 @@ write("local_government.json", {"note": lgov.get("note"), "source": lgov.get("so
 write("economy.json", {"note": "Arizona keeps each company's tax payments confidential, so taxpayer lists rank assessed property value. Each list links to its source report.",
                        **econ_for(sorted(econ["counties"]), sorted(econ["cities"]), econ["facilities"])})
 
+# bills and floor votes per legislator (57th Legislature, Open States)
+if (DATA / "bills.json").exists():
+    BV = load("bills"); BST = ["introduced", "passed_one_chamber", "passed_both_chambers", "became_law", "vetoed"]
+    VOTE = {"Y": "yes", "N": "no", "A": "absent", "E": "excused", "V": "not_voting"}
+    sess = lambda si: BV["sessions"][si][0]
+    bill = lambda b: {"bill": b[0], "session": sess(b[1]), "title": b[2], "status": BST[b[3]], "url": b[4], "last_action": b[8], "last_action_date": b[7]}
+    rows = []
+    for k, st in BV["stats"].items():
+        k = int(k); pp = BV["people"][k]; sl = slug(unicodedata.normalize("NFKD", pp["n"]).encode("ascii", "ignore").decode())
+        ch = pp["ch"]; j = BV["rosters"].get(ch, []).index(k) if k in BV["rosters"].get(ch, []) else -1
+        vs = [{"bill": BV["bills"][v[0]][0], "date": v[1], "motion": v[3], "vote": VOTE[v[8][j]], "result": "passed" if v[4] else "failed",
+               "yes": v[5], "no": v[6], "key_vote": bool(v[9])} for v in BV["votes"] if j >= 0 and v[2] == ch and v[8][j] != "."]
+        rec = {"name": pp["n"], "party": pp["p"], "chamber": "Senate" if ch == "S" else "House", "district": pp["d"], "openstates_id": pp["id"],
+               "azleg_member_ids": pp["az"], "legislature": BV["legislature"], "stats": st,
+               "sponsored": [bill(b) for b in BV["bills"] if k in b[5]], "cosponsored": [bill(b) for b in BV["bills"] if k in b[6]], "floor_votes": vs}
+        write(f"bills/{sl}.json", rec)
+        rows.append({"name": pp["n"], "party": pp["p"], "chamber": rec["chamber"], "district": pp["d"], "stats": st, "url": f"{BASE}/bills/{sl}.json"})
+    write("bills/index.json", {"legislature": BV["legislature"], "updated": BV["updated"], "source": BV["source"], "sessions": BV["sessions"],
+                               "note": "Floor votes only. with_party / crossed count party-line votes, where most Democrats and most Republicans voted opposite ways.",
+                               "count": len(rows), "legislators": sorted(rows, key=lambda r: r["name"])})
+
 # boundaries as GeoJSON with clean properties
 def geo(fc, props):
     return {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": props(f["properties"]), "geometry": f["geometry"]} for f in fc["features"]]}
@@ -263,7 +284,7 @@ write("index.json", {
         "legislative_districts": f"{BASE}/legislative/index.json", "legislative_district": f"{BASE}/legislative/{{1-30}}.json",
         "congressional_districts": f"{BASE}/congressional/index.json", "congressional_district": f"{BASE}/congressional/{{1-9}}.json",
         "counties": f"{BASE}/counties/index.json", "county": f"{BASE}/counties/{{slug}}.json",
-        "legislators": f"{BASE}/legislators.json", "capitol_hearings": f"{BASE}/hearings.json", "city_trends": f"{BASE}/city_trends.json", "city_economy": f"{BASE}/city_economy.json", "housing": f"{BASE}/housing.json", "county_economy": f"{BASE}/county_economy.json", "water": f"{BASE}/water.json", "safety_health": f"{BASE}/safety_health.json", "schools": f"{BASE}/schools.json", "energy": f"{BASE}/energy.json", "water_use": f"{BASE}/water_use.json", "boundaries_electric_utilities": f"{BASE}/geo/utility_territories.json", "boundaries_groundwater_areas": f"{BASE}/geo/groundwater_areas.json", "news": f"{BASE}/news.json", "local_government": f"{BASE}/local_government.json", "cities": f"{BASE}/cities.json", "elections": f"{BASE}/elections.json", "economy": f"{BASE}/economy.json",
+        "legislators": f"{BASE}/legislators.json", "bills_and_votes": f"{BASE}/bills/index.json", "capitol_hearings": f"{BASE}/hearings.json", "city_trends": f"{BASE}/city_trends.json", "city_economy": f"{BASE}/city_economy.json", "housing": f"{BASE}/housing.json", "county_economy": f"{BASE}/county_economy.json", "water": f"{BASE}/water.json", "safety_health": f"{BASE}/safety_health.json", "schools": f"{BASE}/schools.json", "energy": f"{BASE}/energy.json", "water_use": f"{BASE}/water_use.json", "boundaries_electric_utilities": f"{BASE}/geo/utility_territories.json", "boundaries_groundwater_areas": f"{BASE}/geo/groundwater_areas.json", "news": f"{BASE}/news.json", "local_government": f"{BASE}/local_government.json", "cities": f"{BASE}/cities.json", "elections": f"{BASE}/elections.json", "economy": f"{BASE}/economy.json",
         "boundaries_legislative": f"{BASE}/geo/legislative.json", "boundaries_congressional": f"{BASE}/geo/congressional.json", "boundaries_counties": f"{BASE}/geo/counties.json"},
     "county_slugs": sorted(CO_SLUG.values()),
     "data_dates": {"legislators_retrieved": meta["legislators"]["retrieved"], "members_elect_status": meta["members_elect"]["status"]},

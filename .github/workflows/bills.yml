@@ -1,0 +1,45 @@
+name: Bills and votes
+
+# Every bill in the 57th Legislature (2025-26) with its sponsors and status, and every House and Senate
+# floor vote, from the Open States API (data/bills.json), then refreshes the JSON API.
+# Needs a free Open States API key saved as the OPENSTATES_API_KEY repository secret.
+# Runs Mondays at 5:17 AM Arizona time (12:17 UTC); run it by hand from the Actions tab any time.
+on:
+  schedule:
+    - cron: "17 12 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-updates
+  cancel-in-progress: false
+
+jobs:
+  bills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pyyaml
+
+      - name: Download bills and floor votes
+        env:
+          OPENSTATES_API_KEY: ${{ secrets.OPENSTATES_API_KEY }}
+        run: python scripts/bills.py
+
+      - name: Refresh the JSON API
+        run: python scripts/api.py
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name "MochiMunching"
+          git config user.email "96800094+MochiMunching@users.noreply.github.com"
+          git add data/bills.json api/
+          git diff --cached --quiet || git commit -m "Update bills and votes $(date -u +%F)"
+          git pull --rebase --quiet || true
+          git push
