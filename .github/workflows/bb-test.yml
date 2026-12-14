@@ -1,0 +1,19 @@
+name: Broadband test (temporary)
+on:
+  push:
+    branches: [broadband-test]
+    paths: [probe/*.py, scripts/broadband.py, .github/workflows/bb-test.yml]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests openpyxl
+      - run: if [ -f scripts/broadband.py ]; then python scripts/broadband.py; else python probe/bb_probe.py; fi
+      - run: |
+          git config user.name "MochiMunching"
+          git config user.email "96800094+MochiMunching@users.noreply.github.com"
+          git add -A probe data/broadband.json 2>/dev/null; git commit -m "Test results" && git push
