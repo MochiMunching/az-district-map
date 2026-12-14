@@ -26,7 +26,7 @@ SRC = [
     dict(county="Mohave", kind="sup", url="https://mcgis.mohave.gov/arcgis/rest/services/BOUNDARIES/MapServer/0", num="APRVD_DIST", by="Mohave County"),
     dict(county="Yavapai", kind="sup", url="https://services1.arcgis.com/BajuNXbtZNiBKFkx/ArcGIS/rest/services/Election_Districts_2024_WFL1/FeatureServer/0", num="SUPER_DIST",
          by="Yavapai County (election precincts, joined by supervisor district)"),
-    dict(county="Coconino", kind="sup", url="https://services1.arcgis.com/Rlvx5g8pKeK13apH/arcgis/rest/services/Adopted_Districts/FeatureServer", by="Coconino County"),
+    dict(county="Coconino", kind="sup", url="https://services1.arcgis.com/Rlvx5g8pKeK13apH/arcgis/rest/services/Adopted_Districts/FeatureServer", num="NAME", by="Coconino County"),
     dict(county="Cochise", kind="sup", url="https://services6.arcgis.com/Yxem0VOcqSy8T6TE/arcgis/rest/services/BOS_CochiseCo_2022/FeatureServer", by="Cochise County"),
 ]
 
@@ -87,7 +87,6 @@ def fetch(src):
         if not fs or not j.get("exceededTransferLimit"): break
     rows = [f["attributes"] for f in feats]
     nf = num_field(meta.get("fields", []), rows, src.get("num"))
-    print("  fields:", [f["name"] for f in meta.get("fields", [])][:25], "| sample:", {k: v for k, v in (rows[0] if rows else {}).items() if not re.search("shape|globalid", k, re.I)} if src["kind"] == "sup" else sorted({str(r.get(nf)) for r in rows})[:80])
     groups = {}
     for f in feats:
         a = f["attributes"]; raw = str(a.get(nf) or "").strip()
