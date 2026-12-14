@@ -57,10 +57,12 @@ def where(x, y):
 def vintage():
     """The ACS release Esri is serving, e.g. "2020-2024", from the item's description."""
     try:
-        r = S.get("https://www.arcgis.com/sharing/rest/search", params={"q": 'title:"ACS Transportation to Work" owner:esri_demographics', "f": "json", "num": 5}, timeout=60).json()
+        r = S.get("https://www.arcgis.com/sharing/rest/search", params={"q": 'title:"ACS Transportation to Work (Latest)" owner:esri_demographics', "f": "json", "num": 10}, timeout=60).json()
         for it in r.get("results", []):
+            if "Latest" not in it.get("title", ""): continue
             d = S.get(f"https://www.arcgis.com/sharing/rest/content/items/{it['id']}", params={"f": "json"}, timeout=60).json()
-            m = re.search(r"(20\d\d)\s*[-–]\s*(20\d\d)\s*ACS", (d.get("description") or "") + " " + (d.get("snippet") or "") + " " + (d.get("title") or ""))
+            txt = re.sub(r"<[^>]+>", " ", (d.get("description") or "") + " " + (d.get("snippet") or ""))
+            m = re.search(r"(20\d\d)\s*[-–]\s*(20\d\d)", txt)
             if m: return f"{m.group(1)}–{m.group(2)}"
     except Exception as e: print("vintage:", e)
     return None
