@@ -1,0 +1,105 @@
+{
+ "links": [
+  "https://apps.azsos.gov/election/VoterReg/2021/Publish_Federal_Only_Registrants_as_of_OCTOBER_1st_2021_Responses.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2021/Publish_Statistics_for_Federal_Only_Registrants_as_of_APRIL_1st_2021.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2021/Publish_Statistics_for_Federal_Only_Registrants_as_of_JULY_1st_2021_1.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2021/Publish_Statistics_for_Federal_Only_Registrants_as_of_January_2nd_2021_1.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2021/State_Voter_Registration_April_2021.csv",
+  "https://apps.azsos.gov/election/VoterReg/2021/State_Voter_Registration_April_2021.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2021/State_Voter_Registration_January_2021.csv",
+  "https://apps.azsos.gov/election/VoterReg/2021/State_Voter_Registration_January_2021.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2021/State_Voter_Registration_July_2021.csv",
+  "https://apps.azsos.gov/election/VoterReg/2021/State_Voter_Registration_July_2021.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2021/State_Voter_Registration_October_2021.csv",
+  "https://apps.azsos.gov/election/VoterReg/2021/State_Voter_Registration_October_2021.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2022/Publish_Federal_Only_Registrants_as_of_JANUARY_2nd_2022_1.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2022/Publish_Statistics_for_Federal_Only_Registrants_as_of_APRIL_1st_2022_1.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2022/Publish_Statistics_for_Federal_Only_Registrants_as_of_JULY_5th_2022.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2022/State_Voter_Registration_2022April.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2022/State_Voter_Registration_2022_General.csv",
+  "https://apps.azsos.gov/election/VoterReg/2022/State_Voter_Registration_2022_General.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2022/State_Voter_Registration_April_2022.csv",
+  "https://apps.azsos.gov/election/VoterReg/2022/State_Voter_Registration_January_2022.csv",
+  "https://apps.azsos.gov/election/VoterReg/2022/State_Voter_Reigstration_2022_Primary.csv",
+  "https://apps.azsos.gov/election/VoterReg/2022/State_Voter_Reigstration_2022_Primary.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2022/publish_Statistics_for_Federal_Only_Registrants_as_of_OCTOBER_11th_2022.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2022/state_voter_registration_january_2022.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2023/Publish_Statistics_for_Federal_Only_Registrants_as_of_APRIL_1st_2023.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2023/Publish_Statistics_for_Federal_Only_Registrants_as_of_JANUARY_2nd_2023.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2023/Publish_Statistics_for_Federal_Only_Registrants_as_of_JULY_1st_2023.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2023/Publish_Statistics_for_Federal_Only_Registrants_as_of_OCTOBER_1st_2023.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2023/state_voter_registration_2023_july.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2023/state_voter_registration_2023_july.xlsx",
+  "https://apps.azsos.gov/election/VoterReg/2023/state_voter_registration_april_2023.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2023/state_voter_registration_january_2023.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2023/state_voter_registration_january_2023.xlsx",
+  "https://apps.azsos.gov/election/VoterReg/2024/Publish_Statistics_for_Federal_Only_Registrants_as_of_APRIL_1st_2024.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2024/Publish_Statistics_for_Federal_Only_Registrants_as_of_FEBRUARY_20th_2024.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2024/Publish_Statistics_for_Federal_Only_Registrants_as_of_JANUARY_2nd_2024.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2024/Publish_Statistics_for_Federal_Only_Registrants_as_of_JULY_1st_2024.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2024/Publish_Statistics_for_Federal_Only_Registrants_as_of_OCTOBER_7th_2024.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2024/State_Voter_Registration_April_2024.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2024/State_Voter_Registration_April_2024.xlsx",
+  "https://apps.azsos.gov/election/VoterReg/2024/State_Voter_Registration_July_2024.csv",
+  "https://apps.azsos.gov/election/VoterReg/2024/State_Voter_Registration_July_2024.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2024/State_Voter_Registration_October_2024.csv",
+  "https://apps.azsos.gov/election/VoterReg/2024/State_Voter_Registration_October_2024.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2024/State_Voter_Reigstration_2024_PPE.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2024/State_Voter_Reigstration_2024_PPE.xlsx",
+  "https://apps.azsos.gov/election/VoterReg/2024/state_voter_registration_jan2024.pdf",
+  "https://apps.azsos.gov/election/VoterReg/2024/state_voter_registration_jan2024.xlsx"
+ ],
+ "https://apps.azsos.gov/election/VoterReg/2021/State_Voter_Registration_October_2021.csv": {
+  "as_of": "Date: 10/18/2021 11:42:30 PM",
+  "n": {
+   "ld": 30,
+   "cd": 9,
+   "co": 15,
+   "state": 5
+  },
+  "state": {
+   "D": 1372884,
+   "L": 36839,
+   "R": 1504990,
+   "O": 1435129,
+   "T": 4349842
+  },
+  "head": "STATE OF ARIZONA REGISTRATION REPORT,,,,,,,,,,,,,,,,,,\r\nDate: 10/18/2021 11:42:30 PM,,,,,,,,,,,,,,,,,Page: 1,\r\n\"2021 October Voter Registration - October 01, 2021\",,,,,,,,,,,,,,,,,,\r\nCompiled and Issued by the Arizona Secretary of State,,,,,,,,,,,,,,,,,,\r\nActive,,,,,,,,,,,,,,,,,,\r\nCounty,Precincts,,Date/Period,,,Democratic,,,Libertarian,Republican,Other,,Total,,,,,\r\n,,,,,,,,,,,,,,,,,,\r\nApache,44,,APR 2021,,,\"28,886\",,,207,\"10,542\",\"13,341\",,\"52,976\",,,,,\r\n,44,,JUL 2021,,,\"28,631\",,,206,\"10,473\",\"13,284\",,\"52,594\",,,,,\r\n,44,,OCT 2021,,,\"28,453\",,,208,\"10,518\",\"13,337\",,\"52,516\",,,,,\r\n,,,,,,,,,,"
+ },
+ "https://apps.azsos.gov/election/VoterReg/2022/State_Voter_Registration_2022_General.csv": {
+  "as_of": "2022 General Election - November 08, 2022",
+  "n": {
+   "ld": 30,
+   "cd": 9,
+   "co": 15,
+   "state": 5
+  },
+  "state": {
+   "D": 1270544,
+   "L": 32148,
+   "R": 1436852,
+   "O": 1404385,
+   "T": 4143929
+  },
+  "head": "STATE OF ARIZONA REGISTRATION REPORT,,,,,,,,,,,,,,,,,,\r\n,,,,,,,,,,,,,,,,,Page: 1,\r\n\"2022 General Election - November 08, 2022\",,,,,,,,,,,,,,,,,,\r\nCompiled and Issued by the Arizona Secretary of State,,,,,,,,,,,,,,,,,,\r\nActive,,,,,,,,,,,,,,,,,,\r\nCounty,Precincts,,Date/Period,,,Democratic,,,Libertarian,Republican,Other,,Total,,,,,\r\n,,,,,,,,,,,,,,,,,,\r\nApache,44,,APR 2022,,,\"27,985\",,,209,\"10,454\",\"13,487\",,\"52,135\",,,,,\r\n,44,,P.E. 2022,,,\"27,867\",,,217,\"10,638\",\"13,828\",,\"52,550\",,,,,\r\n,44,,G.E. 2022,,,\"27,625\",,,219,\"10,666\",\"13,471\",,\"51,981\",,,,,\r\n,,,,,,,,,,,,,,,,,,\r\nCochise,55,,APR 2022,,,\"2"
+ },
+ "https://apps.azsos.gov/election/VoterReg/2024/State_Voter_Registration_October_2024.csv": {
+  "as_of": "2024 General Election - November 05, 2024",
+  "n": {
+   "ld": 30,
+   "cd": 9,
+   "co": 15,
+   "state": 7
+  },
+  "state": {
+   "D": 1266536,
+   "G": 4187,
+   "L": 31132,
+   "NL": 32338,
+   "R": 1562091,
+   "O": 1471309,
+   "T": 4367593
+  },
+  "head": "STATE OF ARIZONA REGISTRATION REPORT,,,,,,,,,,,,,,,,,,\r\n,,,,,,,,,,,,,,,,,,\r\n\"2024 General Election - November 05, 2024\",,,,,,,,,,,,,,,,,,\r\nCompiled and Issued by the Arizona Secretary of State,,,,,,,,,,,,,,,,,,\r\nActive,,,,,,,,,,,,,,,,,,\r\nCounty,Precincts,,Date/Period,,,Democratic,,,Green,Libertarian,No Labels,,Republican,,Other,,Total,\r\n,,,,,,,,,,,,,,,,,,\r\nApache,44,,Apr-24,,,\"26,432\",,,17,228,142,,\"10,649\",,\"13,658\",,\"51,126\",\r\n,44,,P.E. 2024,,,\"26,729\",,,19,238,203,,\"11,176\",,\"14,027\",,\"52,392\",\r\n,44,,G.E. 2024,,,\"27,343\",,,30,238,228,,\"11,856\",,\"14,365\",,\"54,060\",\r\n,,,,,,,,,,,,,,,,,,\r\nCochi"
+ }
+}
