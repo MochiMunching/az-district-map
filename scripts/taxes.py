@@ -337,13 +337,17 @@ def cpi():
     """CPI-U, U.S. city average, annual averages (BLS public API, no key)."""
     y = datetime.now().year; r = S.get(f"https://api.bls.gov/publicAPI/v1/timeseries/data/CUUR0000SA0?startyear={y - 9}&endyear={y}", timeout=60).json()
     out = {}
-    for d in r["Results"]["series"][0]["data"]:
-        if d["period"] == "M13": out[d["year"]] = float(d["value"])
+    def f(v):
+        try: return float(v)
+        except (TypeError, ValueError): return None
     mon = defaultdict(list)
     for d in r["Results"]["series"][0]["data"]:
-        if d["period"].startswith("M") and d["period"] != "M13": mon[d["year"]].append(float(d["value"]))
+        v = f(d.get("value"))
+        if v is None: continue
+        if d["period"] == "M13": out[d["year"]] = v
+        elif d["period"].startswith("M"): mon[d["year"]].append(v)
     for yr, v in mon.items():
-        if yr not in out and len(v) == 12: out[yr] = round(sum(v) / 12, 3)
+        if yr not in out and len(v) >= 11 and int(yr) < datetime.now().year: out[yr] = round(sum(v) / len(v), 3)   # a month BLS skipped doesn't sink the year
     print("CPI annual averages:", out)
     return {"series": "CPI-U, U.S. city average (BLS CUUR0000SA0), annual average", "annual": {int(k): v for k, v in out.items()}}
 
