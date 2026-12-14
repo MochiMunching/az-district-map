@@ -6,7 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install requests && python probe/p.py
+      - run: pip install requests
       - run: python scripts/schedules.py > probe/log.txt 2>&1 || true
       - run: |
           git config user.name "MochiMunching"; git config user.email "96800094+MochiMunching@users.noreply.github.com"

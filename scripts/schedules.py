@@ -125,7 +125,8 @@ def feed(key):
                 e["eve"] = gap(main, 19 * 3600, 22 * 3600)
         res[short] = e
     for rid, (sn, ln) in rmeta.items():   # also findable by long name, for agencies whose routes have no number
-        if ln and routes[rid] in res: res.setdefault("L:" + ln.lower(), res[routes[rid]])    return {"agency": agency, "name": name, "source": url, "feed_version": info.get("feed_version"),
+        if ln and routes[rid] in res: res.setdefault("L:" + ln.lower(), res[routes[rid]])
+    return {"agency": agency, "name": name, "source": url, "feed_version": info.get("feed_version"),
             "feed_start": info.get("feed_start_date"), "feed_end": info.get("feed_end_date"),
             "days": days, "routes": res}
 
