@@ -1,0 +1,19 @@
+name: Heat test (temporary)
+on:
+  push:
+    branches: [heat-test]
+    paths: [probe/*.py, scripts/heat.py, .github/workflows/heat-test.yml]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests openpyxl pypdf
+      - run: if [ -f scripts/heat.py ]; then python scripts/heat.py; else python probe/heat_probe.py; fi
+      - run: |
+          git config user.name "MochiMunching"
+          git config user.email "96800094+MochiMunching@users.noreply.github.com"
+          git add -A probe; [ -f data/heat.json ] && git add data/heat.json; git commit -m "Test results" && git push
