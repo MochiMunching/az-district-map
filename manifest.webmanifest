@@ -1,0 +1,20 @@
+{
+  "name": "Arizona District Map",
+  "short_name": "AZ Districts",
+  "description": "Arizona's legislative, congressional and county districts: who represents you, 2026 results, ballot measures and local data.",
+  "start_url": "./?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#13202b",
+  "lang": "en",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "2026 at a glance", "url": "./#glance" },
+    { "name": "Find my representatives", "url": "./?source=app&focus=search" }
+  ]
+}

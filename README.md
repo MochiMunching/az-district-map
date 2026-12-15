@@ -189,6 +189,34 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   blank ones are unincorporated. Hover a precinct for its residents' share in each city.
 - **County cities as a spreadsheet:** the county's cities table has a CSV download with every 2026 race and measure.
 - **More Spanish:** the long notes and source lines in city and district profiles are translated too.
+
+### Tools menu
+- **My 2026 ballot:** from the representatives card (or Tools, after searching an address): one printable page with
+  every contest on that address's ballot (U.S. House, State Senate, statewide offices, the eight measures) and how
+  each went in the precinct, the legislative district and statewide. English or Spanish.
+- **Election timeline:** a slider and play button under the legend step the map through Governor 2022, President 2024
+  and Governor 2026.
+- **Compare two precincts:** pick any two precincts (or press "Compare with another precinct" in a precinct box) for
+  registration, turnout, 2024 and every 2026 race and measure side by side, then show both on the map.
+- **Write or call:** each legislator in a district profile, city profile or representatives card has a button that
+  drafts an email (opens in your mail app) and a short call script. Nothing is sent from the site.
+- **Follow:** "☆ Follow" next to a legislator keeps them on this device; Tools › Following lists upcoming hearings of
+  the committees they sit on, marking what's new since your last look (with a count on the Tools button). Bills and
+  votes will join once the OpenStates key is added.
+- **Display and accessibility:** larger text, high contrast and less motion, saved on the device, plus a table view of
+  whatever the map is coloured by, for screen readers and keyboards.
+- **Draw an area:** click corners on the map; the precincts whose centre falls inside are added up into registration,
+  turnout, 2024 and every 2026 result.
+- **Embed this view:** copy an iframe snippet. `?embed=1` shows only the map with a small card of key facts and a link
+  to the full map.
+- **What does this mean?:** plain-language explanations (English and Spanish) of turnout, margins, shift,
+  registration edge, precincts, districts, offices, propositions, AMAs and property taxes; "?" buttons open them
+  from the profiles.
+- **Install as an app:** the site is a progressive web app (`manifest.webmanifest`, `sw.js`, `icons/`). Chrome and Edge
+  offer "Install as an app" in Tools; on iPhone the same item shows the Add to Home Screen steps. The installed app
+  reopens where you left off and works offline for anything already opened; map background tiles still need a
+  connection. Data files are served from the device first and refreshed in the background, so after a data update
+  the new figures show on the next visit.
 - **Rank summary:** "Copy summary" in the Rank table copies a short written summary (top three, bottom three, middle
   value) with a link to that ranking.
 - **Representatives in Spanish, and for all saved places:** the representatives card has an Español / English switch
