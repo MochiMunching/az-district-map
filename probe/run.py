@@ -1,20 +1,12 @@
-import requests, re, json
-UA={"User-Agent":"Mozilla/5.0 (az-district-map probe)","X-Requested-With":"XMLHttpRequest"}
-s=requests.Session(); s.headers.update(UA)
-h=s.get("https://seethemoney.az.gov/Reporting/Explore").text
-open("probe/explore.html","w").write(h)
-js=set(re.findall(r'src="([^"]+\.js[^"]*)"',h)); print(js)
-for u in js:
-    if u.startswith("/"): u="https://seethemoney.az.gov"+u
-    if "seethemoney" not in u: continue
-    t=s.get(u).text; eps=sorted(set(re.findall(r'["\'](/?Reporting/[A-Za-z]+[^"\']*)["\']',t)))
-    print(u, len(t), eps[:60])
-    open("probe/"+re.sub(r'\W','_',u)[-60:]+".txt","w").write(t[:400000])
-eps=sorted(set(re.findall(r'(/?Reporting/[A-Za-z]+)',h))); print("in html:", eps)
-# try candidate detail
-for path in ["Reporting/GetNEWDetailedTableData/","Reporting/GetDetailedTableData/","Reporting/GetNEWTableData/"]:
-    for page in ("20","24","21"):
-        form={"Page":page,"startYear":"2025","endYear":"2026","JurisdictionId":"0","TablePage":"1","TableLength":"10","Name":"1~101696","entityId":"101696","ChartName":"1","IsLessActive":"false","ShowOfficeHolder":"false","draw":"1","start":"0","length":"10"}
-        try:
-            r=s.post("https://seethemoney.az.gov/"+path,data=form,timeout=60); print(path,page,r.status_code,r.text[:500])
-        except Exception as e: print(path,e)
+import requests, json
+s=requests.Session(); s.headers.update({"User-Agent":"Mozilla/5.0 (az-district-map probe)","X-Requested-With":"XMLHttpRequest"})
+s.get("https://seethemoney.az.gov/Reporting/Explore")
+base="https://seethemoney.az.gov/Reporting/GetNEWDetailedTableData"
+form={"draw":"1","start":"0","length":"25","order[0][column]":"4","order[0][dir]":"desc","search[value]":"","columns[4][data]":"Amount","columns[2][data]":"TransactionDate"}
+for q in ["?JurisdictionId=0&Page=20&startYear=2025&endYear=2026&Name=1~101696&TablePage=1&TableLength=25&ChartName=20&IsLessActive=false&ShowOfficeHolder=false",
+          "?Page=20&startYear=2025&endYear=2026&JurisdictionId=0&Name=1~101696&ChartName=20",
+          "?Page=20&startYear=2025&endYear=2026&JurisdictionId=0|Page&Name=1~101696&ChartName=20",
+          "?JurisdictionId=0&Page=20&startYear=2026&endYear=2026&Name=1~101696&ChartName=20&IsLessActive=false&ShowOfficeHolder=false"]:
+    r=s.post(base+q,data=form,timeout=60); print(q, r.status_code, r.text[:1500]); print()
+i=s.get("https://seethemoney.az.gov/Reporting/Explore").text
+import re; k=i.find("GetParameters"); print(i[k-200:k+1500] if k>0 else "no GetParameters in html")
