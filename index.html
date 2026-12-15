@@ -464,8 +464,27 @@ function cityElecHTML(name) {   // 2026 results added up over the precincts insi
     <div class="scroll"><table><thead><tr><th>Statewide race</th><th>Democrat</th><th>Republican</th></tr></thead><tbody style="cursor:default">${two}</tbody></table></div>
     <div class="scroll"><table style="margin-top:6px"><thead><tr><th>Ballot measure</th><th>Here</th><th></th></tr></thead><tbody style="cursor:default">${yn}</tbody></table></div>
     ${r.approx ? `<p class="meta" style="margin:4px 0;font-size:12.5px"><b>Approximate:</b> ${esc(name)} is smaller than its voting precincts, so these are the results of the ${r.n > 1 ? r.n + " precincts" : "precinct"} covering most of the town (${(r.town_share || []).map(x => Math.round(100 * x) + "%").join(", ")} of its area), which also include voters outside town limits.</p>` : ""}
-    <p class="note" style="margin:4px 0 10px">${r.method === "pop" ? `From the ${r.n} voting precinct${r.n > 1 ? "s" : ""} with residents inside ${esc(name)} (${esc(r.county)} County precinct map and 2026 canvass results). ${r.split ? `${r.split} of them cross the city line; their votes are split by where residents live (2020 Census blocks), assuming voters in a precinct vote alike, so these totals are estimates.` : "All of them lie inside the city."}` : `Added up from the ${r.n} voting precinct${r.n > 1 ? "s" : ""} whose centre is inside ${esc(name)} (${esc(r.county)} County precinct map and 2026 canvass results); precincts crossing the city line count wholly on the side of their centre, so totals are close but not exact.`} Democrat and Republican shares are of all votes for each office.</p>`;
+    <p class="note" style="margin:4px 0 10px">${r.method === "pop" ? `From the ${r.n} voting precinct${r.n > 1 ? "s" : ""} with residents inside ${esc(name)} (${esc(r.county)} County precinct map and 2026 canvass results). ${r.split ? `${r.split} of them cross the city line; their votes are split by where residents live (2020 Census blocks), assuming voters in a precinct vote alike, so these totals are estimates.` : "All of them lie inside the city."}` : `Added up from the ${r.n} voting precinct${r.n > 1 ? "s" : ""} whose centre is inside ${esc(name)} (${esc(r.county)} County precinct map and 2026 canvass results); precincts crossing the city line count wholly on the side of their centre, so totals are close but not exact.`} Democrat and Republican shares are of all votes for each office.</p>${r.pcts ? `<button class="pbtn" data-citypct="${esc(name)}" style="margin:-4px 0 10px">${S.cityPct === name ? "Hide the city's precincts" : r.split ? "Show which precincts cross the city line" : "Show the city's precincts on the map"}</button>` : ""}`;
 }
+async function showCityPcts(name, btn) {
+  const r0 = ((S.data.city_results || {}).cities || {})[name];   // outline the city's precincts; ones that cross the line are dashed and shaded by the share of residents inside
+  if (S.cityPctHi) { S.cityPctHi.remove(); S.cityPctHi = null; }
+  if (S.cityPct === name) { S.cityPct = null; if (btn) btn.textContent = r0 && r0.split ? "Show which precincts cross the city line" : "Show the city's precincts on the map"; toSpanishMaybe(btn); return; }
+  const r = ((S.data.city_results || {}).cities || {})[name]; if (!r || !r.pcts) return;
+  if (!S.data.precincts) { need("precincts"); await lazy.precincts; }
+  const cb = document.querySelector("#layers input[data-l=precincts]"); if (cb && !cb.checked) { cb.checked = true; applyLayers(); }
+  const P = S.data.precincts.d || [], g = L.featureGroup();
+  r.pcts.forEach(([n, w]) => { const x = P.find(q => q.county === r.county && q.n === n); if (!x) return;
+    const polys = Array.isArray(x.r[0][0][0]) ? x.r : x.r.map(q => [q]), whole = w >= .98;
+    L.polygon(polys.map(p => p.map(q => q.map(([lo, la]) => [la, lo]))), { renderer: R.hi, color: whole ? "#3b2f63" : "#d9822b", weight: whole ? 2 : 3, dashArray: whole ? null : "6 4", fillColor: whole ? "#6b5b95" : "#d9822b", fillOpacity: whole ? .12 : .1 + .4 * w })
+      .bindTooltip(`<b>Precinct ${esc(String(n))}</b>${x.name ? " · " + esc(x.name) : ""}<br>${whole ? `All its residents live in ${esc(name)}` : `Crosses the city line: ${Math.round(100 * w)}% of its residents live in ${esc(name)}, so that share of its votes is counted for the city`}`, { sticky: true }).addTo(g); });
+  S.cityPctHi = g.addTo(map); S.cityPct = name; map.closePopup();
+  map.fitBounds(g.getBounds(), { padding: [30, 30] });
+  if (btn) { btn.textContent = "Hide the city's precincts"; toSpanishMaybe(btn); }
+  toast(r.split ? `${r.pcts.length} precincts: solid = wholly inside ${name}, dashed orange = crosses the city line (darker = more of its residents inside)` : `All ${r.pcts.length} of ${name}'s precincts lie inside the city`);
+}
+function toSpanishMaybe(el) { if (el && repsLang() === "es") toSpanish(el); }
+document.addEventListener("click", e => { const b = e.target.closest("[data-citypct]"); if (b) showCityPcts(b.dataset.citypct, b); });
 function cardMeasures(lv, p) {   // the district card: how the 2026 ballot measures went here
   const M = S.data.measures; if (!M) { need("measures"); return ""; }
   const here = (M[lv] || {})[lv === "co" ? p.name : String(p.district)]; if (!here) return "";
@@ -473,6 +492,26 @@ function cardMeasures(lv, p) {   // the district card: how the 2026 ballot measu
     return `<span class="mchip ${y > 50 ? "y" : "n"}" title="Prop. ${esc(pr.k)} (${esc(pr.subject)}): Yes ${y.toFixed(1)}% here, ${ys.toFixed(1)}% statewide (${ys > 50 ? "passed" : "failed"})">${esc(pr.k)} ${y > 50 ? "Yes" : "No"}${(y > 50) !== (ys > 50) ? "*" : ""}</span>`; };
   return `<div class="ic-l">2026 ballot measures here</div><div class="mchips">${M.props.map(chip).join("")}</div><div class="meta" style="font-size:11px">* differs from the statewide result. Hover for the shares.</div>`;
 }
+function whatChanged(lv, p) {   // two sentences: how the vote, turnout and registration moved between 2024 and 2026
+  const sh = shiftOf(p), a = marginOf(p, "pres24"), b = marginOf(p, "gov26"), t24 = turnOf(p, "2024"), t26 = turnOf(p, "2026"), G = S.data.registration;
+  if (sh == null) return "";
+  const mt = m => (m >= 0 ? "D+" : "R+") + Math.abs(m).toFixed(1), key = lv === "co" ? p.name : String(p.district);
+  const e = y => { const q = y === "2026" ? (G && (G[lv] || {})[key]) : (((G && G.years || {})[y] || {})[lv] || {})[key]; return q && q.T ? 100 * (q.R - q.D) / q.T : null; }, r24 = e("2024"), r26 = e("2026");
+  const et = v => (v >= 0 ? "R+" : "D+") + Math.abs(v).toFixed(1);
+  let txt = `<b>What changed since 2024:</b> the vote moved ${Math.abs(sh).toFixed(1)} points toward ${sh >= 0 ? "Democrats" : "Republicans"}, from ${mt(a)} for president to ${mt(b)} for governor.`;
+  if (t24 != null && t26 != null) txt += ` Turnout went from ${t24.toFixed(1)}% to ${t26.toFixed(1)}%${t26 < t24 ? ", the usual midterm drop" : ""}`;
+  if (r24 != null && r26 != null) txt += `${t24 != null && t26 != null ? ", and" : " Meanwhile"} the registration edge went from ${et(r24)} to ${et(r26)}`;
+  return `<p class="meta wchg" style="margin:4px 0 8px;font-size:13px">${txt}.</p>`;
+}
+function countyCities(county) {   // the county's cities side by side: governor result, turnout, shift
+  const C = S.data.city_results; if (!C) { need("city_results"); return ""; }
+  const rows = Object.entries(C.cities || {}).filter(([, r]) => r.county === county && r.t[1]).sort((a, b) => b[1].t[1] - a[1].t[1]);
+  if (!rows.length) return "";
+  const sh = r => { const g = r.v.gov26, q = r.p24; return g && g[2] && q && q[2] ? 100 * ((g[0] - g[1]) / g[2] - (q[0] - q[1]) / q[2]) : null; };
+  return `<div style="font-weight:600;font-size:14px;margin-top:12px">Cities and towns in ${esc(county)} County, 2026</div><div class="scroll"><table style="margin-top:4px"><thead><tr><th>City or town</th><th>Registered</th><th>Turnout</th><th>Hobbs</th><th>Shift since 2024</th></tr></thead><tbody>${rows.map(([n, r]) => { const g = r.v.gov26, v = sh(r);
+    return `<tr data-cityopen="${esc(n)}" style="cursor:pointer"><td>${esc(n)}</td><td>${fmt(r.t[1])}</td><td>${(100 * r.t[0] / r.t[1]).toFixed(1)}%</td><td>${g && g[2] ? (100 * g[0] / g[2]).toFixed(1) + "%" : "–"}</td><td>${v == null ? "–" : `${Math.abs(v).toFixed(1)} toward ${v >= 0 ? "D" : "R"}`}</td></tr>`; }).join("")}</tbody></table></div><p class="note" style="margin:4px 0 0">From the county's precinct results, split by where residents live. Click a city to open it.</p>`;
+}
+document.addEventListener("click", e => { const r = e.target.closest("[data-cityopen]"); if (r) openCity(r.dataset.cityopen, true); });
 function measuresHTML(lv, key) {   // the 2026 ballot measures: Yes share here and statewide
   const M = S.data.measures; if (!M) { need("measures"); return ""; }
   const here = (M[lv] || {})[key]; if (!here) return "";
@@ -520,7 +559,7 @@ async function load(name) {
     for (const f of S.data.co.features) { const c = (PO.counties || {})[f.properties.name]; if (!c) continue;
       Object.assign(f.properties, { pop_est: c.pop, growth: c.growth_pct }, c.latino != null ? { latino: c.latino, white: c.white, black: c.black, asian: c.asian, native: c.native } : {}); }
     if (PO.counties_vintage) CO_MODES.push("latino", "native", "white", "growth"); else if (PO.cities_vintage) CO_MODES.push("growth");
-    $("status").remove(); build(); const V = readView(); route(); applyView(V);
+    $("status").remove(); build(); S.ready = true; const V = readView(); route(); applyView(V);
   } catch (e) { $("status").textContent = "Couldn't load the map data (" + e.message + ")."; }
 })();
 
@@ -793,6 +832,7 @@ map.on("popupopen", e => { document.body.classList.add("pop"); const b = e.popup
 function clearSel() { S.city = null; clearHubs(); S.sel = null; S.hi.clearLayers(); restyle(); setHash(); panel(); }
 function setHash() { const h = S.city ? "city-" + citySlug(S.city) : S.sel ? `${S.sel[0]}-${S.sel[1]}${S.dtab && S.dtab !== "overview" ? "~" + S.dtab : ""}` : S.level !== "ld" ? S.level : ""; if (location.hash.slice(1) !== h) history.replaceState(null, "", h ? "#" + h : location.pathname); }
 function route() {
+  if (!S.ready) return;   // a hash change before the map is built; the startup call handles it
   if (S.rank && !/^#rank-/.test(hashPath())) { S.rank = null; const b = $("rank"); if (b) b.hidden = true; if (!S.cmp) document.body.classList.remove("cmp-open"); }
   const c = hashPath().match(/^#city-([a-z0-9-]+)$/);
   if (c) { const f = S.data.cities.features.find(x => citySlug(x.properties.name) === c[1]); if (f && S.city !== f.properties.name) openCity(f.properties.name, true); return; }
@@ -1586,7 +1626,7 @@ function recentPanel(lv, d, p) {
   const rows = RACES().filter(r => p.el[r.k]).map(r => { const v = p.el[r.k], m = mg(r.k);
     return `<tr><td style="white-space:normal">${esc(r.label)}</td><td>${esc(r.d)} (D) ${share(v[0], v[2])}</td><td>${esc(r.r)} (R) ${share(v[1], v[2])}</td><td>${mTxt(m)}</td><td>${r.k === "pres24" || base == null || m == null ? "<span class='mut'>baseline</span>" : sTxt(m - base)}</td></tr>`; }).join("");
   const T = S.data.turnout; if (!T) need("turnout"); if (!S.data.registration) need("registration");
-  let h = `<h3>Recent election results in this ${unit(lv)}</h3>${resultBar(p, "gov26")}
+  let h = `<h3>Recent election results in this ${unit(lv)}</h3>${whatChanged(lv, p)}${resultBar(p, "gov26")}
     ${regHTML(p, lv)}
     ${T ? (() => { const yrs = ["2022", "2024", "2026"], one = y => { const r = turnRec(p, y), st = ((T.years || {})[y] || {}).state; return { v: r ? 100 * r[0] / r[1] : null, s: st && st[2] >= .95 ? 100 * st[0] / st[1] : null }; }, v = yrs.map(one);
       return `<p class="meta" style="margin:6px 0 0"><b>Turnout</b> (ballots ÷ registered voters): ${yrs.map((y, i) => `${y} <b>${v[i].v == null ? "–" : pct(v[i].v)}</b>${v[i].s != null ? ` <span class="mut">(AZ ${pct(v[i].s)})</span>` : ""}`).join(" · ")}${v.some(x => x.v == null) ? `<br><span class="mut" style="font-size:12px">– means the county results for that year lack turnout counts for much of this ${unit(lv)} (Maricopa and La Paz in 2022, Pinal in 2024).</span>` : ""}</p>`; })() : ""}
@@ -1595,6 +1635,7 @@ function recentPanel(lv, d, p) {
   if (own) { const tot = own[own.length - 1].total, c = own.slice(0, -1);
     h += `<div style="font-weight:600;font-size:14px;margin-top:12px">${lv === "cd" ? "U.S. House" : "State Senate"} race, 2026</div><ul class="l">${c.map(x => `<li><span>${esc(x.n)}${x.p ? ` <span class="tag">${esc(x.p)}</span>` : ""}</span><span>${fmt(x.v)} · ${share(x.v, tot)}</span></li>`).join("")}</ul>`; }
   h += measuresHTML(lv, lv === "co" ? p.name : String(d));
+  if (lv === "co") h += countyCities(p.name);
   return h + `<p class="note" style="margin:6px 0 0">Shares are of all votes cast for that office in the ${unit(lv)}, from certified county canvass results added up by precinct. Minor-party and write-in votes make up the rest. Margin is the Democrat's share minus the Republican's; the shift compares it with the 2024 presidential margin in the same ${unit(lv)}.</p>`;
 }
 
@@ -2364,11 +2405,66 @@ ES_SUB.push([/^(Elementary|High school|Unified \(K–12\)) · (\d+%) of the area
   [/^(Coal|Natural gas|Nuclear|Solar|Hydro|Wind|Battery storage) (\d+%)$/, (m, k, p) => `${{ Coal: "Carbón", "Natural gas": "Gas natural", Nuclear: "Nuclear", Solar: "Solar", Hydro: "Hidroeléctrica", Wind: "Eólica", "Battery storage": "Baterías" }[k]} ${p}`],
   [/^people killed in ([\d,]+) crashes over 5 years$/, "personas murieron en $1 choques en 5 años"], [/^Power plants located here · (\d+)$/, "Plantas de energía ubicadas aquí · $1"], [/^deaths a year per 100,000 residents · Arizona ([\d.]+)$/, "muertes al año por 100,000 residentes · Arizona $1"],
   [/^All (\d+) schools$/, "Las $1 escuelas"], [/^Its own plants made (\d+%) as much electricity as it sold; it buys the rest on contract or the wholesale market\.$/, "Sus propias plantas generaron el $1 de la electricidad que vendió; compra el resto por contrato o en el mercado mayorista."]);
+// ---------- Spanish for city profiles ----------
+Object.assign(ES_EXACT, {
+  "Population": "Población", "Trends": "Tendencias", "Data table": "Tabla de datos", "Income": "Ingresos", "Unemployment": "Desempleo", "New homes permitted": "Viviendas nuevas autorizadas", "Property tax": "Impuesto a la propiedad",
+  "Internet access": "Acceso a internet", "Crashes": "Choques", "Health of adults": "Salud de los adultos", "Official website": "Sitio web oficial", "City council and board meetings": "Reuniones del concejo y juntas",
+  "Council meetings and agendas": "Reuniones y agendas del concejo", "Representative": "Representante", "Senator": "Senador(a)", "None": "Ninguna", "Ballot measure": "Medida electoral", "Statewide race": "Contienda estatal",
+  "Governor": "Gobernador(a)", "Attorney General": "Fiscal General", "Secretary of State": "Secretario(a) de Estado", "State Treasurer": "Tesorero(a) estatal", "Superintendent of Public Instruction": "Superintendente de Instrucción Pública",
+  "State Mine Inspector": "Inspector(a) estatal de minas", "Corporation Commission (two seats, all votes)": "Comisión de Corporaciones (dos escaños, todos los votos)",
+  "Construction": "Construcción", "Manufacturing": "Manufactura", "Retail": "Comercio minorista", "Wholesale": "Comercio mayorista", "Health care": "Atención médica", "Education": "Educación", "Hotels & restaurants": "Hoteles y restaurantes",
+  "Finance & insurance": "Finanzas y seguros", "Professional services": "Servicios profesionales", "Management of companies": "Administración de empresas", "Administrative & support": "Servicios administrativos y de apoyo",
+  "Public administration": "Administración pública", "Other services": "Otros servicios", "Utilities": "Servicios públicos",
+  "Specialties, compared with Arizona overall:": "Especialidades, comparadas con Arizona en general:", "Legislative districts · share of the city's area": "Distritos legislativos · proporción del área de la ciudad",
+  "School districts that serve this city": "Distritos escolares que atienden esta ciudad", "City retail sales tax collected, by fiscal year": "Impuesto municipal sobre ventas recaudado, por año fiscal", "city retail sales tax collected": "impuesto municipal sobre ventas recaudado",
+  "city tax on groceries (the state and county don't tax them)": "impuesto municipal sobre alimentos (el estado y el condado no los gravan)", "all of this city": "toda esta ciudad", "The rest of this city is outside any managed area.": "El resto de esta ciudad está fuera de cualquier área de manejo.",
+  "No reported water-use data for this city; outside the AMAs, Arizona doesn't require users to report how much water they pump.": "No hay datos reportados de uso de agua para esta ciudad; fuera de las AMA, Arizona no exige reportar cuánta agua se bombea.",
+  "No facilities here report to EPA's greenhouse gas program.": "Ninguna instalación de aquí reporta al programa de gases de efecto invernadero de la EPA.", "Air quality and weather couldn't be loaded right now.": "No se pudo cargar la calidad del aire ni el clima ahora.",
+  "Weather alerts couldn't be loaded right now.": "No se pudieron cargar las alertas del clima ahora.", "Live from": "En vivo de", "Election recap": "Resumen electoral", "One-page summary": "Resumen de una página",
+  "Download data (CSV)": "Descargar datos (CSV)", "Election results (CSV)": "Resultados electorales (CSV)", "every 2026 race, measure and turnout": "cada contienda, medida y participación de 2026",
+});
+ES_SUB.push([/^Economy · jobs located in (.+) \((\d{4})\)$/, "Economía · empleos ubicados en $1 ($2)"], [/^Transportation · (.+)$/, "Transporte · $1"],
+  [/^Hearings of committees that (.+)'s state senators or representatives sit on, from azleg\.gov agendas\.$/, "Audiencias de los comités de los que forman parte los senadores o representantes estatales de $1, según las agendas de azleg.gov."],
+  [/^No committee hearings are scheduled for (.+)'s legislators right now\. The 58th Legislature convenes January 11, 2027; agendas are usually posted a few days before each hearing\.$/, "No hay audiencias de comités programadas ahora para los legisladores de $1. La 58.ª Legislatura se reúne el 11 de enero de 2027; las agendas suelen publicarse unos días antes de cada audiencia."],
+  [/^State legislators · (\d+)th Legislature, (\d)nd Regular Session \((\d{4})\)$/, "Legisladores estatales · $1.ª Legislatura, $2.ª sesión ordinaria ($3)"],
+  [/^Turnout ([\d.]+%) \(([\d,]+) of ([\d,]+) registered\)\. /, "Participación $1 ($2 de $3 inscritos). "], [/Shift from President 2024 to Governor 2026: ([\d.]+) points toward (Democrats|Republicans)\./, (m, a, b) => `Cambio de presidente 2024 a gobernador 2026: ${a} puntos hacia los ${b === "Democrats" ? "demócratas" : "republicanos"}.`],
+  [/^Yes ([\d.]+%)$/, "Sí $1"], [/^statewide ([\d.]+%)$/, "en el estado $1"], [/^(Served|Underserved|Unserved) ([\d.]+%)$/, (m, k, p) => ({ Served: "Con servicio", Underserved: "Servicio insuficiente", Unserved: "Sin servicio" }[k]) + " " + p],
+  [/^Incorporated (\d{4}) ·$/, "Incorporada en $1 ·"], [/^Near (.+) · checked (.+) Arizona time$/, "Cerca de $1 · revisado a las $2, hora de Arizona"], [/^Sales tax · as of (.+)$/, "Impuesto sobre ventas · al $1"],
+  [/^Sales tax collected · fiscal year (.+)$/, "Impuesto sobre ventas recaudado · año fiscal $1"], [/^(.+) posts its meeting notices and agendas on its own website\.$/, "$1 publica sus avisos de reuniones y agendas en su propio sitio web."],
+  [/^Find meeting agendas on (.+)'s website$/, "Buscar agendas de reuniones en el sitio web de $1"], [/^(.+) County average, all taxing districts combined \((\d{4})\)$/, "Promedio del Condado de $1, todos los distritos fiscales juntos ($2)"],
+  [/^2026 elections in (.+)$/, "Elecciones de 2026 en $1"], [/^Routes that pass through this city, /, "Rutas que pasan por esta ciudad, "], [/^Since (\d{4}): average income per return (up|down) (\d+%)$/, (m, y, d, p) => `Desde ${y}: ingreso promedio por declaración ${d === "up" ? "subió" : "bajó"} ${p}`]);
+Object.assign(ES_EXACT, { "What changed since 2024:": "Qué cambió desde 2024:", "Registered": "Inscritos", "Hobbs": "Hobbs", "Shift since 2024": "Cambio desde 2024", "City or town": "Ciudad o pueblo" });
+ES_SUB.push([/^the vote moved ([\d.]+) points toward (Democrats|Republicans), from (.+) for president to (.+) for governor\. Turnout went from ([\d.]+%) to ([\d.]+%)(, the usual midterm drop)?(, and the registration edge went from (.+) to (.+))?\.$/,
+  (m, a, b, c, d, t1, t2, mid, x, r1, r2) => `el voto se movió ${a} puntos hacia los ${b === "Democrats" ? "demócratas" : "republicanos"}, de ${c} para presidente a ${d} para gobernador. La participación pasó de ${t1} a ${t2}${mid ? ", la caída habitual de una elección intermedia" : ""}${x ? `, y la ventaja de registro pasó de ${r1} a ${r2}` : ""}.`],
+  [/^Cities and towns in (.+) County, 2026$/, "Ciudades y pueblos del Condado de $1, 2026"], [/^([\d.]+) toward (D|R)$/, "$1 hacia $2"]);
+Object.assign(ES_EXACT, { "Show which precincts cross the city line": "Mostrar qué distritos electorales cruzan el límite de la ciudad", "Hide the city's precincts": "Ocultar los distritos electorales de la ciudad" });
+ES_SUB.push([/^From the (\d+) voting precincts? with residents inside (.+) \((.+) County precinct map and 2026 canvass results\)\. (\d+) of them cross the city line; their votes are split by where residents live \(2020 Census blocks\), assuming voters in a precinct vote alike, so these totals are estimates\. Democrat and Republican shares are of all votes for each office\.$/,
+  "De los $1 distritos electorales con residentes dentro de $2 (mapa de distritos del Condado de $3 y escrutinio de 2026). $4 de ellos cruzan el límite de la ciudad; sus votos se reparten según dónde viven los residentes (bloques del Censo 2020), suponiendo que los votantes de un distrito votan igual, así que estos totales son estimaciones. Los porcentajes demócrata y republicano son de todos los votos para cada cargo."],
+  [/^From the county's precinct results, split by where residents live\. Click a city to open it\.$/, "De los resultados por distrito electoral del condado, repartidos según dónde viven los residentes. Haga clic en una ciudad para abrirla."]);
+Object.assign(ES_EXACT, { "Show the city's precincts on the map": "Mostrar en el mapa los distritos electorales de la ciudad", "City of Tempe": "Ciudad de Tempe",
+  "Smaller public utilities, co-ops and irrigation districts also serve pockets of the county; see the county profile for the list.": "Empresas públicas más pequeñas, cooperativas y distritos de riego también atienden partes del condado; vea el perfil del condado para la lista.",
+  "The busiest counted stretch of each road inside this city, with the change from 2024. ADOT counts state highways and any road carrying 10,000+ vehicles a day.": "El tramo con más tráfico contado de cada vía dentro de esta ciudad, con el cambio desde 2024. ADOT cuenta las carreteras estatales y cualquier vía con más de 10,000 vehículos al día.",
+  "Census Bureau estimates for July 1 of each year. Figures before 2020 come from the 2010s estimates, so the line can step slightly at 2020.": "Estimaciones de la Oficina del Censo al 1 de julio de cada año. Las cifras antes de 2020 vienen de las estimaciones de la década de 2010, así que la línea puede dar un pequeño salto en 2020.",
+  "Whole-AMA totals reported to the Arizona Department of Water Resources, not just this city. One acre-foot is about 326,000 gallons, roughly what three Arizona households use in a year.": "Totales de toda la AMA reportados al Departamento de Recursos Hídricos de Arizona, no solo de esta ciudad. Un acre-pie son unos 326,000 galones, más o menos lo que usan tres hogares de Arizona en un año.",
+  "District-wide figures. Spending is current operating spending per student in fiscal 2020, the newest federal school finance data. In much of Arizona, separate elementary and high school districts serve the same area.": "Cifras de todo el distrito. El gasto es el gasto operativo por estudiante del año fiscal 2020, los datos federales de finanzas escolares más recientes. En gran parte de Arizona, distritos de primaria y de preparatoria separados atienden la misma área.",
+  "Jobs located in the city, where people work, not where they live (Census Bureau LEHD, 2024). \"×\" marks industries the city has more of than Arizona as a whole.": "Empleos ubicados en la ciudad, donde la gente trabaja, no donde vive (LEHD de la Oficina del Censo, 2024). \"×\" marca las industrias que la ciudad tiene en mayor proporción que Arizona en general.",
+  "Population: U.S. Census Bureau estimate as of July 1, 2025. Area from the city's incorporated boundary; district shares are by area. City meetings come from the Legistar Web API for cities that use it.": "Población: estimación de la Oficina del Censo de EE. UU. al 1 de julio de 2025. Área según el límite incorporado de la ciudad; las proporciones de distritos son por área. Las reuniones municipales vienen de la API web de Legistar para las ciudades que la usan.",
+  "from hotels and motels": "de hoteles y moteles", "from restaurants and bars": "de restaurantes y bares", "alerts and": "alertas y" });
+ES_SUB.push([/^From the (\d+) voting precincts? with residents inside (.+) \((.+) County precinct map and 2026 canvass results\)\. All of them lie inside the city\. Democrat and Republican shares are of all votes for each office\.$/,
+    "De los $1 distritos electorales con residentes dentro de $2 (mapa de distritos del Condado de $3 y escrutinio de 2026). Todos están dentro de la ciudad. Los porcentajes demócrata y republicano son de todos los votos para cada cargo."],
+  [/^Rutas que pasan por esta ciudad, from each agency's published schedule \(GTFS\) via the BTS National Transit Map\.$/, "Rutas que pasan por esta ciudad, según el horario publicado de cada agencia (GTFS) a través del National Transit Map de BTS."],
+  [/^\(([\d.]+)× the state's share\)([.,])$/, "($1× la proporción estatal)$2"], [/^growth since the 2020 Census \(([\d,]+)\)$/, "crecimiento desde el Censo 2020 ($1)"],
+  [/^city tax on hotel stays \((.+) extra\), on top of state and county$/, "impuesto municipal sobre hospedaje ($1 adicional), además del estatal y del condado"],
+  [/^city's own rate per \$100 of assessed value, (\d{4}) \(primary (.+) \+ secondary (.+)\)$/, "tasa propia de la ciudad por cada $$100 de valor tasado, $1 (primaria $2 + secundaria $3)"],
+  [/^([\d.]+%) of ([\d,]+) homes and businesses can get 100\/20 Mbps or faster; ([\d,]+) can't\.$/, "$1 de $2 hogares y negocios pueden obtener 100/20 Mbps o más; $3 no pueden."],
+  [/^Arizona Department of Revenue assessment roll(?: and (.+) County adopted rates)?\. Search an address in (.+) for the combined rate there\.$/, (m, c, t) => `Registro de avalúos del Departamento de Ingresos de Arizona${c ? ` y tasas adoptadas por el Condado de ${c}` : ""}. Busque una dirección en ${t} para ver la tasa combinada allí.`],
+  [/^Schools are placed by their address; students may live elsewhere\.(?: (\d+) online schools? with an office here (?:is|are) left out, since they enroll students statewide\.)? Sources:$/, (m, n) => `Las escuelas se ubican por su dirección; los estudiantes pueden vivir en otro lugar.${n ? ` Se omite${n > 1 ? "n" : ""} ${n} escuela${n > 1 ? "s" : ""} en línea con oficina aquí, porque inscriben estudiantes de todo el estado.` : ""} Fuentes:`],
+  [/^(\d+) rail stations here: (.+)$/, "$1 estaciones de tren aquí: $2"], [/^apartments and other multi-unit · (\d{4}):$/, "apartamentos y otras viviendas multifamiliares · $1:"]);
 const ES_PH = { "Search an address, city, county, legislator or district": "Busque una dirección, ciudad, condado, legislador o distrito", "Find a layer (e.g. bus, heat, schools)": "Buscar una capa (p. ej., autobús, calor, escuelas)" };
 function watchSpanishUI() {
   document.documentElement.lang = "es";
   const roots = [document.querySelector("header"), $("layers"), $("dtdock"), $("legend"), $("hits")].filter(Boolean);
-  const run = () => { roots.forEach(toSpanish); document.querySelectorAll(".dtabs-in, .ptop, #dp-overview, #dp-heat, #dp-taxes, #dp-transport, #dp-housing, #dp-water, #dp-economy, #dp-health, #dp-energy, #dp-schools, #dp-legislation, #panel .phead, #panel .back").forEach(toSpanish);
+  const run = () => { roots.forEach(toSpanish); document.querySelectorAll(".dtabs-in, .ptop, #dp-overview, #dp-heat, #dp-taxes, #dp-transport, #dp-housing, #dp-water, #dp-economy, #dp-health, #dp-energy, #dp-schools, #dp-legislation, #panel .phead, #panel .back").forEach(toSpanish); if (S.city) toSpanish($("panel"));
     document.querySelectorAll("[placeholder]").forEach(e => { if (ES_PH[e.placeholder]) e.placeholder = ES_PH[e.placeholder]; }); };
   run(); const ob = new MutationObserver(() => { ob.disconnect(); run(); [...roots, $("panel")].forEach(r => ob.observe(r, { childList: true, subtree: true })); });
   [...roots, $("panel")].forEach(r => ob.observe(r, { childList: true, subtree: true }));
@@ -2846,7 +2942,7 @@ function txBlock(lv, key, unitW) {
       ${li("Average refund", s.refund, az && az.refund, $$)}
       ${li("Owe money when they file", s.owe, az && az.owe, P)}</tbody></table>`;
   h += txTrendBlock(lv, key, unitW === "city" ? key : unitW === "county" ? key + " County" : "This " + unitW);
-  h += `<p class="note" style="margin:4px 0 10px">IRS Statistics of Income, individual returns (Form 1040) for tax year ${yr}.${lv === "co" ? " County totals come straight from the IRS county file." : ` Built from the IRS ZIP code file: each ZIP code is split between ${unitW}s by where its residents live (2020 Census blocks).`}${s.cov != null && s.cov < .97 ? ` The IRS doesn't publish small or mostly P.O.-box ZIP codes, so these figures cover the ${Math.round(100 * s.cov)}% of residents who live in ZIP codes it does publish.` : ""} "Income tax" is federal income tax after credits; Arizona's own income tax is a flat 2.5% for everyone.</p>`;
+  h += `<p class="note" style="margin:4px 0 10px">IRS Statistics of Income, individual returns (Form 1040) for tax year ${yr}.${lv === "co" ? " County totals come straight from the IRS county file." : ` Built from the IRS ZIP code file: each ZIP code is split between ${unitW === "city" ? "cities" : unitW + "s"} by where its residents live (2020 Census blocks).`}${s.cov != null && s.cov < .97 ? ` The IRS doesn't publish small or mostly P.O.-box ZIP codes, so these figures cover the ${Math.round(100 * s.cov)}% of residents who live in ZIP codes it does publish.` : ""} "Income tax" is federal income tax after credits; Arizona's own income tax is a flat 2.5% for everyone.</p>`;
   return h;
 }
 function salesBlock(lv, i, coName) {

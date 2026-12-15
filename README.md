@@ -174,6 +174,15 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - **Precincts in the address comparison:** each compared address shows its precinct's governor result, turnout and
   shift since 2024.
 - **Spanish Heat and Taxes tabs:** with Español on, these two profile tabs are translated as well.
+- **Spanish city profiles:** with Español on, city profiles are translated too (headings, election results, notes
+  and sources). Names of schools, employers and plants stay as published.
+- **Precincts that cross a city line:** the city's 2026 election section has a button that outlines its precincts on
+  the map. Solid outlines lie wholly inside; dashed orange ones cross the line and are shaded by the share of their
+  residents inside the city, which is the share of their votes counted for it.
+- **Cities in each county:** a county's election section lists its cities and towns with registration, turnout,
+  Hobbs's share and the shift since 2024. Click one to open it.
+- **What changed since 2024:** each district and county's election section opens with two sentences on the shift
+  from the 2024 presidential vote to the 2026 governor's race, turnout and the registration edge.
 - **Rank summary:** "Copy summary" in the Rank table copies a short written summary (top three, bottom three, middle
   value) with a link to that ranking.
 - **Representatives in Spanish, and for all saved places:** the representatives card has an Español / English switch
