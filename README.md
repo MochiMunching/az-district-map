@@ -333,6 +333,31 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   file's own last-updated date, flags ones older than usual and shows the latest automatic update runs from GitHub.
 - **Simpler wording:** Display and accessibility › Simpler wording gives short, rounded "In brief" summaries and
   one-sentence explanations, in English and Spanish.
+
+### Round 7
+- **Counties in 2018 and 2020:** the Governor 2018 and President 2020 colourings work for counties too (county lines
+  didn't change), so the election timeline runs 2018–2026 at every level.
+- **Who won the old districts:** each district lists the 2018 State House and 2020 State Senate (or U.S. House)
+  winners in the old districts its residents came from, starring anyone who represents it now. The 2020 statewide
+  results file has no State House rows, so 2018 is used for the House.
+- **Turnout, 2018–2026:** a chart of turnout against the state in each district's and county's election section, with
+  the gap in the latest year. 2018 and 2020 come from the old districts (estimated for today's lines through the
+  crosswalk, shown hollow); years whose counted precincts cover under 90% of the votes are left out.
+- **Collection editing:** the collection maker lists every place and area with an include box, a name field, a note and
+  up/down buttons; a received collection has "Edit and reshare".
+- **Annotation styles:** text size for labels, dashed arrows and circles, filled circles, and a Select tool to drag an
+  annotation to a new spot or delete it.
+- **Questions and voice:** typing a question ("Who is my state senator in Tempe?", "Who represents Flagstaff?") offers
+  a plain spoken-style answer with Read aloud; browsers with speech recognition get a 🎤 button in the search box.
+- **Describe the map:** a "Describe the map" link under the legend reads out what the colouring shows, the highest and
+  lowest areas and where the top and bottom quarters are; screen readers hear it whenever the colouring changes.
+- **Email the digest:** "This week" can be emailed to yourself (your mail app opens with it filled in) or copied, and
+  can come weekly or monthly.
+- **What changed in the data:** the daily update records what changed in each run (new hearings and dates, money and
+  registration totals, updated datasets) in `data/changelog.json` (`scripts/changelog.py`), shown under Tools and
+  `#changes`. It starts recording from the next run.
+- **Walk sheets:** a precinct box's "Walk sheet (print)" prints the precinct outline over the street map with its
+  registered voters, turnout and governor result, and a checklist of its named streets (from OpenStreetMap).
 - **Rank summary:** "Copy summary" in the Rank table copies a short written summary (top three, bottom three, middle
   value) with a link to that ranking.
 - **Representatives in Spanish, and for all saved places:** the representatives card has an Español / English switch

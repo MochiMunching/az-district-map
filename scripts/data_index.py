@@ -5,7 +5,7 @@ def main():
     out = []
     for root, _, names in os.walk("data"):
         for n in sorted(names):
-            if not n.endswith(".json") or n == "files.json": continue
+            if not n.endswith(".json") or n in ("files.json", "changelog_state.json"): continue
             p = os.path.join(root, n); row = {"f": os.path.relpath(p, "data").replace(os.sep, "/"), "kb": round(os.path.getsize(p) / 1024)}
             try:   # the file's own "updated" date, where it has one
                 d = json.load(open(p, encoding="utf-8"))

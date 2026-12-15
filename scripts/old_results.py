@@ -32,7 +32,8 @@ RACES = [("gov18", 2018, "governor", r"garcia", r"ducey", "Governor 2018", "Garc
 JUNK = re.compile(r"^(write[- ]?ins?|over ?votes?|under ?votes?|total|times )", re.I)
 
 def main(local=None):
-    out = {"races": [{"k": k, "label": l, "d": dn, "r": rn} for k, _, _, _, _, l, dn, rn in RACES], "ld": defaultdict(dict), "cd": defaultdict(dict), "statewide": {},
+    out = {"races": [{"k": k, "label": l, "d": dn, "r": rn} for k, _, _, _, _, l, dn, rn in RACES], "ld": defaultdict(dict), "cd": defaultdict(dict), "co": defaultdict(dict), "statewide": {},
+           "turnout": {}, "winners": {"ld": defaultdict(dict), "cd": defaultdict(dict)},
            "source": "OpenElections precinct results (county official canvasses), 2018 and 2020 general elections, summed to the districts used then"}
     for y, f in FILES.items():
         rows = rows_for(y, local)
@@ -45,25 +46,53 @@ def main(local=None):
             if o == "u.s. house" and "cd" not in dist[k]: dist[k]["cd"] = int(m.group())
         for key, ry, office, dp, rp, *_ in RACES:
             if ry != y: continue
-            acc = {"ld": defaultdict(lambda: [0, 0, 0]), "cd": defaultdict(lambda: [0, 0, 0])}; tot = [0, 0, 0]
+            acc = {"ld": defaultdict(lambda: [0, 0, 0]), "cd": defaultdict(lambda: [0, 0, 0]), "co": defaultdict(lambda: [0, 0, 0])}; tot = [0, 0, 0]
             for r in rows:
                 if (r.get("office") or "").strip().lower() != office: continue
                 c = (r.get("candidate") or "").strip()
                 if not c or JUNK.match(c): continue
                 v = val(r["votes"]); side = 0 if re.search(dp, c, re.I) else 1 if re.search(rp, c, re.I) else None
                 k = (r["county"].strip().title(), r["precinct"].strip())
-                for lv in ("ld", "cd"):
-                    n = dist[k].get(lv)
+                for lv in ("ld", "cd", "co"):
+                    n = k[0] if lv == "co" else dist[k].get(lv)
                     if n is None: continue
                     a = acc[lv][n]; a[2] += v
                     if side is not None: a[side] += v
                 tot[2] += v
                 if side is not None: tot[side] += v
             out["statewide"][key] = tot
-            for lv in ("ld", "cd"):
+            for lv in ("ld", "cd", "co"):
                 for n, a in acc[lv].items(): out[lv][str(n)][key] = a
             print(key, "statewide D", tot[0], "R", tot[1], "total", tot[2], "| LDs", len(acc["ld"]), "CDs", len(acc["cd"]))
-    out["coverage"] = {lv: {k: round(sum(v[k][2] for v in out[lv].values() if k in v) / out["statewide"][k][2], 3) for k in out["statewide"]} for lv in ("ld", "cd")}
+        # turnout: ballots and registered voters from precincts that report both, with the share of the top race's votes they cover
+        top = "governor" if y == 2018 else "president"; tv = defaultdict(int); bt = defaultdict(lambda: [0, 0])
+        for r in rows:
+            o = (r.get("office") or "").strip().lower(); k = (r["county"].strip().title(), r["precinct"].strip())
+            if o == "ballots cast": bt[k][0] += val(r["votes"])
+            elif o == "registered voters": bt[k][1] += val(r["votes"])
+            elif o == top and not JUNK.match((r.get("candidate") or "").strip()): tv[k] += val(r["votes"])
+        T = {lv: defaultdict(lambda: [0, 0, 0, 0]) for lv in ("ld", "cd", "co", "state")}
+        for k, v in tv.items():
+            ok = bt[k][0] > 0 and bt[k][1] > 0
+            for lv in T:
+                n = "AZ" if lv == "state" else k[0] if lv == "co" else dist[k].get(lv)
+                if n is None: continue
+                a = T[lv][n]; a[3] += v
+                if ok: a[0] += bt[k][0]; a[1] += bt[k][1]; a[2] += v
+        out["turnout"][str(y)] = {lv: {str(n): [a[0], a[1], round(a[2] / a[3], 3) if a[3] else 0] for n, a in m.items()} for lv, m in T.items()}
+        print(y, "statewide turnout coverage", out["turnout"][str(y)]["state"])
+        # who won each old district's own seats (State Senate, the two State House seats, U.S. House)
+        for lv, office, seats, tag in (("ld", "state senate", 1, "sen"), ("ld", "state representative", 2, "rep"), ("cd", "u.s. house", 1, "ush")):
+            by = defaultdict(lambda: defaultdict(int)); party = {}
+            for r in rows:
+                if (r.get("office") or "").strip().lower() != office: continue
+                m = re.search(r"\d+", r.get("district") or ""); c = (r.get("candidate") or "").strip()
+                if not m or not c or JUNK.match(c): continue
+                by[int(m.group())][c] += val(r["votes"]); pt = (r.get("party") or "").strip().upper(); party[c] = {"DEMOCRATIC": "DEM", "REPUBLICAN": "REP", "LIBERTARIAN": "LBT", "GREEN": "GRN"}.get(pt.replace(" PARTY", ""), pt[:3]) or party.get(c, "")
+            for n, cs in by.items():
+                tw = sorted(cs.items(), key=lambda x: -x[1])[:seats]
+                out["winners"][lv][str(n)][f"{tag}{str(y)[2:]}"] = [[re.sub(r"^(\S+),\s*(.+)$", r"\2 \1", c).title(), party.get(c, "")] for c, _ in tw]
+    out["coverage"] = {lv: {k: round(sum(v[k][2] for v in out[lv].values() if k in v) / out["statewide"][k][2], 3) for k in out["statewide"]} for lv in ("ld", "cd", "co")}
     print("share of votes placed in a district:", out["coverage"])
     json.dump(out, open("data/old_results.json", "w"), separators=(",", ":"))
 

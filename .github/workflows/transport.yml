@@ -84,6 +84,9 @@ jobs:
           test -f data/crosswalk.json || python scripts/crosswalk.py
           test -f data/old_results.json || python scripts/old_results.py
         continue-on-error: true
+      - name: Change log (compares with the last commit)
+        run: python scripts/changelog.py
+        continue-on-error: true
       - name: List the data files for offline packs
         run: python scripts/data_index.py
       - name: Refresh the JSON API
