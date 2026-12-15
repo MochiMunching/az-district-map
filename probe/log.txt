@@ -1,0 +1,2 @@
+block weights unavailable, using precinct centres: No module named 'requests'
+71 cities; ['Phoenix', 'Tucson', 'Mesa', 'Scottsdale', 'Gilbert', 'Chandler', 'Peoria', 'Glendale'] missing: ['Apache Junction', 'Casa Grande', 'Coolidge', 'Eagar', 'Eloy', 'Florence', 'Kearny', 'Mammoth', 'Maricopa', 'Nogales', 'Parker', 'Patagonia', 'Quartzsite', 'San Luis', 'Somerton', 'Springerville', 'St Johns', 'Superior', 'Wellton', 'Yuma']
