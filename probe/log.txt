@@ -1,9 +1,22 @@
-?JurisdictionId=0&Page=20&startYear=2025&endYear=2026&Name=1~101696&TablePage=1&TableLength=25&ChartName=20&IsLessActive=false&ShowOfficeHolder=false 200 {"data":[],"draw":"1","recordsFiltered":0,"recordsTotal":0}
-
-?Page=20&startYear=2025&endYear=2026&JurisdictionId=0&Name=1~101696&ChartName=20 200 {"data":[],"draw":"1","recordsFiltered":0,"recordsTotal":0}
-
-?Page=20&startYear=2025&endYear=2026&JurisdictionId=0|Page&Name=1~101696&ChartName=20 200 {"data":[],"draw":"1","recordsFiltered":0,"recordsTotal":0}
-
-?JurisdictionId=0&Page=20&startYear=2026&endYear=2026&Name=1~101696&ChartName=20&IsLessActive=false&ShowOfficeHolder=false 200 {"data":[],"draw":"1","recordsFiltered":0,"recordsTotal":0}
-
-no GetParameters in html
+101696 20 startYear=2025&endYear=2026 200 {"data":[],"draw":"1","recordsFiltered":0,"recordsTotal":0}
+101696 20 startYear=2023&endYear=2026 200 {"data":[],"draw":"1","recordsFiltered":0,"recordsTotal":0}
+101696 20 startYear=2026&endYear=2026 200 {"data":[],"draw":"1","recordsFiltered":0,"recordsTotal":0}
+101696 21 startYear=2025&endYear=2026 200 {"data":[],"draw":"1","recordsFiltered":0,"recordsTotal":0}
+101696 21 startYear=2023&endYear=2026 200 {"data":[],"draw":"1","recordsFiltered":0,"recordsTotal":0}
+101696 21 startYear=2026&endYear=2026 200 {"data":[],"draw":"1","recordsFiltered":0,"recordsTotal":0}
+101696 24 startYear=2025&endYear=2026 200 {"data":[],"draw":"1","recordsFiltered":0,"recordsTotal":0}
+101696 24 startYear=2023&endYear=2026 200 {"data":[],"draw":"1","recordsFiltered":0,"recordsTotal":0}
+101696 24 startYear=2026&endYear=2026 200 {"data":[],"draw":"1","recordsFiltered":0,"recordsTotal":0}
+201800057 20 startYear=2025&endYear=2026 200 {"data":[],"draw":"1","recordsFiltered":0,"recordsTotal":0}
+201800057 20 startYear=2023&endYear=2026 200 {"data":[],"draw":"1","recordsFiltered":0,"recordsTotal":0}
+201800057 20 startYear=2026&endYear=2026 200 {"data":[],"draw":"1","recordsFiltered":0,"recordsTotal":0}
+201800057 21 startYear=2025&endYear=2026 200 {"data":[],"draw":"1","recordsFiltered":0,"recordsTotal":0}
+201800057 21 startYear=2023&endYear=2026 200 {"data":[],"draw":"1","recordsFiltered":0,"recordsTotal":0}
+201800057 21 startYear=2026&endYear=2026 200 {"data":[],"draw":"1","recordsFiltered":0,"recordsTotal":0}
+201800057 24 startYear=2025&endYear=2026 200 {"data":[],"draw":"1","recordsFiltered":0,"recordsTotal":0}
+201800057 24 startYear=2023&endYear=2026 200 {"data":[],"draw":"1","recordsFiltered":0,"recordsTotal":0}
+201800057 24 startYear=2026&endYear=2026 200 {"data":[],"draw":"1","recordsFiltered":0,"recordsTotal":0}
+export CSV 200 text/csv 0 
+export Excel 200 application/json; charset=utf-8 2 ""
+export 1 200 application/json; charset=utf-8 2 ""
+export 2 200 application/json; charset=utf-8 2 ""
