@@ -1,2 +1,2 @@
-block weights unavailable, using precinct centres: No module named 'pypdf'
-71 cities; ['Phoenix', 'Tucson', 'Mesa', 'Scottsdale', 'Gilbert', 'Chandler', 'Peoria', 'Glendale'] missing: ['Apache Junction', 'Casa Grande', 'Coolidge', 'Eagar', 'Eloy', 'Florence', 'Kearny', 'Mammoth', 'Maricopa', 'Nogales', 'Parker', 'Patagonia', 'Quartzsite', 'San Luis', 'Somerton', 'Springerville', 'St Johns', 'Superior', 'Wellton', 'Yuma']
+blocks: 107938 precincts with people: 1486
+72 cities (population-weighted)
