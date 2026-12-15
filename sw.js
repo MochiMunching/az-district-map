@@ -1,7 +1,7 @@
 // Service worker: the app works offline with the data you've already opened.
 // The page itself is fetched fresh when online (so updates show up), with the cached copy as a fallback.
 // Data files are served from the cache straight away and refreshed in the background.
-const VERSION = "azmap-v3";
+const VERSION = "azmap-v4";
 const SHELL = ["./", "index.html", "leaflet.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 const CORE = ["ld", "cd", "co", "counties", "meta", "states", "cities", "tribal", "econ", "elections", "hearings", "localgov", "city_info", "council_meetings", "population", "city_trends", "city_economy", "news"].map(n => `data/${n}.json`);
 
@@ -37,4 +37,10 @@ self.addEventListener("fetch", e => {
 });
 // tell open pages that a data file changed since it was cached, so they can offer a reload
 const tell = msg => self.clients.matchAll({ type: "window" }).then(cs => cs.forEach(c => c.postMessage(msg)));
+// weekly digest reminder for the installed app (Chrome and Edge periodic background sync)
+self.addEventListener("periodicsync", e => {
+  if (e.tag !== "weekly-digest") return;
+  e.waitUntil(self.registration.showNotification("Arizona district map: this week", { body: "Hearings, election dates and changes at your saved places", icon: "icons/icon-192.png", tag: "weekly-digest", data: { url: "./?source=app#home" } }));
+});
+self.addEventListener("notificationclick", e => { e.notification.close(); e.waitUntil(self.clients.matchAll({ type: "window" }).then(cs => cs.length ? cs[0].focus() : self.clients.openWindow((e.notification.data || {}).url || "./"))); });
 self.addEventListener("message", e => { if (e.data === "skipWaiting") self.skipWaiting(); });

@@ -79,6 +79,11 @@ jobs:
       - name: Previous district lines (only when missing)
         run: test -f data/districts_2012.json || python scripts/districts_2012.py
         continue-on-error: true
+      - name: Old-to-new district crosswalk and 2018/2020 results on the old lines (only when missing)
+        run: |
+          test -f data/crosswalk.json || python scripts/crosswalk.py
+          test -f data/old_results.json || python scripts/old_results.py
+        continue-on-error: true
       - name: List the data files for offline packs
         run: python scripts/data_index.py
       - name: Refresh the JSON API

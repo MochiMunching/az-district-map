@@ -8,6 +8,23 @@ from taxes import query
 
 TW = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2010/MapServer"
 
+def area(r): return sum(r[i][0] * r[i + 1][1] - r[i + 1][0] * r[i][1] for i in range(len(r) - 1)) / 2
+
+def inside(pt, r):
+    x, y = pt; c = False
+    for i in range(len(r) - 1):
+        (x1, y1), (x2, y2) = r[i], r[i + 1]
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1: c = not c
+    return c
+
+def esri_to_geojson(rings):
+    """ESRI rings: outer rings run clockwise (negative area), holes counter-clockwise; each hole goes with the outer ring around it."""
+    outer = [[r] for r in rings if area(r) <= 0] or [[r] for r in rings]
+    for h in (r for r in rings if area(r) > 0 and len(outer) and any(area(q) <= 0 for q in rings)):
+        for poly in outer:
+            if inside(h[0], poly[0]): poly.append(h); break
+    return {"type": "Polygon", "coordinates": outer[0]} if len(outer) == 1 else {"type": "MultiPolygon", "coordinates": outer}
+
 def fc(layer, key):
     feats = query(f"{TW}/{layer}", {"where": "STATE='04'", "outFields": "*", "returnGeometry": "true", "outSR": "4326", "maxAllowableOffset": "0.0015", "geometryPrecision": "4"})
     out = []
@@ -17,7 +34,7 @@ def fc(layer, key):
         try: d = int(str(d).lstrip("0") or 0)
         except ValueError: continue
         if not rings or not d: continue
-        out.append({"type": "Feature", "properties": {"district": d}, "geometry": {"type": "Polygon" if len(rings) == 1 else "MultiPolygon", "coordinates": rings if len(rings) == 1 else [[r] for r in rings]}})
+        out.append({"type": "Feature", "properties": {"district": d}, "geometry": esri_to_geojson(rings)})
     print(layer, len(out), "districts", sorted(f["properties"]["district"] for f in out))
     return {"type": "FeatureCollection", "features": sorted(out, key=lambda f: f["properties"]["district"])}
 

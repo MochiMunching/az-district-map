@@ -307,6 +307,32 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - **Offline pack:** Tools › Offline pack downloads every data file (about 16 MB) plus the bus and rail timetables for
   the counties you pick into a separate cache the app uses without a signal, kept current when online
   (`scripts/data_index.py` → `data/files.json`).
+
+### Round 6
+- **Before the 2022 redistricting:** each legislative and congressional district's election section shows which
+  2012–2022 districts its residents lived in (2020 Census blocks placed in both maps, `scripts/crosswalk.py` →
+  `data/crosswalk.json`), with the old district's 2020 vote and where the old district's residents live now.
+- **2018 and 2020 on the old lines:** "Governor 2018 (old lines)" and "President 2020 (old lines)" colour the
+  2012–2022 districts by those results (`scripts/old_results.py` → `data/old_results.json`, county canvasses via
+  OpenElections; statewide totals match the certified results). The election timeline now runs 2018, 2020, 2022,
+  2024, 2026. Hovering today's districts in those modes shows the IRC's recount of the same races on today's lines.
+- **Collection maps:** a collection opens as a map with numbered pins (Open as a map, `?embed=1#col~…`) or prints as
+  a one-page map with its list (Print map).
+- **Shared annotations:** collections and embed codes can carry your map annotations, so everyone sees the same
+  marked-up map; "Save to this device" adds them to yours.
+- **Keyboard map navigation:** with the map focused, the arrow keys move between districts (each announced for screen
+  readers with what the map's colour shows), Enter opens one, Shift plus arrows pans and + / − zoom.
+- **High-contrast map:** Display and accessibility › High-contrast map draws thicker, darker outlines, stronger fills
+  and bolder labels.
+- **This week:** a weekly digest of hearings for followed legislators, the next two weeks' dates and changes at saved
+  places, shown once a week when there's something new, with an optional notification (the installed app can also
+  remind weekly through the browser's periodic background sync where supported).
+- **Compare my places:** pick two to four saved addresses for the side-by-side address comparison, which now also
+  shows how each precinct voted on the ballot measures.
+- **Data freshness:** Tools › Data freshness (`#sources`, linked from every profile's sources note) lists each data
+  file's own last-updated date, flags ones older than usual and shows the latest automatic update runs from GitHub.
+- **Simpler wording:** Display and accessibility › Simpler wording gives short, rounded "In brief" summaries and
+  one-sentence explanations, in English and Spanish.
 - **Rank summary:** "Copy summary" in the Rank table copies a short written summary (top three, bottom three, middle
   value) with a link to that ranking.
 - **Representatives in Spanish, and for all saved places:** the representatives card has an Español / English switch
