@@ -259,6 +259,29 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   outline) to download or share.
 - **Saved places: what changed:** each saved address's legislators, members-elect, U.S. House member and upcoming
   hearings, compared with the last look; changes add to the count on the Tools button.
+
+### Round 4 (navigation, phones, accessibility)
+- **Home:** a start screen (header › Home, or `#home`) with saved places, followed legislators and their next
+  hearing, the next calendar dates and quick links. It opens when the map loads without a link to a specific view;
+  untick "Show this page when the map opens" to skip it.
+- **Phones:** below 860 px wide the side panel is a bottom sheet over a full-height map. Drag the handle, or tap it to
+  cycle peek, half and full height; opening a district raises it to half.
+- **Jump to anything:** press `/` or Ctrl+K (⌘K) for a command palette: districts (try "LD 8"), counties, cities,
+  candidates, legislators, saved places, tools, map colours and layers. Arrow keys and Enter.
+- **Compare two map colourings:** Tools › Compare two map colourings draws a second colouring on the right of a
+  draggable divider (arrow keys work on it), for example President 2024 against Governor 2026.
+- **Transfers and any destination:** the transit tool plans trips with up to one transfer (within a fifth of a mile,
+  10 minutes' wait assumed) to any searched address or saved place.
+- **Guided tours:** three short walkthroughs (Who represents me?, How did my district vote?, Find your way around the
+  map) that highlight each control in turn.
+- **Notes:** 📝 Note on districts, cities, candidates and saved places, kept on the device, listed under Tools › My
+  notes (with a CSV download) and added to that place's CSV downloads and booklet.
+- **Booklet:** Print › Booklet makes a cover with the share image, a contents list and your note, then every tab on its
+  own page; choose "Save as PDF" in the print dialog.
+- **Colour-blind-safe colours and patterns:** in Display and accessibility, orange-and-blue in place of red-and-blue
+  (and blue in place of green), and hatching where the Republican won on the election maps and precincts.
+- **Top donors** are not included: See The Money's transaction tables didn't return data to automated requests, so
+  candidate pages still link there for donors.
 - **Rank summary:** "Copy summary" in the Rank table copies a short written summary (top three, bottom three, middle
   value) with a link to that ranking.
 - **Representatives in Spanish, and for all saved places:** the representatives card has an Español / English switch

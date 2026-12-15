@@ -258,6 +258,17 @@ details.alld>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0
 .gl{all:unset;cursor:pointer;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1px solid var(--mut);color:var(--mut);font-size:11px;font-weight:700;margin-left:5px;vertical-align:1px}.gl:hover,.gl:focus-visible{background:var(--soft);color:inherit}
 .drawbar{position:absolute;z-index:1200;left:50%;top:10px;transform:translateX(-50%);background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px #0003;padding:6px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
 #upd{position:fixed;z-index:3000;left:50%;bottom:18px;transform:translateX(-50%);background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px #0003;padding:8px 12px;display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:12px}.hcard{border:1px solid var(--line);border-radius:10px;padding:4px 14px 10px}.hcard h3{margin-top:10px}.hrow{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--line);font-size:14px}.hrow:last-of-type{border:0}.hsearch{display:flex;flex-wrap:wrap;gap:8px}.hlinks{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}kbd{font:11px/1 ui-monospace,monospace;border:1px solid var(--line);border-radius:4px;padding:2px 5px}
+.palwrap{align-items:flex-start!important;padding-top:12vh!important}.pal{padding:10px}.pal input{width:100%;font-size:17px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit}.pal ul{list-style:none;margin:8px 0 0;padding:0;max-height:52vh;overflow:auto}.pal li{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:6px;cursor:pointer}.pal li[aria-selected=true],.pal li:hover{background:var(--soft)}.pal li small{color:var(--mut);white-space:nowrap}.pal-h{font-size:12px;margin-top:6px}
+.swbar{position:absolute;z-index:1200;left:50%;bottom:22px;transform:translateX(-50%);background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px #0003;padding:6px 10px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px;max-width:92%}.swbar select{max-width:260px}
+.swh{position:absolute;z-index:1150;top:0;bottom:0;width:4px;margin-left:-2px;background:#13202b;cursor:ew-resize;touch-action:none}.swh i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#13202b;color:#fff;border-radius:14px;padding:4px 8px;font-style:normal;font-size:14px}.swh:focus-visible{outline:3px solid #c0622b}
+.tourring{position:fixed;z-index:4000;border:3px solid #c0622b;border-radius:10px;box-shadow:0 0 0 9999px #0004;pointer-events:none;transition:all .2s}.tourbub{position:fixed;z-index:4001;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px #0004;padding:10px 14px;font-size:14px}.tourbub p{margin:6px 0 10px}.tourb{display:flex;gap:8px;align-items:center}
+.hsw{display:inline-block;width:14px;height:10px;margin-right:4px;vertical-align:-1px;background:repeating-linear-gradient(135deg,#e58a80 0 3px,#0006 3px 4px)}
+.bkcover{display:none}body.pr-booklet .bkcover{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;margin:8px 0 18px;break-after:page}body.pr-booklet .bkcover img{width:100%;border:1px solid #ccc}body.pr-booklet .dpane{break-before:page}
+#sheetH{display:none}
+@media(max-width:860px){body.sheet main{display:block!important}body.sheet .mapwrap{height:calc(100dvh - var(--hh,120px))}body.sheet #panel{position:fixed;left:0;right:0;bottom:0;height:var(--sh,38dvh);z-index:1050;overflow:auto;background:var(--bg);border-radius:14px 14px 0 0;box-shadow:0 -6px 24px #0003;border-top:1px solid var(--line);transition:height .2s ease;padding-top:14px;overscroll-behavior:contain}
+  body.sheet #sheetH{display:block;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--sh,38dvh) - 18px);z-index:1060;width:72px;height:22px;cursor:ns-resize;touch-action:none;transition:bottom .2s ease;background:none;border:0}body.sheet #sheetH::after{content:"";display:block;width:44px;height:5px;margin:8px auto;border-radius:3px;background:var(--mut);opacity:.6}
+  body.sheet.dragging #panel,body.sheet.dragging #sheetH{transition:none}body.printing #panel{position:static!important;height:auto!important;box-shadow:none}body.printing #sheetH{display:none!important}}
 .adtools{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:13px}.cgrp{margin:6px 0;line-height:1.7}.cbar{display:inline-block;width:80px;height:8px;background:var(--soft);border-radius:4px;vertical-align:middle;overflow:hidden}.cbar i{display:block;height:100%;background:#6b5b95}
 .emb-o{display:flex;flex-wrap:wrap;gap:12px;font-size:14px}.emb-o select{margin-left:4px}
 .drawsheet{position:absolute;inset:0;z-index:1100;cursor:crosshair;touch-action:none}
@@ -275,11 +286,16 @@ body.embed header,body.embed #panel,body.embed #dtdock,body.embed #showPanel{dis
 <header>
   <h1>Arizona district map<small>Full-resolution IRC boundaries · 30 legislative, 9 congressional districts</small></h1>
   <div class="ctl">
+    <button class="pbtn" id="homeBtn" aria-label="Home"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2 7.5 8 2.5l6 5M3.5 6.5V13.5h3.5v-4h2v4h3.5V6.5"/></svg>Home</button>
     <button class="pbtn" id="themeBtn" aria-label="Switch colour theme"></button>
     <button class="pbtn" id="shareBtn" title="Copy a link to exactly this view: map position, layers, colours and what's open"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 9.5a3 3 0 0 0 4.2 0l2.3-2.3a3 3 0 0 0-4.2-4.2l-.9.9M9.5 6.5a3 3 0 0 0-4.2 0L3 8.8A3 3 0 0 0 7.2 13l.9-.9"/></svg>Share</button>
     <button class="pbtn" id="langBtn" data-noes title="Español / English">Español</button>
     <details class="pmenu" id="toolsMenu"><summary class="pbtn" aria-label="Tools"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 4h12M2 8h12M2 12h12"/></svg>Tools<span class="tbadge" id="toolsNew" hidden></span></summary><div style="left:0;right:auto;min-width:260px">
       <button data-tool="ballot">My 2026 ballot<small>every contest for an address, printable</small></button>
+      <button data-tool="palette">Jump to anything<small>type a name: press / or Ctrl+K anywhere</small></button>
+      <button data-tool="swipe">Compare two map colourings<small>drag a divider between two maps</small></button>
+      <button data-tool="tours">Guided tours<small>step-by-step walkthroughs</small></button>
+      <button data-tool="notes">My notes<small>notes on places, districts and candidates</small></button>
       <button data-tool="where">Where to vote<small>voting locations near an address, with directions</small></button>
       <button data-tool="cal">Election calendar<small>upcoming dates, calendar files, reminders</small></button>
       <button data-tool="cands">2026 candidates<small>a page for every candidate</small></button>
@@ -349,7 +365,7 @@ body.embed header,body.embed #panel,body.embed #dtdock,body.embed #showPanel{dis
 <main>
   <nav id="dtdock" role="tablist" aria-label="District profile" aria-orientation="vertical"></nav>
   <div class="mapwrap"><div id="map"></div><div id="legend"></div><div id="status">Loading map data…</div><button class="pbtn" id="showPanel" aria-label="Show side panel"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 5 8l5 5"/></svg>Show panel</button></div>
-  <aside id="panel"></aside>
+  <aside id="panel"></aside><button id="sheetH" aria-label="Resize the panel (drag, or press to cycle sizes)"></button>
 </main>
 <script src="leaflet.js"></script>
 <script>
@@ -387,7 +403,7 @@ function applyTheme(t) {
 $("themeBtn").onclick = () => { const t = isDark() ? "light" : "dark"; store("azmap-theme", t); applyTheme(t); };
 applyTheme(store("azmap-theme"));
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => applyTheme());
-const hideBtn = pr => `<div class="ptop">${pr ? `<button class="pbtn" id="cmpBtn" title="Compare this with another district or county"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3h5v10H2zM9 3h5v10H9z"/></svg>Compare</button>` : ""}${pr ? `<details class="pmenu"><summary class="pbtn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6V2h8v4M4 12H2.5V6.5h11V12H12M4 9.5h8V14H4z"/></svg>Print</summary><div><button data-print="summary">One-page summary<small>key facts, people and results</small></button><button data-print="recap">Election recap<small>every 2026 race, measure and turnout</small></button>${pr === 2 ? `<button data-print="full">Full profile<small>every tab, several pages</small></button>` : ""}<button data-csv="1">Download data (CSV)<small>every measure, as a spreadsheet</small></button><button data-csv="elec">Election results (CSV)<small>races, measures, turnout, registration</small></button></div></details>` : ""}<button class="pbtn" id="hidePanel" aria-label="Hide side panel">Hide panel<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3l5 5-5 5"/></svg></button></div>`;
+const hideBtn = pr => `<div class="ptop">${pr ? `<button class="pbtn" id="noteBtn" title="A private note on this place, kept on this device">📝 ${typeof notes === "function" && notes()[noteKey()] ? "Note ✓" : "Note"}</button>` : ""}${pr ? `<button class="pbtn" id="cmpBtn" title="Compare this with another district or county"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3h5v10H2zM9 3h5v10H9z"/></svg>Compare</button>` : ""}${pr ? `<details class="pmenu"><summary class="pbtn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6V2h8v4M4 12H2.5V6.5h11V12H12M4 9.5h8V14H4z"/></svg>Print</summary><div><button data-print="summary">One-page summary<small>key facts, people and results</small></button><button data-print="recap">Election recap<small>every 2026 race, measure and turnout</small></button><button data-print="booklet">Booklet (save as PDF)<small>cover card, every tab and your note</small></button>${pr === 2 ? `<button data-print="full">Full profile<small>every tab, several pages</small></button>` : ""}<button data-csv="1">Download data (CSV)<small>every measure, as a spreadsheet</small></button><button data-csv="elec">Election results (CSV)<small>races, measures, turnout, registration</small></button></div></details>` : ""}<button class="pbtn" id="hidePanel" aria-label="Hide side panel">Hide panel<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3l5 5-5 5"/></svg></button></div>`;
 function setPanel(open) {
   document.querySelector("main").classList.toggle("collapsed", !open); store("azmap-panel", open ? "open" : "closed");
   setTimeout(() => { map.invalidateSize(); if (S.layers.ld) { lockView(); labelVis(); } }, 280);
@@ -612,6 +628,7 @@ async function load(name) {
       Object.assign(f.properties, { pop_est: c.pop, growth: c.growth_pct }, c.latino != null ? { latino: c.latino, white: c.white, black: c.black, asian: c.asian, native: c.native } : {}); }
     if (PO.counties_vintage) CO_MODES.push("latino", "native", "white", "growth"); else if (PO.cities_vintage) CO_MODES.push("growth");
     $("status").remove(); build(); S.ready = true; setTimeout(() => { followBadge(); checkReminders(); watchCheck(false).catch(() => {}); }, 0); need("calendar");
+    if (!location.hash && !EMBED && store("azmap-home") !== "off" && !new URLSearchParams(location.search).get("focus")) setTimeout(() => { if (!location.hash) openHome(); }, 400);
     { const q = new URLSearchParams(location.search); if (q.get("source") === "app" && !location.hash && store("azmap-last") && !/^#(reps|addr)~/.test(store("azmap-last"))) history.replaceState(null, "", store("azmap-last")); if (q.get("focus") === "search") setTimeout(() => $("q").focus(), 300); } const V = readView(); route(); applyView(V);
   } catch (e) { $("status").textContent = "Couldn't load the map data (" + e.message + ")."; }
 })();
@@ -794,7 +811,8 @@ function labelVis() {
 }
 function distStyle(p) {
   const sel = S.sel && S.sel[0] === S.level && S.sel[1] === p.district;
-  return { color: TC().border, weight: 1, opacity: .8, fillColor: MODES[S.mode].color(p), fillOpacity: tiles ? .3 : (S.sel && !sel ? TC().dim : TC().fill) };
+  let fc = MODES[S.mode].color(p); if (typeof cbCol === "function") { fc = cbCol(fc); if (disp().pat && PARTY_MODES.includes(S.mode) && p.el && p.el[S.mode] && p.el[S.mode][1] > p.el[S.mode][0]) fc = hatch(fc); }
+  return { color: TC().border, weight: 1, opacity: .8, fillColor: fc, fillOpacity: tiles ? .3 : (S.sel && !sel ? TC().dim : TC().fill) };
 }
 function restyle() { S.layers[S.level].setStyle(f => distStyle(f.properties)); legend(); }
 function tip(lv, p) { const m = MODES[S.mode]; return `<b>${esc(sname(lv, p))}</b> · ${fmt(p.pop)} people` + (m.val ? `<br>${esc(m.val(p))}` : ""); }
@@ -802,6 +820,7 @@ function legend() {
   const m = MODES[S.mode]; setTimeout(() => { const L0 = $("legend"); if (!L0.querySelector(".tl")) L0.insertAdjacentHTML("beforeend", timelineHTML()); }, 0);
   $("legend").innerHTML = m.ramp ? `<b>${esc(m.label)}</b><div class="ramp" style="background:linear-gradient(90deg,${m.ramp.join(",")})"></div><div class="ends">${m.ends.map(e => `<span>${esc(e)}</span>`).join("")}</div>`
     : `<b>${S.level === "co" ? "Counties" : NAME[S.level] + "s"}</b><div class="ends" style="margin-top:4px">Click a ${unit(S.level)} for its profile</div>`;
+  if (typeof cbLegend === "function") { cbLegend($("legend")); if (disp().pat && PARTY_MODES.includes(S.mode)) $("legend").insertAdjacentHTML("beforeend", `<div class="ends" style="margin-top:4px"><span><i class="hsw"></i>hatched: the Republican won</span></div>`); }
 }
 function setLevel(lv, quiet) {
   S.level = lv; $("bLD").setAttribute("aria-pressed", lv === "ld"); $("bCD").setAttribute("aria-pressed", lv === "cd"); $("bCO").setAttribute("aria-pressed", lv === "co");
@@ -824,7 +843,7 @@ function select(lv, d, zoom) {
   S.sel = [lv, d]; const f = feat(lv, d);
   S.hi.clearLayers().addData(f); restyle();
   if (zoom) map.flyToBounds(L.geoJSON(f).getBounds(), { padding: [30, 30], maxZoom: 12, duration: 0.8 });
-  setHash(); panel(); if (innerWidth <= 860 && zoom !== false) $("panel").scrollIntoView({ behavior: "smooth" });
+  setHash(); panel(); if (innerWidth <= 860 && zoom !== false) setSheet("half");
 }
 // a click on a city or tribal land opens the district underneath it
 const inRing = (x, y, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
@@ -1817,13 +1836,15 @@ function printProfile(mode) {
   const head = document.createElement("div"); head.id = "pvhead";
   head.innerHTML = `<div><h1>${esc(title)}</h1><div class="pvsub">${esc(sub.trim())}</div><div class="pvsub">${mode === "full" ? "Full profile" : "Summary"} · printed ${new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })} · ${esc(location.href.replace(/^https?:\/\//, ""))}</div></div>${outlineSVG(f, dots)}`;
   let wrap = null;
+  const bk = S.booklet; S.booklet = null;
+  if (bk) { head.insertAdjacentHTML("beforeend", `<div class="bkcover"><img src="${bk.img}" alt="${esc(title)} summary card"><div class="bktoc"><b>Contents</b><ol>${[...P.querySelectorAll(".dpane")].filter(x => x.id !== "dp-env" && x.querySelector("h3, h2")).map(x => `<li>${esc((x.querySelector("h3, h2") || {}).textContent || "")}</li>`).join("")}</ol>${bk.note ? `<b>Your note</b><p style="white-space:pre-wrap">${esc(bk.note)}</p>` : ""}</div></div>`); }
   if (mode === "summary") { wrap = document.createElement("div"); wrap.id = "pvwrap"; wrap.append(head); wrap.insertAdjacentHTML("beforeend", summaryHTML()); document.body.append(wrap); }
   else (P.querySelector(".phead") || P).prepend(head);
   const panes = [...P.querySelectorAll(".dpane")], was = panes.map(x => x.hidden), shut = [...P.querySelectorAll("details:not([open])")];
   if (mode === "full") { panes.forEach(x => x.hidden = x.id === "dp-env" || (x.id === "dp-votes" && !(S.data.bills && S.data.bills.bills))); shut.forEach(d => d.open = true); }
-  document.body.classList.add("printing", "pr-" + mode);
+  document.body.classList.add("printing", "pr-" + mode); if (bk) document.body.classList.add("pr-booklet");
   const done = () => { head.remove(); if (wrap) wrap.remove(); panes.forEach((x, j) => x.hidden = was[j]); shut.forEach(d => d.open = false);
-    document.body.classList.remove("printing", "pr-summary", "pr-full"); window.removeEventListener("afterprint", done); };
+    document.body.classList.remove("printing", "pr-summary", "pr-full", "pr-booklet"); window.removeEventListener("afterprint", done); };
   window.addEventListener("afterprint", done);
   setTimeout(() => window.print(), 60);
 }
@@ -1848,7 +1869,7 @@ function electionCSV() {   // one spreadsheet of the election figures for the op
   } else return;
   csvDownload(rows, `${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-election-results.csv`);
 }
-document.addEventListener("click", e => { const b = e.target.closest("[data-print]"); if (b) { b.closest("details").open = false; b.dataset.print === "recap" ? electionRecap() : printProfile(b.dataset.print); }
+document.addEventListener("click", e => { const b = e.target.closest("[data-print]"); if (b) { b.closest("details").open = false; b.dataset.print === "recap" ? electionRecap() : b.dataset.print === "booklet" ? printBooklet() : printProfile(b.dataset.print); }
   else document.querySelectorAll("details.pmenu[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
 // ---------- compare two districts or counties side by side ----------
 function openCompare(lv, a, b) {
@@ -2554,7 +2575,9 @@ Object.assign(ES_EXACT, { "Tools": "Herramientas", "My 2026 ballot": "Mi boleta 
   "Display and accessibility": "Pantalla y accesibilidad", "larger text, high contrast, less motion": "texto más grande, alto contraste, menos movimiento", "Embed this view": "Insertar esta vista", "code for another website": "código para otro sitio web",
   "Compare with another precinct": "Comparar con otro precinto", "✉ Write or call": "✉ Escribir o llamar", "☆ Follow": "☆ Seguir", "★ Following": "★ Siguiendo", "Larger text": "Texto más grande", "High contrast": "Alto contraste", "Less motion": "Menos movimiento",
   "Panel, header and cards at 115%": "Panel, encabezado y tarjetas al 115%", "Darker text, stronger lines and outlines": "Texto más oscuro, líneas y contornos más marcados", "Jump instead of animated zooms": "Saltar en lugar de acercamientos animados",
-  "Copy code": "Copiar código", "Where to vote": "Dónde votar", "voting locations near an address, with directions": "lugares de votación cerca de una dirección, con indicaciones", "Election calendar": "Calendario electoral", "upcoming dates, calendar files, reminders": "próximas fechas, archivos de calendario, recordatorios",
+  "Copy code": "Copiar código", "Jump to anything": "Ir a cualquier cosa", "type a name: press / or Ctrl+K anywhere": "escriba un nombre: pulse / o Ctrl+K", "Compare two map colourings": "Comparar dos coloreados del mapa", "drag a divider between two maps": "arrastre un divisor entre dos mapas",
+  "Guided tours": "Recorridos guiados", "step-by-step walkthroughs": "recorridos paso a paso", "My notes": "Mis notas", "notes on places, districts and candidates": "notas sobre lugares, distritos y candidatos", "Home": "Inicio",
+  "Booklet (save as PDF)": "Folleto (guardar como PDF)", "cover card, every tab and your note": "portada, cada pestaña y su nota", "📝 Note": "📝 Nota", "📝 Note ✓": "📝 Nota ✓", "Colour-blind-safe colours": "Colores aptos para daltonismo", "Patterns on election maps": "Tramas en los mapas electorales", "Where to vote": "Dónde votar", "voting locations near an address, with directions": "lugares de votación cerca de una dirección, con indicaciones", "Election calendar": "Calendario electoral", "upcoming dates, calendar files, reminders": "próximas fechas, archivos de calendario, recordatorios",
   "2026 candidates": "Candidatos de 2026", "a page for every candidate": "una página por candidato", "Transit from an address": "Transporte desde una dirección", "direct buses and trains to downtowns": "autobuses y trenes directos a los centros",
   "Comment on a public meeting": "Comentar en una reunión pública", "hearings and council meetings near you": "audiencias y reuniones del concejo cerca de usted", "Share image": "Imagen para compartir", "a square card of the open district or city": "una tarjeta cuadrada del distrito o ciudad abierto",
   "Saved places: what changed": "Lugares guardados: qué cambió", "representatives and hearings at places you saved": "representantes y audiencias en sus lugares guardados", "My ballot": "Mi boleta", "Transit": "Transporte", "Comment on a meeting": "Comentar en una reunión",
@@ -2759,6 +2782,7 @@ function addrRing(m, near) {   // half-mile walking circle and the nearest bus s
 function closeAddrCompare() { const b = $("acmp"); if (b) b.hidden = true; if (/^#addr~/.test(location.hash)) history.replaceState(null, "", location.pathname); setHash(); if (!S.cmp && !S.rank) document.body.classList.remove("cmp-open"); }
 // ---------- download a whole profile as a spreadsheet ----------
 function csvDownload(rows, name) {
+  { const k = typeof noteKey === "function" && noteKey(), n = k && notes()[k]; if (n && !/notes\.csv$/.test(name)) rows = [...rows, [], ["Your note", n.t]]; }
   const q = v => v == null ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
   const blob = new Blob(["﻿" + rows.map(r => r.map(q).join(",")).join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" }), a = document.createElement("a");
   a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -3918,7 +3942,9 @@ function precinctLayer() {
     if (mode === "split" && !S.data.city_results) { need("city_results"); S.pctColOn = null; }
     if (mode === "growth" && !S.data.precinct_change) { need("precinct_change"); S.pctColOn = null; }
     S.layers.precincts.eachLayer(pl => { const res = pctRes(pl.x), c = pctColour(res, mode, pl.x);
-      pl.setStyle({ fillColor: c || "#6b5b95", fillOpacity: c ? .55 : .03 }); }); }
+      let fc = c && cbCol(c); if (fc && disp().pat && (mode === "gov" || mode === "" || mode === "pres24")) { const v = mode === "pres24" ? res && res.p24 : res && res.v && res.v.gov26; if (v && v[1] > v[0]) fc = hatch(fc); }
+      pl.setStyle({ fillColor: fc || "#6b5b95", fillOpacity: c ? .55 : .03 }); }); }
+  cbLegend($("pctLeg"));
   S.layers.precincts.addTo(map);
 }
 // ---------- my precinct: zoom to it and show every 2026 result there ----------
@@ -4418,11 +4444,12 @@ const FLY = { flyTo: map.flyTo, flyToBounds: map.flyToBounds };
 function applyDisplay() { let o = {}; try { o = JSON.parse(store("azmap-display") || "{}"); } catch (e) {}
   document.body.classList.toggle("big", !!o.big); document.body.classList.toggle("hc", !!o.hc); document.body.classList.toggle("calm", !!o.calm);
   map.flyTo = o.calm ? (c, z) => map.setView(c, z, { animate: false }) : FLY.flyTo; map.flyToBounds = o.calm ? (b, op) => map.fitBounds(b, { ...(op || {}), animate: false }) : FLY.flyToBounds;
-  setTimeout(() => map.invalidateSize(), 50); }
+  setTimeout(() => map.invalidateSize(), 50);
+  if (S.layers && S.layers[S.level] && S.data[S.level]) { restyle(); S.pctColOn = null; if (S.layers.precincts && map.hasLayer(S.layers.precincts)) precinctLayer(); if (S.swipe) S.swipe.build(); } }
 function openDisplay() {
   let o = {}; try { o = JSON.parse(store("azmap-display") || "{}"); } catch (e) {} const ck = (k, t, s) => `<label class="dopt"><input type="checkbox" data-dk="${k}"${o[k] ? " checked" : ""}> <b>${t}</b><span class="mut">${s}</span></label>`;
   const box = dlg("display", dtop(T2("Display and accessibility", "Pantalla y accesibilidad"))
-    + `<div class="cmp-scroll">${ck("big", "Larger text", "Panel, header and cards at 115%")}${ck("hc", "High contrast", "Darker text, stronger lines and outlines")}${ck("calm", "Less motion", "Jump instead of animated zooms")}
+    + `<div class="cmp-scroll">${ck("big", "Larger text", "Panel, header and cards at 115%")}${ck("hc", "High contrast", "Darker text, stronger lines and outlines")}${ck("calm", "Less motion", "Jump instead of animated zooms")}${ck("cb", "Colour-blind-safe colours", "Orange and blue instead of red and blue, blue instead of green")}${ck("pat", "Patterns on election maps", "Hatching where the Republican won, so results read without colour")}
       <p><button class="pbtn" id="tblView">Table view of the map</button> <span class="mut">every ${unit(S.level)} with what the map's colours show, readable by screen readers</span></p>
       <p class="note">Keyboard: Tab moves through the controls, Enter opens a district from the table view, Escape closes any box. Settings stay on this device.</p></div>`, 600);
   box.querySelectorAll("[data-dk]").forEach(i => i.onchange = () => { o[i.dataset.dk] = i.checked; store("azmap-display", JSON.stringify(o)); applyDisplay(); });
@@ -4613,7 +4640,7 @@ async function openCandidate(id) {
   const mon = M && (M.candidates || []).filter(x => { const a = x.n.toLowerCase().split(" "), b = c.n.toLowerCase().replace(/["“”].*?["“”]/g, "").split(/\s+/); return a.pop() === b.pop() && a[0] === b[0]; });
   const rows = o => Object.entries(o).sort((a, b) => b[1][0] / b[1][1] - a[1][0] / a[1][1]).map(([k, [v, t]]) => `<tr><td>${esc(isNaN(k) ? k + " County" : "LD " + k)}</td><td>${fmt(v)}</td><td><span class="cbar"><i style="width:${(100 * v / t).toFixed(1)}%"></i></span> ${sh(v, t)}</td></tr>`).join("");
   history.replaceState(null, "", "#cand-" + id);
-  const box = dlg("cand", dtop(esc(c.n), `<button class="pbtn" id="candShare">${T2("Copy link", "Copiar enlace")}</button>`)
+  const box = dlg("cand", dtop(esc(c.n), `<button class="pbtn" id="candNote">📝 ${notes()["cand-" + id] ? "Note ✓" : "Note"}</button><button class="pbtn" id="candShare">${T2("Copy link", "Copiar enlace")}</button>`)
     + `<div class="cmp-scroll"><p class="meta" style="font-size:15px">${esc(c.p || "no party listed")} · ${esc(RACE_NAME(c))} · 2026 · <b>${c.won ? T2("Won", "Ganó") : T2("Did not win", "No ganó")}</b>${c.won && c.office === "State Representative" ? " " + T2("(one of two seats)", "(uno de dos escaños)") : ""}</p>
       <p class="meta">${fmt(c.v)} ${T2("votes", "votos")} · ${sh(c.v, c.t)} ${T2("of all votes in the contest", "de todos los votos de la contienda")}</p>
       <h3>${T2("The whole race", "Toda la contienda")}</h3><table class="cmp-t"><tbody>${all.map(x => `<tr${x.id === c.id ? ' style="font-weight:700"' : ""}><td>${x.won ? "✔ " : ""}<button class="lnk" data-cand="${esc(x.id)}">${esc(x.n)}</button></td><td>${esc(x.p)}</td><td>${fmt(x.v)}</td><td>${sh(x.v, x.t)}</td></tr>`).join("")}</tbody></table>
@@ -4623,7 +4650,7 @@ async function openCandidate(id) {
         : c.office === "U.S. House" ? `<p class="meta">${T2("Federal candidates file with the FEC:", "Los candidatos federales reportan a la FEC:")} <a href="https://www.fec.gov/data/candidates/?q=${encodeURIComponent(c.n)}" target="_blank" rel="noopener">fec.gov ↗</a></p>`
         : `<p class="meta">${M ? T2("No committee matched this name.", "Ningún comité coincide con este nombre.") : T2("Loading…", "Cargando…")} <a href="https://seethemoney.az.gov/" target="_blank" rel="noopener">See The Money ↗</a></p>`}
       <p class="note">${T2("Results: county official canvasses via OpenElections, added up by precinct. County and district figures are this candidate's share of all votes in the contest there.", "Resultados: escrutinios oficiales de los condados vía OpenElections.")}</p></div>`, 760);
-  $("candShare").onclick = () => copyTxt(location.href);
+  $("candShare").onclick = () => copyTxt(location.href); $("candNote").onclick = () => openNote("cand-" + id, c.n);
   box._onclose = () => { if (/^#cand-/.test(location.hash)) setHash(); };
   if (!M) lazy.money && lazy.money.then(() => !box.hidden && openCandidate(id));
 }
@@ -4693,7 +4720,10 @@ async function openTransit(m) {
   box.querySelector(".cmp-scroll").innerHTML = (!ags.length ? `<p class="meta">${T2("No bus or rail stop with a published timetable within half a mile of this address.", "No hay paradas con horario publicado a menos de media milla.")}${nearest ? "" : ""}</p>`
     : `${ok.length ? `<table class="cmp-t"><thead><tr><th>${T2("To", "A")}</th><th>${T2("Ride", "Ruta")}</th><th>${T2("Door to door", "Puerta a puerta")}</th><th>${T2("Next departures", "Próximas salidas")}</th></tr></thead><tbody>${ok.sort((a, b) => a.tot - b.tot).map(x => `<tr><td><b>${esc(x.name)}</b></td><td><span class="trt">${esc(x.r)}</span> ${x.h ? T2("toward", "hacia") + " " + esc(x.h) : ""}<div class="mut">${T2("board at", "suba en")} ${esc(x.from)} · ${x.walk} min ${T2("walk", "a pie")}</div></td><td>~${x.tot} min<div class="mut">${x.ride} min ${T2("riding", "en el vehículo")}</div></td><td>${x.next.length ? x.next.map(hm12).join(" · ") : `<span class="mut">${T2("none later today", "ninguna más hoy")}</span>`}</td></tr>`).join("")}</tbody></table>` : ""}
       ${no.length ? `<p class="meta">${T2("No one-seat ride to", "Sin viaje directo a")} ${no.map(esc).join(", ")}; ${T2("those trips need a transfer.", "esos viajes requieren transbordo.")}</p>` : ""}`)
+    + `<div id="trTo"><h3>${T2("Plan a trip anywhere (one transfer allowed)", "Planear un viaje a cualquier lugar (un transbordo)")}</h3><form style="display:flex;gap:6px"><input id="trQ" placeholder="${T2("Address, place or saved place", "Dirección, lugar o lugar guardado")}" style="flex:1"><button class="pbtn">${T2("Plan", "Planear")}</button></form>
+      <div class="hlinks" style="margin-top:6px">${savedPlaces().filter(p => miAway(p.lat, p.lon, m.lat, m.lon) > .6).slice(0, 4).map(p => `<button class="lnk" data-trd="${p.lat},${p.lon}">${esc(p.label)}</button>`).join("")}${Object.values(DEST).flat().filter(([, la, lo]) => miAway(la, lo, m.lat, m.lon) < 40 && miAway(la, lo, m.lat, m.lon) > .6).map(([n, la, lo]) => `<button class="lnk" data-trd="${la},${lo}">${esc(n)}</button>`).join("")}</div><div id="trRes"></div></div>`
     + `<p class="note">${T2(`Direct rides only (no transfers), from stops within half a mile, assuming ${WALK} minutes to walk a mile. Times are scheduled ${dk === "wkd" ? "weekday" : dk === "sat" ? "Saturday" : "Sunday"} departures from each agency's published timetable (GTFS), not live arrivals.`, "Solo viajes directos, desde paradas a menos de media milla. Horarios programados, no en tiempo real.")}</p>`;
+  if (ags.length) transitTo(m);
 }
 
 // ---------- 7. neighbourhood change: residents and homes 2010 to 2020 ----------
@@ -4725,7 +4755,7 @@ async function openComment(m) {
 }
 
 // ---------- 9. story cards: a shareable image of a district, city or precinct ----------
-async function storyCard(kind) {
+async function storyCanvas() {
   const W = 1080, Hh = 1080, cv = document.createElement("canvas"); cv.width = W; cv.height = Hh; const g = cv.getContext("2d"), dark = isDark();
   const bg = dark ? "#13202b" : "#ffffff", fg = dark ? "#f2f4f6" : "#13202b", mut = dark ? "#a9b4bd" : "#5b6873";
   g.fillStyle = bg; g.fillRect(0, 0, W, Hh); g.fillStyle = "#c0622b"; g.fillRect(0, 0, W, 14);
@@ -4735,7 +4765,7 @@ async function storyCard(kind) {
     if (cp) stats.push([fmt(cp.pop), "residents"]); if (r && r.t[1]) stats.push([(100 * r.t[0] / r.t[1]).toFixed(1) + "%", "turnout, 2026"]); }
   else if (S.sel) { const [lv, d] = S.sel, f = feat(lv, d), p = f.properties; title = dname(lv, p); sub = lv === "ld" ? p.i.members.map(m => m.name).join(" · ") : ""; geom = f; res = { v: { gov26: p.el.gov26 } };
     stats.push([fmt(p.pop), "residents"]); const tn = turnOf(p, "2026"); if (tn) stats.push([tn.toFixed(1) + "%", "turnout, 2026"]); const sh = shiftOf(p); if (sh != null) stats.push([`${Math.abs(sh).toFixed(1)} pts`, `shift toward ${sh >= 0 ? "D" : "R"} since 2024`]); }
-  else return toast(T2("Open a district or city first", "Abra primero un distrito o ciudad"));
+  else return null;
   g.fillStyle = mut; g.font = "600 30px system-ui, sans-serif"; g.fillText("ARIZONA · 2026", 70, 100);
   g.fillStyle = fg; g.font = "700 76px system-ui, sans-serif"; let y = 190; const wrap = (t, f, max, lh) => { g.font = f; const words = t.split(" "); let line = ""; for (const w of words) { if (g.measureText(line + w).width > max && line) { g.fillText(line.trim(), 70, y); y += lh; line = ""; } line += w + " "; } g.fillText(line.trim(), 70, y); y += lh; };
   wrap(title, "700 76px system-ui, sans-serif", 600, 84); if (sub) { g.fillStyle = mut; wrap(sub, "400 30px system-ui, sans-serif", 600, 40); }
@@ -4752,6 +4782,11 @@ async function storyCard(kind) {
   stats.slice(0, 3).forEach((s, i) => { const x = 70 + i * 320; g.fillStyle = fg; g.font = "700 58px system-ui, sans-serif"; g.fillText(s[0], x, y + 40); g.fillStyle = mut; g.font = "400 26px system-ui, sans-serif"; g.fillText(s[1], x, y + 82); });
   g.fillStyle = mut; g.font = "400 24px system-ui, sans-serif"; g.fillText("Sources: county canvasses (OpenElections) · U.S. Census Bureau", 70, Hh - 90);
   g.fillStyle = fg; g.font = "600 28px system-ui, sans-serif"; g.fillText(location.host + location.pathname.replace(/\/$/, "") + (S.city ? "#city-" + citySlug(S.city) : `#${S.sel[0]}-${S.sel[1]}`), 70, Hh - 45);
+  return { cv, title };
+}
+async function storyCard() {
+  const sc = await storyCanvas(); if (!sc) return toast(T2("Open a district or city first", "Abra primero un distrito o ciudad"));
+  const { cv, title } = sc;
   const blob = await new Promise(ok => cv.toBlob(ok, "image/png")), name = title.toLowerCase().replace(/\W+/g, "-") + "-2026.png", file = new File([blob], name, { type: "image/png" });
   const url = URL.createObjectURL(blob);
   const box = dlg("story", dtop(T2("Share image", "Imagen para compartir"), `${navigator.canShare && navigator.canShare({ files: [file] }) ? `<button class="pbtn" id="stShare">${T2("Share", "Compartir")}</button>` : ""}<a class="pbtn" id="stDl" href="${url}" download="${name}">${T2("Download PNG", "Descargar PNG")}</a>`)
@@ -4776,15 +4811,281 @@ async function watchCheck(open) {
   if (open) { store("azmap-watch", JSON.stringify(now)); followBadge();
     dlg("watch", dtop(T2("Saved places: what changed", "Lugares guardados: qué cambió")) + `<div class="cmp-scroll">${diffs.length ? `<table class="cmp-t"><thead><tr><th>${T2("Place", "Lugar")}</th><th>${T2("What", "Qué")}</th><th>${T2("Before", "Antes")}</th><th>${T2("Now", "Ahora")}</th></tr></thead><tbody>${diffs.map(d => `<tr><td>${esc(d.p.label)}</td><td>${esc(d.f)}</td><td class="mut">${esc(d.a)}</td><td><b>${esc(d.b)}</b></td></tr>`).join("")}</tbody></table>`
       : `<p class="meta">${Object.keys(old).length ? T2("Nothing has changed since your last look.", "Nada ha cambiado desde la última vez.") : T2("Watching your saved places from now on.", "Vigilando sus lugares guardados desde ahora.")}</p>`}
-      <table class="cmp-t" style="margin-top:12px"><tbody>${sv.map(p => { const s = now[p.lat.toFixed(5) + "," + p.lon.toFixed(5)]; return `<tr><th scope="row" style="vertical-align:top">${esc(p.label)}</th><td>${Object.entries(s).filter(([, v]) => v).map(([k, v]) => `<div><span class="mut">${esc(k)}:</span> ${esc(v)}</div>`).join("")}</td></tr>`; }).join("")}</tbody></table>
+      <table class="cmp-t" style="margin-top:12px"><tbody>${sv.map(p => { const s = now[p.lat.toFixed(5) + "," + p.lon.toFixed(5)]; return `<tr><th scope="row" style="vertical-align:top">${esc(p.label)}<div><button class="lnk" style="font-weight:400" data-pnote="${p.lat.toFixed(5)},${p.lon.toFixed(5)}|${esc(p.label)}">📝 ${notes()["place-" + p.lat.toFixed(5) + "," + p.lon.toFixed(5)] ? "Note ✓" : "Add a note"}</button></div>${(notes()["place-" + p.lat.toFixed(5) + "," + p.lon.toFixed(5)] || {}).t ? `<div class="mut" style="font-weight:400;white-space:pre-wrap">${esc(notes()["place-" + p.lat.toFixed(5) + "," + p.lon.toFixed(5)].t)}</div>` : ""}</th><td>${Object.entries(s).filter(([, v]) => v).map(([k, v]) => `<div><span class="mut">${esc(k)}:</span> ${esc(v)}</div>`).join("")}</td></tr>`; }).join("")}</tbody></table>
       <p class="note">${T2("Checked against what you saw last time you opened this list, on this device. Tax rates and heat risk for an address are on its card.", "Se compara con la última vez que abrió esta lista en este dispositivo.")}</p></div>`, 760); }
   else if (!Object.keys(old).length) store("azmap-watch", JSON.stringify(now));
   return diffs.length;
 }
 
+// ====================== Round 4: home, mobile sheet, command palette, map swipe, transfers, tours, notes, booklet, colour-blind & patterns ======================
+
+// ---------- notes on places, districts and candidates (this device only) ----------
+const notes = () => { try { return JSON.parse(store("azmap-notes") || "{}"); } catch (e) { return {}; } };
+const noteKey = () => S.city ? "city-" + citySlug(S.city) : S.sel ? `${S.sel[0]}-${S.sel[1]}` : null;
+const noteLabel = () => S.city || (S.sel ? dname(S.sel[0], feat(S.sel[0], S.sel[1]).properties) : "");
+function openNote(key, label) {
+  if (!key) return toast(T2("Open a district, city or candidate first", "Abra primero un distrito, ciudad o candidato"));
+  const N = notes(), cur = N[key] || {};
+  const box = dlg("note", dtop((cur.t ? T2("Your note: ", "Su nota: ") : T2("Add a note: ", "Agregar una nota: ")) + esc(label))
+    + `<div class="cmp-scroll"><textarea id="noteTxt" rows="8" style="width:100%;font:inherit" placeholder="${T2("Anything to remember: who you talked to, what to follow up, why it matters", "Lo que quiera recordar")}">${esc(cur.t || "")}</textarea>
+      <p><button class="pbtn" id="noteSave">${T2("Save", "Guardar")}</button> ${cur.t ? `<button class="lnk" id="noteDel">${T2("Delete note", "Borrar nota")}</button>` : ""}</p>
+      <p class="note">${T2("Notes stay on this device. They're added to the CSV downloads and the booklet for this place.", "Las notas se quedan en este dispositivo.")}${cur.at ? ` ${T2("Last edited", "Editada")} ${esc(new Date(cur.at).toLocaleDateString())}.` : ""}</p></div>`, 560);
+  $("noteTxt").focus();
+  $("noteSave").onclick = () => { const N2 = notes(), t = $("noteTxt").value.trim(); if (t) N2[key] = { t, at: Date.now(), label }; else delete N2[key]; store("azmap-notes", JSON.stringify(N2)); box.hidden = true; toast(T2("Note saved", "Nota guardada")); if (key === noteKey()) panel(); };
+  if ($("noteDel")) $("noteDel").onclick = () => { const N2 = notes(); delete N2[key]; store("azmap-notes", JSON.stringify(N2)); box.hidden = true; if (key === noteKey()) panel(); };
+}
+function openNotes() {
+  closeTools(); const N = Object.entries(notes()).sort((a, b) => b[1].at - a[1].at);
+  const go = k => k.startsWith("cand-") ? `#${k}` : k.startsWith("place-") ? "" : `#${k}`;
+  const box = dlg("notes", dtop(T2("My notes", "Mis notas"), N.length ? `<button class="pbtn" id="notesCsv">${T2("Download (CSV)", "Descargar (CSV)")}</button>` : "")
+    + `<div class="cmp-scroll">${N.length ? `<table class="cmp-t"><tbody>${N.map(([k, v]) => `<tr><th scope="row" style="vertical-align:top;width:32%">${go(k) ? `<a href="${go(k)}" data-x>${esc(v.label || k)}</a>` : esc(v.label || k)}<div class="mut" style="font-weight:400">${esc(new Date(v.at).toLocaleDateString())}</div></th><td style="white-space:pre-wrap">${esc(v.t)}</td><td><button class="lnk" data-noteedit="${esc(k)}">${T2("Edit", "Editar")}</button></td></tr>`).join("")}</tbody></table>`
+      : `<p class="meta">${T2("No notes yet. Use the “Note” button on a district, city or candidate, or on a saved place.", "Aún no hay notas.")}</p>`}</div>`, 720);
+  box.querySelectorAll("[data-noteedit]").forEach(b => b.onclick = () => { const k = b.dataset.noteedit; openNote(k, notes()[k].label); });
+  if ($("notesCsv")) $("notesCsv").onclick = () => csvDownload([["Place", "Key", "Last edited", "Note"], ...N.map(([k, v]) => [v.label, k, new Date(v.at).toISOString().slice(0, 10), v.t])], "my-arizona-map-notes.csv");
+}
+document.addEventListener("click", e => { if (e.target.closest("#noteBtn")) openNote(noteKey(), noteLabel()); const pn = e.target.closest("[data-pnote]"); if (pn) { const [k, l] = pn.dataset.pnote.split("|"); openNote("place-" + k, l); } });
+
+// ---------- home: a start screen with what matters to this visitor ----------
+async function openHome() {
+  closeTools(); history.replaceState(null, "", "#home");
+  if (!S.data.calendar) { need("calendar"); }
+  const sv = savedPlaces(), F = follows(), ev = S.data.calendar ? calEvents().slice(0, 3) : [], N = Object.keys(notes()).length;
+  const card = (t, body) => `<div class="hcard"><h3>${t}</h3>${body}</div>`;
+  const place = p => { const w = whereIs(p.lat, p.lon), ld = w.ld && w.ld.properties, cd = w.cd && w.cd.properties;
+    return `<div class="hrow"><button class="lnk" data-hplace="${p.lat},${p.lon}">${esc(p.label)}</button><span class="mut">${ld ? "LD " + ld.district : ""}${cd ? " · CD " + cd.district : ""}${w.city ? " · " + esc(w.city.properties.name) : ""}</span></div>`; };
+  const H = followedHearings();
+  const box = dlg("home", `<div class="cmp-top"><h2>${T2("Arizona district map", "Mapa de distritos de Arizona")}</h2><div class="cmp-act"><button class="pbtn" data-x>${T2("Go to the map", "Ir al mapa")} →</button></div></div>
+    <div class="cmp-scroll"><div class="hsearch"><button class="pbtn" id="hSearch">🔎 ${T2("Who represents an address?", "¿Quién representa una dirección?")}</button><button class="pbtn" id="hLocate">📍 ${T2("Use my location", "Usar mi ubicación")}</button><button class="pbtn" id="hPalette">⌘ ${T2("Jump to anything", "Ir a cualquier cosa")} <kbd>/</kbd></button></div>
+    <div class="hgrid">
+      ${card(T2("Saved places", "Lugares guardados"), sv.length ? sv.slice(0, 6).map(place).join("") + `<p><button class="lnk" data-tool2="watch">${T2("What changed at these places", "Qué cambió en estos lugares")} →</button></p>` : `<p class="meta">${T2("Search an address and press ☆ Save on its card to keep it here.", "Busque una dirección y pulse ☆ Guardar.")}</p>`)}
+      ${card(T2("Legislators you follow", "Legisladores que sigue"), F.length ? F.map(f => `<div class="hrow"><button class="lnk" data-hld="${f.d}">${esc(f.name)}</button><span class="mut">LD ${f.d}</span></div>`).join("") + `<p class="meta">${H.length ? `${T2("Next hearing", "Próxima audiencia")}: ${esc(hDate(H[0].h.date))} · ${esc(cname(H[0].h))}` : T2("No upcoming hearings for their committees.", "No hay audiencias próximas.")}</p>` : `<p class="meta">${T2("Press ☆ Follow next to a legislator in a district profile.", "Pulse ☆ Seguir junto a un legislador.")}</p>`)}
+      ${card(T2("Coming up", "Próximamente"), ev.length ? ev.map(e => `<div class="hrow"><b>${esc(longDate(e.date))}</b><span>${esc(e.title)}</span></div>`).join("") + `<p><button class="lnk" data-tool2="cal">${T2("Full calendar", "Calendario completo")} →</button></p>` : `<p class="meta">${T2("Loading dates…", "Cargando fechas…")}</p>`)}
+      ${card(T2("Explore", "Explorar"), `<div class="hlinks"><a href="#glance" data-x>${T2("2026 at a glance", "2026 de un vistazo")}</a><button class="lnk" data-tool2="cands">${T2("2026 candidates", "Candidatos de 2026")}</button><button class="lnk" data-tool2="timeline">${T2("Election timeline", "Línea de tiempo")}</button><button class="lnk" data-tool2="swipe">${T2("Compare two map colourings", "Comparar dos coloreados")}</button><button class="lnk" data-tool2="tours">${T2("Guided tours", "Recorridos guiados")}</button>${N ? `<button class="lnk" data-tool2="notes">${T2("My notes", "Mis notas")} (${N})</button>` : ""}</div>`)}
+    </div>
+    <label class="meta" style="display:block;margin-top:12px"><input type="checkbox" id="hStart"${store("azmap-home") === "off" ? "" : " checked"}> ${T2("Show this page when the map opens", "Mostrar esta página al abrir el mapa")}</label></div>`, 900);
+  box._onclose = () => { if (location.hash === "#home") setHash(); };
+  $("hStart").onchange = e => store("azmap-home", e.target.checked ? "on" : "off");
+  $("hSearch").onclick = () => { box.hidden = true; setHash(); $("q").focus(); };
+  $("hLocate").onclick = () => { box.hidden = true; setHash(); locateMe(); };
+  $("hPalette").onclick = () => { box.hidden = true; setHash(); openPalette(); };
+  box.querySelectorAll("[data-hplace]").forEach(b => b.onclick = () => { const [la, lo] = b.dataset.hplace.split(",").map(Number), p = sv.find(x => Math.abs(x.lat - la) < 1e-6 && Math.abs(x.lon - lo) < 1e-6); box.hidden = true; showAddress({ ...p, src: "a saved place" }); });
+  box.querySelectorAll("[data-hld]").forEach(b => b.onclick = () => { box.hidden = true; select("ld", +b.dataset.hld, true); });
+  box.querySelectorAll("[data-tool2]").forEach(b => b.onclick = () => { box.hidden = true; runTool(b.dataset.tool2); });
+  if (!S.data.calendar && lazy.calendar) lazy.calendar.then(() => { if (!box.hidden) openHome(); });
+}
+$("homeBtn").onclick = openHome;
+addEventListener("hashchange", () => { if (location.hash === "#home") openHome(); });
+
+// ---------- command palette: "/" or Ctrl+K to jump to anything ----------
+function paletteItems() {
+  const it = [];
+  document.querySelectorAll("#toolsMenu [data-tool]").forEach(b => { if (!b.hidden) it.push({ t: b.firstChild.textContent.trim(), k: T2("Tool", "Herramienta"), go: () => runTool(b.dataset.tool) }); });
+  it.push({ t: T2("Home", "Inicio"), k: T2("Page", "Página"), go: openHome }, { t: T2("2026 at a glance", "2026 de un vistazo"), k: T2("Page", "Página"), go: () => { location.hash = "#glance"; } },
+    { t: T2("Switch light / dark theme", "Cambiar tema claro / oscuro"), k: T2("Setting", "Ajuste"), go: () => $("themeBtn").click() }, { t: T2("Español / English", "English / Español"), k: T2("Setting", "Ajuste"), go: () => $("langBtn").click() },
+    { t: T2("Copy a link to this view", "Copiar un enlace a esta vista"), k: T2("Action", "Acción"), go: () => $("shareBtn").click() });
+  [...$("mode").options].forEach(o => { if (!o.disabled) it.push({ t: o.textContent.replace(/^Colour: /, ""), k: T2("Map colour", "Color del mapa"), go: () => { $("mode").value = o.value; $("mode").dispatchEvent(new Event("change")); } }); });
+  document.querySelectorAll("#layers label").forEach(l => { const i = l.querySelector("input[data-l]"); if (!i) return; const t = l.textContent.trim().replace(/\s+/g, " ");
+    it.push({ t: (i.checked ? "✓ " : "") + t, k: T2("Map layer", "Capa"), go: () => { i.checked = !i.checked; i.dispatchEvent(new Event("change", { bubbles: true })); } }); });
+  for (const lv of LEVELS) (S.data[lv].features || []).forEach(f => it.push({ t: dname(lv, f.properties), a: lv === "co" ? f.properties.name : `${SHORT[lv]} ${f.properties.district} ${SHORT[lv]}${f.properties.district}`, k: lv === "co" ? T2("County", "Condado") : T2("District", "Distrito"), go: () => select(lv, f.properties.district, true) }));
+  (S.data.cities.features || []).forEach(f => it.push({ t: f.properties.name, k: T2("City or town", "Ciudad o pueblo"), go: () => openCity(f.properties.name, true) }));
+  ((S.data.candidates || {}).candidates || []).forEach(c => it.push({ t: c.n, k: `${T2("Candidate", "Candidato")} · ${RACE_NAME(c)}`, go: () => openCandidate(c.id) }));
+  for (const ld of S.data.ld.features) for (const m of ld.properties.i.members) it.push({ t: m.name, k: `${m.chamber === "S" ? T2("Senator", "Senador(a)") : T2("Representative", "Representante")} · LD ${ld.properties.district}`, go: () => select("ld", ld.properties.district, true) });
+  savedPlaces().forEach(p => it.push({ t: p.label, k: T2("Saved place", "Lugar guardado"), go: () => showAddress({ ...p, src: "a saved place" }) }));
+  return it;
+}
+function openPalette() {
+  closeTools(); if (!S.data.candidates) need("candidates");
+  const all = paletteItems(); let sel = 0, shown = [];
+  const box = dlg("palette", `<div class="pal"><input id="palQ" type="search" autocomplete="off" placeholder="${T2("Jump to a district, city, candidate, legislator, tool, layer or colour…", "Ir a un distrito, ciudad, candidato, herramienta, capa o color…")}" aria-label="Command" role="combobox" aria-expanded="true" aria-controls="palL"><ul id="palL" role="listbox"></ul><div class="mut pal-h">↑ ↓ ${T2("to move", "para mover")} · Enter ${T2("to open", "para abrir")} · Esc ${T2("to close", "para cerrar")}</div></div>`, 620);
+  box.classList.add("palwrap");
+  const draw = () => { const q = $("palQ").value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const esc_ = w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const score = x => { const s = (x.t + " " + (x.a || "") + " " + x.k).toLowerCase(); if (!q.every(w => new RegExp("(^|[^a-z0-9])" + esc_(w)).test(s))) return -1;
+      const full = q.join(" "), t = x.t.toLowerCase(), a = (x.a || "").toLowerCase();
+      return (t === full || a.split(" ").includes(full.replace(" ", "")) || a.startsWith(full) ? 5 : 0) + (t.startsWith(q[0]) ? 2 : 0) + (/Tool|Herramienta/.test(x.k) ? .5 : 0) - t.length / 200; };
+    shown = q.length ? all.map(x => [x, score(x)]).filter(x => x[1] >= 0).sort((a, b) => b[1] - a[1]).slice(0, 12).map(x => x[0]) : all.filter(x => /Tool|Page|Herramienta|Página/.test(x.k)).slice(0, 12);
+    sel = Math.min(sel, Math.max(0, shown.length - 1));
+    $("palL").innerHTML = shown.map((x, i) => `<li role="option" id="palo${i}" aria-selected="${i === sel}" data-pi="${i}"><span>${esc(x.t)}</span><small>${esc(x.k)}</small></li>`).join("") || `<li class="mut">${T2("Nothing matches", "Nada coincide")}</li>`;
+    $("palQ").setAttribute("aria-activedescendant", "palo" + sel); };
+  const run = i => { const x = shown[i]; if (!x) return; box.hidden = true; x.go(); };
+  $("palQ").oninput = () => { sel = 0; draw(); };
+  $("palQ").onkeydown = e => { if (e.key === "ArrowDown") { sel = Math.min(shown.length - 1, sel + 1); draw(); e.preventDefault(); } else if (e.key === "ArrowUp") { sel = Math.max(0, sel - 1); draw(); e.preventDefault(); } else if (e.key === "Enter") { run(sel); e.preventDefault(); } };
+  $("palL").onclick = e => { const li = e.target.closest("[data-pi]"); if (li) run(+li.dataset.pi); };
+  draw(); $("palQ").focus();
+  if (!S.data.candidates && lazy.candidates) lazy.candidates.then(() => { if (!box.hidden) { const q = $("palQ").value; all.push(...paletteItems().filter(x => /Candidat/.test(x.k))); draw(); } });
+}
+addEventListener("keydown", e => {
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
+  if ((e.key === "k" && (e.ctrlKey || e.metaKey)) || (e.key === "/" && !typing)) { e.preventDefault(); openPalette(); }
+});
+
+// ---------- compare two map colourings with a swipe ----------
+function startSwipe(right) {
+  closeTools(); if (S.swipe) stopSwipe();
+  map.createPane("swipe").style.zIndex = 401; const pane = map.getPane("swipe"), rr = L.canvas({ pane: "swipe", padding: .4 });
+  const opts = [...$("mode").options].filter(o => !o.disabled && o.value !== S.mode);
+  const modeB = right || (S.mode === "gov26" ? "pres24" : "gov26");
+  const bar = document.createElement("div"); bar.className = "swbar";
+  bar.innerHTML = `<span><b>${T2("Left", "Izquierda")}:</b> <span id="swA"></span></span><label><b>${T2("Right", "Derecha")}:</b> <select id="swB">${opts.map(o => `<option value="${o.value}"${o.value === modeB ? " selected" : ""}>${esc(o.textContent.replace(/^Colour: /, ""))}</option>`).join("")}</select></label><button class="pbtn" id="swX">${T2("Done", "Listo")}</button>`;
+  const handle = document.createElement("div"); handle.className = "swh"; handle.setAttribute("role", "slider"); handle.setAttribute("aria-label", T2("Divider between the two maps", "Divisor entre los dos mapas")); handle.tabIndex = 0; handle.innerHTML = "<i>⇔</i>";
+  const wrap = document.querySelector(".mapwrap"); wrap.append(bar, handle);
+  S.swipe = { pane, rr, bar, handle, x: .5, mode: modeB, layer: null };
+  const clip = () => { const sz = map.getSize(), nw = map.containerPointToLayerPoint([0, 0]), se = map.containerPointToLayerPoint(sz), x = nw.x + sz.x * S.swipe.x;
+    pane.style.clip = `rect(${nw.y}px, ${se.x}px, ${se.y}px, ${x}px)`; map.getPane("dist").style.clip = `rect(${nw.y}px, ${x}px, ${se.y}px, ${nw.x}px)`; handle.style.left = (100 * S.swipe.x) + "%"; handle.setAttribute("aria-valuenow", Math.round(100 * S.swipe.x)); };
+  const build = () => { if (S.swipe.layer) S.swipe.layer.remove(); const m = MODES[S.swipe.mode];
+    S.swipe.layer = L.geoJSON(S.data[S.level], { renderer: rr, interactive: false, style: f => ({ color: TC().border, weight: 1, opacity: .8, fillColor: cbCol(m.color(f.properties)), fillOpacity: TC().fill }) }).addTo(map);
+    $("swA").textContent = MODES[S.mode].label.split(":")[0]; clip(); };
+  S.swipe.build = build; S.swipe.clip = clip;
+  $("swB").onchange = e => { S.swipe.mode = e.target.value; const n = S.swipe.mode; if (n === "turn26") need("turnout"); if (n === "reg26") need("registration"); if (/^prop/.test(n)) need("measures"); if (n === "money") need("money"); build(); };
+  $("swX").onclick = stopSwipe;
+  let drag = false;
+  handle.addEventListener("pointerdown", e => { drag = true; handle.setPointerCapture(e.pointerId); e.stopPropagation(); });
+  handle.addEventListener("pointermove", e => { if (!drag) return; const r = map.getContainer().getBoundingClientRect(); S.swipe.x = Math.max(.02, Math.min(.98, (e.clientX - r.left) / r.width)); clip(); });
+  handle.addEventListener("pointerup", () => drag = false);
+  handle.addEventListener("keydown", e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { S.swipe.x = Math.max(.02, Math.min(.98, S.swipe.x + (e.key === "ArrowLeft" ? -.05 : .05))); clip(); e.preventDefault(); } });
+  L.DomEvent.disableClickPropagation(handle); L.DomEvent.disableClickPropagation(bar);
+  map.on("move zoom viewreset resize", clip); build();
+}
+function stopSwipe() { if (!S.swipe) return; map.off("move zoom viewreset resize", S.swipe.clip); if (S.swipe.layer) S.swipe.layer.remove(); S.swipe.bar.remove(); S.swipe.handle.remove(); S.swipe.pane.style.clip = ""; map.getPane("dist").style.clip = ""; S.swipe = null; }
+
+// ---------- guided tours ----------
+const TOURS = {
+  reps: { t: ["Who represents me?", "¿Quién me representa?"], steps: [
+    { sel: "#q", t: ["Start by typing a street address here (or a city, county or legislator). Press Enter to look it up.", "Escriba aquí una dirección (o una ciudad, condado o legislador) y pulse Enter."] },
+    { sel: "#map", t: ["The address gets a pin and a card listing its legislative and congressional districts, county, city, heat risk and property tax rate.", "La dirección recibe un marcador y una tarjeta con sus distritos, condado, ciudad, riesgo de calor e impuesto."] },
+    { sel: "#toolsMenu summary", t: ["From the card or Tools you can open “Who represents this address” (every official, federal to precinct), My ballot, Where to vote and Transit.", "Desde la tarjeta o Herramientas puede abrir quién representa la dirección, Mi boleta, Dónde votar y Transporte."] },
+    { sel: "#homeBtn", t: ["Save the address (☆ Save on its card) and it appears on Home, where changes to its representatives are tracked.", "Guarde la dirección y aparecerá en Inicio, donde se siguen los cambios."] } ] },
+  vote: { t: ["How did my district vote?", "¿Cómo votó mi distrito?"], steps: [
+    { sel: ".lvl, #bLD", t: ["Choose legislative districts, congressional districts or counties.", "Elija distritos legislativos, congresionales o condados."], go: () => { if (S.level !== "ld") setLevel("ld"); } },
+    { sel: "#mode", t: ["Colour the map by a result. Here: the 2026 governor race, blue for Hobbs and red for Biggs.", "Coloree el mapa por un resultado: la contienda de gobernador de 2026."], go: () => { $("mode").value = "gov26"; $("mode").dispatchEvent(new Event("change")); } },
+    { sel: "#legend", t: ["The legend explains the colours. Under it, the timeline steps through 2022, 2024 and 2026.", "La leyenda explica los colores; debajo, la línea de tiempo recorre 2022, 2024 y 2026."] },
+    { sel: "#panel", t: ["Clicking a district opens its profile. Its election section lists every race, measure, turnout and registration, with “?” explanations.", "Al hacer clic en un distrito se abre su perfil con cada contienda, medida y participación."], go: () => select("ld", 8, true) } ] },
+  map: { t: ["Find your way around the map", "Cómo moverse por el mapa"], steps: [
+    { sel: "#layersBtn", t: ["Map layers: turn on cities, precincts, schools, transit, utilities, heat and more.", "Capas del mapa: ciudades, precintos, escuelas, transporte, servicios, calor y más."] },
+    { sel: "#dtdock, .dtabs-in", t: ["A profile's tabs cover economy, housing, water, health, transport, heat, taxes, schools and energy. Clicking a tab also switches on its map layers.", "Las pestañas de un perfil cubren economía, vivienda, agua, salud, transporte, calor, impuestos, escuelas y energía."], go: () => { if (!S.sel && !S.city) select("ld", 8, true); } },
+    { sel: "#toolsMenu summary", t: ["Tools holds everything else: compare precincts, draw an area, the calendar, candidates, notes, embeds and display options.", "Herramientas contiene todo lo demás."] },
+    { sel: "#shareBtn", t: ["Share copies a link to exactly what you see. Press / anywhere to jump straight to anything by name.", "Compartir copia un enlace a lo que ve. Pulse / para ir a cualquier cosa por nombre."] } ] },
+};
+function openTours() { closeTools(); const box = dlg("tours", dtop(T2("Guided tours", "Recorridos guiados")) + `<div class="cmp-scroll">${Object.entries(TOURS).map(([k, v]) => `<p><button class="pbtn" data-tour="${k}">${esc(T2(...v.t))}</button> <span class="mut">${v.steps.length} ${T2("steps", "pasos")}</span></p>`).join("")}</div>`, 480);
+  box.querySelectorAll("[data-tour]").forEach(b => b.onclick = () => { box.hidden = true; runTour(b.dataset.tour); }); }
+function runTour(k, i = 0) {
+  const T = TOURS[k], st = T.steps[i]; document.querySelectorAll(".tourbub, .tourring").forEach(x => x.remove()); if (!st) return;
+  if (st.go) st.go();
+  setTimeout(() => {
+    const el = st.sel.split(",").map(s => document.querySelector(s.trim())).find(x => x && x.getBoundingClientRect().width) || document.body, r = el.getBoundingClientRect();
+    const ring = document.createElement("div"); ring.className = "tourring"; Object.assign(ring.style, { left: r.left - 6 + "px", top: r.top - 6 + "px", width: r.width + 12 + "px", height: r.height + 12 + "px" });
+    const b = document.createElement("div"); b.className = "tourbub"; b.setAttribute("role", "dialog"); b.setAttribute("aria-live", "polite");
+    b.innerHTML = `<div class="mut" style="font-size:12px">${esc(T2(...T.t))} · ${i + 1}/${T.steps.length}</div><p>${esc(T2(...st.t))}</p><div class="tourb">${i ? `<button class="pbtn" id="tBack">${T2("Back", "Atrás")}</button>` : ""}<button class="pbtn" id="tNext">${i + 1 < T.steps.length ? T2("Next", "Siguiente") : T2("Done", "Listo")}</button><button class="lnk" id="tEnd">${T2("End tour", "Terminar")}</button></div>`;
+    document.body.append(ring, b);
+    const bw = Math.min(340, innerWidth - 20), below = r.bottom + 170 < innerHeight;
+    Object.assign(b.style, { width: bw + "px", left: Math.max(10, Math.min(innerWidth - bw - 10, r.left)) + "px", top: (below ? Math.min(innerHeight - 160, r.bottom + 12) : Math.max(10, r.top - 160)) + "px" });
+    $("tNext").focus();
+    $("tNext").onclick = () => runTour(k, i + 1); if ($("tBack")) $("tBack").onclick = () => runTour(k, i - 1); $("tEnd").onclick = () => runTour(k, 99);
+  }, st.go ? 900 : 50);
+}
+addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".tourbub, .tourring").forEach(x => x.remove()); });
+
+// ---------- district booklet: cover, every tab, notes; print or save as PDF ----------
+async function printBooklet() {
+  toast(T2("Preparing the booklet…", "Preparando el folleto…"));
+  const sc = await storyCanvas(); if (!sc) return;
+  S.booklet = { img: sc.cv.toDataURL("image/png"), note: (notes()[noteKey()] || {}).t || "" };
+  printProfile("full");
+}
+
+// ---------- transfers and any destination for the transit tool ----------
+async function transitPlan(m, dest) {   // best trip with at most one transfer from m to dest {lat, lon, name}
+  const idx = await depIndex(), ST = await needAsync("stops"), A = ST.agencies || [];
+  const ags = [...new Set((ST.stops || []).filter(s => miAway(m.lat, m.lon, s[0], s[1]) <= .5).map(s => A[s[3]]))].filter(a => idx[a]);
+  const n = azNow(), dk = n.day === "Sat" ? "sat" : n.day === "Sun" ? "sun" : "wkd", WALK = 20, WAIT = 10;
+  let best = null;
+  for (const ag of ags) { const D = await needAsync("departures/" + idx[ag]); if (!D.stops) continue;
+    const near = (la, lo, r) => { const o = new Map(); D.stops.forEach((p, i) => { const d = miAway(la, lo, p[0], p[1]); if (d <= r) o.set(i, d); }); return o; };
+    const orig = near(m.lat, m.lon, .5), dst = near(dest.lat, dest.lon, .5); if (!dst.size) continue;
+    // forward: earliest arrival offset at every stop reachable on one vehicle from the origin
+    const fw = new Map();
+    D.pats.forEach((p, pi) => { let oi = -1, od = 9; p[2].forEach((s, j) => { if (orig.has(s) && orig.get(s) < od) { od = orig.get(s); oi = j; } }); if (oi < 0) return;
+      for (let j = oi + 1; j < p[2].length; j++) { const t = Math.round(od * WALK) + p[3][j] - p[3][oi], s = p[2][j], c = fw.get(s); if (!c || t < c.t) fw.set(s, { t, pi, oi, j, walk: Math.round(od * WALK) }); } });
+    // direct
+    for (const [s, dd] of dst) { const f = fw.get(s); if (f) { const tot = f.t + Math.round(dd * WALK); if (!best || tot < best.tot) best = { tot, legs: [f], D, dk, walk2: Math.round(dd * WALK) }; } }
+    // backward: shortest ride to the destination from every stop
+    const bw = new Map();
+    D.pats.forEach((p, pi) => { for (let j = p[2].length - 1; j > 0; j--) { if (!dst.has(p[2][j])) continue; const dd = dst.get(p[2][j]);
+      for (let i = 0; i < j; i++) { const t = p[3][j] - p[3][i] + Math.round(dd * WALK), s = p[2][i], c = bw.get(s); if (!c || t < c.t) bw.set(s, { t, pi, i, j, walk2: Math.round(dd * WALK) }); } } });
+    // one transfer within a tenth of a mile, on a different route
+    const grid = new Map(), key = (la, lo) => Math.round(la * 100) + ":" + Math.round(lo * 100);
+    for (const s of bw.keys()) { const p = D.stops[s], k = key(p[0], p[1]); (grid.get(k) || grid.set(k, []).get(k)).push(s); }
+    for (const [s, f] of fw) { const p = D.stops[s], a = Math.round(p[0] * 100), b = Math.round(p[1] * 100);
+      for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (const s2 of grid.get((a + x) + ":" + (b + y)) || []) { const q = D.stops[s2], d = miAway(p[0], p[1], q[0], q[1]); if (d > .2) continue;
+        const g = bw.get(s2); if (D.pats[g.pi][0] === D.pats[f.pi][0]) continue; const tot = f.t + Math.round(d * WALK) + WAIT + g.t;
+        if (!best || tot < best.tot - 2) best = { tot, legs: [f, g], D, dk, xfer: { at: D.stops[s][2], walk: Math.round(d * WALK) }, walk2: g.walk2 }; } } }
+  if (!best) return null;
+  const D = best.D, f = best.legs[0], P1 = D.pats[f.pi], offs = new Map();
+  D.pats.forEach((p, i) => { if (p[0] === P1[0] && p[1] === P1[1]) { const j = p[2].indexOf(P1[2][f.oi]); if (j >= 0) offs.set(i, p[3][j]); } });
+  const next = (D.trips[best.dk] || []).filter(([pi]) => offs.has(pi)).map(([pi, s]) => s + offs.get(pi)).filter(t => t >= n.min + f.walk - 1).sort((a, b) => a - b).slice(0, 3);
+  return { ...best, next, r1: P1[0], h1: P1[1], from: D.stops[P1[2][f.oi]][2], r2: best.legs[1] && D.pats[best.legs[1].pi][0], h2: best.legs[1] && D.pats[best.legs[1].pi][1] };
+}
+function tripHTML(x) {
+  if (!x) return `<p class="meta">${T2("No trip with one transfer or fewer found from stops within half a mile of both places.", "No se encontró un viaje con un transbordo o menos.")}</p>`;
+  return `<p style="font-size:15px"><b>~${x.tot} min</b> ${T2("door to door", "puerta a puerta")}${x.legs.length > 1 ? ` · ${T2("one transfer", "un transbordo")}` : ` · ${T2("no transfer", "sin transbordo")}`}</p>
+    <ol class="meta" style="font-size:14px;line-height:1.6"><li>${T2("Walk", "Camine")} ${x.legs[0].walk} min ${T2("to", "a")} <b>${esc(x.from)}</b>${x.next.length ? ` · ${T2("next", "próximas")}: ${x.next.map(hm12).join(" · ")}` : ""}</li>
+      <li><span class="trt">${esc(x.r1)}</span> ${x.h1 ? T2("toward", "hacia") + " " + esc(x.h1) : ""}</li>
+      ${x.legs.length > 1 ? `<li>${T2("Change at", "Cambie en")} <b>${esc(x.xfer.at)}</b>${x.xfer.walk ? ` (${x.xfer.walk} min ${T2("walk", "a pie")})` : ""} ${T2("to", "a la")} <span class="trt">${esc(x.r2)}</span> ${x.h2 ? T2("toward", "hacia") + " " + esc(x.h2) : ""}</li>` : ""}
+      <li>${T2("Walk", "Camine")} ${x.walk2} min ${T2("to the destination", "al destino")}</li></ol>
+    <p class="note">${T2(`Scheduled times from the agency's timetable; a transfer is counted as ${10} minutes of waiting. Check the agency's trip planner before you go.`, "Horarios programados; un transbordo cuenta como 10 minutos de espera.")}</p>`;
+}
+async function transitTo(m) {   // destination picker added to the transit box
+  const el = $("trTo"); if (!el) return;
+  const run = async dest => { $("trRes").innerHTML = `<p class="meta">${T2("Planning…", "Planificando…")}</p>`; $("trRes").innerHTML = `<h3>${T2("To", "A")} ${esc(dest.name)}</h3>` + tripHTML(await transitPlan(m, dest)); };
+  el.querySelector("form").onsubmit = async e => { e.preventDefault(); const q = $("trQ").value.trim(); if (!q) return; $("trRes").innerHTML = `<p class="meta">${T2("Looking up…", "Buscando…")}</p>`;
+    const hit = savedPlaces().find(p => p.label.toLowerCase().includes(q.toLowerCase())) || (await geocode(q))[0];
+    if (!hit) { $("trRes").innerHTML = `<p class="meta">${T2("No Arizona match.", "Sin resultados en Arizona.")}</p>`; return; } run({ lat: hit.lat, lon: hit.lon, name: hit.label }); };
+  el.querySelectorAll("[data-trd]").forEach(b => b.onclick = () => { const [la, lo] = b.dataset.trd.split(",").map(Number); run({ lat: la, lon: lo, name: b.textContent }); });
+}
+
+// ---------- colour-blind-safe colours and hatching on election maps ----------
+const disp = () => { try { return JSON.parse(store("azmap-display") || "{}"); } catch (e) { return {}; } };
+function cbCol(c) {   // red → orange, green → blue: the Okabe–Ito pairs most colour-blind readers can tell apart
+  if (!disp().cb || typeof c !== "string" || c[0] !== "#" || c.length !== 7) return c;
+  const r = parseInt(c.slice(1, 3), 16) / 255, g = parseInt(c.slice(3, 5), 16) / 255, b = parseInt(c.slice(5, 7), 16) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  if (d < .04) return c;
+  const s = d / (1 - Math.abs(2 * l - 1)); let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h = (h * 60 + 360) % 360;
+  let H = h; if (h >= 330 || h < 20) H = 32; else if (h >= 75 && h < 170) H = 205;
+  if (H === h) return c;
+  const C = (1 - Math.abs(2 * l - 1)) * s, X = C * (1 - Math.abs((H / 60) % 2 - 1)), m0 = l - C / 2, [R, G, B] = H < 60 ? [C, X, 0] : H < 120 ? [X, C, 0] : H < 180 ? [0, C, X] : H < 240 ? [0, X, C] : H < 300 ? [X, 0, C] : [C, 0, X];
+  return "#" + [R, G, B].map(v => Math.round((v + m0) * 255).toString(16).padStart(2, "0")).join("");
+}
+const PAT = new Map();
+function hatch(c) {   // the colour with thin diagonal lines over it (a canvas pattern Leaflet's canvas renderer can fill with)
+  if (PAT.has(c)) return PAT.get(c);
+  const cv = document.createElement("canvas"); cv.width = cv.height = 8; const g = cv.getContext("2d"); g.fillStyle = c; g.fillRect(0, 0, 8, 8);
+  g.strokeStyle = "rgba(0,0,0,.45)"; g.lineWidth = 1.3; g.beginPath(); g.moveTo(0, 8); g.lineTo(8, 0); g.moveTo(-2, 2); g.lineTo(2, -2); g.moveTo(6, 10); g.lineTo(10, 6); g.stroke();
+  const p = g.createPattern(cv, "repeat"); PAT.set(c, p); return p;
+}
+const PARTY_MODES = ["gov26", "pres24", "gov22"];
+function cbLegend(root) { if (!disp().cb || !root) return; root.querySelectorAll("i[style], .ramp").forEach(el => { const st = el.getAttribute("style"); el.setAttribute("style", st.replace(/#[0-9a-fA-F]{6}/g, cbCol)); }); }
+
+
+// ---------- phones: the side panel becomes a bottom sheet you drag up and down ----------
+const SHEET = { peek: 22, half: 52, full: 90 };
+function setSheet(k) { if (innerWidth > 860) return; document.body.style.setProperty("--sh", (SHEET[k] || k) + "dvh"); S.sheet = k; $("sheetH").setAttribute("aria-valuenow", SHEET[k] || k); }
+function sheetInit() {
+  const mob = () => innerWidth <= 860;
+  const sync = () => { document.body.classList.toggle("sheet", mob()); const h = document.querySelector("header"); document.body.style.setProperty("--hh", h.offsetHeight + "px"); if (mob() && !S.sheet) setSheet("peek"); setTimeout(() => map.invalidateSize(), 220); };
+  addEventListener("resize", sync); sync();
+  const H = $("sheetH"); let y0 = null, h0 = 0;
+  H.addEventListener("pointerdown", e => { y0 = e.clientY; h0 = $("panel").offsetHeight; H.setPointerCapture(e.pointerId); document.body.classList.add("dragging"); });
+  H.addEventListener("pointermove", e => { if (y0 == null) return; const h = Math.max(80, Math.min(innerHeight * .92, h0 + y0 - e.clientY)); document.body.style.setProperty("--sh", h + "px"); });
+  H.addEventListener("pointerup", e => { if (y0 == null) return; document.body.classList.remove("dragging"); const moved = Math.abs(e.clientY - y0) > 6, v = 100 * $("panel").offsetHeight / innerHeight; y0 = null;
+    if (!moved) return setSheet(S.sheet === "peek" ? "half" : S.sheet === "half" ? "full" : "peek");
+    setSheet(Object.entries(SHEET).sort((a, b) => Math.abs(a[1] - v) - Math.abs(b[1] - v))[0][0]); });
+}
+sheetInit();
 // ---------- the Tools menu ----------
 function closeTools() { const d = $("toolsMenu"); if (d) d.open = false; }
-$("toolsMenu").querySelector("div").addEventListener("click", e => { const b = e.target.closest("[data-tool]"); if (!b) return; closeTools(); const t = b.dataset.tool;
+$("toolsMenu").querySelector("div").addEventListener("click", e => { const b = e.target.closest("[data-tool]"); if (b) runTool(b.dataset.tool); });
+function runTool(t) { closeTools();
+  if (t === "palette") openPalette(); if (t === "swipe") startSwipe(); if (t === "tours") openTours(); if (t === "notes") openNotes(); if (t === "home") openHome();
   if (t === "ballot") { const s = savedPlaces()[0] || S.addrLast && S.addrLast.m; if (s) openBallot(s); else { toast(T2("Search an address first, then choose My 2026 ballot", "Busque primero una dirección")); $("q").focus(); } }
   if (t === "timeline") { if (!TL.some(x => x[0] === S.mode)) { S.mode = "gov22"; $("mode").value = "gov22"; restyle(); panel(); } playTL(); }
   if (t === "pcmp") openPctCompare();
@@ -4797,7 +5098,7 @@ $("toolsMenu").querySelector("div").addEventListener("click", e => { const b = e
   if (t === "install") installApp();
   const addr = () => S.addrLast && S.addrLast.m || savedPlaces()[0], needAddr = f => { const m = addr(); if (m) f(m); else { toast(T2("Search an address first", "Busque primero una dirección")); $("q").focus(); } };
   if (t === "where") needAddr(openVoteCenters); if (t === "transit") needAddr(openTransit); if (t === "comment") needAddr(openComment);
-  if (t === "cal") openCalendar(); if (t === "cands") openCandidates(); if (t === "story") storyCard(); if (t === "watch") watchCheck(true); });
+  if (t === "cal") openCalendar(); if (t === "cands") openCandidates(); if (t === "story") storyCard(); if (t === "watch") watchCheck(true); }
 // ---------- 6. install as an app: home screen or desktop, offline with the data already opened ----------
 const STANDALONE = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const IOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
