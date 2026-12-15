@@ -1,12 +1,12 @@
-import requests, json
+import requests
 s=requests.Session(); s.headers.update({"User-Agent":"Mozilla/5.0 (az-district-map probe)","X-Requested-With":"XMLHttpRequest"})
 s.get("https://seethemoney.az.gov/Reporting/Explore")
-base="https://seethemoney.az.gov/Reporting/GetNEWDetailedTableData"
-form={"draw":"1","start":"0","length":"25","order[0][column]":"4","order[0][dir]":"desc","search[value]":"","columns[4][data]":"Amount","columns[2][data]":"TransactionDate"}
-for q in ["?JurisdictionId=0&Page=20&startYear=2025&endYear=2026&Name=1~101696&TablePage=1&TableLength=25&ChartName=20&IsLessActive=false&ShowOfficeHolder=false",
-          "?Page=20&startYear=2025&endYear=2026&JurisdictionId=0&Name=1~101696&ChartName=20",
-          "?Page=20&startYear=2025&endYear=2026&JurisdictionId=0|Page&Name=1~101696&ChartName=20",
-          "?JurisdictionId=0&Page=20&startYear=2026&endYear=2026&Name=1~101696&ChartName=20&IsLessActive=false&ShowOfficeHolder=false"]:
-    r=s.post(base+q,data=form,timeout=60); print(q, r.status_code, r.text[:1500]); print()
-i=s.get("https://seethemoney.az.gov/Reporting/Explore").text
-import re; k=i.find("GetParameters"); print(i[k-200:k+1500] if k>0 else "no GetParameters in html")
+form={"draw":"1","start":"0","length":"10"}
+for ent in ("101696","201800057"):
+  for pg in ("20","21","24"):
+    for yrs in ("startYear=2025&endYear=2026","startYear=2023&endYear=2026","startYear=2026&endYear=2026"):
+      q=f"?Page={pg}&{yrs}&JurisdictionId=0&TablePage=1&TableLength=10&Name=1~{ent}&ChartName={pg}&IsLessActive=false&ShowOfficeHolder=false&View=Detail"
+      r=s.post("https://seethemoney.az.gov/Reporting/GetNEWDetailedTableData"+q,data=form,timeout=60); print(ent,pg,yrs,r.status_code,r.text[:300])
+for opt in ("CSV","Excel","1","2"):
+    q=f"?Page=20&startYear=2025&endYear=2026&JurisdictionId=0&Name=1~201800057&ExportOptions={opt}"
+    r=s.get("https://seethemoney.az.gov/Reporting/ExportEntityTransactions/"+q,timeout=120); print("export",opt,r.status_code,r.headers.get("content-type"),len(r.content),r.text[:300].replace("\n"," | "))
