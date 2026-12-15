@@ -183,6 +183,12 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   Hobbs's share and the shift since 2024. Click one to open it.
 - **What changed since 2024:** each district and county's election section opens with two sentences on the shift
   from the 2024 presidential vote to the 2026 governor's race, turnout and the registration edge.
+- **What changed, for cities:** city profiles get the same summary, with registered voters in 2024 and 2026.
+- **Precincts that cross a city line, statewide:** the precinct layer has a "crosses a city line" colour option.
+  Purple precincts lie inside one city; orange ones are split, darker when more of their residents are in a city;
+  blank ones are unincorporated. Hover a precinct for its residents' share in each city.
+- **County cities as a spreadsheet:** the county's cities table has a CSV download with every 2026 race and measure.
+- **More Spanish:** the long notes and source lines in city and district profiles are translated too.
 - **Rank summary:** "Copy summary" in the Rank table copies a short written summary (top three, bottom three, middle
   value) with a link to that ranking.
 - **Representatives in Spanish, and for all saved places:** the representatives card has an Español / English switch
