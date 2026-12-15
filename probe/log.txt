@@ -1,0 +1,27 @@
+== vote_centers
+Maricopa 254 locations
+Navajo 39 locations
+== election_calendar
+40 events; 4 upcoming
+== money
+rows: 864 of 864
+788 state-office committees; 30 districts with money
+== school_trends
+enrollment 2012 699
+enrollment 2013 714
+enrollment 2014 715
+enrollment 2015 710
+enrollment 2016 712
+enrollment 2017 723
+enrollment 2018 727
+enrollment 2019 732
+enrollment 2020 732
+enrollment 2021 719
+enrollment 2022 719
+enrollment 2023 722
+enrollment 2024 726
+tests 2020 523
+== precinct_change
+2010 119968 blocks
+2020 109668 blocks
+{'Pima': [980263, 1043433, 440909, 470132], 'Graham': [37220, 38533, 12980, 13704], 'Yavapai': [211026, 236209, 110428, 121154], 'Maricopa': [3817057, 4420568, 1639254, 1812827], 'Cochise': [131346, 125447, 59041, 58648], 'Gila': [53593, 53272, 32697, 32373], 'Navajo': [107449, 106717, 56938, 56180], 'Mohave': [200186, 213267, 110911, 117650], 'Coconino': [134428, 145101, 63325, 69108], 'Greenlee': [8437, 9563, 4372, 4389]}
