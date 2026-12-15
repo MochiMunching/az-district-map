@@ -229,6 +229,36 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   shows both precincts' populations.
 - **Embed options:** choose the size, a light or dark theme, and which facts the card shows (`?theme=dark`,
   `?card=gov,turn` or `?card=none`).
+
+### Round 3 (Tools menu and profiles)
+- **Where to vote:** voting locations nearest an address with distances, the dates each was open and directions
+  links. Maricopa County's vote centers and Navajo County's polling locations come from their open map layers
+  (`scripts/vote_centers.py` → `data/vote_centers.json`); other counties link to their lookup tools.
+- **Election calendar:** upcoming dates from the Secretary of State's calendar (`scripts/election_calendar.py` →
+  `data/calendar.json`, checked daily), downloadable as calendar files with a two-day alert, and "Remind me" reminders
+  that show when the app is opened within a week of the date (as a notification if allowed). 2027 local election
+  dates appear once the office posts them.
+- **Candidate pages:** every 2026 candidate for state and federal office (`#cand-…` links) with the whole race,
+  results by county and by legislative district, and campaign money. Names in district profiles open them; Tools ›
+  2026 candidates searches all 216. Built by `scripts/candidates.py`.
+- **Campaign money:** 2025–26 committee totals from See The Money (`scripts/money.py` → `data/money.json`): a
+  "Campaign money raised" map colour for legislative districts, a table in each district's election section, and
+  raised, spent and outside spending on candidate pages. Top donors stay on See The Money.
+- **School district reports:** click a district in a Schools tab for enrollment since 2012, grade 3 and 8 state test
+  proficiency against the average district, staffing and spending (`scripts/school_trends.py`, Urban Institute
+  Education Data Portal). Bond and override results aren't in the statewide data.
+- **Transit from an address:** direct (one-seat) bus and rail rides from stops within half a mile to downtowns,
+  universities and the airport, with door-to-door minutes and the next scheduled departures from the GTFS
+  timetables.
+- **Neighbourhood change:** residents and homes in 2010 and 2020 for every mapped precinct (`scripts/precinct_change.py`,
+  Census block counts assigned to today's precincts): a "growth 2010–2020" precinct colour, and the change in the
+  precinct box, the precinct comparison and drawn areas.
+- **Comment on a public meeting:** upcoming Capitol hearings for an address's legislators and its city's meetings,
+  with how to comment (the Legislature's Request to Speak system, the city clerk) and an editable draft.
+- **Share image:** a 1080 × 1080 card of the open district or city (governor result, residents, turnout, shift, its
+  outline) to download or share.
+- **Saved places: what changed:** each saved address's legislators, members-elect, U.S. House member and upcoming
+  hearings, compared with the last look; changes add to the count on the Tools button.
 - **Rank summary:** "Copy summary" in the Rank table copies a short written summary (top three, bottom three, middle
   value) with a link to that ranking.
 - **Representatives in Spanish, and for all saved places:** the representatives card has an Español / English switch

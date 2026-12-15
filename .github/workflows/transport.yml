@@ -21,7 +21,7 @@ concurrency:
 jobs:
   transport:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -57,13 +57,32 @@ jobs:
       - name: 2026 ballot measures by district and county
         run: python scripts/measures.py
         continue-on-error: true
+      - name: 2026 candidates with results by county and district
+        run: python scripts/candidates.py
+        continue-on-error: true
+      - name: Voting locations (county open map layers)
+        run: python scripts/vote_centers.py
+        continue-on-error: true
+      - name: Election calendar (Secretary of State)
+        run: python scripts/election_calendar.py
+        continue-on-error: true
+      - name: Campaign money in state races (See The Money)
+        run: python scripts/money.py
+        continue-on-error: true
+      - name: School district enrollment and test results (monthly)
+        if: ${{ github.event_name == 'workflow_dispatch' || endsWith(format('{0}', github.run_number), '0') || hashFiles('data/school_trends.json') == '' }}
+        run: python scripts/school_trends.py
+        continue-on-error: true
+      - name: Residents and homes per precinct, 2010 and 2020 (only when missing)
+        run: test -f data/precinct_change.json || python scripts/precinct_change.py
+        continue-on-error: true
       - name: Refresh the JSON API
         run: python scripts/api.py
       - name: Commit if anything changed
         run: |
           git config user.name "MochiMunching"
           git config user.email "96800094+MochiMunching@users.noreply.github.com"
-          git add data/transport.json data/traffic.json data/stops.json data/schedules.json data/local_districts.json data/precincts.json data/precinct_results.json data/elections.json data/turnout.json data/registration.json data/measures.json data/city_results.json data/precinct_pop.json data/departures api/
+          git add data api/
           git diff --cached --quiet || git commit -m "Update transportation data $(date -u +%F)"
           git pull --rebase --quiet || true
           git push
