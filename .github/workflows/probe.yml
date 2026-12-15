@@ -10,7 +10,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install requests openpyxl shapely pypdf cryptography
       - run: |
-          for s in vote_centers calendar money school_trends precinct_change; do echo "== $s" >> probe/log.txt; timeout 2400 python scripts/$s.py >> probe/log.txt 2>&1 || echo "FAILED $s" >> probe/log.txt; done
+          for s in vote_centers election_calendar money school_trends precinct_change; do echo "== $s" >> probe/log.txt; timeout 2400 python scripts/$s.py >> probe/log.txt 2>&1 || echo "FAILED $s" >> probe/log.txt; done
       - run: |
           git config user.name MochiMunching; git config user.email 96800094+MochiMunching@users.noreply.github.com
           git add -A probe data; git commit -m "probe results" || true; git push
