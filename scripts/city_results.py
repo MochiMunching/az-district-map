@@ -56,6 +56,7 @@ def main():
                 o = out.setdefault(name, {"v": {}, "t": [0, 0], "n": 0, "county": x["county"], "method": "pop"})
                 for k, v in res["v"].items(): o["v"][k] = [a + b * w for a, b in zip(o["v"].get(k, [0, 0, 0]), v)]
                 o["t"] = [a + b * w for a, b in zip(o["t"], res.get("t", [0, 0]))]; o["n"] += 1
+                o.setdefault("pcts", []).append([x["n"], round(w, 3)])   # precinct number and the share of its residents in the city
                 if w < .9: o["split"] = o.get("split", 0) + 1
                 if res.get("p24"): o["p24"] = [a + b * w for a, b in zip(o.get("p24", [0, 0, 0, 0]), res["p24"])]
         for o in out.values():
