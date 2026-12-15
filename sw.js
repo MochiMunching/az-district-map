@@ -1,7 +1,7 @@
 // Service worker: the app works offline with the data you've already opened.
 // The page itself is fetched fresh when online (so updates show up), with the cached copy as a fallback.
 // Data files are served from the cache straight away and refreshed in the background.
-const VERSION = "azmap-v2";
+const VERSION = "azmap-v3";
 const SHELL = ["./", "index.html", "leaflet.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 const CORE = ["ld", "cd", "co", "counties", "meta", "states", "cities", "tribal", "econ", "elections", "hearings", "localgov", "city_info", "council_meetings", "population", "city_trends", "city_economy", "news"].map(n => `data/${n}.json`);
 
@@ -9,7 +9,7 @@ self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL).then(() => Promise.allSettled(CORE.map(u => c.add(u))))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== "azmap-pack").map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", e => {
   const req = e.request, url = new URL(req.url);
@@ -21,12 +21,12 @@ self.addEventListener("fetch", e => {
   }
   if (url.pathname.includes("/data/")) {
     e.respondWith(caches.open(VERSION).then(async c => {
-      const hit = await c.match(req, { ignoreSearch: true });
+      const hit = await caches.match(req, { ignoreSearch: true });   // the main cache or an offline pack
       const net = fetch(req, { cache: "no-cache" }).then(r => {
         if (r.ok) {
           const tag = x => x && (x.headers.get("etag") || x.headers.get("last-modified"));
           if (hit && tag(hit) && tag(r) && tag(hit) !== tag(r)) tell({ type: "data-updated", file: url.pathname.split("/").pop() });
-          c.put(req, r.clone());
+          const r2 = r.clone(); c.put(req, r.clone()); caches.open("azmap-pack").then(p => p.match(req, { ignoreSearch: true }).then(h => h && p.put(req, r2))).catch(() => {});   // keep an offline pack current
         }
         return r; }).catch(() => hit);
       return hit || net;

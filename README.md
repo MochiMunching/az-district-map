@@ -282,6 +282,31 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   (and blue in place of green), and hatching where the Republican won on the election maps and precincts.
 - **Top donors** are not included: See The Money's transaction tables didn't return data to automated requests, so
   candidate pages still link there for donors.
+
+### Round 5
+- **Precinct swipe and playing the years:** with the precinct layer on, the map-colouring divider also splits the
+  precincts (choose the right side's colouring). "Play the years on the right" steps the right side through Governor
+  2022, President 2024 and Governor 2026 (precincts from 2024) while the left stays put.
+- **District lines before 2022:** a Map layers outline of the 2012–2022 legislative or congressional districts
+  (`scripts/districts_2012.py` → `data/districts_2012.json`, Census TIGERweb), for seeing how redistricting moved them.
+- **Share a collection:** Tools › Share a collection packs chosen saved places, districts and (optionally) notes into
+  one `#col~` link; opening it shows them on the map and offers "Save to this device". Nothing is uploaded.
+- **Annotate the map:** labels, arrows and highlight circles in four colours, kept on the device, shown on the map,
+  drawn on the share image and listed in the booklet.
+- **Accessibility:** Tools › Accessibility check lists controls without names, unlabelled fields, images without alt
+  text, positive tab orders, untitled dialogs and duplicate ids on the current screen, with "Show"; "Text-only view"
+  opens the profile as plain headings, text and tables. Every dialog now has a title for screen readers, keeps focus
+  inside while open and returns it on close; map markers carry names.
+- **Faster first load:** the map draws after the files it needs (with a progress bar); city trends, city economies
+  and news load right after, and the optional monthly files load in parallel instead of one by one.
+- **In brief:** each district and county overview opens with a plain-language paragraph built from its figures
+  (population, groups, 2026 vote and shift, turnout, registration, income, heat risk, broadband), each number linked
+  to the tab it comes from. English and Spanish.
+- **Spanish:** the home screen, palette, tours, notes, collections, display options, embed and the new explainers are
+  translated.
+- **Offline pack:** Tools › Offline pack downloads every data file (about 16 MB) plus the bus and rail timetables for
+  the counties you pick into a separate cache the app uses without a signal, kept current when online
+  (`scripts/data_index.py` → `data/files.json`).
 - **Rank summary:** "Copy summary" in the Rank table copies a short written summary (top three, bottom three, middle
   value) with a link to that ranking.
 - **Representatives in Spanish, and for all saved places:** the representatives card has an Español / English switch

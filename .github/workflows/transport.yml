@@ -76,6 +76,11 @@ jobs:
       - name: Residents and homes per precinct, 2010 and 2020 (only when missing)
         run: test -f data/precinct_change.json || python scripts/precinct_change.py
         continue-on-error: true
+      - name: Previous district lines (only when missing)
+        run: test -f data/districts_2012.json || python scripts/districts_2012.py
+        continue-on-error: true
+      - name: List the data files for offline packs
+        run: python scripts/data_index.py
       - name: Refresh the JSON API
         run: python scripts/api.py
       - name: Commit if anything changed
