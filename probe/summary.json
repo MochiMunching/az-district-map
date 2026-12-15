@@ -1,0 +1,82 @@
+{
+ "agol_vote": {
+  "status": 200,
+  "len": 141031,
+  "ct": "application/json;charset=utf-8"
+ },
+ "agol_vote2": {
+  "status": 200,
+  "len": 19183,
+  "ct": "application/json;charset=utf-8"
+ },
+ "agol_vote3": {
+  "status": 200,
+  "len": 3302,
+  "ct": "application/json;charset=utf-8"
+ },
+ "stm_home": {
+  "status": 200,
+  "len": 110373,
+  "ct": "text/html; charset=utf-8"
+ },
+ "stm_api": {
+  "status": 405,
+  "len": 0,
+  "ct": null
+ },
+ "stm_api2": {
+  "status": 405,
+  "len": 0,
+  "ct": null
+ },
+ "sos_cal": {
+  "status": 404,
+  "len": 250599,
+  "ct": "text/html; charset=UTF-8"
+ },
+ "sos_cal2": {
+  "status": 200,
+  "len": 263245,
+  "ct": "text/html; charset=UTF-8"
+ },
+ "sos_cty": {
+  "status": 404,
+  "len": 254538,
+  "ct": "text/html; charset=UTF-8"
+ },
+ "urban_asmt": {
+  "status": 200,
+  "len": 213387,
+  "ct": "application/json"
+ },
+ "urban_asmt2": {
+  "status": 200,
+  "len": 210866,
+  "ct": "application/json"
+ },
+ "ade_files": {
+  "status": 403,
+  "len": 5233,
+  "ct": "text/html; charset=UTF-8"
+ },
+ "acs_2014": {
+  "status": 200,
+  "len": 8764,
+  "ct": "text/html"
+ },
+ "acs_2019": {
+  "status": 200,
+  "len": 8764,
+  "ct": "text/html"
+ },
+ "acs_2024": {
+  "status": 200,
+  "len": 8764,
+  "ct": "text/html"
+ },
+ "tw_tracts": {
+  "status": 200,
+  "len": 845,
+  "ct": "application/json;charset=UTF-8"
+ }
+}
