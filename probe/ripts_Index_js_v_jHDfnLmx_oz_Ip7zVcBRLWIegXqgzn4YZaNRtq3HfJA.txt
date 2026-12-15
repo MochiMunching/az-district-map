@@ -1,0 +1,109 @@
+ï»¿var loadData = true;
+var autocompleteControl = new Awesomplete(document.querySelector("#AutoComplete"));
+
+// Awesomplete's default item renderer writes the suggestion label with innerHTML. Suggestions are filer/contributor
+// names from the server, so render them as escaped text and keep the same <mark> highlighting of the typed input.
+autocompleteControl.item = function (text, input, item_id) {
+    var escapeHtml = window.stmEscapeHtml || function (v) {
+        return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    };
+    var label = String(text);
+    var term = input.trim();
+    var html = '';
+
+    if (term === '') {
+        html = escapeHtml(label);
+    } else {
+        var pattern = new RegExp(term.replace(/[-\\^$*+?.()|[\]{}]/g, "\\$&"), "gi");
+        var lastIndex = 0;
+        var match;
+
+        while ((match = pattern.exec(label)) !== null) {
+            html += escapeHtml(label.substring(lastIndex, match.index)) + '<mark>' + escapeHtml(match[0]) + '</mark>';
+            lastIndex = match.index + match[0].length;
+        }
+
+        html += escapeHtml(label.substring(lastIndex));
+    }
+
+    var listItem = document.createElement('li');
+    listItem.innerHTML = html;
+    listItem.setAttribute('role', 'option');
+    listItem.setAttribute('aria-selected', 'false');
+    listItem.setAttribute('tabindex', '-1');
+    listItem.id = 'awesomplete_list_' + this.count + '_item_' + item_id;
+
+    return listItem;
+};
+var enableAdvancedSearch = true;
+
+$(document).ready(function () {
+    
+    $("#AutoComplete").keyup(function (key) {
+        
+        var code = (key.keyCode || key.which);
+        if (code == 40) {
+            enableAdvancedSearch = false;
+        }
+        if (code == 46 || code == 8) {
+            enableAdvancedSearch = true;
+        }
+
+        if (code == 8 || code === 127) {
+            loadData = true;
+        } else {
+            if (code === 37 || code === 38 || code === 39 || code === 40) {
+                return;
+            } else {
+                if (code === 13 && $("#AutoComplete").val() !== "" && enableAdvancedSearch) {
+
+                    entityId = undefined;
+
+                    tablePage = 1;
+                    internalTablePage = 1;
+
+                    tableLength = 10;
+                    internalTableLength = 10;
+
+                    isLessActive = false;
+                    showOfficeHolder = false;
+
+                    tableSearch = '';
+
+                    window.location.href = $("#WebsiteUrl").val() + "/Reporting/Explore#" + BuildHash("10", $("#AutoComplete").val(), "true");
+
+                    page = 10;
+                    name = $("#AutoComplete").val();
+
+                    $("#awesomplete_list_1").html('');
+                    setTimeout(function () { $("#AutoComplete").val(''); }, 100);
+                    loadData = true;
+
+                    return;
+                }
+
+                if ($(this).val().length > 5 && loadData) {
+
+                    loadData = false;
+                    autocompleteControl.maxItems = 20;
+                    sort: false;
+                    autocompleteControl.list = { "Name": "Loading" };
+                    $("#AutoComplete").addClass('Loading');
+
+                    $.get($("#WebsiteUrl").val() + "/Reporting/GetData?search=" + $(this).val(), function (data) {
+                        autocompleteControl.list = data;
+                        $("#AutoComplete").removeClass('Loading');
+                    });
+                }
+
+                if ($(this).val().length < 6) {
+                    loadData = true;
+                }
+            }
+        }
+    });
+    setTimeout(function () {
+        $("#AutoComplete").focus();
+    }, 1000);
+});
+
