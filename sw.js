@@ -1,7 +1,7 @@
 // Service worker: the app works offline with the data you've already opened.
 // The page itself is fetched fresh when online (so updates show up), with the cached copy as a fallback.
 // Data files are served from the cache straight away and refreshed in the background.
-const VERSION = "azmap-v1";
+const VERSION = "azmap-v2";
 const SHELL = ["./", "index.html", "leaflet.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 const CORE = ["ld", "cd", "co", "counties", "meta", "states", "cities", "tribal", "econ", "elections", "hearings", "localgov", "city_info", "council_meetings", "population", "city_trends", "city_economy", "news"].map(n => `data/${n}.json`);
 
@@ -22,11 +22,19 @@ self.addEventListener("fetch", e => {
   if (url.pathname.includes("/data/")) {
     e.respondWith(caches.open(VERSION).then(async c => {
       const hit = await c.match(req, { ignoreSearch: true });
-      const net = fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; }).catch(() => hit);
+      const net = fetch(req, { cache: "no-cache" }).then(r => {
+        if (r.ok) {
+          const tag = x => x && (x.headers.get("etag") || x.headers.get("last-modified"));
+          if (hit && tag(hit) && tag(r) && tag(hit) !== tag(r)) tell({ type: "data-updated", file: url.pathname.split("/").pop() });
+          c.put(req, r.clone());
+        }
+        return r; }).catch(() => hit);
       return hit || net;
     }));
     return;
   }
   e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).then(r => { if (r.ok) { const c = r.clone(); caches.open(VERSION).then(x => x.put(req, c)); } return r; })));
 });
+// tell open pages that a data file changed since it was cached, so they can offer a reload
+const tell = msg => self.clients.matchAll({ type: "window" }).then(cs => cs.forEach(c => c.postMessage(msg)));
 self.addEventListener("message", e => { if (e.data === "skipWaiting") self.skipWaiting(); });

@@ -51,6 +51,9 @@ def elections(rec):
     if rec.get("own26"):
         tot = rec["own26"][-1]["total"]
         out["own_race_2026"] = {"total_votes": tot, "candidates": [{"name": c["n"], "party": c["p"] or None, "votes": c["v"], "pct": round(100 * c["v"] / tot, 2)} for c in rec["own26"][:-1]]}
+    if rec.get("house26"):
+        tot = rec["house26"][-1]["total"]
+        out["state_house_2026"] = {"total_votes": tot, "seats": 2, "candidates": [{"name": c["n"], "party": c["p"] or None, "votes": c["v"], "pct": round(100 * c["v"] / tot, 2), "won": bool(c.get("won"))} for c in rec["house26"][:-1]]}
     return out
 
 def econ_for(counties, city_rows, facilities):

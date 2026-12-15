@@ -216,7 +216,19 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   offer "Install as an app" in Tools; on iPhone the same item shows the Add to Home Screen steps. The installed app
   reopens where you left off and works offline for anything already opened; map background tiles still need a
   connection. Data files are served from the device first and refreshed in the background, so after a data update
-  the new figures show on the next visit.
+  the new figures show on the next visit, or straight away from the "New data is available · Reload" notice that
+  appears when a data file has changed since the device cached it.
+- **State House results:** each legislative district's profile, the ballot page and the API
+  (`state_house_2026`) now list the 2026 State House candidates with the two winners marked. Voters could pick two,
+  so shares are of all votes in the contest. Built by `scripts/state_house.py` from the same OpenElections file.
+- **Precinct timeline:** precincts can be coloured by the 2024 president race, and the election timeline steps the
+  precinct layer from 2024 to 2026 along with the districts (2022 precincts were drawn differently, so that step
+  leaves them uncoloured).
+- **Residents in drawn areas and precincts:** `data/precinct_pop.json` (made by `scripts/city_results.py`) has the 2020
+  Census population of every mapped precinct, so a drawn area shows its residents and the precinct comparison
+  shows both precincts' populations.
+- **Embed options:** choose the size, a light or dark theme, and which facts the card shows (`?theme=dark`,
+  `?card=gov,turn` or `?card=none`).
 - **Rank summary:** "Copy summary" in the Rank table copies a short written summary (top three, bottom three, middle
   value) with a link to that ranking.
 - **Representatives in Spanish, and for all saved places:** the representatives card has an Español / English switch

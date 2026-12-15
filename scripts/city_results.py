@@ -35,6 +35,9 @@ def block_weights(P, cities):
         c = [i for i in ctree.query(pt) if cities[i][1].contains(pt)]
         if c: d = pop.setdefault(k, {}); n = cities[c[0]][0]; d[n] = d.get(n, 0) + w
     print("blocks:", len(blocks), "precincts with people:", len(tot))
+    pp = {}
+    for (c, n), v in tot.items(): pp.setdefault(c, {})[str(n)] = round(v)
+    json.dump({"source": "2020 Census block populations (TIGERweb) inside each county precinct map's precincts", "c": pp}, open("data/precinct_pop.json", "w"), separators=(",", ":"))
     return {k: {n: v / tot[k] for n, v in d.items()} for k, d in pop.items() if tot.get(k)}
 
 
