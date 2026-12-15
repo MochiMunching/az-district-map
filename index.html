@@ -283,6 +283,9 @@ body.hcmap .mc,body.hcmap .clbl,body.hcmap .dlbl{font-weight:800!important;text-
 .lgdesc{font-size:12px;margin-top:6px;display:block}
 .colitems{padding-left:22px}.colitem{margin:6px 0}.colitem.off{opacity:.5}.colrow{display:flex;gap:6px;align-items:center}.colname{flex:1;min-width:0}.colitem textarea{width:100%;font:inherit;font-size:13px;margin-top:3px}.pbtn.sm{padding:2px 8px;min-height:0}
 #walkPrint{display:none}@media print{body.printwalk .leaflet-dist-pane,body.printwalk .leaflet-trib-pane{opacity:.25}body.printwalk header,body.printwalk #panel,body.printwalk #dtdock,body.printwalk #legend,body.printwalk .leaflet-control-container,body.printwalk #sheetH,body.printwalk .cmpwrap,body.printwalk #embedCard{display:none!important}body.printwalk main{display:block!important;height:auto!important}body.printwalk .mapwrap{height:13cm!important;width:100%!important}body.printwalk #walkPrint{display:block}.walkt{width:100%;border-collapse:collapse}.walkt td,.walkt th{border:1px solid #999;padding:4px 6px;text-align:left}.walkt td:nth-child(3){width:45%}}
+.qrbox svg{width:min(320px,80vw);height:auto;background:#fff;padding:6px;border-radius:6px}.tvt th[aria-sort=ascending] button::after{content:" ↑"}.tvt th[aria-sort=descending] button::after{content:" ↓"}
+.cmpwrap{position:fixed;inset:0;z-index:3000;background:#0007;display:flex;align-items:flex-start;justify-content:center;padding:28px 16px;overflow:auto;overscroll-behavior:contain}.cmpwrap[hidden]{display:none}.cmpwrap>.cmp-card{max-height:calc(100vh - 56px)}.cmpwrap .cmp-scroll{overflow:auto}
+@media(max-width:700px){.cmpwrap{padding:8px}.cmpwrap>.cmp-card{max-height:calc(100vh - 16px)}}
 .adtools{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:13px}.cgrp{margin:6px 0;line-height:1.7}.cbar{display:inline-block;width:80px;height:8px;background:var(--soft);border-radius:4px;vertical-align:middle;overflow:hidden}.cbar i{display:block;height:100%;background:#6b5b95}
 .emb-o{display:flex;flex-wrap:wrap;gap:12px;font-size:14px}.emb-o select{margin-left:4px}
 .drawsheet{position:absolute;inset:0;z-index:1100;cursor:crosshair;touch-action:none}
@@ -312,6 +315,7 @@ body.embed header,body.embed #panel,body.embed #dtdock,body.embed #showPanel{dis
       <button data-tool="digest">This week<small>hearings, dates and changes for you</small></button>
       <button data-tool="pcompare">Compare my places<small>saved addresses side by side</small></button>
       <button data-tool="fresh">Data freshness<small>when each dataset was last updated</small></button>
+      <button data-tool="qr">QR code for this view<small>for flyers, slides and meetings</small></button>
       <button data-tool="changes">What changed in the data<small>a log of each daily update</small></button>
       <button data-tool="collection">Share a collection<small>places, districts and notes in one link</small></button>
       <button data-tool="annotate">Annotate the map<small>labels, arrows and highlights</small></button>
@@ -379,7 +383,7 @@ body.embed header,body.embed #panel,body.embed #dtdock,body.embed #showPanel{dis
 </div></div>
     <div class="seg" role="group" aria-label="District level"><button id="bLD" aria-pressed="true">Legislative</button><button id="bCD" aria-pressed="false">Congressional</button><button id="bCO" aria-pressed="false">County</button></div>
     <select id="mode" aria-label="Colour districts by">
-      <option value="district">Colour: district</option><option value="gov26">Governor 2026 result</option><option value="pres20">President 2020 (old lines)</option><option value="gov18">Governor 2018 (old lines)</option><option value="pres24">President 2024 result</option><option value="turn26">Turnout 2026</option><option value="money">Campaign money raised (LDs)</option><option value="shift26">Shift since 2024</option><option value="reg26">Voter registration by party</option><optgroup label="2026 ballot measures"><option value="prop141">Prop. 141</option><option value="prop142">Prop. 142</option><option value="prop144">Prop. 144</option><option value="prop316">Prop. 316</option><option value="prop317">Prop. 317</option><option value="prop318">Prop. 318</option><option value="prop319">Prop. 319</option><option value="prop320">Prop. 320</option></optgroup><option value="gov22">Governor 2022 result</option><option value="dev">Population deviation</option>
+      <option value="district">Colour: district</option><option value="gov26">Governor 2026 result</option><option value="pres20">President 2020 (old lines)</option><option value="pres16">President 2016 (today's lines)</option><option value="tgap">Turnout vs. the state</option><option value="gov18">Governor 2018 (old lines)</option><option value="pres24">President 2024 result</option><option value="turn26">Turnout 2026</option><option value="money">Campaign money raised (LDs)</option><option value="shift26">Shift since 2024</option><option value="reg26">Voter registration by party</option><optgroup label="2026 ballot measures"><option value="prop141">Prop. 141</option><option value="prop142">Prop. 142</option><option value="prop144">Prop. 144</option><option value="prop316">Prop. 316</option><option value="prop317">Prop. 317</option><option value="prop318">Prop. 318</option><option value="prop319">Prop. 319</option><option value="prop320">Prop. 320</option></optgroup><option value="gov22">Governor 2022 result</option><option value="dev">Population deviation</option>
       <option value="growth">Population growth (counties)</option><option value="density">People per sq mi</option><option value="broadband">Broadband: share without fast internet</option><option value="heatrisk">Heat-wave risk (FEMA)</option><option value="commute">Average commute time</option><option value="agi">Average income per tax return (IRS)</option><option value="taxrate">Average federal income tax rate (IRS)</option><option value="eitc">Tax returns claiming the EITC (IRS)</option><option value="latino">Latino share</option><option value="native">Native American share</option><option value="white">Non-Hispanic white share</option>
     </select>
     <div class="sbox"><input id="q" type="search" placeholder="Search an address, city, county, legislator or district" autocomplete="off" aria-label="Search"><div id="hits" role="listbox"></div></div>
@@ -405,7 +409,7 @@ const LEVELS = ["ld", "cd", "co"];
 const dname = (lv, p) => lv === "co" ? p.name + " County" : NAME[lv] + " " + p.district;   // "Pima County" / "Legislative District 6"
 const sname = (lv, p) => lv === "co" ? p.name : SHORT[lv] + " " + p.district;              // "Pima" / "LD 6"
 const unit = lv => lv === "co" ? "county" : "district";
-const CO_MODES = ["district", "gov18", "pres20", "turn26", "shift26", "reg26", "prop141", "prop142", "prop144", "prop316", "prop317", "prop318", "prop319", "prop320", "gov26", "pres24", "gov22", "density", "broadband", "heatrisk", "commute", "agi", "taxrate", "eitc"];  // grows when Census estimates are loaded                                // colour modes with county data
+const CO_MODES = ["district", "gov18", "pres20", "tgap", "turn26", "shift26", "reg26", "prop141", "prop142", "prop144", "prop316", "prop317", "prop318", "prop319", "prop320", "gov26", "pres24", "gov22", "density", "broadband", "heatrisk", "commute", "agi", "taxrate", "eitc"];  // grows when Census estimates are loaded                                // colour modes with county data
 
 const map = L.map("map", { preferCanvas: true, minZoom: 3, maxZoom: 15, maxBoundsViscosity: 1, attributionControl: true, zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 140, wheelDebounceTime: 25, zoomAnimationThreshold: 8, inertiaDeceleration: 2500 }).setView([34.2, -111.7], 7);
 map.attributionControl.setPrefix(false).addAttribution("Boundaries: AZ IRC 2022 · Cities: AZ State Land Dept · States &amp; counties: Natural Earth");
@@ -502,6 +506,9 @@ const MODES = {
   district: { label: "District", color: p => PAL[p.c % PAL.length] },
   gov26: { label: "Governor 2026: two-party vote share (Hobbs D vs. Biggs R)", color: p => div(clamp((tp(p, "gov26") - 30) / 40), "#e58a80", "#7fa9d6"), ramp: ["#e58a80", "#f7f7f7", "#7fa9d6"], ends: ["R 70%", "50/50", "D 70%"], val: p => twoParty(p, "gov26"), key: p => tp(p, "gov26") },
   pres24: { label: "President 2024: two-party vote share (Harris D vs. Trump R)", color: p => div(clamp((tp(p, "pres24") - 30) / 40), "#e58a80", "#7fa9d6"), ramp: ["#e58a80", "#f7f7f7", "#7fa9d6"], ends: ["R 70%", "50/50", "D 70%"], val: p => twoParty(p, "pres24"), key: p => tp(p, "pres24") },
+  pres16: { label: "President 2016 (Clinton D vs. Trump R), recounted for today's districts by the IRC", color: p => p.pres16 == null || S.level === "co" ? "#d9d9d9" : div(clamp((p.pres16 - 30) / 40), "#e58a80", "#7fa9d6"), ramp: ["#e58a80", "#f7f7f7", "#7fa9d6"], ends: ["R 70%", "50/50", "D 70%"], val: p => p.pres16 != null ? `Clinton ${p.pres16.toFixed(1)}% of the two-party vote (IRC recount)` : "–", key: p => p.pres16 ?? null },
+  tgap: { label: "Turnout compared with the state, in points (ballots ÷ registered voters)", color: p => { const v = typeof tgapVal === "function" ? tgapVal(p) : null; return v == null ? "#d9d9d9" : div(clamp((v + 12) / 24), "#c2652e", "#2f6fb0"); }, ramp: ["#c2652e", "#f7f7f7", "#2f6fb0"], ends: ["12 below", "same as AZ", "12 above"],
+    val: p => { const v = tgapVal(p); return v == null ? "no reliable figure" : `${Math.abs(v).toFixed(1)} points ${v >= 0 ? "above" : "below"} the state (${S.tgYear || "2026"})`; }, key: p => tgapVal(p) },
   gov18: { label: "Governor 2018 (Garcia D vs. Ducey R), on the 2012–2022 districts in use then", color: p => S.level === "co" ? oldResCol("co", p.name, "gov18") : "#eeeeee", ramp: ["#e58a80", "#f7f7f7", "#7fa9d6"], ends: ["R 70%", "50/50", "D 70%"], val: p => { if (S.level === "co") { const v = (((S.data.old_results || {}).co || {})[p.name] || {}).gov18; return v ? `Garcia ${(100 * v[0] / (v[0] + v[1])).toFixed(1)}% of the two-party vote` : "–"; } return p.gov18 != null ? `Garcia ${p.gov18.toFixed(1)}% of the two-party vote, recounted for today's lines (IRC)` : "–"; }, key: p => { if (S.level === "co") { const v = (((S.data.old_results || {}).co || {})[p.name] || {}).gov18; return v ? 100 * v[0] / (v[0] + v[1]) : null; } return p.gov18 ?? 50; } },
   pres20: { label: "President 2020 (Biden D vs. Trump R), on the 2012–2022 districts in use then", color: p => S.level === "co" ? oldResCol("co", p.name, "pres20") : "#eeeeee", ramp: ["#e58a80", "#f7f7f7", "#7fa9d6"], ends: ["R 70%", "50/50", "D 70%"], val: p => { if (S.level === "co") { const v = (((S.data.old_results || {}).co || {})[p.name] || {}).pres20; return v ? `Biden ${(100 * v[0] / (v[0] + v[1])).toFixed(1)}% of the two-party vote` : "–"; } return p.pres20 != null ? `Biden ${p.pres20.toFixed(1)}% of the two-party vote, recounted for today's lines (IRC)` : "–"; }, key: p => { if (S.level === "co") { const v = (((S.data.old_results || {}).co || {})[p.name] || {}).pres20; return v ? 100 * v[0] / (v[0] + v[1]) : null; } return p.pres20 ?? 50; } },
   gov22: { label: "Governor 2022: two-party vote share (Hobbs D vs. Lake R)", color: p => div(clamp((tp(p, "gov22") - 30) / 40), "#e58a80", "#7fa9d6"), ramp: ["#e58a80", "#f7f7f7", "#7fa9d6"], ends: ["R 70%", "50/50", "D 70%"], val: p => twoParty(p, "gov22"), key: p => tp(p, "gov22") },
@@ -702,7 +709,7 @@ function build() {
   document.addEventListener("click", e => { if (!lp.hidden && !e.target.closest(".lyr")) openL(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !lp.hidden) { openL(false); lb.focus(); } });
   $("bLD").onclick = () => setLevel("ld"); $("bCD").onclick = () => setLevel("cd"); $("bCO").onclick = () => setLevel("co");
-  $("mode").onchange = e => { S.mode = e.target.value; if (S.mode === "broadband") need("broadband"); if (S.mode === "heatrisk") need("heat"); if (S.mode === "commute") need("commute"); if (S.mode === "turn26") need("turnout"); if (S.mode === "reg26") need("registration"); if (S.mode === "money") need("money"); if (S.mode === "gov18" || S.mode === "pres20") need("old_results"); if (/^prop/.test(S.mode)) need("measures"); if (["agi", "taxrate", "eitc"].includes(S.mode)) need("taxes"); restyle(); panel(); };
+  $("mode").onchange = e => { S.mode = e.target.value; if (S.mode === "broadband") need("broadband"); if (S.mode === "heatrisk") need("heat"); if (S.mode === "commute") need("commute"); if (S.mode === "turn26") need("turnout"); if (S.mode === "reg26") need("registration"); if (S.mode === "money") need("money"); if (S.mode === "gov18" || S.mode === "pres20") need("old_results"); if (S.mode === "tgap") { for (const n of ["turnout", "old_results", "crosswalk"]) if (!S.data[n]) lazy[n] || need(n); Promise.all(["turnout", "old_results", "crosswalk"].map(n => lazy[n])).then(() => { restyle(); }); } if (/^prop/.test(S.mode)) need("measures"); if (["agi", "taxrate", "eitc"].includes(S.mode)) need("taxes"); restyle(); panel(); };
   map.on("zoomend moveend", labelVis);
   buildSearch(); setLevel("ld", true);
   lockView(true);
@@ -849,6 +856,7 @@ function legend() {
   const m = MODES[S.mode]; setTimeout(() => { const L0 = $("legend"); if (!L0.querySelector(".tl")) L0.insertAdjacentHTML("beforeend", timelineHTML()); }, 0);
   $("legend").innerHTML = m.ramp ? `<b>${esc(m.label)}</b><div class="ramp" style="background:linear-gradient(90deg,${m.ramp.join(",")})"></div><div class="ends">${m.ends.map(e => `<span>${esc(e)}</span>`).join("")}</div>`
     : `<b>${S.level === "co" ? "Counties" : NAME[S.level] + "s"}</b><div class="ends" style="margin-top:4px">Click a ${unit(S.level)} for its profile</div>`;
+  if (S.mode === "tgap") $("legend").insertAdjacentHTML("beforeend", `<label class="ends" style="margin-top:4px">${T2("Year", "Año")} <select id="tgYear">${["2018", "2020", "2022", "2024", "2026"].map(y => `<option${y === (S.tgYear || "2026") ? " selected" : ""}>${y}</option>`).join("")}</select></label>`);
   if (typeof describeMap === "function" && S.data[S.level]) { $("legend").insertAdjacentHTML("beforeend", `<button class="lnk lgdesc" type="button">${T2("Describe the map", "Describir el mapa")}</button>`);
     if (S.descMode !== S.mode + S.level && $("srlive")) { S.descMode = S.mode + S.level; setTimeout(() => { if ($("srlive")) $("srlive").textContent = describeMap(); }, 600); } }
   if (typeof cbLegend === "function") { cbLegend($("legend")); if (disp().pat && PARTY_MODES.includes(S.mode)) $("legend").insertAdjacentHTML("beforeend", `<div class="ends" style="margin-top:4px"><span><i class="hsw"></i>hatched: the Republican won</span></div>`); }
@@ -947,6 +955,7 @@ function route() {
     else if (pts.length > 1 && !(S.addrList && !$("acmp").hidden)) { toast("Loading the comparison…"); Promise.all(pts.map(addrData)).then(openAddrCompare); }
     return; }
   { const cl = hashPath().match(/^#col~(.+)$/); if (cl) { openCollection(cl[1]); return; } }
+  { const pm = decodeURIComponent(hashPath()).match(/^#pct~(.+)~(.+)$/); if (pm) { openPrecinctByKey(pm[1], pm[2]); return; } }
   if (hashPath() === "#sources") { openFreshness(); return; } if (hashPath() === "#changes") { openChanges(); return; }
   if (hashPath() === "#glance") { if (!($("glance") && !$("glance").hidden)) openGlance(); return; }
   const rp = hashPath().match(/^#reps~([-\d.]+),([-\d.]+),?(.*)$/);
@@ -2611,7 +2620,7 @@ Object.assign(ES_EXACT, { "Tools": "Herramientas", "My 2026 ballot": "Mi boleta 
   "Display and accessibility": "Pantalla y accesibilidad", "larger text, high contrast, less motion": "texto más grande, alto contraste, menos movimiento", "Embed this view": "Insertar esta vista", "code for another website": "código para otro sitio web",
   "Compare with another precinct": "Comparar con otro precinto", "✉ Write or call": "✉ Escribir o llamar", "☆ Follow": "☆ Seguir", "★ Following": "★ Siguiendo", "Larger text": "Texto más grande", "High contrast": "Alto contraste", "Less motion": "Menos movimiento",
   "Panel, header and cards at 115%": "Panel, encabezado y tarjetas al 115%", "Darker text, stronger lines and outlines": "Texto más oscuro, líneas y contornos más marcados", "Jump instead of animated zooms": "Saltar en lugar de acercamientos animados",
-  "Copy code": "Copiar código", "What changed in the data": "Qué cambió en los datos", "a log of each daily update": "un registro de cada actualización diaria", "Walk sheet (print)": "Hoja de recorrido (imprimir)", "Describe the map": "Describir el mapa", "Who won the old districts": "Quién ganó los distritos anteriores", "Turnout, 2018–2026": "Participación, 2018–2026", "Simpler wording": "Lenguaje más sencillo", "Shorter sentences and rounded numbers in summaries and explanations": "Oraciones más cortas y números redondeados en resúmenes y explicaciones", "High-contrast map": "Mapa de alto contraste", "Thicker, darker district outlines and bolder map labels": "Contornos de distritos más gruesos y oscuros y etiquetas más marcadas",
+  "Copy code": "Copiar código", "Turnout vs. the state": "Participación frente al estado", "QR code for this view": "Código QR de esta vista", "for flyers, slides and meetings": "para volantes, presentaciones y reuniones", "President 2016 (today's lines)": "Presidente 2016 (líneas actuales)", "What changed in the data": "Qué cambió en los datos", "a log of each daily update": "un registro de cada actualización diaria", "Walk sheet (print)": "Hoja de recorrido (imprimir)", "Describe the map": "Describir el mapa", "Who won the old districts": "Quién ganó los distritos anteriores", "Turnout, 2018–2026": "Participación, 2018–2026", "Simpler wording": "Lenguaje más sencillo", "Shorter sentences and rounded numbers in summaries and explanations": "Oraciones más cortas y números redondeados en resúmenes y explicaciones", "High-contrast map": "Mapa de alto contraste", "Thicker, darker district outlines and bolder map labels": "Contornos de distritos más gruesos y oscuros y etiquetas más marcadas",
   "This week": "Esta semana", "hearings, dates and changes for you": "audiencias, fechas y cambios para usted", "Compare my places": "Comparar mis lugares", "saved addresses side by side": "direcciones guardadas lado a lado", "Data freshness": "Actualidad de los datos", "when each dataset was last updated": "cuándo se actualizó cada conjunto de datos",
   "Legislative districts and legislators": "Distritos legislativos y legisladores", "Election results by district": "Resultados electorales por distrito", "Capitol hearings": "Audiencias en el Capitolio", "Local news": "Noticias locales", "City council meetings": "Reuniones de concejos municipales", "Population estimates": "Estimaciones de población", "Voter registration": "Registro de votantes", "Precinct results": "Resultados por precinto", "Transit schedules": "Horarios de transporte", "Transportation": "Transporte", "Campaign money": "Dinero de campaña", "Voting locations": "Lugares de votación", "Taxes": "Impuestos", "Schools": "Escuelas", "Heat": "Calor", "Broadband": "Banda ancha", "Housing": "Vivienda", "Water": "Agua", "City economies": "Economías municipales", "Energy": "Energía",
   "Before the 2022 redistricting": "Antes de la redistribución de 2022", "President 2020 (old lines)": "Presidente 2020 (líneas anteriores)", "Governor 2018 (old lines)": "Gobernador 2018 (líneas anteriores)", "Share a collection": "Compartir una colección", "places, districts and notes in one link": "lugares, distritos y notas en un enlace", "Annotate the map": "Anotar el mapa", "labels, arrows and highlights": "etiquetas, flechas y resaltados",
@@ -4016,7 +4025,7 @@ function openPrecinct(pc, m) {
     box.addEventListener("click", e => { if (e.target === box) box.hidden = true; }); addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) box.hidden = true; }); }
   box.hidden = false;
   const v1 = VOTE[pc.county];
-  box.innerHTML = `<div class="cmp-card" style="max-width:720px"><div class="cmp-top"><h2>Precinct ${esc(String(pc.num))}${pc.name ? " · " + esc(pc.name) : ""} <span class="mut" style="font-size:15px">${esc(pc.county)} County</span></h2><div class="cmp-act"><button class="pbtn" id="pctWalk">Walk sheet (print)</button><button class="pbtn" id="pctCmp">Compare with another precinct</button><button class="pbtn" id="pctPrint">Print</button><button class="pbtn" id="pctClose">Show on map ✕</button></div></div>
+  box.innerHTML = `<div class="cmp-card" style="max-width:720px"><div class="cmp-top"><h2>Precinct ${esc(String(pc.num))}${pc.name ? " · " + esc(pc.name) : ""} <span class="mut" style="font-size:15px">${esc(pc.county)} County</span></h2><div class="cmp-act"><button class="pbtn" id="pctNote">📝 ${notes()[pctNoteKey(pc)] ? "Note ✓" : "Note"}</button><button class="pbtn" id="pctWalk">Walk sheet (print)</button><button class="pbtn" id="pctCmp">Compare with another precinct</button><button class="pbtn" id="pctPrint">Print</button><button class="pbtn" id="pctClose">Show on map ✕</button></div></div>
     <div class="cmp-scroll">
       <p class="meta">${res.t && res.t[1] ? `<b>Turnout 2026:</b> ${fmt(res.t[0])} ballots from ${fmt(res.t[1])} registered voters (${pc1(res.t[0], res.t[1])}). ` : ""}${p24 && p24[2] ? `<b>President 2024 here:</b> Harris ${pc1(p24[0], p24[2])} · Trump ${pc1(p24[1], p24[2])}. ` : ""}${sh != null ? `<b>Shift to Governor 2026:</b> ${Math.abs(sh).toFixed(1)} points toward ${sh >= 0 ? "Democrats" : "Republicans"}.` : p24 ? "The precinct's size changed a lot since 2024, so no shift is shown." : ""}</p>
       <table class="cmp-t reps-t"><thead><tr><th>2026 contest</th><th></th><th></th></tr></thead><tbody>${rows}</tbody></table>
@@ -4025,6 +4034,8 @@ function openPrecinct(pc, m) {
       <p class="note">Precinct boundaries: ${esc(pc.county)} County's ${pc.yr ? pc.yr + " " : ""}precinct map. Results: county official canvasses via OpenElections. Democrat and Republican columns are the two major-party candidates; Corporation Commission adds both seats. Measures: Yes and No votes.</p></div></div>`;
   $("pctClose").onclick = () => box.hidden = true;
   $("pctCmp").onclick = () => { box.hidden = true; openPctCompare(pc.county + "|" + pc.num); }; $("pctWalk").onclick = () => { box.hidden = true; walkSheet(pc); };
+  $("pctNote").onclick = () => openNote(pctNoteKey(pc), `Precinct ${pc.num}${pc.name ? " · " + pc.name : ""}, ${pc.county} County`);
+  { const nt = notes()[pctNoteKey(pc)]; if (nt) box.querySelector(".cmp-scroll").insertAdjacentHTML("afterbegin", `<div class="explain"><b>${T2("Your note", "Su nota")}</b><p style="white-space:pre-wrap">${esc(nt.t)}</p></div>`); }
   $("pctPrint").onclick = () => printHTML(`Precinct ${pc.num}${pc.name ? " · " + pc.name : ""}, ${pc.county} County`, box.querySelector(".cmp-scroll").innerHTML);
 }
 // ---------- where to vote: official lookup tools by county ----------
@@ -4331,7 +4342,7 @@ function cityPanel(name) {
   P.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { const [l, n] = b.dataset.go.split("-"); map.closePopup(); select(l, +n, true); });
 }
 // ====================== Tools: ballot, timeline, precinct compare, contact, follow, display, draw, embed, glossary ======================
-const LANG = () => repsLang();
+const LANG = () => S.forceLang || repsLang();
 const T2 = (en, es) => LANG() === "es" ? es : en;
 function dlg(id, html, wide) {   // one reusable modal box
   let box = $(id);
@@ -4342,6 +4353,7 @@ function dlg(id, html, wide) {   // one reusable modal box
       if (e.key === "Tab") { const f = [...box.querySelectorAll("a[href], button:not([disabled]), input, select, textarea, [tabindex='0']")].filter(x => x.offsetParent !== null); if (!f.length) return;   // keep focus inside the box
         if (e.shiftKey && document.activeElement === f[0]) { f[f.length - 1].focus(); e.preventDefault(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { f[0].focus(); e.preventDefault(); } } }); }
   box._onclose = null; if (box.hidden !== false || !box.contains(document.activeElement)) box._ret = document.activeElement;
+  if (box.nextElementSibling) document.body.append(box);   // the newest box sits on top of any already open
   box.hidden = false;
   box.innerHTML = `<div class="cmp-card" style="max-width:${wide || 720}px">${html}</div>`;
   const h2 = box.querySelector("h2"); if (h2) { h2.id = id + "-title"; box.setAttribute("aria-labelledby", h2.id); } else box.setAttribute("aria-label", id);
@@ -4385,7 +4397,7 @@ async function openBallot(m) {
 }
 
 // ---------- 2. election timeline: 2022 → 2024 → 2026 on the map ----------
-const TL_ALL = [["gov18", "2018 · Gov."], ["pres20", "2020 · Pres."], ["gov22", "2022 · Gov."], ["pres24", "2024 · Pres."], ["gov26", "2026 · Gov."]];
+const TL_ALL = [["pres16", "2016 · Pres."], ["gov18", "2018 · Gov."], ["pres20", "2020 · Pres."], ["gov22", "2022 · Gov."], ["pres24", "2024 · Pres."], ["gov26", "2026 · Gov."]];
 const TLa = () => TL_ALL.filter(t => { const o = $("mode").querySelector(`option[value=${t[0]}]`); return o && !o.disabled; });
 const TL = { some: f => TLa().some(f) };
 function timelineHTML() {
@@ -4401,6 +4413,7 @@ function playTL() {
   S.tlTimer = setInterval(() => { i++; if (i > n) { clearInterval(S.tlTimer); S.tlTimer = null; legend(); return; } setTL(i); }, 1600);
   setTL(Math.max(0, i === -1 ? (i = 0) : i));
 }
+$("legend").addEventListener("change", e => { if (e.target.id === "tgYear") { S.tgYear = e.target.value; restyle(); } });
 $("legend").addEventListener("input", e => { if (e.target.classList.contains("tlr")) { if (S.tlTimer) { clearInterval(S.tlTimer); S.tlTimer = null; } setTL(+e.target.value); } });
 $("legend").addEventListener("click", e => { if (e.target.closest(".tlplay")) playTL(); if (e.target.closest(".lgdesc")) speakBox(describeMap()); });
 
@@ -4484,6 +4497,7 @@ function followBadge() {
   const b = $("toolsNew"); if (!b) return;
   const seen = new Set(JSON.parse(store("azmap-seenh") || "[]")), n = followedHearings().filter(x => !seen.has(x.k)).length;
   b.textContent = n || ""; b.hidden = !n;
+  if (typeof dataBadge === "function") dataBadge().then(k => { if (k) { b.textContent = String((+b.textContent || 0) + k); b.hidden = false; } }).catch(() => {});
 }
 function openFollowing() {
   const F = follows(), H = followedHearings(), seen = new Set(JSON.parse(store("azmap-seenh") || "[]"));
@@ -4515,8 +4529,13 @@ function openDisplay() {
 function openTableView() {
   const m = MODES[S.mode], fs = [...S.data[S.level].features].map(f => f.properties).sort((a, b) => S.level === "co" ? a.name.localeCompare(b.name) : a.district - b.district);
   const box = dlg("tview", dtop(`${S.level === "co" ? "Counties" : NAME[S.level] + "s"}: ${esc(m.label)}`)
-    + `<div class="cmp-scroll"><table class="cmp-t"><thead><tr><th scope="col">${S.level === "co" ? "County" : "District"}</th><th scope="col">Value</th><th scope="col"><span class="sr">Colour</span></th></tr></thead><tbody>${fs.map(p => `<tr><th scope="row"><button class="lnk" data-tv="${p.district}">${esc(dname(S.level, p))}</button></th><td>${m.val ? esc(String(m.val(p))) : "–"}</td><td><span aria-hidden="true" style="display:inline-block;width:18px;height:12px;border-radius:3px;background:${m.color(p)}"></span></td></tr>`).join("")}</tbody></table></div>`, 640);
+    + `<div class="cmp-scroll"><p class="meta" style="font-size:14px">${esc(describeMap())}</p><table class="cmp-t tvt"><thead><tr><th scope="col"><button class="lnk" data-tvs="name" aria-label="${T2("Sort by name", "Ordenar por nombre")}">${S.level === "co" ? "County" : "District"} ↕</button></th><th scope="col"><button class="lnk" data-tvs="val" aria-label="${T2("Sort by value", "Ordenar por valor")}">Value ↕</button></th><th scope="col"><span class="sr">Colour</span></th></tr></thead><tbody>${fs.map(p => `<tr><th scope="row"><button class="lnk" data-tv="${p.district}">${esc(dname(S.level, p))}</button></th><td>${m.val ? esc(String(m.val(p))) : "–"}</td><td><span aria-hidden="true" style="display:inline-block;width:18px;height:12px;border-radius:3px;background:${m.color(p)}"></span></td></tr>`).join("")}</tbody></table></div>`, 640);
   box.querySelectorAll("[data-tv]").forEach(b => b.onclick = () => { box.hidden = true; select(S.level, +b.dataset.tv, true); });
+  let dir = {}; box.querySelectorAll("[data-tvs]").forEach(b => b.onclick = () => { const k = b.dataset.tvs, tb = box.querySelector("tbody"), rows = [...tb.rows], d = dir[k] = -(dir[k] || -1);
+    const val = r => { const p = fs[[...tb.rows].indexOf(r)]; return p; };
+    const keyed = rows.map(r => { const id = +r.querySelector("[data-tv]").dataset.tv, p = fs.find(q => q.district === id); return [r, k === "name" ? (S.level === "co" ? p.name : p.district) : (m.key ? m.key(p) : 0)]; });
+    keyed.sort((a, b) => (a[1] == null) - (b[1] == null) || (a[1] > b[1] ? 1 : a[1] < b[1] ? -1 : 0) * d).forEach(([r]) => tb.append(r));
+    box.querySelectorAll("[data-tvs]").forEach(x => x.closest("th").setAttribute("aria-sort", x === b ? (d > 0 ? "ascending" : "descending") : "none")); });
 }
 
 // ---------- 8. draw an area: add up the precincts inside it ----------
@@ -4593,13 +4612,13 @@ function openEmbed() {
         <label>Theme <select id="embTheme"><option value="">Match the visitor's device</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
       ${annots().length ? `<p class="meta" style="margin:8px 0 0"><label><input type="checkbox" id="embAnn"> ${T2("Include my map annotations", "Incluir mis anotaciones")} (${annots().length})</label></p>` : ""}
       <p class="meta" style="margin:8px 0 4px">Card shows: ${ck("pop", "Population")}${ck("gov", "Governor 2026")}${ck("turn", "Turnout")}${ck("members", "Legislators")}</p>
-      <textarea id="embCode" rows="4" style="width:100%;font:12px monospace" readonly></textarea><p><button class="pbtn" id="embCopy">Copy code</button> <a class="pbtn" id="embPrev" target="_blank" rel="noopener">Preview ↗</a></p>
+      <textarea id="embCode" rows="4" style="width:100%;font:12px monospace" readonly></textarea><p><button class="pbtn" id="embCopy">Copy code</button> <button class="pbtn" id="embQR">${T2("QR code of the map link", "Código QR del enlace")}</button> <a class="pbtn" id="embPrev" target="_blank" rel="noopener">Preview ↗</a></p>
       <p class="note">The embedded map loads from this site, so it updates when the data does. Untick every card item to show the map alone.</p></div>`, 660);
   const upd = () => { $("embCode").value = code(); $("embPrev").href = url(); };
   $("embSize").onchange = e => { [o.w, o.h] = e.target.value.split("|"); upd(); };
   $("embTheme").onchange = e => { o.theme = e.target.value; upd(); }; if ($("embAnn")) $("embAnn").onchange = e => { o.ann = e.target.checked; upd(); };
   box.querySelectorAll("[data-ec]").forEach(i => i.onchange = () => { o.card = [...box.querySelectorAll("[data-ec]:checked")].map(x => x.dataset.ec); upd(); });
-  $("embCopy").onclick = () => copyTxt(code(), "Embed code copied"); upd();
+  $("embCopy").onclick = () => copyTxt(code(), "Embed code copied"); upd(); $("embQR").onclick = () => openQR(url().replace("?embed=1&", "?").replace("?embed=1", ""), T2("Arizona district map", "Mapa de distritos de Arizona"));
 }
 if (EMBED) { document.body.classList.add("embed"); if (/^(light|dark)$/.test(EQ.get("theme") || "")) applyTheme(EQ.get("theme"));
   if (EQ.get("ann")) setTimeout(() => { try { drawAnnots(b64d(EQ.get("ann")), "annShared"); } catch (e) {} }, 500); let last = ""; setInterval(() => { const k = location.hash + (S.data.city_results ? 1 : 0); if (k !== last) { last = k; embedCard(); } }, 400); setTimeout(() => { map.invalidateSize(); need("city_results"); }, 300); }
@@ -4897,7 +4916,8 @@ function openNote(key, label) {
       <p><button class="pbtn" id="noteSave">${T2("Save", "Guardar")}</button> ${cur.t ? `<button class="lnk" id="noteDel">${T2("Delete note", "Borrar nota")}</button>` : ""}</p>
       <p class="note">${T2("Notes stay on this device. They're added to the CSV downloads and the booklet for this place.", "Las notas se quedan en este dispositivo.")}${cur.at ? ` ${T2("Last edited", "Editada")} ${esc(new Date(cur.at).toLocaleDateString())}.` : ""}</p></div>`, 560);
   $("noteTxt").focus();
-  $("noteSave").onclick = () => { const N2 = notes(), t = $("noteTxt").value.trim(); if (t) N2[key] = { t, at: Date.now(), label }; else delete N2[key]; store("azmap-notes", JSON.stringify(N2)); box.hidden = true; toast(T2("Note saved", "Nota guardada")); if (key === noteKey()) panel(); };
+  $("noteSave").onclick = () => { const N2 = notes(), t = $("noteTxt").value.trim(); if (t) N2[key] = { t, at: Date.now(), label }; else delete N2[key]; store("azmap-notes", JSON.stringify(N2)); box.hidden = true; toast(T2("Note saved", "Nota guardada")); if (key === noteKey()) panel();
+    if (key.startsWith("pct-") && $("pctbox") && !$("pctbox").hidden) { const [c, n] = key.slice(4).split("|"); openPrecinctByKey(c, n); } };
   if ($("noteDel")) $("noteDel").onclick = () => { const N2 = notes(); delete N2[key]; store("azmap-notes", JSON.stringify(N2)); box.hidden = true; if (key === noteKey()) panel(); };
 }
 function openNotes() {
@@ -5195,7 +5215,7 @@ function openCollectionMaker(pre) {   // pre: a received collection to edit and 
   const sv = savedPlaces(), N = notes(), pk = p => "place-" + p.lat.toFixed(5) + "," + p.lon.toFixed(5);
   let items = pre ? [...(pre.p || []).map(([la, lo, l, nt]) => ({ t: "p", la, lo, l, nt: nt || "", on: true })), ...(pre.d || []).map(([k, l, nt]) => ({ t: "d", k, l, nt: nt || "", on: true }))]
     : [...sv.map(p => ({ t: "p", la: +p.lat.toFixed(5), lo: +p.lon.toFixed(5), l: p.label, nt: (N[pk(p)] || {}).t || "", on: true })),
-       ...Object.keys(N).filter(k => /^(ld|cd|co)-\d+$|^city-/.test(k)).map(k => ({ t: "d", k, l: N[k].label || k, nt: N[k].t || "", on: true }))];
+       ...Object.keys(N).filter(k => /^(ld|cd|co)-\d+$|^city-|^pct-/.test(k)).map(k => ({ t: "d", k, l: N[k].label || k, nt: N[k].t || "", on: true }))];
   if (!pre && (S.sel || S.city) && !items.some(x => x.k === noteKey())) items.push({ t: "d", k: noteKey(), l: noteLabel(), nt: (N[noteKey()] || {}).t || "", on: true });
   let ann = pre ? pre.a || [] : annots();
   const box = dlg("colmk", dtop(pre ? T2("Edit and share again", "Editar y volver a compartir") : T2("Share a collection", "Compartir una colección"))
@@ -5220,7 +5240,8 @@ function openCollectionMaker(pre) {   // pre: a received collection to edit and 
     if ($("colAnn") && $("colAnn").checked && ann.length) c.a = ann;
     const u = location.origin + location.pathname + "#col~" + b64e(c);
     $("colOut").innerHTML = `<textarea rows="3" style="width:100%;font:12px monospace" readonly aria-label="${T2("Collection link", "Enlace de la colección")}">${esc(u)}</textarea><p><button class="pbtn" id="colCopy">${T2("Copy link", "Copiar enlace")}</button> <span class="mut">${u.length > 2000 ? T2("Long link: some apps may shorten it; shorter notes help.", "Enlace largo.") : ""}</span></p>`;
-    $("colCopy").onclick = () => copyTxt(u, T2("Collection link copied", "Enlace copiado")); };
+    $("colCopy").onclick = () => copyTxt(u, T2("Collection link copied", "Enlace copiado"));
+    $("colOut").querySelector("p").insertAdjacentHTML("beforeend", ` <button class="pbtn" id="colQR">${T2("QR code", "Código QR")}</button>`); $("colQR").onclick = () => openQR(u, c.n); };
 }
 function openCollection(code) {
   let c; try { c = b64d(code); } catch (e) { return toast(T2("This collection link is damaged", "Este enlace de colección está dañado")); }
@@ -5232,7 +5253,7 @@ function openCollection(code) {
   const box = dlg("col", dtop(esc(c.n || "Collection"), `<a class="pbtn" href="${esc(location.origin + location.pathname + "?embed=1" + location.hash)}" target="_blank" rel="noopener">${T2("Open as a map", "Abrir como mapa")} ↗</a><button class="pbtn" id="colPrint">${T2("Print map", "Imprimir mapa")}</button><button class="pbtn" id="colEdit">${T2("Edit and reshare", "Editar y compartir")}</button><button class="pbtn" id="colSave">${T2("Save to this device", "Guardar en este dispositivo")}</button>`)
     + `<div class="cmp-scroll"><p class="meta">${T2("A collection someone shared: places and districts, with their notes.", "Una colección compartida: lugares y distritos, con sus notas.")}</p>
       ${(c.p || []).length ? `<h3>${T2("Places", "Lugares")}</h3><ol class="meta" style="font-size:14px">${c.p.map(([la, lo, l, nt]) => `<li><button class="lnk" data-cgo="${la},${lo}">${esc(l)}</button>${nt ? `<div class="mut" style="white-space:pre-wrap">${esc(nt)}</div>` : ""}</li>`).join("")}</ol>` : ""}
-      ${(c.a || []).length ? `<p class="meta">${c.a.length} ${T2("map annotations are drawn on the map.", "anotaciones dibujadas en el mapa.")}</p>` : ""}${(c.d || []).length ? `<h3>${T2("Districts and cities", "Distritos y ciudades")}</h3><ul class="meta" style="font-size:14px">${c.d.map(([k, l, nt]) => `<li><a href="#${esc(k)}" data-x>${esc(l)}</a>${nt ? `<div class="mut" style="white-space:pre-wrap">${esc(nt)}</div>` : ""}</li>`).join("")}</ul>` : ""}</div>`, 640);
+      ${(c.a || []).length ? `<p class="meta">${c.a.length} ${T2("map annotations are drawn on the map.", "anotaciones dibujadas en el mapa.")}</p>` : ""}${(c.d || []).length ? `<h3>${T2("Districts and cities", "Distritos y ciudades")}</h3><ul class="meta" style="font-size:14px">${c.d.map(([k, l, nt]) => `<li><a href="#${esc(k.startsWith("pct-") ? "pct~" + k.slice(4).replace("|", "~") : k)}" data-x>${esc(l)}</a>${nt ? `<div class="mut" style="white-space:pre-wrap">${esc(nt)}</div>` : ""}</li>`).join("")}</ul>` : ""}</div>`, 640);
   box._onclose = () => { if (/^#col~/.test(location.hash)) setHash(); };
   box.querySelectorAll("[data-cgo]").forEach(b => b.onclick = () => { const [la, lo] = b.dataset.cgo.split(",").map(Number), p = c.p.find(x => x[0] === la && x[1] === lo); box.hidden = true; showAddress({ lat: la, lon: lo, label: p[2], src: "a shared collection" }); });
   $("colPrint").onclick = () => { box.hidden = true; printCollection(c); }; $("colEdit").onclick = () => openCollectionMaker(c);
@@ -5560,6 +5581,10 @@ function incumbentsHTML(lv, d, p) {
 // ---------- spoken-style answers to questions in the search box ----------
 const RQ = [[/\b(state )?senator\b/, "sen"], [/\b(state )?(rep|representative)s?\b|\bassembly|state house\b/, "rep"], [/\bcongress|u\.?s\.? (house|rep)|congressman|congresswoman\b/, "ush"], [/\bu\.?s\.? senators?\b/, "uss"], [/\bsupervisor\b/, "sup"], [/\bcouncil/, "council"], [/\bgovernor\b/, "gov"], [/\bwhere (do|can) i vote|polling|vote center/, "vote"], [/\bdistrict\b|\bwho represents\b/, "all"]];
 async function answerQuestion(raw) {
+  S.forceLang = isSpanishQ(raw) ? "es" : /[a-z]/i.test(raw) && !isSpanishQ(raw) ? "en" : null;
+  try { if (await answerResult(raw)) return; return await answerQuestion2(raw); } finally { S.forceLang = null; }
+}
+async function answerQuestion2(raw) {
   const q = raw.toLowerCase(), kind = (RQ.find(([re]) => re.test(q)) || [, "all"])[1];
   let m = q.match(/\b(?:in|at|for|near|around)\s+(.+?)\??$/) || q.match(/\brepresents\s+(?!me\b)(.+?)\??$/);
   if (!m) { const c = S.data.cities.features.map(f => f.properties.name).filter(n => new RegExp("\\b" + n.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(q)).sort((a, b) => b.length - a.length)[0]; if (c) m = [c, c.toLowerCase()]; }
@@ -5587,19 +5612,20 @@ async function answerQuestion(raw) {
 function speakBox(text, pt) {
   const box = dlg("answer", dtop(T2("Answer", "Respuesta"), `${"speechSynthesis" in window ? `<button class="pbtn" id="ansSpeak">🔊 ${T2("Read aloud", "Leer en voz alta")}</button>` : ""}`)
     + `<div class="cmp-scroll"><p style="font-size:17px;line-height:1.55" aria-live="polite">${esc(text)}</p>${pt ? `<p><button class="pbtn" id="ansGo">${T2("Show on the map", "Ver en el mapa")}</button> <button class="lnk" id="ansReps">${T2("Everyone who represents this place", "Todos los que representan este lugar")}</button></p>` : ""}<p class="note">${T2("From the map's officeholder lists and district maps; confirm with the official before you rely on it.", "De las listas de funcionarios y mapas de distritos.")}</p></div>`, 560);
-  const sp = () => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = LANG() === "es" ? "es-US" : "en-US"; speechSynthesis.speak(u); } catch (e) {} };
+  const lg = LANG() === "es" ? "es-US" : "en-US";
+  const sp = () => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = lg; const v = pickVoice(lg); if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) {} };
   if ($("ansSpeak")) $("ansSpeak").onclick = sp;
   if (pt) { $("ansGo").onclick = () => { box.hidden = true; showAddress({ ...pt, src: "your question" }); }; $("ansReps").onclick = () => { box.hidden = true; openReps(pt); }; }
   box._onclose = () => { try { speechSynthesis.cancel(); } catch (e) {} };
   if (S.voiceAsked) { S.voiceAsked = false; sp(); }
 }
-const isQuestion = s => /^(who|what|which|where|when|how)\b/i.test(s) || /\?\s*$/.test(s);
+const isQuestion = s => /^(who|what|which|where|when|how|¿|quién|quien|cómo|como|cuál|cual|dónde|donde)/i.test(s) || /\?\s*$/.test(s);
 function micInit() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR || EMBED) return;
   const b = document.createElement("button"); b.className = "micbtn"; b.type = "button"; b.setAttribute("aria-label", T2("Ask by voice", "Preguntar por voz")); b.title = T2("Ask by voice, e.g. “Who is my state senator in Tempe?”", "Pregunte por voz"); b.textContent = "🎤";
   $("q").parentNode.append(b);
   b.onclick = () => { const r = new SR(); r.lang = LANG() === "es" ? "es-US" : "en-US"; r.interimResults = false; b.classList.add("on");
-    r.onresult = e => { const t = e.results[0][0].transcript; $("q").value = t; S.voiceAsked = true; isQuestion(t) || /\b(senator|representative|congress|supervisor|council|district)\b/i.test(t) ? answerQuestion(t) : lookupAddress(t); };
+    r.onresult = e => { const t = e.results[0][0].transcript; $("q").value = t; S.voiceAsked = true; isQuestion(t) || /\b(senator|senador|representative|representante|congress|supervisor|council|district|distrito|prop|turnout|participación)\b/i.test(t) ? answerQuestion(t) : lookupAddress(t); };
     r.onend = () => b.classList.remove("on"); r.onerror = () => { b.classList.remove("on"); toast(T2("Couldn't hear that; check the microphone permission", "No se pudo escuchar")); }; r.start(); };
 }
 
@@ -5630,9 +5656,12 @@ function digestText(D) {
 async function openChanges() {
   closeTools(); history.replaceState(null, "", "#changes");
   const C = await needAsync("changelog"), E = (C.entries || []).slice().reverse();
-  const box = dlg("changes", dtop(T2("What changed in the data", "Qué cambió en los datos")) + `<div class="cmp-scroll">${E.length ? E.map(e => `<h3>${esc(fmtDate(e.date))}</h3><ul class="l">${e.items.map(i => `<li><span>${esc(i.what)}</span><span class="mut">${esc(i.file)}</span></li>`).join("")}</ul>`).join("")
+  const files = [...new Set([...Object.keys(FRESH).map(k => k + ".json"), ...E.flatMap(e => e.items.map(i => i.file))])].sort(), F = followedData();
+  store("azmap-changes-seen", AZDAY()); followBadge();
+  const box = dlg("changes", dtop(T2("What changed in the data", "Qué cambió en los datos")) + `<div class="cmp-scroll"><details class="ev"${F.length ? "" : " open"}><summary>${T2("Alert me when these change", "Avisarme cuando cambien")} (${F.length})</summary><div class="cogrid">${files.map(f => `<label><input type="checkbox" data-fd="${esc(f)}"${F.includes(f) ? " checked" : ""}> ${esc((FRESH[f.replace(".json", "")] || [f.replace(".json", "").replace(/_/g, " ")])[0])}</label>`).join("")}</div><p class="note">${T2("Changes to the ones you tick add to the count on the Tools button.", "Los cambios en los que marque suman al contador del botón Herramientas.")}</p></details>${E.length ? E.map(e => `<h3>${esc(fmtDate(e.date))}</h3><ul class="l">${e.items.map(i => `<li><span>${esc(i.what)}</span><span class="mut">${esc(i.file)}</span></li>`).join("")}</ul>`).join("")
     : `<p class="meta">${T2("The change log starts with the next daily update.", "El registro empieza con la próxima actualización diaria.")}</p>`}<p class="note">${T2("Written by the daily update: each run compares the new files with the previous ones. Last 60 days.", "Lo escribe la actualización diaria. Últimos 60 días.")} <a href="#sources" data-fresh>${T2("Data freshness", "Actualidad de los datos")}</a></p></div>`, 680);
   box._onclose = () => { if (location.hash === "#changes") setHash(); };
+  box.querySelectorAll("[data-fd]").forEach(i => i.onchange = () => store("azmap-followdata", JSON.stringify([...box.querySelectorAll("[data-fd]:checked")].map(x => x.dataset.fd))));
 }
 
 // ---------- printable precinct walk sheet ----------
@@ -5642,11 +5671,18 @@ async function walkSheet(pc) {
   const ring = (Array.isArray(x.r[0][0][0]) ? x.r : x.r.map(r => [r])), bb = x.bb, res = pc.res || pctRes(x) || {};
   let streets = [], err = "";
   try {
-    const q = `[out:json][timeout:25];way["highway"]["name"](${bb[1]},${bb[0]},${bb[3]},${bb[2]});out tags center;`;
+    const q = `[out:json][timeout:25];way["highway"]["name"](${bb[1]},${bb[0]},${bb[3]},${bb[2]});out tags geom;`;
     const j = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", body: "data=" + encodeURIComponent(q) }).then(r => r.json());
-    const seen = new Map();
-    for (const w of j.elements || []) { const c = w.center; if (!c || !inRings(ring, c.lat, c.lon)) continue; const n = w.tags.name; if (!/^(residential|tertiary|secondary|primary|unclassified|living_street|service)$/.test(w.tags.highway) && !/street|st$|ave|road|dr|ln|way|blvd|ct|pl/i.test(n)) continue; seen.set(n, (seen.get(n) || 0) + 1); }
-    streets = [...seen.keys()].sort((a, b) => a.replace(/^[NSEW] /, "").localeCompare(b.replace(/^[NSEW] /, "")));
+    const seen = new Map();   // street name -> length inside the precinct and its middle point
+    for (const w of j.elements || []) { const g = w.geometry || []; if (g.length < 2) continue; const n = w.tags.name;
+      if (!/^(residential|tertiary|secondary|primary|unclassified|living_street)$/.test(w.tags.highway)) continue;
+      let len = 0, inside = []; for (let i = 1; i < g.length; i++) { const a = g[i - 1], b2 = g[i], mlat = (a.lat + b2.lat) / 2, mlon = (a.lon + b2.lon) / 2; if (inRings(ring, mlat, mlon)) { len += miAway(a.lat, a.lon, b2.lat, b2.lon); inside.push([mlat, mlon]); } }
+      if (!len) continue; const s0 = seen.get(n) || { len: 0, pts: [] }; s0.len += len; s0.pts.push(...inside); seen.set(n, s0); }
+    // a walking order: start at the street nearest the precinct's middle, then always the nearest street not yet walked
+    const items = [...seen.entries()].map(([n, v]) => ({ n, len: v.len, c: v.pts.reduce((a, p) => [a[0] + p[0] / v.pts.length, a[1] + p[1] / v.pts.length], [0, 0]) }));
+    let cur = [(bb[1] + bb[3]) / 2, (bb[0] + bb[2]) / 2], hop = 0; const order = [];
+    while (items.length) { let bi = 0, bd = 1e9; items.forEach((it, i) => { const d = miAway(cur[0], cur[1], it.c[0], it.c[1]); if (d < bd) { bd = d; bi = i; } }); const it = items.splice(bi, 1)[0]; if (order.length) hop += bd; order.push(it); cur = it.c; }
+    streets = order; S.walkMi = order.reduce((t, x) => t + x.len, 0) + hop;
   } catch (e) { err = T2("The street list couldn't be loaded (it comes from OpenStreetMap and needs a connection).", "No se pudo cargar la lista de calles."); }
   // the map: the precinct outline over the street map, then print
   const cb = document.querySelector("#layers input[data-l=tiles]"), hadTiles = cb && cb.checked; if (cb && !cb.checked) { cb.checked = true; applyLayers(); }
@@ -5655,7 +5691,8 @@ async function walkSheet(pc) {
   const g = res.v && res.v.gov26, t = res.t;
   sheet.innerHTML = `<h1>${T2("Walk sheet", "Hoja de recorrido")}: ${T2("Precinct", "Precinto")} ${esc(String(pc.num))}${pc.name ? " · " + esc(pc.name) : ""}, ${esc(pc.county)} County</h1>
     <p>${t && t[1] ? `${fmt(t[1])} ${T2("registered voters; 2026 turnout", "votantes inscritos; participación 2026")} ${(100 * t[0] / t[1]).toFixed(0)}%. ` : ""}${g && g[2] ? `${T2("Governor 2026 here", "Gobernador 2026 aquí")}: Hobbs ${(100 * g[0] / g[2]).toFixed(0)}% · Biggs ${(100 * g[1] / g[2]).toFixed(0)}%.` : ""} ${T2("Printed", "Impreso")} ${esc(new Date().toLocaleDateString())}.</p>
-    ${streets.length ? `<table class="walkt"><thead><tr><th>${T2("Street", "Calle")}</th><th>${T2("Done", "Hecho")}</th><th>${T2("Notes", "Notas")}</th></tr></thead><tbody>${streets.map(s => `<tr><td>${esc(s)}</td><td>☐</td><td></td></tr>`).join("")}</tbody></table>` : `<p>${esc(err || T2("No named streets found inside this precinct.", "No se encontraron calles con nombre."))}</p>`}
+    ${(notes()[pctNoteKey(pc)] || {}).t ? `<p><b>${T2("Note", "Nota")}:</b> ${esc(notes()[pctNoteKey(pc)].t)}</p>` : ""}
+    ${streets.length ? `<p><b>${T2("Suggested route", "Ruta sugerida")}:</b> ${streets.length} ${T2("streets in walking order", "calles en orden de recorrido")}, ${T2("about", "unas")} ${S.walkMi.toFixed(1)} ${T2("miles", "millas")} · ${T2("roughly", "aprox.")} ${Math.round(S.walkMi * 20 / 5) * 5} ${T2("minutes of walking, not counting doors", "minutos a pie, sin contar puertas")}</p><table class="walkt"><thead><tr><th>#</th><th>${T2("Street", "Calle")}</th><th>${T2("Length here", "Largo aquí")}</th><th>${T2("Done", "Hecho")}</th><th>${T2("Notes", "Notas")}</th></tr></thead><tbody>${streets.map((s, i) => `<tr><td>${i + 1}</td><td>${esc(s.n)}</td><td>${s.len < .1 ? Math.round(s.len * 5280) + " ft" : s.len.toFixed(2) + " mi"}</td><td>☐</td><td></td></tr>`).join("")}</tbody></table>` : `<p>${esc(err || T2("No named streets found inside this precinct.", "No se encontraron calles con nombre."))}</p>`}
     <p class="note">${T2("Streets © OpenStreetMap contributors, listed where their midpoint is inside the precinct. Precinct boundary from the county's precinct map. Check your campaign's or election office's rules before canvassing or observing.", "Calles © colaboradores de OpenStreetMap.")}</p>`;
   document.body.append(sheet); document.body.classList.add("printwalk");
   setTimeout(() => { map.invalidateSize(); map.fitBounds([[bb[1], bb[0]], [bb[3], bb[2]]], { padding: [20, 20], animate: false }); }, 60);
@@ -5664,10 +5701,85 @@ async function walkSheet(pc) {
   addEventListener("afterprint", done); setTimeout(() => print(), 1800);
 }
 
+// ====================== Round 8: 2016, result questions, table description, QR codes, change alerts, Spanish voice, precinct notes, turnout gap ======================
+
+// ---------- answers about results: "How did Tempe vote on Prop 316?", "What was turnout in LD 8?" ----------
+function resolveArea(q) {
+  let m = q.match(/\b(?:ld|legislative district|distrito legislativo)\s*(\d{1,2})\b/); if (m && feat("ld", +m[1])) return { lv: "ld", d: +m[1], name: "LD " + m[1] };
+  m = q.match(/\b(?:cd|congressional district|distrito congresional)\s*(\d)\b/); if (m && feat("cd", +m[1])) return { lv: "cd", d: +m[1], name: "CD " + m[1] };
+  const co = S.data.co.features.find(f => new RegExp("\\b" + f.properties.name.toLowerCase() + "( county)?\\b").test(q) && /county|condado/.test(q)); if (co) return { lv: "co", d: co.properties.district, name: co.properties.name + " County" };
+  const ci = S.data.cities.features.map(f => f.properties.name).filter(n => new RegExp("\\b" + n.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(q)).sort((a, b) => b.length - a.length)[0]; if (ci) return { lv: "city", name: ci };
+  if (/\b(arizona|statewide|the state|el estado)\b/.test(q)) return { lv: "state", name: "Arizona" };
+  return null;
+}
+async function answerResult(raw) {
+  const q = raw.toLowerCase(), A = resolveArea(q); if (!A) return false;
+  const prop = (q.match(/\bprop(?:osition|osición)?\.?\s*(\d{3})\b/) || [])[1], wantT = /turnout|participaci|voted\b.*\bhow many|how many.*vot/.test(q), wantG = /governor|gobernador|hobbs|biggs|who won|quién ganó/.test(q), wantP = /president|presidente|harris|trump/.test(q);
+  if (!prop && !wantT && !wantG && !wantP) return false;
+  const M = await needAsync("measures"), C = await needAsync("city_results"), T = await needAsync("turnout"), say = [];
+  const p = A.lv === "city" || A.lv === "state" ? null : feat(A.lv, A.d).properties, key = A.lv === "co" ? p.name : String(A.d);
+  const pc = (a, t) => t ? (100 * a / t).toFixed(1) + "%" : "–";
+  if (prop) { const st = M.state && M.state[prop], v = A.lv === "state" ? st : A.lv === "city" ? ((C.cities || {})[A.name] || { v: {} }).v["p" + prop] : (M[A.lv] || {})[key] && M[A.lv][key][prop];
+    const sub = ((M.props || []).find(x => x.k === prop) || {}).subject;
+    if (!v) say.push(T2(`I don't have results for Prop. ${prop} in ${A.name}.`, `No tengo resultados de la Prop. ${prop} en ${A.name}.`));
+    else { const y = 100 * v[0] / (v[0] + v[1]), ys = st ? 100 * st[0] / (st[0] + st[1]) : null;
+      say.push(T2(`In ${A.name}, Proposition ${prop}${sub ? ` (${sub})` : ""} got ${y.toFixed(1)}% Yes, so it ${y > 50 ? "passed" : "failed"} there.${ys != null && A.lv !== "state" ? ` Statewide it got ${ys.toFixed(1)}% and ${ys > 50 ? "passed" : "failed"}.` : ""}`,
+        `En ${A.name}, la Proposición ${prop} obtuvo ${y.toFixed(1)}% de Sí, así que ${y > 50 ? "se aprobó" : "fue rechazada"} allí.${ys != null && A.lv !== "state" ? ` En todo el estado obtuvo ${ys.toFixed(1)}% y ${ys > 50 ? "se aprobó" : "fue rechazada"}.` : ""}`)); } }
+  if (wantT) { const yr = (q.match(/\b(2018|2020|2022|2024|2026)\b/) || [, "2026"])[1], st = ((T.years || {})[yr] || {}).state;
+    let v = null; if (A.lv === "city" && yr === "2026") { const r = (C.cities || {})[A.name]; v = r && r.t[1] ? 100 * r.t[0] / r.t[1] : null; } else if (A.lv === "state") v = st && st[2] >= .9 ? 100 * st[0] / st[1] : null; else if (p) { const h = (turnoutHistory(A.lv, p) || []).find(x => x.y === yr); v = h ? h.v : null; }
+    say.push(v == null ? T2(`I don't have reliable ${yr} turnout for ${A.name}.`, `No tengo participación confiable de ${yr} para ${A.name}.`) : T2(`Turnout in ${A.name} in ${yr} was ${v.toFixed(1)}%${st && A.lv !== "state" && st[2] >= .9 ? `, against ${(100 * st[0] / st[1]).toFixed(1)}% statewide` : ""}.`, `La participación en ${A.name} en ${yr} fue de ${v.toFixed(1)}%${st && A.lv !== "state" && st[2] >= .9 ? `, frente a ${(100 * st[0] / st[1]).toFixed(1)}% en el estado` : ""}.`)); }
+  const two = (k, dn, rn, lab) => { const v = A.lv === "city" ? ((C.cities || {})[A.name] || { v: {} }).v[k] : A.lv === "state" ? (() => { const s = S.data.elections.meta.statewide[k]; return s && [s.d, s.r, s.d + s.r + s.o]; })() : p.el && p.el[k];
+    if (!v || !v[2]) return; say.push(T2(`For ${lab}, ${A.name} voted ${dn} ${pc(v[0], v[2])} and ${rn} ${pc(v[1], v[2])}.`, `Para ${lab === "governor in 2026" ? "gobernador en 2026" : "presidente en 2024"}, ${A.name} votó ${dn} ${pc(v[0], v[2])} y ${rn} ${pc(v[1], v[2])}.`)); };
+  if (wantG) two("gov26", "Hobbs", "Biggs", "governor in 2026");
+  if (wantP) A.lv === "city" ? (() => { const r = (C.cities || {})[A.name]; if (r && r.p24 && r.p24[2]) say.push(T2(`For president in 2024, ${A.name} voted Harris ${pc(r.p24[0], r.p24[2])} and Trump ${pc(r.p24[1], r.p24[2])}.`, `Para presidente en 2024, ${A.name} votó Harris ${pc(r.p24[0], r.p24[2])} y Trump ${pc(r.p24[1], r.p24[2])}.`)); })() : two("pres24", "Harris", "Trump", "president in 2024");
+  if (!say.length) return false;
+  speakBox(say.join(" "), null); return true;
+}
+
+// ---------- questions in Spanish get Spanish answers and a Spanish voice ----------
+const isSpanishQ = s => /[¿áéíóúñ]|\b(quién|quien|cómo|como votó|cuál|dónde|mi senador|representa|participación|votó|proposición)\b/i.test(s);
+function pickVoice(lang) { try { const vs = speechSynthesis.getVoices(); return vs.find(v => v.lang === lang) || vs.find(v => v.lang.startsWith(lang.slice(0, 2))); } catch (e) { return null; } }
+
+// ---------- QR codes for collection, embed and share links ----------
+let qrLoad = null;
+const loadQR = () => qrLoad ||= new Promise((ok, no) => { if (window.qrcode) return ok(window.qrcode); const s = document.createElement("script"); s.src = "qrcode.js"; s.onload = () => ok(window.qrcode); s.onerror = no; document.head.append(s); });
+async function openQR(url, title) {
+  const qrcode = await loadQR().catch(() => null); if (!qrcode) return toast(T2("Couldn't load the QR code maker", "No se pudo cargar el generador de QR"));
+  const qr = qrcode(0, url.length > 900 ? "L" : "M"); qr.addData(url, "Byte"); qr.make();
+  const svg = qr.createSvgTag({ cellSize: 6, margin: 4, scalable: true, alt: T2("QR code for ", "Código QR de ") + title });
+  const box = dlg("qr", dtop(T2("QR code", "Código QR"), `<button class="pbtn" id="qrPng">PNG</button><button class="pbtn" id="qrSvg">SVG</button><button class="pbtn" id="qrPrint">${T2("Print", "Imprimir")}</button>`)
+    + `<div class="cmp-scroll" style="text-align:center"><div class="qrbox">${svg}</div><p style="font-weight:700;margin:6px 0 2px">${esc(title)}</p><p class="mut" style="word-break:break-all;font-size:11px">${esc(url.length > 140 ? url.slice(0, 140) + "…" : url)}</p>
+      <p class="note">${T2("Phones open the link by pointing the camera at the code. Long links make denser codes; print them at least 3 cm wide.", "Los teléfonos abren el enlace apuntando la cámara al código.")}</p></div>`, 460);
+  const svgText = box.querySelector(".qrbox svg").outerHTML;
+  $("qrSvg").onclick = () => dlFile(svgText, "qr-code.svg", "image/svg+xml");
+  $("qrPng").onclick = () => { const n = qr.getModuleCount(), c = 10, m = 4, cv = document.createElement("canvas"); cv.width = cv.height = (n + 2 * m) * c; const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = "#000";
+    for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qr.isDark(r, k)) g.fillRect((k + m) * c, (r + m) * c, c, c); cv.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "qr-code.png"; a.click(); }); };
+  $("qrPrint").onclick = () => printHTML(title, `<div style="text-align:center;margin-top:30px"><div style="width:9cm;margin:auto">${svgText}</div><h2>${esc(title)}</h2><p style="word-break:break-all">${esc(url)}</p></div>`);
+}
+
+// ---------- follow datasets in the change log ----------
+const followedData = () => { try { return JSON.parse(store("azmap-followdata") || "[]"); } catch (e) { return []; } };
+async function dataBadge() {
+  const F = followedData(); if (!F.length) return 0; const C = await needAsync("changelog"), seen = store("azmap-changes-seen") || "";
+  return (C.entries || []).filter(e => e.date > seen).reduce((n, e) => n + e.items.filter(i => F.includes(i.file)).length, 0);
+}
+
+// ---------- precinct notes and links ----------
+const pctNoteKey = pc => `pct-${pc.county}|${pc.num}`;
+function openPrecinctByKey(county, num) {
+  const go = async () => { await needAsync("precincts"); await needAsync("precinct_results"); const x = (S.data.precincts.d || []).find(q => q.county === county && String(q.n) === String(num)); if (!x) return toast(T2("Precinct not found", "Precinto no encontrado"));
+    const src = (S.data.precincts.sources || []).find(s => s.county === x.county) || {}; openPrecinct({ num: x.n, name: x.name, county: x.county, yr: src.year, res: pctRes(x) }); };
+  go();
+}
+
+// ---------- turnout gap: each area's turnout minus the state's ----------
+function tgapVal(p) { const lv = S.level, h = turnoutHistory(lv, p); if (!h) return null; const y = S.tgYear || "2026", q = h.find(x => x.y === y); return q && q.v != null && q.s != null ? q.v - q.s : null; }
+
 // ---------- the Tools menu ----------
 function closeTools() { const d = $("toolsMenu"); if (d) d.open = false; }
 $("toolsMenu").querySelector("div").addEventListener("click", e => { const b = e.target.closest("[data-tool]"); if (b) runTool(b.dataset.tool); });
 function runTool(t) { closeTools();
+  if (t === "qr") openQR(location.href.split("#")[0].replace(/[?&]embed=1/, "") + (location.hash || ""), S.city || (S.sel ? dname(S.sel[0], feat(S.sel[0], S.sel[1]).properties) : T2("Arizona district map", "Mapa de distritos de Arizona")));
   if (t === "changes") openChanges(); if (t === "digest") openDigest(); if (t === "pcompare") openPlaceCompare(); if (t === "fresh") openFreshness();
   if (t === "collection") openCollectionMaker(); if (t === "annotate") startAnnotate(); if (t === "offline") openOffline(); if (t === "a11y") runA11yAudit();
   if (t === "palette") openPalette(); if (t === "swipe") startSwipe(); if (t === "tours") openTours(); if (t === "notes") openNotes(); if (t === "home") openHome();

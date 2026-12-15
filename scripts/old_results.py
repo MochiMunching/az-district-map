@@ -1,4 +1,4 @@
-"""2018 and 2020 general-election results on the districts in use then (the 2012-2022 lines), for the election
+"""2016, 2018 and 2020 general-election results on the districts in use then (the 2012-2022 lines), for the election
 timeline before redistricting. Writes data/old_results.json: races, statewide totals, ld[n][race] and cd[n][race] = [D, R, total].
 
 A precinct's old district comes from its own State Senate / State Representative and U.S. House rows. Source: OpenElections
@@ -8,6 +8,8 @@ import csv, io, json, re, sys
 from collections import defaultdict
 from precinct_results import read, val
 
+# 2016 is left out: the OpenElections 2016 precinct file double-counts some counties (Coconino, Yuma) and is missing most of
+# others (Pinal, Navajo, Santa Cruz), so its totals are far from the certified canvass.
 FILES = {2018: "2018/20181106__az__general__precinct.csv", 2020: "2020/20201103__az__general__precinct.csv"}
 # the statewide 2020 file lacks Pinal's and Yuma's presidential and Senate rows; their county files have them under other office names
 EXTRA = {2020: {"Pinal": "2020/counties/20201103__az__general__pinal__precinct.csv", "Yuma": "2020/counties/20201103__az__general__yuma__precinct.csv"}}

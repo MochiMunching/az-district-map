@@ -358,6 +358,30 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
   `#changes`. It starts recording from the next run.
 - **Walk sheets:** a precinct box's "Walk sheet (print)" prints the precinct outline over the street map with its
   registered voters, turnout and governor result, and a checklist of its named streets (from OpenStreetMap).
+
+### Round 8
+- **2016 on the timeline:** "President 2016 (today's lines)" colours legislative and congressional districts by the
+  IRC's recount of the 2016 presidential vote, so the timeline runs 2016–2026. 2016 isn't drawn on the old lines or
+  for counties: the OpenElections 2016 precinct file double-counts some counties and is missing others, so its totals
+  are far from the certified canvass.
+- **Turnout by age and party:** not added. The Secretary of State doesn't publish turnout broken down by age or party
+  for districts or counties, so there's nothing reliable to map.
+- **Walk sheet routes:** the street list comes in a suggested walking order (nearest street next, starting from the
+  middle of the precinct) with each street's length inside the precinct and the total walking distance and time.
+- **Questions about results:** "How did Tempe vote on Prop 316?", "What was turnout in LD 8?", "What was turnout in
+  Pima County in 2020?", "Who won the governor race in Yavapai County?" get plain spoken-style answers.
+- **Table view:** opens with the spoken description of the map and sorts by name or value.
+- **QR codes:** for collection links, embed links and the current view (Tools › QR code for this view), as SVG or PNG
+  or printed, made in the browser with the bundled `qrcode.js` (Kazuhiko Arase, MIT licence).
+- **Change alerts:** in What changed in the data, tick the datasets to follow; their changes add to the count on the
+  Tools button until you open the log.
+- **Spanish questions and voice:** a question asked in Spanish is answered in Spanish (whatever the page language) and
+  read aloud with a Spanish voice where the device has one; English questions are answered in English.
+- **Precinct notes:** 📝 Note on a precinct box; the note shows in the box and on its walk sheet, and precinct notes can
+  go into collections, whose links open the precinct (`#pct~County~number`).
+- **Turnout vs. the state:** a map colouring of each area's turnout minus Arizona's, with a year picker (2018–2026).
+- **Dialogs:** every box opened from Tools now opens over the map as a proper overlay (before, some opened below the
+  page), and the newest one is always on top.
 - **Rank summary:** "Copy summary" in the Rank table copies a short written summary (top three, bottom three, middle
   value) with a link to that ranking.
 - **Representatives in Spanish, and for all saved places:** the representatives card has an Español / English switch
