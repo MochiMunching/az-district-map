@@ -1,82 +1,46 @@
 {
- "agol_vote": {
+ "mvc_meta": {
   "status": 200,
-  "len": 141031,
-  "ct": "application/json;charset=utf-8"
+  "len": 13028
  },
- "agol_vote2": {
+ "mvc_q": {
   "status": 200,
-  "len": 19183,
-  "ct": "application/json;charset=utf-8"
+  "len": 3741
  },
- "agol_vote3": {
+ "mvc_n": {
   "status": 200,
-  "len": 3302,
-  "ct": "application/json;charset=utf-8"
+  "len": 13
  },
- "stm_home": {
+ "nav_q": {
   "status": 200,
-  "len": 110373,
-  "ct": "text/html; charset=utf-8"
+  "len": 1760
  },
- "stm_api": {
-  "status": 405,
-  "len": 0,
-  "ct": null
- },
- "stm_api2": {
-  "status": 405,
-  "len": 0,
-  "ct": null
- },
- "sos_cal": {
-  "status": 404,
-  "len": 250599,
-  "ct": "text/html; charset=UTF-8"
- },
- "sos_cal2": {
+ "sos_dates": {
   "status": 200,
-  "len": 263245,
-  "ct": "text/html; charset=UTF-8"
+  "len": 300273
  },
- "sos_cty": {
-  "status": 404,
-  "len": 254538,
-  "ct": "text/html; charset=UTF-8"
- },
- "urban_asmt": {
+ "stm_post": {
   "status": 200,
-  "len": 213387,
-  "ct": "application/json"
+  "len": 12031
  },
- "urban_asmt2": {
+ "stm_explore": {
   "status": 200,
-  "len": 210866,
-  "ct": "application/json"
+  "len": 110373
  },
- "ade_files": {
-  "status": 403,
-  "len": 5233,
-  "ct": "text/html; charset=UTF-8"
+ "urb_2021": {
+  "status": 500,
+  "len": 1259
  },
- "acs_2014": {
+ "urb_2022": {
+  "status": 500,
+  "len": 1259
+ },
+ "urb_2023": {
+  "status": 500,
+  "len": 1259
+ },
+ "tw2010": {
   "status": 200,
-  "len": 8764,
-  "ct": "text/html"
- },
- "acs_2019": {
-  "status": 200,
-  "len": 8764,
-  "ct": "text/html"
- },
- "acs_2024": {
-  "status": 200,
-  "len": 8764,
-  "ct": "text/html"
- },
- "tw_tracts": {
-  "status": 200,
-  "len": 845,
-  "ct": "application/json;charset=UTF-8"
+  "len": 30492
  }
 }
