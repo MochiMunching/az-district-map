@@ -283,6 +283,12 @@ body.hcmap .mc,body.hcmap .clbl,body.hcmap .dlbl{font-weight:800!important;text-
 .lgdesc{font-size:12px;margin-top:6px;display:block}
 .colitems{padding-left:22px}.colitem{margin:6px 0}.colitem.off{opacity:.5}.colrow{display:flex;gap:6px;align-items:center}.colname{flex:1;min-width:0}.colitem textarea{width:100%;font:inherit;font-size:13px;margin-top:3px}.pbtn.sm{padding:2px 8px;min-height:0}
 #walkPrint{display:none}@media print{body.printwalk .leaflet-dist-pane,body.printwalk .leaflet-trib-pane{opacity:.25}body.printwalk header,body.printwalk #panel,body.printwalk #dtdock,body.printwalk #legend,body.printwalk .leaflet-control-container,body.printwalk #sheetH,body.printwalk .cmpwrap,body.printwalk #embedCard{display:none!important}body.printwalk main{display:block!important;height:auto!important}body.printwalk .mapwrap{height:13cm!important;width:100%!important}body.printwalk #walkPrint{display:block}.walkt{width:100%;border-collapse:collapse}.walkt td,.walkt th{border:1px solid #999;padding:4px 6px;text-align:left}.walkt td:nth-child(3){width:45%}}
+.npbar{position:absolute;z-index:1000;top:10px;left:50%;transform:translateX(-50%);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;box-shadow:0 2px 10px #0003;max-width:calc(100% - 120px)}.npbar select{font:inherit;padding:2px 4px}.nplg{display:flex;gap:8px;flex-wrap:wrap;color:var(--mut)}.nplg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px;border:1px solid #fff}
+.ptbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.ptbar input{flex:1 1 220px;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.ptbar select{font:inherit;padding:5px}
+.pttab{border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:13px}.ptrow{display:grid;align-items:center;height:34px;padding:0 10px;gap:8px;border-bottom:1px solid var(--line)}.ptrow>div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ptrow>div:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}.pthead{background:var(--soft);font-weight:600}.pthead>div:nth-child(n+3){text-align:right}
+.pthead [aria-sort=ascending] button::after{content:" ↑"}.pthead [aria-sort=descending] button::after{content:" ↓"}.ptvp{height:min(56vh,520px);overflow-y:auto;position:relative}.ptvp .ptrow{position:absolute;left:0;right:0;cursor:pointer}.ptvp .ptrow:hover{background:var(--soft)}
+.wnl{margin:4px 0 8px;padding-left:18px;font-size:14px;line-height:1.5}.hnew{margin-top:12px;border-color:var(--acc2)}
+@media print{:root,:root[data-theme=dark]{color-scheme:light!important}.npbar{display:none}}
 .qrbox svg{width:min(320px,80vw);height:auto;background:#fff;padding:6px;border-radius:6px}.tvt th[aria-sort=ascending] button::after{content:" ↑"}.tvt th[aria-sort=descending] button::after{content:" ↓"}
 .cmpwrap{position:fixed;inset:0;z-index:3000;background:#0007;display:flex;align-items:flex-start;justify-content:center;padding:28px 16px;overflow:auto;overscroll-behavior:contain}.cmpwrap[hidden]{display:none}.cmpwrap>.cmp-card{max-height:calc(100vh - 56px)}.cmpwrap .cmp-scroll{overflow:auto}
 @media(max-width:700px){.cmpwrap{padding:8px}.cmpwrap>.cmp-card{max-height:calc(100vh - 16px)}}
@@ -322,6 +328,9 @@ body.embed header,body.embed #panel,body.embed #dtdock,body.embed #showPanel{dis
       <button data-tool="offline">Offline pack<small>download the data for use without a signal</small></button>
       <button data-tool="a11y">Accessibility check<small>and a text-only view of the profile</small></button>
       <button data-tool="notes">My notes<small>notes on places, districts and candidates</small></button>
+      <button data-tool="notesmap">My notes on the map<small>a pin for each noted place, district and precinct</small></button>
+      <button data-tool="pcttable">All precincts table<small>search, sort and download every precinct</small></button>
+      <button data-tool="whatsnew">What's new in the app<small>recently added features</small></button>
       <button data-tool="where">Where to vote<small>voting locations near an address, with directions</small></button>
       <button data-tool="cal">Election calendar<small>upcoming dates, calendar files, reminders</small></button>
       <button data-tool="cands">2026 candidates<small>a page for every candidate</small></button>
@@ -409,7 +418,7 @@ const LEVELS = ["ld", "cd", "co"];
 const dname = (lv, p) => lv === "co" ? p.name + " County" : NAME[lv] + " " + p.district;   // "Pima County" / "Legislative District 6"
 const sname = (lv, p) => lv === "co" ? p.name : SHORT[lv] + " " + p.district;              // "Pima" / "LD 6"
 const unit = lv => lv === "co" ? "county" : "district";
-const CO_MODES = ["district", "gov18", "pres20", "tgap", "turn26", "shift26", "reg26", "prop141", "prop142", "prop144", "prop316", "prop317", "prop318", "prop319", "prop320", "gov26", "pres24", "gov22", "density", "broadband", "heatrisk", "commute", "agi", "taxrate", "eitc"];  // grows when Census estimates are loaded                                // colour modes with county data
+const CO_MODES = ["district", "pres16", "gov18", "pres20", "tgap", "turn26", "shift26", "reg26", "prop141", "prop142", "prop144", "prop316", "prop317", "prop318", "prop319", "prop320", "gov26", "pres24", "gov22", "density", "broadband", "heatrisk", "commute", "agi", "taxrate", "eitc"];  // grows when Census estimates are loaded                                // colour modes with county data
 
 const map = L.map("map", { preferCanvas: true, minZoom: 3, maxZoom: 15, maxBoundsViscosity: 1, attributionControl: true, zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 140, wheelDebounceTime: 25, zoomAnimationThreshold: 8, inertiaDeceleration: 2500 }).setView([34.2, -111.7], 7);
 map.attributionControl.setPrefix(false).addAttribution("Boundaries: AZ IRC 2022 · Cities: AZ State Land Dept · States &amp; counties: Natural Earth");
@@ -506,7 +515,7 @@ const MODES = {
   district: { label: "District", color: p => PAL[p.c % PAL.length] },
   gov26: { label: "Governor 2026: two-party vote share (Hobbs D vs. Biggs R)", color: p => div(clamp((tp(p, "gov26") - 30) / 40), "#e58a80", "#7fa9d6"), ramp: ["#e58a80", "#f7f7f7", "#7fa9d6"], ends: ["R 70%", "50/50", "D 70%"], val: p => twoParty(p, "gov26"), key: p => tp(p, "gov26") },
   pres24: { label: "President 2024: two-party vote share (Harris D vs. Trump R)", color: p => div(clamp((tp(p, "pres24") - 30) / 40), "#e58a80", "#7fa9d6"), ramp: ["#e58a80", "#f7f7f7", "#7fa9d6"], ends: ["R 70%", "50/50", "D 70%"], val: p => twoParty(p, "pres24"), key: p => tp(p, "pres24") },
-  pres16: { label: "President 2016 (Clinton D vs. Trump R), recounted for today's districts by the IRC", color: p => p.pres16 == null || S.level === "co" ? "#d9d9d9" : div(clamp((p.pres16 - 30) / 40), "#e58a80", "#7fa9d6"), ramp: ["#e58a80", "#f7f7f7", "#7fa9d6"], ends: ["R 70%", "50/50", "D 70%"], val: p => p.pres16 != null ? `Clinton ${p.pres16.toFixed(1)}% of the two-party vote (IRC recount)` : "–", key: p => p.pres16 ?? null },
+  pres16: { label: "President 2016 (Clinton D vs. Trump R): today's districts recounted by the IRC; counties from the certified county totals", color: p => S.level === "co" ? oldResCol("co", p.name, "pres16") : p.pres16 == null ? "#d9d9d9" : div(clamp((p.pres16 - 30) / 40), "#e58a80", "#7fa9d6"), ramp: ["#e58a80", "#f7f7f7", "#7fa9d6"], ends: ["R 70%", "50/50", "D 70%"], val: p => { if (S.level === "co") { const v = (((S.data.old_results || {}).co || {})[p.name] || {}).pres16; return v ? `Clinton ${(100 * v[0] / (v[0] + v[1])).toFixed(1)}% of the two-party vote` : "–"; } return p.pres16 != null ? `Clinton ${p.pres16.toFixed(1)}% of the two-party vote (IRC recount)` : "–"; }, key: p => { if (S.level === "co") { const v = (((S.data.old_results || {}).co || {})[p.name] || {}).pres16; return v ? 100 * v[0] / (v[0] + v[1]) : null; } return p.pres16 ?? null; } },
   tgap: { label: "Turnout compared with the state, in points (ballots ÷ registered voters)", color: p => { const v = typeof tgapVal === "function" ? tgapVal(p) : null; return v == null ? "#d9d9d9" : div(clamp((v + 12) / 24), "#c2652e", "#2f6fb0"); }, ramp: ["#c2652e", "#f7f7f7", "#2f6fb0"], ends: ["12 below", "same as AZ", "12 above"],
     val: p => { const v = tgapVal(p); return v == null ? "no reliable figure" : `${Math.abs(v).toFixed(1)} points ${v >= 0 ? "above" : "below"} the state (${S.tgYear || "2026"})`; }, key: p => tgapVal(p) },
   gov18: { label: "Governor 2018 (Garcia D vs. Ducey R), on the 2012–2022 districts in use then", color: p => S.level === "co" ? oldResCol("co", p.name, "gov18") : "#eeeeee", ramp: ["#e58a80", "#f7f7f7", "#7fa9d6"], ends: ["R 70%", "50/50", "D 70%"], val: p => { if (S.level === "co") { const v = (((S.data.old_results || {}).co || {})[p.name] || {}).gov18; return v ? `Garcia ${(100 * v[0] / (v[0] + v[1])).toFixed(1)}% of the two-party vote` : "–"; } return p.gov18 != null ? `Garcia ${p.gov18.toFixed(1)}% of the two-party vote, recounted for today's lines (IRC)` : "–"; }, key: p => { if (S.level === "co") { const v = (((S.data.old_results || {}).co || {})[p.name] || {}).gov18; return v ? 100 * v[0] / (v[0] + v[1]) : null; } return p.gov18 ?? 50; } },
@@ -709,7 +718,7 @@ function build() {
   document.addEventListener("click", e => { if (!lp.hidden && !e.target.closest(".lyr")) openL(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !lp.hidden) { openL(false); lb.focus(); } });
   $("bLD").onclick = () => setLevel("ld"); $("bCD").onclick = () => setLevel("cd"); $("bCO").onclick = () => setLevel("co");
-  $("mode").onchange = e => { S.mode = e.target.value; if (S.mode === "broadband") need("broadband"); if (S.mode === "heatrisk") need("heat"); if (S.mode === "commute") need("commute"); if (S.mode === "turn26") need("turnout"); if (S.mode === "reg26") need("registration"); if (S.mode === "money") need("money"); if (S.mode === "gov18" || S.mode === "pres20") need("old_results"); if (S.mode === "tgap") { for (const n of ["turnout", "old_results", "crosswalk"]) if (!S.data[n]) lazy[n] || need(n); Promise.all(["turnout", "old_results", "crosswalk"].map(n => lazy[n])).then(() => { restyle(); }); } if (/^prop/.test(S.mode)) need("measures"); if (["agi", "taxrate", "eitc"].includes(S.mode)) need("taxes"); restyle(); panel(); };
+  $("mode").onchange = e => { S.mode = e.target.value; if (S.mode === "broadband") need("broadband"); if (S.mode === "heatrisk") need("heat"); if (S.mode === "commute") need("commute"); if (S.mode === "turn26") need("turnout"); if (S.mode === "reg26") need("registration"); if (S.mode === "money") need("money"); if (S.mode === "gov18" || S.mode === "pres20" || (S.mode === "pres16" && S.level === "co")) need("old_results"); if (S.mode === "tgap") { for (const n of ["turnout", "old_results", "crosswalk"]) if (!S.data[n]) lazy[n] || need(n); Promise.all(["turnout", "old_results", "crosswalk"].map(n => lazy[n])).then(() => { restyle(); }); } if (/^prop/.test(S.mode)) need("measures"); if (["agi", "taxrate", "eitc"].includes(S.mode)) need("taxes"); restyle(); panel(); };
   map.on("zoomend moveend", labelVis);
   buildSearch(); setLevel("ld", true);
   lockView(true);
@@ -956,6 +965,7 @@ function route() {
     return; }
   { const cl = hashPath().match(/^#col~(.+)$/); if (cl) { openCollection(cl[1]); return; } }
   { const pm = decodeURIComponent(hashPath()).match(/^#pct~(.+)~(.+)$/); if (pm) { openPrecinctByKey(pm[1], pm[2]); return; } }
+  { const am = location.hash.match(/^#ask~(.+)$/); if (am) { const qq = decodeURIComponent(am[1]).slice(0, 300); $("q").value = qq; answerQuestion(qq); return; } }
   if (hashPath() === "#sources") { openFreshness(); return; } if (hashPath() === "#changes") { openChanges(); return; }
   if (hashPath() === "#glance") { if (!($("glance") && !$("glance").hidden)) openGlance(); return; }
   const rp = hashPath().match(/^#reps~([-\d.]+),([-\d.]+),?(.*)$/);
@@ -2620,7 +2630,7 @@ Object.assign(ES_EXACT, { "Tools": "Herramientas", "My 2026 ballot": "Mi boleta 
   "Display and accessibility": "Pantalla y accesibilidad", "larger text, high contrast, less motion": "texto más grande, alto contraste, menos movimiento", "Embed this view": "Insertar esta vista", "code for another website": "código para otro sitio web",
   "Compare with another precinct": "Comparar con otro precinto", "✉ Write or call": "✉ Escribir o llamar", "☆ Follow": "☆ Seguir", "★ Following": "★ Siguiendo", "Larger text": "Texto más grande", "High contrast": "Alto contraste", "Less motion": "Menos movimiento",
   "Panel, header and cards at 115%": "Panel, encabezado y tarjetas al 115%", "Darker text, stronger lines and outlines": "Texto más oscuro, líneas y contornos más marcados", "Jump instead of animated zooms": "Saltar en lugar de acercamientos animados",
-  "Copy code": "Copiar código", "Turnout vs. the state": "Participación frente al estado", "QR code for this view": "Código QR de esta vista", "for flyers, slides and meetings": "para volantes, presentaciones y reuniones", "President 2016 (today's lines)": "Presidente 2016 (líneas actuales)", "What changed in the data": "Qué cambió en los datos", "a log of each daily update": "un registro de cada actualización diaria", "Walk sheet (print)": "Hoja de recorrido (imprimir)", "Describe the map": "Describir el mapa", "Who won the old districts": "Quién ganó los distritos anteriores", "Turnout, 2018–2026": "Participación, 2018–2026", "Simpler wording": "Lenguaje más sencillo", "Shorter sentences and rounded numbers in summaries and explanations": "Oraciones más cortas y números redondeados en resúmenes y explicaciones", "High-contrast map": "Mapa de alto contraste", "Thicker, darker district outlines and bolder map labels": "Contornos de distritos más gruesos y oscuros y etiquetas más marcadas",
+  "Copy code": "Copiar código", "My notes on the map": "Mis notas en el mapa", "a pin for each noted place, district and precinct": "un marcador por cada lugar, distrito y precinto con nota", "All precincts table": "Tabla de todos los precintos", "search, sort and download every precinct": "buscar, ordenar y descargar cada precinto", "What's new in the app": "Novedades de la aplicación", "recently added features": "funciones añadidas hace poco", "1 team": "1 equipo", "2 teams": "2 equipos", "3 teams": "3 equipos", "Walk sheet teams": "Equipos de la hoja de recorrido", "Turnout vs. the state": "Participación frente al estado", "QR code for this view": "Código QR de esta vista", "for flyers, slides and meetings": "para volantes, presentaciones y reuniones", "President 2016 (today's lines)": "Presidente 2016 (líneas actuales)", "What changed in the data": "Qué cambió en los datos", "a log of each daily update": "un registro de cada actualización diaria", "Walk sheet (print)": "Hoja de recorrido (imprimir)", "Describe the map": "Describir el mapa", "Who won the old districts": "Quién ganó los distritos anteriores", "Turnout, 2018–2026": "Participación, 2018–2026", "Simpler wording": "Lenguaje más sencillo", "Shorter sentences and rounded numbers in summaries and explanations": "Oraciones más cortas y números redondeados en resúmenes y explicaciones", "High-contrast map": "Mapa de alto contraste", "Thicker, darker district outlines and bolder map labels": "Contornos de distritos más gruesos y oscuros y etiquetas más marcadas",
   "This week": "Esta semana", "hearings, dates and changes for you": "audiencias, fechas y cambios para usted", "Compare my places": "Comparar mis lugares", "saved addresses side by side": "direcciones guardadas lado a lado", "Data freshness": "Actualidad de los datos", "when each dataset was last updated": "cuándo se actualizó cada conjunto de datos",
   "Legislative districts and legislators": "Distritos legislativos y legisladores", "Election results by district": "Resultados electorales por distrito", "Capitol hearings": "Audiencias en el Capitolio", "Local news": "Noticias locales", "City council meetings": "Reuniones de concejos municipales", "Population estimates": "Estimaciones de población", "Voter registration": "Registro de votantes", "Precinct results": "Resultados por precinto", "Transit schedules": "Horarios de transporte", "Transportation": "Transporte", "Campaign money": "Dinero de campaña", "Voting locations": "Lugares de votación", "Taxes": "Impuestos", "Schools": "Escuelas", "Heat": "Calor", "Broadband": "Banda ancha", "Housing": "Vivienda", "Water": "Agua", "City economies": "Economías municipales", "Energy": "Energía",
   "Before the 2022 redistricting": "Antes de la redistribución de 2022", "President 2020 (old lines)": "Presidente 2020 (líneas anteriores)", "Governor 2018 (old lines)": "Gobernador 2018 (líneas anteriores)", "Share a collection": "Compartir una colección", "places, districts and notes in one link": "lugares, distritos y notas en un enlace", "Annotate the map": "Anotar el mapa", "labels, arrows and highlights": "etiquetas, flechas y resaltados",
@@ -4025,7 +4035,7 @@ function openPrecinct(pc, m) {
     box.addEventListener("click", e => { if (e.target === box) box.hidden = true; }); addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) box.hidden = true; }); }
   box.hidden = false;
   const v1 = VOTE[pc.county];
-  box.innerHTML = `<div class="cmp-card" style="max-width:720px"><div class="cmp-top"><h2>Precinct ${esc(String(pc.num))}${pc.name ? " · " + esc(pc.name) : ""} <span class="mut" style="font-size:15px">${esc(pc.county)} County</span></h2><div class="cmp-act"><button class="pbtn" id="pctNote">📝 ${notes()[pctNoteKey(pc)] ? "Note ✓" : "Note"}</button><button class="pbtn" id="pctWalk">Walk sheet (print)</button><button class="pbtn" id="pctCmp">Compare with another precinct</button><button class="pbtn" id="pctPrint">Print</button><button class="pbtn" id="pctClose">Show on map ✕</button></div></div>
+  box.innerHTML = `<div class="cmp-card" style="max-width:720px"><div class="cmp-top"><h2>Precinct ${esc(String(pc.num))}${pc.name ? " · " + esc(pc.name) : ""} <span class="mut" style="font-size:15px">${esc(pc.county)} County</span></h2><div class="cmp-act"><button class="pbtn" id="pctNote">📝 ${notes()[pctNoteKey(pc)] ? "Note ✓" : "Note"}</button><button class="pbtn" id="pctWalk">Walk sheet (print)</button><select class="pbtn" id="pctTeams" aria-label="Walk sheet teams"><option value="1">1 team</option><option value="2">2 teams</option><option value="3">3 teams</option></select><button class="pbtn" id="pctCmp">Compare with another precinct</button><button class="pbtn" id="pctPrint">Print</button><button class="pbtn" id="pctClose">Show on map ✕</button></div></div>
     <div class="cmp-scroll">
       <p class="meta">${res.t && res.t[1] ? `<b>Turnout 2026:</b> ${fmt(res.t[0])} ballots from ${fmt(res.t[1])} registered voters (${pc1(res.t[0], res.t[1])}). ` : ""}${p24 && p24[2] ? `<b>President 2024 here:</b> Harris ${pc1(p24[0], p24[2])} · Trump ${pc1(p24[1], p24[2])}. ` : ""}${sh != null ? `<b>Shift to Governor 2026:</b> ${Math.abs(sh).toFixed(1)} points toward ${sh >= 0 ? "Democrats" : "Republicans"}.` : p24 ? "The precinct's size changed a lot since 2024, so no shift is shown." : ""}</p>
       <table class="cmp-t reps-t"><thead><tr><th>2026 contest</th><th></th><th></th></tr></thead><tbody>${rows}</tbody></table>
@@ -4033,7 +4043,7 @@ function openPrecinct(pc, m) {
       <p class="meta" style="margin-top:10px"><b>Your ballot:</b> your county mails a sample ballot before each election and lists it online. <a href="https://my.arizona.vote/WhereToVote.aspx" target="_blank" rel="noopener">Arizona polling place lookup</a>${v1 ? ` · <a href="${v1[0]}" target="_blank" rel="noopener">${esc(v1[1])}</a> · ${v1[2]}` : ""}.</p>
       <p class="note">Precinct boundaries: ${esc(pc.county)} County's ${pc.yr ? pc.yr + " " : ""}precinct map. Results: county official canvasses via OpenElections. Democrat and Republican columns are the two major-party candidates; Corporation Commission adds both seats. Measures: Yes and No votes.</p></div></div>`;
   $("pctClose").onclick = () => box.hidden = true;
-  $("pctCmp").onclick = () => { box.hidden = true; openPctCompare(pc.county + "|" + pc.num); }; $("pctWalk").onclick = () => { box.hidden = true; walkSheet(pc); };
+  $("pctCmp").onclick = () => { box.hidden = true; openPctCompare(pc.county + "|" + pc.num); }; $("pctWalk").onclick = () => { box.hidden = true; walkSheet({ ...pc, teams: +$("pctTeams").value || 1 }); };
   $("pctNote").onclick = () => openNote(pctNoteKey(pc), `Precinct ${pc.num}${pc.name ? " · " + pc.name : ""}, ${pc.county} County`);
   { const nt = notes()[pctNoteKey(pc)]; if (nt) box.querySelector(".cmp-scroll").insertAdjacentHTML("afterbegin", `<div class="explain"><b>${T2("Your note", "Su nota")}</b><p style="white-space:pre-wrap">${esc(nt.t)}</p></div>`); }
   $("pctPrint").onclick = () => printHTML(`Precinct ${pc.num}${pc.name ? " · " + pc.name : ""}, ${pc.county} County`, box.querySelector(".cmp-scroll").innerHTML);
@@ -4923,10 +4933,11 @@ function openNote(key, label) {
 function openNotes() {
   closeTools(); const N = Object.entries(notes()).sort((a, b) => b[1].at - a[1].at);
   const go = k => k.startsWith("cand-") ? `#${k}` : k.startsWith("place-") ? "" : `#${k}`;
-  const box = dlg("notes", dtop(T2("My notes", "Mis notas"), N.length ? `<button class="pbtn" id="notesCsv">${T2("Download (CSV)", "Descargar (CSV)")}</button>` : "")
+  const box = dlg("notes", dtop(T2("My notes", "Mis notas"), N.length ? `<button class="pbtn" id="notesMap">📍 ${T2("Show on the map", "Ver en el mapa")}</button><button class="pbtn" id="notesCsv">${T2("Download (CSV)", "Descargar (CSV)")}</button>` : "")
     + `<div class="cmp-scroll">${N.length ? `<table class="cmp-t"><tbody>${N.map(([k, v]) => `<tr><th scope="row" style="vertical-align:top;width:32%">${go(k) ? `<a href="${go(k)}" data-x>${esc(v.label || k)}</a>` : esc(v.label || k)}<div class="mut" style="font-weight:400">${esc(new Date(v.at).toLocaleDateString())}</div></th><td style="white-space:pre-wrap">${esc(v.t)}</td><td><button class="lnk" data-noteedit="${esc(k)}">${T2("Edit", "Editar")}</button></td></tr>`).join("")}</tbody></table>`
       : `<p class="meta">${T2("No notes yet. Use the “Note” button on a district, city or candidate, or on a saved place.", "Aún no hay notas.")}</p>`}</div>`, 720);
   box.querySelectorAll("[data-noteedit]").forEach(b => b.onclick = () => { const k = b.dataset.noteedit; openNote(k, notes()[k].label); });
+  if ($("notesMap")) $("notesMap").onclick = () => { box.hidden = true; openNotesMap(); };
   if ($("notesCsv")) $("notesCsv").onclick = () => csvDownload([["Place", "Key", "Last edited", "Note"], ...N.map(([k, v]) => [v.label, k, new Date(v.at).toISOString().slice(0, 10), v.t])], "my-arizona-map-notes.csv");
 }
 document.addEventListener("click", e => { if (e.target.closest("#noteBtn")) openNote(noteKey(), noteLabel()); const pn = e.target.closest("[data-pnote]"); if (pn) { const [k, l] = pn.dataset.pnote.split("|"); openNote("place-" + k, l); } });
@@ -4950,7 +4961,7 @@ async function openHome() {
     </div>
     <label class="meta" style="display:block;margin-top:12px"><input type="checkbox" id="hStart"${store("azmap-home") === "off" ? "" : " checked"}> ${T2("Show this page when the map opens", "Mostrar esta página al abrir el mapa")}</label></div>`, 900);
   box._onclose = () => { if (location.hash === "#home") setHash(); };
-  $("hStart").onchange = e => store("azmap-home", e.target.checked ? "on" : "off");
+  $("hStart").onchange = e => store("azmap-home", e.target.checked ? "on" : "off"); whatsNew(box);
   $("hSearch").onclick = () => { box.hidden = true; setHash(); $("q").focus(); };
   $("hLocate").onclick = () => { box.hidden = true; setHash(); locateMe(); };
   $("hPalette").onclick = () => { box.hidden = true; setHash(); openPalette(); };
@@ -5565,7 +5576,7 @@ function turnoutChartHTML(lv, p) {
       ${line("s", "#8a8f94", true)}${line("v", "#c0622b")}
       ${pts.map((q, i) => `${q.v != null ? `<circle cx="${xs(i)}" cy="${ys(Math.max(30, Math.min(90, q.v)))}" r="4" fill="${q.est ? "#fff" : "#c0622b"}" stroke="#c0622b" stroke-width="2"><title>${q.y}: ${q.v.toFixed(1)}%${q.est ? " (estimate)" : ""}</title></circle>` : ""}<text x="${xs(i)}" y="${H - 6}" font-size="11" text-anchor="middle" fill="currentColor">${q.y}</text>`).join("")}
     </svg><div class="dleg"><span><i style="background:#c0622b"></i>${T2("here", "aquí")}</span><span><i style="background:#8a8f94"></i>${T2("Arizona", "Arizona")}</span>${gap != null ? `<span class="mut">${last.y}: ${Math.abs(gap).toFixed(1)} ${T2("points", "puntos")} ${gap >= 0 ? T2("above", "por encima de") : T2("below", "por debajo de")} ${T2("the state", "el estado")}</span>` : ""}</div>
-    <p class="note" style="margin:2px 0 0">${T2("Ballots cast ÷ registered voters, shown only where the counted precincts cover at least 90% of the votes. 2022 lacks Maricopa and La Paz; 2018 lacks Maricopa and Coconino. Hollow points before 2022 are estimates for today's lines built from the old districts' turnout, weighted by where residents lived.", "Votos emitidos ÷ votantes inscritos, solo donde los precintos contados cubren al menos el 90% de los votos. Los puntos huecos antes de 2022 son estimaciones.")}</p>`;
+    ${gapBarsHTML(pts)}<p class="note" style="margin:2px 0 0">${T2("Ballots cast ÷ registered voters, shown only where the counted precincts cover at least 90% of the votes. 2022 lacks Maricopa and La Paz; 2018 lacks Maricopa and Coconino. Hollow points before 2022 are estimates for today's lines built from the old districts' turnout, weighted by where residents lived.", "Votos emitidos ÷ votantes inscritos, solo donde los precintos contados cubren al menos el 90% de los votos. Los puntos huecos antes de 2022 son estimaciones.")}</p>`;
 }
 
 // ---------- who held the old districts' seats, and who holds them now ----------
@@ -5581,8 +5592,8 @@ function incumbentsHTML(lv, d, p) {
 // ---------- spoken-style answers to questions in the search box ----------
 const RQ = [[/\b(state )?senator\b/, "sen"], [/\b(state )?(rep|representative)s?\b|\bassembly|state house\b/, "rep"], [/\bcongress|u\.?s\.? (house|rep)|congressman|congresswoman\b/, "ush"], [/\bu\.?s\.? senators?\b/, "uss"], [/\bsupervisor\b/, "sup"], [/\bcouncil/, "council"], [/\bgovernor\b/, "gov"], [/\bwhere (do|can) i vote|polling|vote center/, "vote"], [/\bdistrict\b|\bwho represents\b/, "all"]];
 async function answerQuestion(raw) {
-  S.forceLang = isSpanishQ(raw) ? "es" : /[a-z]/i.test(raw) && !isSpanishQ(raw) ? "en" : null;
-  try { if (await answerResult(raw)) return; return await answerQuestion2(raw); } finally { S.forceLang = null; }
+  S.forceLang = isSpanishQ(raw) ? "es" : /[a-z]/i.test(raw) && !isSpanishQ(raw) ? "en" : null; S.lastQ = raw; S.offlineMiss = false;
+  try { if (await answerMore(raw)) return; if (await answerResult(raw)) return; return await answerQuestion2(raw); } finally { S.forceLang = null; S.lastQ = null; }
 }
 async function answerQuestion2(raw) {
   const q = raw.toLowerCase(), kind = (RQ.find(([re]) => re.test(q)) || [, "all"])[1];
@@ -5591,9 +5602,9 @@ async function answerQuestion2(raw) {
   const place = m ? m[1].replace(/\b(arizona|az)\b|[,?]/g, "").trim() : "";
   let pt = null;
   if (place) { const city = S.data.cities.features.find(f => f.properties.name.toLowerCase() === place.replace(/^the city of /, ""));
-    pt = city ? { lat: city.properties.lbl[0], lon: city.properties.lbl[1], label: city.properties.name + T2(" (city centre)", " (centro)") } : (await geocode(place))[0]; }
+    pt = city ? { lat: city.properties.lbl[0], lon: city.properties.lbl[1], label: city.properties.name + T2(" (city centre)", " (centro)") } : await offlinePlace(place); }
   else pt = S.addrLast && S.addrLast.m || savedPlaces()[0];
-  if (!pt && kind !== "gov" && kind !== "uss") return speakBox(T2("Tell me where: for example “Who is my state senator in Tempe?” or “Who represents 1700 W Washington St, Phoenix?”", "Dígame dónde: por ejemplo «¿Quién es mi senador estatal en Tempe?»."));
+  if (!pt && kind !== "gov" && kind !== "uss") return speakBox(S.offlineMiss ? tellWhere() : T2("Tell me where: for example “Who is my state senator in Tempe?” or “Who represents 1700 W Washington St, Phoenix?”", "Dígame dónde: por ejemplo «¿Quién es mi senador estatal en Tempe?»."));
   const OH = await officeholders(), w = pt ? whereIs(pt.lat, pt.lon) : {}, ld = w.ld && w.ld.properties, cd = w.cd && w.cd.properties, co = w.co && w.co.properties;
   const loc = pt && (kind === "sup" || kind === "council" || kind === "all") ? await localAt(pt.lat, pt.lon).catch(() => ({})) : {};
   const at = pt ? T2(` at ${pt.label}`, ` en ${pt.label}`) : "", say = [];
@@ -5615,6 +5626,7 @@ function speakBox(text, pt) {
   const lg = LANG() === "es" ? "es-US" : "en-US";
   const sp = () => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = lg; const v = pickVoice(lg); if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) {} };
   if ($("ansSpeak")) $("ansSpeak").onclick = sp;
+  ansShare(box);
   if (pt) { $("ansGo").onclick = () => { box.hidden = true; showAddress({ ...pt, src: "your question" }); }; $("ansReps").onclick = () => { box.hidden = true; openReps(pt); }; }
   box._onclose = () => { try { speechSynthesis.cancel(); } catch (e) {} };
   if (S.voiceAsked) { S.voiceAsked = false; sp(); }
@@ -5625,7 +5637,7 @@ function micInit() {
   const b = document.createElement("button"); b.className = "micbtn"; b.type = "button"; b.setAttribute("aria-label", T2("Ask by voice", "Preguntar por voz")); b.title = T2("Ask by voice, e.g. “Who is my state senator in Tempe?”", "Pregunte por voz"); b.textContent = "🎤";
   $("q").parentNode.append(b);
   b.onclick = () => { const r = new SR(); r.lang = LANG() === "es" ? "es-US" : "en-US"; r.interimResults = false; b.classList.add("on");
-    r.onresult = e => { const t = e.results[0][0].transcript; $("q").value = t; S.voiceAsked = true; isQuestion(t) || /\b(senator|senador|representative|representante|congress|supervisor|council|district|distrito|prop|turnout|participación)\b/i.test(t) ? answerQuestion(t) : lookupAddress(t); };
+    r.onresult = e => { const t = e.results[0][0].transcript; $("q").value = t; S.voiceAsked = true; isQuestion(t) || /\b(election|elección|vote|votar|candidat|senator|senador|representative|representante|congress|supervisor|council|district|distrito|prop|turnout|participación)\b/i.test(t) ? answerQuestion(t) : lookupAddress(t); };
     r.onend = () => b.classList.remove("on"); r.onerror = () => { b.classList.remove("on"); toast(T2("Couldn't hear that; check the microphone permission", "No se pudo escuchar")); }; r.start(); };
 }
 
@@ -5676,23 +5688,24 @@ async function walkSheet(pc) {
     const seen = new Map();   // street name -> length inside the precinct and its middle point
     for (const w of j.elements || []) { const g = w.geometry || []; if (g.length < 2) continue; const n = w.tags.name;
       if (!/^(residential|tertiary|secondary|primary|unclassified|living_street)$/.test(w.tags.highway)) continue;
-      let len = 0, inside = []; for (let i = 1; i < g.length; i++) { const a = g[i - 1], b2 = g[i], mlat = (a.lat + b2.lat) / 2, mlon = (a.lon + b2.lon) / 2; if (inRings(ring, mlat, mlon)) { len += miAway(a.lat, a.lon, b2.lat, b2.lon); inside.push([mlat, mlon]); } }
-      if (!len) continue; const s0 = seen.get(n) || { len: 0, pts: [] }; s0.len += len; s0.pts.push(...inside); seen.set(n, s0); }
+      let len = 0, inside = [], segs = []; for (let i = 1; i < g.length; i++) { const a = g[i - 1], b2 = g[i], mlat = (a.lat + b2.lat) / 2, mlon = (a.lon + b2.lon) / 2; if (inRings(ring, mlat, mlon)) { len += miAway(a.lat, a.lon, b2.lat, b2.lon); inside.push([mlat, mlon]); segs.push([a.lat, a.lon, b2.lat, b2.lon]); } }
+      if (!len) continue; const s0 = seen.get(n) || { len: 0, pts: [], segs: [] }; s0.len += len; s0.pts.push(...inside); s0.segs.push(...segs); seen.set(n, s0); }
     // a walking order: start at the street nearest the precinct's middle, then always the nearest street not yet walked
-    const items = [...seen.entries()].map(([n, v]) => ({ n, len: v.len, c: v.pts.reduce((a, p) => [a[0] + p[0] / v.pts.length, a[1] + p[1] / v.pts.length], [0, 0]) }));
+    const items = [...seen.entries()].map(([n, v]) => ({ n, len: v.len, segs: v.segs, c: v.pts.reduce((a, p) => [a[0] + p[0] / v.pts.length, a[1] + p[1] / v.pts.length], [0, 0]) }));
     let cur = [(bb[1] + bb[3]) / 2, (bb[0] + bb[2]) / 2], hop = 0; const order = [];
-    while (items.length) { let bi = 0, bd = 1e9; items.forEach((it, i) => { const d = miAway(cur[0], cur[1], it.c[0], it.c[1]); if (d < bd) { bd = d; bi = i; } }); const it = items.splice(bi, 1)[0]; if (order.length) hop += bd; order.push(it); cur = it.c; }
+    while (items.length) { let bi = 0, bd = 1e9; items.forEach((it, i) => { const d = miAway(cur[0], cur[1], it.c[0], it.c[1]); if (d < bd) { bd = d; bi = i; } }); const it = items.splice(bi, 1)[0]; if (order.length) { hop += bd; it.hop = bd; } order.push(it); cur = it.c; }
     streets = order; S.walkMi = order.reduce((t, x) => t + x.len, 0) + hop;
   } catch (e) { err = T2("The street list couldn't be loaded (it comes from OpenStreetMap and needs a connection).", "No se pudo cargar la lista de calles."); }
   // the map: the precinct outline over the street map, then print
   const cb = document.querySelector("#layers input[data-l=tiles]"), hadTiles = cb && cb.checked; if (cb && !cb.checked) { cb.checked = true; applyLayers(); }
   if (S.pctHi) S.pctHi.remove(); S.pctHi = L.polygon(ring.map(p => p.map(r => r.map(([lo, la]) => [la, lo]))), { renderer: R.hi, interactive: false, color: "#c0622b", weight: 4, fill: false }).addTo(map);
   const sheet = document.createElement("div"); sheet.id = "walkPrint";
-  const g = res.v && res.v.gov26, t = res.t;
+  const g = res.v && res.v.gov26, t = res.t, teams = splitTeams(streets, pc.teams || 1);
+  const wtbl = (list, i0) => `<table class="walkt"><thead><tr><th>#</th><th>${T2("Street", "Calle")}</th><th>${T2("Length here", "Largo aquí")}</th><th>${T2("Done", "Hecho")}</th><th>${T2("Notes", "Notas")}</th></tr></thead><tbody>${list.map((s, i) => `<tr><td>${i0 + i + 1}</td><td>${esc(s.n)}</td><td>${s.len < .1 ? Math.round(s.len * 5280) + " ft" : s.len.toFixed(2) + " mi"}</td><td>☐</td><td></td></tr>`).join("")}</tbody></table>`;
   sheet.innerHTML = `<h1>${T2("Walk sheet", "Hoja de recorrido")}: ${T2("Precinct", "Precinto")} ${esc(String(pc.num))}${pc.name ? " · " + esc(pc.name) : ""}, ${esc(pc.county)} County</h1>
     <p>${t && t[1] ? `${fmt(t[1])} ${T2("registered voters; 2026 turnout", "votantes inscritos; participación 2026")} ${(100 * t[0] / t[1]).toFixed(0)}%. ` : ""}${g && g[2] ? `${T2("Governor 2026 here", "Gobernador 2026 aquí")}: Hobbs ${(100 * g[0] / g[2]).toFixed(0)}% · Biggs ${(100 * g[1] / g[2]).toFixed(0)}%.` : ""} ${T2("Printed", "Impreso")} ${esc(new Date().toLocaleDateString())}.</p>
     ${(notes()[pctNoteKey(pc)] || {}).t ? `<p><b>${T2("Note", "Nota")}:</b> ${esc(notes()[pctNoteKey(pc)].t)}</p>` : ""}
-    ${streets.length ? `<p><b>${T2("Suggested route", "Ruta sugerida")}:</b> ${streets.length} ${T2("streets in walking order", "calles en orden de recorrido")}, ${T2("about", "unas")} ${S.walkMi.toFixed(1)} ${T2("miles", "millas")} · ${T2("roughly", "aprox.")} ${Math.round(S.walkMi * 20 / 5) * 5} ${T2("minutes of walking, not counting doors", "minutos a pie, sin contar puertas")}</p><table class="walkt"><thead><tr><th>#</th><th>${T2("Street", "Calle")}</th><th>${T2("Length here", "Largo aquí")}</th><th>${T2("Done", "Hecho")}</th><th>${T2("Notes", "Notas")}</th></tr></thead><tbody>${streets.map((s, i) => `<tr><td>${i + 1}</td><td>${esc(s.n)}</td><td>${s.len < .1 ? Math.round(s.len * 5280) + " ft" : s.len.toFixed(2) + " mi"}</td><td>☐</td><td></td></tr>`).join("")}</tbody></table>` : `<p>${esc(err || T2("No named streets found inside this precinct.", "No se encontraron calles con nombre."))}</p>`}
+    ${streets.length ? `<p><b>${T2("Suggested route", "Ruta sugerida")}:</b> ${streets.length} ${T2("streets in walking order", "calles en orden de recorrido")}, ${T2("about", "unas")} ${S.walkMi.toFixed(1)} ${T2("miles", "millas")} · ${T2("roughly", "aprox.")} ${Math.round(S.walkMi * 20 / 5) * 5} ${T2("minutes of walking, not counting doors", "minutos a pie, sin contar puertas")}</p>${teams.length > 1 ? teams.map((tm, ti) => `<section class="wteam"${ti ? ' style="break-before:page"' : ""}><h2 style="font-size:16px;margin:12px 0 2px"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${TEAM_COL[ti]}"></span> ${T2("Team", "Equipo")} ${TEAM_NM[ti]}: ${tm.length} ${T2("streets", "calles")}, ${T2("about", "unas")} ${tm.reduce((t, s, i) => t + s.len + (i ? s.hop || 0 : 0), 0).toFixed(1)} ${T2("miles", "millas")}</h2>${teamMapSVG(ring, bb, teams, ti)}${wtbl(tm, streets.indexOf(tm[0]))}</section>`).join("") : wtbl(streets, 0)}` : `<p>${esc(err || T2("No named streets found inside this precinct.", "No se encontraron calles con nombre."))}</p>`}
     <p class="note">${T2("Streets © OpenStreetMap contributors, listed where their midpoint is inside the precinct. Precinct boundary from the county's precinct map. Check your campaign's or election office's rules before canvassing or observing.", "Calles © colaboradores de OpenStreetMap.")}</p>`;
   document.body.append(sheet); document.body.classList.add("printwalk");
   setTimeout(() => { map.invalidateSize(); map.fitBounds([[bb[1], bb[0]], [bb[3], bb[2]]], { padding: [20, 20], animate: false }); }, 60);
@@ -5714,7 +5727,7 @@ function resolveArea(q) {
 }
 async function answerResult(raw) {
   const q = raw.toLowerCase(), A = resolveArea(q); if (!A) return false;
-  const prop = (q.match(/\bprop(?:osition|osición)?\.?\s*(\d{3})\b/) || [])[1], wantT = /turnout|participaci|voted\b.*\bhow many|how many.*vot/.test(q), wantG = /governor|gobernador|hobbs|biggs|who won|quién ganó/.test(q), wantP = /president|presidente|harris|trump/.test(q);
+  const prop = (q.match(/\bprop(?:osition|osición)?\.?\s*(\d{3})\b/) || [])[1], wantT = /turnout|participaci|voted\b.*\bhow many|how many.*vot/.test(q), wantP = /president|presidente|harris|trump|clinton|biden/.test(q), wantG = /governor|gobernador|hobbs|biggs/.test(q) || (!wantP && /who won|quién ganó/.test(q));
   if (!prop && !wantT && !wantG && !wantP) return false;
   const M = await needAsync("measures"), C = await needAsync("city_results"), T = await needAsync("turnout"), say = [];
   const p = A.lv === "city" || A.lv === "state" ? null : feat(A.lv, A.d).properties, key = A.lv === "co" ? p.name : String(A.d);
@@ -5731,9 +5744,15 @@ async function answerResult(raw) {
   const two = (k, dn, rn, lab) => { const v = A.lv === "city" ? ((C.cities || {})[A.name] || { v: {} }).v[k] : A.lv === "state" ? (() => { const s = S.data.elections.meta.statewide[k]; return s && [s.d, s.r, s.d + s.r + s.o]; })() : p.el && p.el[k];
     if (!v || !v[2]) return; say.push(T2(`For ${lab}, ${A.name} voted ${dn} ${pc(v[0], v[2])} and ${rn} ${pc(v[1], v[2])}.`, `Para ${lab === "governor in 2026" ? "gobernador en 2026" : "presidente en 2024"}, ${A.name} votó ${dn} ${pc(v[0], v[2])} y ${rn} ${pc(v[1], v[2])}.`)); };
   if (wantG) two("gov26", "Hobbs", "Biggs", "governor in 2026");
-  if (wantP) A.lv === "city" ? (() => { const r = (C.cities || {})[A.name]; if (r && r.p24 && r.p24[2]) say.push(T2(`For president in 2024, ${A.name} voted Harris ${pc(r.p24[0], r.p24[2])} and Trump ${pc(r.p24[1], r.p24[2])}.`, `Para presidente en 2024, ${A.name} votó Harris ${pc(r.p24[0], r.p24[2])} y Trump ${pc(r.p24[1], r.p24[2])}.`)); })() : two("pres24", "Harris", "Trump", "president in 2024");
+  const yP = (q.match(/\b(2016|2020|2024)\b/) || [, "2024"])[1];
+  if (wantP && yP !== "2024") { const O = await needAsync("old_results"), k = "pres" + yP.slice(2), cand = yP === "2016" ? ["Clinton", "Trump"] : ["Biden", "Trump"];
+    const v = A.lv === "co" ? ((O.co || {})[p.name] || {})[k] : A.lv === "state" ? (O.statewide || {})[k] : null;
+    if (v && v[2]) say.push(T2(`For president in ${yP}, ${A.name} voted ${cand[0]} ${pc(v[0], v[2])} and ${cand[1]} ${pc(v[1], v[2])}.`, `Para presidente en ${yP}, ${A.name} votó ${cand[0]} ${pc(v[0], v[2])} y ${cand[1]} ${pc(v[1], v[2])}.`));
+    else if ((A.lv === "ld" || A.lv === "cd") && p[k] != null) say.push(T2(`For president in ${yP}, today's ${A.name} would have voted ${cand[0]} ${p[k].toFixed(1)}% of the two-party vote (the redistricting commission's recount for today's lines).`, `Para presidente en ${yP}, el actual ${A.name} habría votado ${cand[0]} ${p[k].toFixed(1)}% del voto de los dos partidos (recuento de la comisión de redistribución).`));
+    else say.push(T2(`I don't have ${yP} presidential results for ${A.name}.`, `No tengo resultados presidenciales de ${yP} para ${A.name}.`)); }
+  else if (wantP) A.lv === "city" ? (() => { const r = (C.cities || {})[A.name]; if (r && r.p24 && r.p24[2]) say.push(T2(`For president in 2024, ${A.name} voted Harris ${pc(r.p24[0], r.p24[2])} and Trump ${pc(r.p24[1], r.p24[2])}.`, `Para presidente en 2024, ${A.name} votó Harris ${pc(r.p24[0], r.p24[2])} y Trump ${pc(r.p24[1], r.p24[2])}.`)); })() : two("pres24", "Harris", "Trump", "president in 2024");
   if (!say.length) return false;
-  speakBox(say.join(" "), null); return true;
+  S.ansSrc = T2("From the counties' official canvasses and the Secretary of State's registration counts.", "De los escrutinios oficiales de los condados y los registros de la Secretaría de Estado."); speakBox(say.join(" "), null); return true;
 }
 
 // ---------- questions in Spanish get Spanish answers and a Spanish voice ----------
@@ -5775,10 +5794,195 @@ function openPrecinctByKey(county, num) {
 // ---------- turnout gap: each area's turnout minus the state's ----------
 function tgapVal(p) { const lv = S.level, h = turnoutHistory(lv, p); if (!h) return null; const y = S.tgYear || "2026", q = h.find(x => x.y === y); return q && q.v != null && q.s != null ? q.v - q.s : null; }
 
+// ====================== Round 9: more questions, walk teams, notes on the map, print in dark mode, turnout gap bars, shareable answers, precinct table, offline answers, what's new ======================
+
+// ---------- places named in questions, with an offline fallback to saved places ----------
+const cityIn = q => S.data.cities.features.map(f => f.properties.name).filter(n => new RegExp("\\b" + n.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(q)).sort((a, b) => b.length - a.length)[0];
+async function offlinePlace(place) {
+  const pl = place.toLowerCase(), sv = savedPlaces().find(p => (p.label || "").toLowerCase().includes(pl));
+  if (!navigator.onLine) { if (!sv) S.offlineMiss = true; return sv || null; }
+  try { return (await geocode(place))[0] || sv || null; } catch (e) { if (!sv) S.offlineMiss = true; return sv || null; }
+}
+async function placeFromQ(q) {
+  let m = q.match(/\b(?:in|at|for|near|around|en|cerca de)\s+(.+?)\??$/);
+  if (!m) { const c = cityIn(q); if (c) m = [c, c.toLowerCase()]; }
+  const place = m ? m[1].replace(/\b(arizona|az)\b|[,?¿]/g, "").trim() : "";
+  if (!place) return S.addrLast && S.addrLast.m || savedPlaces()[0] || null;
+  const city = S.data.cities.features.find(f => f.properties.name.toLowerCase() === place.replace(/^(the city of|la ciudad de) /, ""));
+  if (city) return { lat: city.properties.lbl[0], lon: city.properties.lbl[1], label: city.properties.name + T2(" (city centre)", " (centro)") };
+  return offlinePlace(place);
+}
+const tellWhere = () => S.offlineMiss ? T2("You're offline, so I can't look up street addresses. Ask about a city, a district (LD 8, CD 3), a county or one of your saved places.", "No hay conexión, así que no puedo buscar direcciones. Pregunte por una ciudad, un distrito (LD 8, CD 3), un condado o uno de sus lugares guardados.")
+  : T2("Tell me where: for example “Who ran for state senate in Tempe?” or “Where do I vote near 1700 W Washington St, Phoenix?”", "Dígame dónde: por ejemplo «¿Quiénes se postularon al Senado estatal en Tempe?».");
+
+// ---------- more questions: who ran here, when is the next election, where do I vote ----------
+async function answerMore(raw) {
+  const q = raw.toLowerCase();
+  const wantC = /\b(who(?:'s| is| are)? running|who ran|candidates?|candidatos?|se postul)/.test(q);
+  const wantE = /\b(next election|when is the (?:next )?election|election day|when (?:do|can) i vote|deadline to register|register(?:ing)? deadline|last day to register|próxima elección|cuándo (?:es|son) (?:la|las) elecci|cuándo (?:puedo )?votar)/.test(q);
+  const wantV = /\b(where (?:do|can|should) i vote|nearest (?:vote|voting|polling)|vote cent|voting location|polling place|dónde (?:voto|votar|puedo votar)|centro de votación)/.test(q);
+  if (!wantC && !wantE && !wantV) return false;
+  if (wantE) {
+    const E = await needAsync("calendar"), today = new Date().toISOString().slice(0, 10), up = (E.events || []).filter(e => e.date >= today).sort((a, b) => a.date < b.date ? -1 : 1);
+    const el = up.find(e => e.kind === "election"), reg = up.find(e => e.kind === "register" && (!el || e.date <= el.date)), early = up.find(e => e.kind === "early" && (!el || e.date <= el.date));
+    if (!el) { speakBox(T2("There's no upcoming election on the Secretary of State's calendar yet.", "Aún no hay una próxima elección en el calendario de la Secretaría de Estado."), null); return true; }
+    const say = [T2(`The next election on the Secretary of State's calendar is the ${(el.election.replace(/^[A-Z][a-z]+ \d{1,2}, \d{4}\s*/, "") || "election").toLowerCase()}, on ${longDate(el.date)}.`, `La próxima elección en el calendario de la Secretaría de Estado es ${/general/i.test(el.election) ? "la elección general" : "una elección"}, el ${longDate(el.date)}.`)];
+    if (reg) say.push(T2(`The last day to register is ${longDate(reg.date)}.`, `El último día para inscribirse es el ${longDate(reg.date)}.`));
+    if (early) say.push(T2(`Early voting starts ${longDate(early.date)}.`, `La votación anticipada empieza el ${longDate(early.date)}.`));
+    say.push(T2("Cities, schools and special districts can hold their own elections in between; check with your county elections office.", "Las ciudades, escuelas y distritos especiales pueden tener sus propias elecciones; consulte con la oficina electoral de su condado."));
+    S.ansSrc = T2("From the Secretary of State's election calendar (azsos.gov).", "Del calendario electoral de la Secretaría de Estado (azsos.gov)."); speakBox(say.join(" "), null); return true;
+  }
+  if (wantV) { const pt = await placeFromQ(q); if (!pt) speakBox(tellWhere(), null); else openVoteCenters(pt); return true; }
+  const A = resolveArea(q); let ld = null, cd = null, at = "";
+  if (A && A.lv === "ld") ld = A.d; else if (A && A.lv === "cd") cd = A.d;
+  else if (!/governor|gobernador/.test(q)) { const pt = await placeFromQ(q); if (!pt) { speakBox(tellWhere(), null); return true; } const w = whereIs(pt.lat, pt.lon); ld = w.ld && w.ld.properties.district; cd = w.cd && w.cd.properties.district; at = T2(` at ${pt.label}`, ` en ${pt.label}`); }
+  const C = (await needAsync("candidates")).candidates || [], pc = (a, t) => t ? (100 * a / t).toFixed(1) + "%" : "–", pty = p => ({ DEM: "D", REP: "R", LBT: "L", GRN: "G" })[p] || (p || "").slice(0, 3);
+  const race = (k, label, seats) => { const cs = C.filter(c => c.race === k).sort((a, b) => b.v - a.v); if (!cs.length) return ""; const tot = cs.reduce((t, c) => t + c.v, 0);
+    return T2(`${label}: ${cs.map(c => `${c.n} (${pty(c.p)}) ${pc(c.v, tot)}`).join(", ")}; ${seats > 1 ? `${cs.slice(0, seats).map(c => c.n).join(" and ")} won the two seats` : `${cs[0].n} won`}.`,
+      `${label}: ${cs.map(c => `${c.n} (${pty(c.p)}) ${pc(c.v, tot)}`).join(", ")}; ${seats > 1 ? `ganaron ${cs.slice(0, seats).map(c => c.n).join(" y ")}` : `ganó ${cs[0].n}`}.`); };
+  const say = [T2(`In the November 2026 general election${at}:`, `En la elección general de noviembre de 2026${at}:`)];
+  if (/governor|gobernador/.test(q) && !ld && !cd) say.push(race("gov", T2("Governor", "Gobernador"), 1));
+  if (ld) { say.push(race("sen" + ld, T2(`State Senate, LD ${ld}`, `Senado estatal, DL ${ld}`), 1)); say.push(race("rep" + ld, T2(`State House, LD ${ld}`, `Cámara estatal, DL ${ld}`), 2)); }
+  if (cd) say.push(race("ush" + cd, T2(`U.S. House, CD ${cd}`, `Cámara de EE. UU., DC ${cd}`), 1));
+  if (say.length < 2 || !say.slice(1).some(Boolean)) return false;
+  say.push(T2("The next regular general election is in November 2028.", "La próxima elección general ordinaria es en noviembre de 2028."));
+  S.ansSrc = T2("From the counties' official 2026 canvasses (OpenElections); percentages are of all votes in each race.", "De los escrutinios oficiales de 2026 de los condados (OpenElections)."); speakBox(say.filter(Boolean).join(" "), null); return true;
+}
+
+// ---------- shareable answers: a link and a QR code that ask the same question again ----------
+function ansShare(box) {
+  const src = S.ansSrc; S.ansSrc = null;
+  if (src) { const n = box.querySelector(".cmp-scroll .note"); if (n) n.textContent = src; }
+  if (!navigator.onLine) box.querySelector(".cmp-scroll").insertAdjacentHTML("beforeend", `<p class="note">📴 ${T2("Answered offline from the data saved on this device; it may be out of date.", "Respondido sin conexión con los datos guardados en este dispositivo; pueden estar desactualizados.")}</p>`);
+  const raw = S.lastQ, act = box.querySelector(".cmp-act"); if (!raw || !act || EMBED) return;
+  const url = location.href.split("#")[0] + "#ask~" + encodeURIComponent(raw);
+  act.insertAdjacentHTML("afterbegin", `<button class="pbtn" id="ansLink">🔗 ${T2("Share", "Compartir")}</button><button class="pbtn" id="ansQR">${T2("QR code", "Código QR")}</button>`);
+  $("ansLink").onclick = async () => { if (navigator.share && matchMedia("(pointer:coarse)").matches) { try { await navigator.share({ title: raw, url }); return; } catch (e) {} }
+    try { await navigator.clipboard.writeText(url); toast(T2("Link copied: it asks the same question and shows the answer", "Enlace copiado: hace la misma pregunta y muestra la respuesta")); } catch (e) { prompt(T2("Copy this link", "Copie este enlace"), url); } };
+  $("ansQR").onclick = () => openQR(url, raw);
+}
+
+// ---------- walk sheets split into team loops, each with its own small map ----------
+const TEAM_COL = ["#2f6fb0", "#c0622b", "#3d8a5a"], TEAM_NM = ["A", "B", "C"];
+function splitTeams(order, k) {   // consecutive stretches of the walking order with about the same length each
+  if (k < 2 || order.length < k) return [order];
+  const tot = order.reduce((t, s) => t + s.len + (s.hop || 0), 0), out = [[]]; let acc = 0;
+  for (const s of order) { const goal = tot * out.length / k; if (acc >= goal && out.length < k && out[out.length - 1].length) out.push([]); out[out.length - 1].push(s); acc += s.len + (s.hop || 0); }
+  return out;
+}
+function teamMapSVG(ring, bb, teams, ti) {
+  const W = 360, la0 = (bb[1] + bb[3]) / 2, kx = Math.cos(la0 * Math.PI / 180), w0 = (bb[2] - bb[0]) * kx, h0 = bb[3] - bb[1], sc = Math.min(W / w0, 240 / h0), H = Math.round(h0 * sc) + 8;
+  const X = lo => 4 + (lo - bb[0]) * kx * sc, Y = la => 4 + (bb[3] - la) * sc;
+  const ringD = ring.map(poly => poly.map(r => "M" + r.map(([lo, la]) => X(lo).toFixed(1) + "," + Y(la).toFixed(1)).join("L") + "Z").join("")).join("");
+  const segs = (list, col, wd) => list.map(s => (s.segs || []).map(([a, b, c, d]) => `<line x1="${X(b).toFixed(1)}" y1="${Y(a).toFixed(1)}" x2="${X(d).toFixed(1)}" y2="${Y(c).toFixed(1)}" stroke="${col}" stroke-width="${wd}" stroke-linecap="round"/>`).join("")).join("");
+  const mine = teams[ti], st = mine[0] && mine[0].c;
+  return `<svg viewBox="0 0 ${W + 8} ${H}" width="${W + 8}" height="${H}" role="img" aria-label="${T2(`Map of team ${TEAM_NM[ti]}'s streets in the precinct`, `Mapa de las calles del equipo ${TEAM_NM[ti]}`)}" style="display:block;margin:6px 0">
+    <path d="${ringD}" fill="#f4f1ec" stroke="#8a8f94" stroke-width="1.5"/>${teams.map((t, i) => i === ti ? "" : segs(t, "#c9cdd1", 2)).join("")}${segs(mine, TEAM_COL[ti], 3.5)}
+    ${st ? `<circle cx="${X(st[1]).toFixed(1)}" cy="${Y(st[0]).toFixed(1)}" r="5" fill="#fff" stroke="${TEAM_COL[ti]}" stroke-width="2.5"/><text x="${(X(st[1]) + 8).toFixed(1)}" y="${(Y(st[0]) + 4).toFixed(1)}" font-size="11" fill="#13202b">${T2("start", "inicio")}</text>` : ""}</svg>`;
+}
+
+// ---------- notes on the map: pins for every note that has a place ----------
+const NOTE_KIND = () => ({ place: [T2("Places and cities", "Lugares y ciudades"), "#2f6fb0"], dist: [T2("Districts and counties", "Distritos y condados"), "#c0622b"], pct: [T2("Precincts", "Precintos"), "#3d8a5a"] });
+function noteSpot(k) {
+  let m = k.match(/^place-(-?[\d.]+),(-?[\d.]+)$/); if (m) return { la: +m[1], lo: +m[2], kind: "place", go: null };
+  m = k.match(/^city-(.+)$/); if (m) { const c = S.data.cities.features.find(f => citySlug(f.properties.name) === m[1]); return c ? { la: c.properties.lbl[0], lo: c.properties.lbl[1], kind: "place", go: "#" + k } : null; }
+  m = k.match(/^(ld|cd|co)-(\d+)$/); if (m) { const f = feat(m[1], +m[2]); const l = f && f.properties.lbl; return l ? { la: l[0], lo: l[1], kind: "dist", go: "#" + k } : null; }
+  m = k.match(/^pct-(.+)\|(.+)$/); if (m && S.data.precincts) { const x = (S.data.precincts.d || []).find(q => q.county === m[1] && String(q.n) === m[2]); return x ? { la: (x.bb[1] + x.bb[3]) / 2, lo: (x.bb[0] + x.bb[2]) / 2, kind: "pct", go: `#pct~${m[1]}~${m[2]}` } : null; }
+  return null;
+}
+async function openNotesMap(kind = "all") {
+  const N = Object.entries(notes()); if (N.some(([k]) => k.startsWith("pct-"))) await needAsync("precincts");
+  if (!map.getPane("notep")) map.createPane("notep").style.zIndex = 660;
+  if (S.notePins) S.notePins.remove(); const pins = [];
+  for (const [k, v] of N) { const s = noteSpot(k); if (!s || (kind !== "all" && s.kind !== kind)) continue;
+    const mk = L.circleMarker([s.la, s.lo], { pane: "notep", radius: 8, color: "#fff", weight: 2, fillColor: NOTE_KIND()[s.kind][1], fillOpacity: 1 })
+      .bindTooltip(`<b>📝 ${esc(v.label || k)}</b> <span style="opacity:.7">${esc(NOTE_KIND()[s.kind][0])}</span><br>${esc(v.t.length > 120 ? v.t.slice(0, 120) + "…" : v.t)}`, { direction: "top", offset: [0, -6] });
+    mk.on("click", () => s.go ? (location.hash = s.go) : showAddress({ lat: s.la, lon: s.lo, label: v.label || T2("Noted place", "Lugar con nota"), src: "a note" })); pins.push(mk); }
+  S.notePins = L.layerGroup(pins).addTo(map);
+  let bar = $("notePinBar"); if (!bar) { bar = document.createElement("div"); bar.id = "notePinBar"; bar.className = "npbar"; $("map").append(bar); L.DomEvent.disableClickPropagation(bar); }
+  bar.innerHTML = `<b>📝 ${pins.length} ${T2(pins.length === 1 ? "note" : "notes", pins.length === 1 ? "nota" : "notas")}</b> <select id="npKind" aria-label="${T2("Which notes", "Qué notas")}"><option value="all">${T2("All notes", "Todas las notas")}</option>${Object.entries(NOTE_KIND()).map(([k, [l]]) => `<option value="${k}"${k === kind ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>
+    <span class="nplg">${Object.values(NOTE_KIND()).map(([l, c]) => `<span><i style="background:${c}"></i>${esc(l)}</span>`).join("")}</span><button class="lnk" id="npHide">${T2("Hide", "Ocultar")}</button>`;
+  $("npKind").onchange = e => openNotesMap(e.target.value);
+  $("npHide").onclick = () => { S.notePins.remove(); S.notePins = null; bar.remove(); };
+  if (pins.length) map.fitBounds(L.featureGroup(pins).getBounds().pad(.25), { maxZoom: 12 });
+  else toast(T2("None of these notes has a place on the map (candidate notes don't).", "Ninguna de estas notas tiene un lugar en el mapa."));
+}
+
+// ---------- print in light colours even when the dark theme is on ----------
+addEventListener("beforeprint", () => { if (isDark() && S.printTheme == null) { S.printTheme = root.dataset.theme || ""; applyTheme("light"); } });
+addEventListener("afterprint", () => { if (S.printTheme == null) return; const t = S.printTheme; S.printTheme = null; if (t) applyTheme(t); else { delete root.dataset.theme; applyTheme(); } });
+
+// ---------- turnout compared with the state, year by year ----------
+function gapBarsHTML(pts) {
+  const g = pts.map(q => ({ y: q.y, g: q.v != null && q.s != null ? q.v - q.s : null, est: q.est })); if (g.filter(x => x.g != null).length < 2) return "";
+  const W = 520, H = 132, L0 = 34, R0 = 12, mid = 64, mx = Math.max(4, ...g.filter(x => x.g != null).map(x => Math.abs(x.g))), sc = 44 / mx, cw = (W - L0 - R0) / g.length, xs = i => L0 + (i + .5) * cw, bw = 24, r = 4;
+  const bar = x => { const h = Math.max(1, Math.abs(x.g) * sc), up = x.g >= 0, x0 = -bw / 2, x1 = bw / 2, y0 = mid, y1 = up ? mid - h : mid + h, rr = Math.min(r, h);
+    return up ? `M${x0},${y0}V${y1 + rr}Q${x0},${y1} ${x0 + rr},${y1}H${x1 - rr}Q${x1},${y1} ${x1},${y1 + rr}V${y0}Z` : `M${x0},${y0}V${y1 - rr}Q${x0},${y1} ${x0 + rr},${y1}H${x1 - rr}Q${x1},${y1} ${x1},${y1 - rr}V${y0}Z`; };
+  const txt = x => (x.g >= 0 ? "+" : "−") + Math.abs(x.g).toFixed(1);
+  return `<div style="font-weight:600;font-size:14px;margin-top:10px">${T2("Turnout compared with the state", "Participación comparada con el estado")}</div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:560px" role="img" aria-label="${esc(g.map(x => `${x.y}: ${x.g == null ? T2("no data", "sin datos") : txt(x) + T2(" points", " puntos")}`).join("; "))}">
+      <line x1="${L0}" x2="${W - R0}" y1="${mid}" y2="${mid}" stroke="currentColor" stroke-opacity=".35"/><text x="${L0 - 6}" y="${mid + 4}" font-size="11" text-anchor="end" fill="currentColor" opacity=".7">AZ</text>
+      ${g.map((x, i) => `<g transform="translate(${xs(i).toFixed(1)},0)">${x.g == null ? `<text y="${mid - 6}" font-size="11" text-anchor="middle" fill="currentColor" opacity=".55">–</text>` : `<rect x="${-cw / 2 + 2}" y="0" width="${cw - 4}" height="${H - 20}" fill="transparent"><title>${x.y}: ${txt(x)} ${T2("points vs. Arizona", "puntos frente a Arizona")}${x.est ? T2(" (estimate)", " (estimación)") : ""}</title></rect><path d="${bar(x)}" fill="${x.g >= 0 ? "#2f6fb0" : "#c2652e"}"${x.est ? ' fill-opacity=".55"' : ""} pointer-events="none"/><text y="${x.g >= 0 ? mid - Math.max(1, Math.abs(x.g) * sc) - 4 : mid + Math.max(1, Math.abs(x.g) * sc) + 12}" font-size="11" text-anchor="middle" fill="currentColor" pointer-events="none">${txt(x)}</text>`}<text y="${H - 4}" font-size="11" text-anchor="middle" fill="currentColor" pointer-events="none">${x.y}</text></g>`).join("")}
+    </svg><div class="dleg"><span><i style="background:#2f6fb0"></i>${T2("above the state", "por encima del estado")}</span><span><i style="background:#c2652e"></i>${T2("below the state", "por debajo del estado")}</span><span class="mut">${T2("points of turnout; paler bars are estimates", "puntos de participación; las barras claras son estimaciones")}</span></div>`;
+}
+
+// ---------- every precinct in one fast table (only the visible rows are drawn) ----------
+async function openPctTable() {
+  closeTools(); if (!S.data.precincts || !S.data.precinct_results) toast(T2("Loading precincts…", "Cargando precintos…"));
+  await needAsync("precincts"); await needAsync("precinct_results"); const NT = notes();
+  const all = (S.data.precincts.d || []).map(x => { const r = pctRes(x) || {}, t = r.t, g = r.v && r.v.gov26;
+    return { c: x.county, n: x.n, nm: x.name || "", reg: t && t[1] ? t[1] : null, tu: t && t[1] ? 100 * t[0] / t[1] : null, hb: g && g[2] ? 100 * g[0] / g[2] : null, nt: !!NT[`pct-${x.county}|${x.n}`] }; });
+  const cos = [...new Set(all.map(x => x.c))].sort(), RH = 34;
+  const COLS = [["nm", T2("Precinct", "Precinto"), "2.2fr"], ["c", T2("County", "Condado"), "1fr"], ["reg", T2("Registered", "Inscritos"), ".9fr"], ["tu", T2("Turnout 2026", "Participación 2026"), ".9fr"], ["hb", T2("Hobbs 2026", "Hobbs 2026"), ".9fr"]];
+  const grid = COLS.map(c => c[2]).join(" ");
+  const box = dlg("pcttable", dtop(T2("All precincts", "Todos los precintos"), `<button class="pbtn" id="ptCsv">${T2("Download (CSV)", "Descargar (CSV)")}</button>`)
+    + `<div class="cmp-scroll" style="overflow:hidden;display:flex;flex-direction:column"><div class="ptbar"><input id="ptQ" type="search" placeholder="${T2("Find a precinct by name or number", "Buscar un precinto por nombre o número")}" aria-label="${T2("Find a precinct", "Buscar un precinto")}"><select id="ptCo" aria-label="${T2("County", "Condado")}"><option value="">${T2("All counties", "Todos los condados")}</option>${cos.map(c => `<option>${esc(c)}</option>`).join("")}</select><span class="mut" id="ptN" aria-live="polite"></span></div>
+      <div class="pttab" role="table" aria-label="${T2("Precincts", "Precintos")}"><div class="ptrow pthead" role="row" style="grid-template-columns:${grid}">${COLS.map(([k, l]) => `<div role="columnheader" aria-sort="none"><button class="lnk" data-pts="${k}">${esc(l)}</button></div>`).join("")}</div>
+      <div class="ptvp" id="ptVp" tabindex="0"><div id="ptSp" style="position:relative"></div></div></div>
+      <p class="note">${T2("2026 general election; turnout is ballots ÷ registered voters, Hobbs is her share of all votes for governor. Click a row for the precinct. 📝 marks precincts with a note.", "Elección general de 2026. Haga clic en una fila para ver el precinto.")}</p></div>`, 860);
+  let rows = all, sk = "c", sd = 1;
+  const fmtP = v => v == null ? "–" : v.toFixed(1) + "%";
+  const draw = () => { const vp = $("ptVp"), sp = $("ptSp"); if (!vp) return; sp.style.height = rows.length * RH + "px";
+    const a = Math.max(0, Math.floor(vp.scrollTop / RH) - 8), b = Math.min(rows.length, a + Math.ceil(vp.clientHeight / RH) + 16);
+    sp.innerHTML = rows.slice(a, b).map((x, i) => `<div class="ptrow" role="row" aria-rowindex="${a + i + 2}" tabindex="-1" data-pk="${esc(x.c)}|${x.n}" style="top:${(a + i) * RH}px;grid-template-columns:${grid}"><div role="cell">${x.nt ? "📝 " : ""}${esc(String(x.n))}${x.nm ? " · " + esc(x.nm) : ""}</div><div role="cell">${esc(x.c)}</div><div role="cell">${x.reg == null ? "–" : fmt(x.reg)}</div><div role="cell">${fmtP(x.tu)}</div><div role="cell">${fmtP(x.hb)}</div></div>`).join(""); };
+  const apply = () => { const q = ($("ptQ").value || "").trim().toLowerCase(), co = $("ptCo").value;
+    rows = all.filter(x => (!co || x.c === co) && (!q || x.nm.toLowerCase().includes(q) || String(x.n) === q));
+    rows.sort((x, y) => { const a = x[sk], b = y[sk]; if (a == null) return 1; if (b == null) return -1; return (typeof a === "string" ? a.localeCompare(b) || x.n - y.n : a - b) * sd; });
+    $("ptN").textContent = `${fmt(rows.length)} ${T2("precincts", "precintos")}`; box.querySelector(".pttab").setAttribute("aria-rowcount", rows.length + 1); $("ptVp").scrollTop = 0; draw(); const vp = $("ptVp"); box.querySelector(".pthead").style.paddingRight = 10 + vp.offsetWidth - vp.clientWidth + "px"; };
+  $("ptVp").addEventListener("scroll", () => { if (!S.ptRaf) S.ptRaf = requestAnimationFrame(() => { S.ptRaf = 0; draw(); }); });
+  $("ptQ").oninput = apply; $("ptCo").onchange = apply;
+  box.querySelectorAll("[data-pts]").forEach(b => b.onclick = () => { const k = b.dataset.pts; sd = sk === k ? -sd : (k === "nm" || k === "c" ? 1 : -1); sk = k;
+    box.querySelectorAll("[data-pts]").forEach(x => x.parentNode.setAttribute("aria-sort", x === b ? (sd > 0 ? "ascending" : "descending") : "none")); apply(); });
+  $("ptSp").onclick = e => { const r = e.target.closest("[data-pk]"); if (!r) return; const [c, n] = r.dataset.pk.split("|"); box.hidden = true; openPrecinctByKey(c, n); };
+  $("ptVp").onkeydown = e => { const vp = $("ptVp"); if (e.key === "PageDown" || e.key === "PageUp") { vp.scrollTop += (e.key === "PageDown" ? 1 : -1) * vp.clientHeight; e.preventDefault(); } };
+  $("ptCsv").onclick = () => csvDownload([["County", "Precinct", "Name", "Registered", "Turnout 2026 %", "Hobbs 2026 %"], ...rows.map(x => [x.c, x.n, x.nm, x.reg ?? "", x.tu == null ? "" : x.tu.toFixed(1), x.hb == null ? "" : x.hb.toFixed(1)])], "arizona-precincts-2026.csv");
+  apply();
+}
+
+// ---------- what's new in the app, on the Home page until dismissed ----------
+const WN_VER = "r9";
+const WHATS_NEW = () => [
+  [T2("Ask more: “Who ran for state senate in Tempe?”, “When is the next election?”, “Where do I vote near…?”", "Pregunte más: «¿Quiénes se postularon en Tempe?», «¿Cuándo es la próxima elección?»"), null],
+  [T2("Share an answer as a link or a QR code", "Comparta una respuesta con un enlace o un código QR"), null],
+  [T2("A table of all precincts that scrolls quickly", "Una tabla de todos los precintos"), "pcttable"],
+  [T2("Your notes as pins on the map", "Sus notas como marcadores en el mapa"), "notesmap"],
+  [T2("Walk sheets split into two or three team loops", "Hojas de recorrido divididas para dos o tres equipos"), null],
+  [T2("2016 president by county on the election timeline", "Presidente 2016 por condado en la línea de tiempo"), "timeline"],
+  [T2("Printing from the dark theme now comes out light", "Imprimir con el tema oscuro ahora sale en colores claros"), null]];
+const wnList = () => `<ul class="wnl">${WHATS_NEW().map(([t, tool]) => `<li>${esc(t)}${tool ? ` <button class="lnk" data-wn="${tool}">${T2("Open", "Abrir")}</button>` : ""}</li>`).join("")}</ul>`;
+function whatsNew(box) {
+  if (store("azmap-wn") === WN_VER) return; const sc = box.querySelector(".cmp-scroll"), grid = sc && sc.querySelector(".hgrid"); if (!grid) return;
+  const d = document.createElement("div"); d.className = "hcard hnew"; d.innerHTML = `<h3>✨ ${T2("New in the app", "Novedades")}</h3>${wnList()}<button class="lnk" id="wnHide">${T2("Got it, hide this", "Entendido, ocultar")}</button>`;
+  sc.insertBefore(d, grid); $("wnHide").onclick = () => { store("azmap-wn", WN_VER); d.remove(); };
+  d.querySelectorAll("[data-wn]").forEach(b => b.onclick = () => { box.hidden = true; runTool(b.dataset.wn); });
+}
+function openWhatsNew() { closeTools(); const box = dlg("wnew", dtop(T2("New in the app", "Novedades")) + `<div class="cmp-scroll">${wnList()}<p class="meta"><a href="#changes" data-x>${T2("Changes to the data", "Cambios en los datos")} →</a></p></div>`, 560);
+  box.querySelectorAll("[data-wn]").forEach(b => b.onclick = () => { box.hidden = true; runTool(b.dataset.wn); }); }
+
 // ---------- the Tools menu ----------
 function closeTools() { const d = $("toolsMenu"); if (d) d.open = false; }
 $("toolsMenu").querySelector("div").addEventListener("click", e => { const b = e.target.closest("[data-tool]"); if (b) runTool(b.dataset.tool); });
-function runTool(t) { closeTools();
+function runTool(t) { closeTools(); if (t === "pcttable") return openPctTable(); if (t === "notesmap") return openNotesMap(); if (t === "whatsnew") return openWhatsNew();
   if (t === "qr") openQR(location.href.split("#")[0].replace(/[?&]embed=1/, "") + (location.hash || ""), S.city || (S.sel ? dname(S.sel[0], feat(S.sel[0], S.sel[1]).properties) : T2("Arizona district map", "Mapa de distritos de Arizona")));
   if (t === "changes") openChanges(); if (t === "digest") openDigest(); if (t === "pcompare") openPlaceCompare(); if (t === "fresh") openFreshness();
   if (t === "collection") openCollectionMaker(); if (t === "annotate") startAnnotate(); if (t === "offline") openOffline(); if (t === "a11y") runA11yAudit();

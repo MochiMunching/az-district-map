@@ -382,6 +382,27 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - **Turnout vs. the state:** a map colouring of each area's turnout minus Arizona's, with a year picker (2018–2026).
 - **Dialogs:** every box opened from Tools now opens over the map as a proper overlay (before, some opened below the
   page), and the newest one is always on top.
+
+### Round 9
+- **2016 by county:** "President 2016" now colours counties too, from the MIT Election Data and Science Lab's county
+  returns, which match the certified state canvass (Clinton 1,161,167, Trump 1,252,401). Old-line legislative and
+  congressional results for 2016 are still left out (no reliable precinct file).
+- **More questions:** "Who ran for state senate in Tempe?" / "Who ran in LD 8?" (2026 general results by race), "When is
+  the next election?" (from the Secretary of State's calendar, with the registration deadline), "Where do I vote in
+  Flagstaff?", and "How did Pima County vote for president in 2016?" (2016 and 2020 by county and statewide).
+- **Shareable answers:** every answer has 🔗 Share and QR code buttons; the link (`#ask~question`) asks the same question
+  again, so the answer is always the current one.
+- **Offline answers:** the files questions use are now cached with the app, so questions about cities, districts,
+  counties and saved places work without a signal; street addresses need a connection and the answer says so.
+- **Walk sheet teams:** pick 1, 2 or 3 teams on the precinct box; the walking order is split into stretches of about the
+  same length, each on its own page with a small map of that team's streets and a start point.
+- **Notes on the map:** Tools › My notes on the map (or 📍 in My notes) pins every note that has a place (saved places,
+  cities, districts, counties, precincts), with a filter by kind.
+- **Printing in dark mode:** printing switches to the light colours for the printout and back afterwards.
+- **Turnout vs. the state, by year:** the turnout chart in a profile now has bars for each year's gap with Arizona.
+- **All precincts table:** Tools › All precincts table — search, filter by county, sort, download, click through; only
+  the visible rows are drawn, so it scrolls smoothly.
+- **What's new:** a card on the Home page lists recent features until dismissed (also Tools › What's new in the app).
 - **Rank summary:** "Copy summary" in the Rank table copies a short written summary (top three, bottom three, middle
   value) with a link to that ranking.
 - **Representatives in Spanish, and for all saved places:** the representatives card has an Español / English switch

@@ -1,9 +1,9 @@
 // Service worker: the app works offline with the data you've already opened.
 // The page itself is fetched fresh when online (so updates show up), with the cached copy as a fallback.
 // Data files are served from the cache straight away and refreshed in the background.
-const VERSION = "azmap-v4";
+const VERSION = "azmap-v5";
 const SHELL = ["./", "index.html", "leaflet.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
-const CORE = ["ld", "cd", "co", "counties", "meta", "states", "cities", "tribal", "econ", "elections", "hearings", "localgov", "city_info", "council_meetings", "population", "city_trends", "city_economy", "news"].map(n => `data/${n}.json`);
+const CORE = ["ld", "cd", "co", "counties", "meta", "states", "cities", "tribal", "econ", "elections", "hearings", "localgov", "city_info", "council_meetings", "population", "city_trends", "city_economy", "news", "measures", "city_results", "turnout", "old_results", "crosswalk", "candidates", "calendar", "vote_centers"].map(n => `data/${n}.json`).concat(["data/officeholders.csv", "qrcode.js"]);   // these also let questions be answered offline
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL).then(() => Promise.allSettled(CORE.map(u => c.add(u))))).then(() => self.skipWaiting()));

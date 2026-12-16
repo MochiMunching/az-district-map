@@ -9,7 +9,13 @@ from collections import defaultdict
 from precinct_results import read, val
 
 # 2016 is left out: the OpenElections 2016 precinct file double-counts some counties (Coconino, Yuma) and is missing most of
-# others (Pinal, Navajo, Santa Cruz), so its totals are far from the certified canvass.
+# others (Pinal, Navajo, Santa Cruz), so its totals are far from the certified canvass. Counties get 2016 from the county
+# totals below instead (MIT Election Data and Science Lab, County Presidential Election Returns 2000-2016, which match the
+# certified state canvass): [Clinton, Trump, all presidential votes].
+PRES16_CO = {"Apache": [17083, 8240, 27661], "Cochise": [17450, 28092, 50015], "Coconino": [32404, 21108, 59784], "Gila": [7003, 14182, 22312],
+    "Graham": [3301, 8025, 12134], "Greenlee": [1092, 1892, 3270], "La Paz": [1575, 4003, 5951], "Maricopa": [702907, 747361, 1567834],
+    "Mohave": [17455, 58282, 79943], "Navajo": [16459, 20577, 40294], "Pima": [224661, 167428, 421640], "Pinal": [47892, 72819, 129546],
+    "Santa Cruz": [11690, 3897, 16433], "Yavapai": [35590, 71330, 114450], "Yuma": [24605, 25165, 53010]}
 FILES = {2018: "2018/20181106__az__general__precinct.csv", 2020: "2020/20201103__az__general__precinct.csv"}
 # the statewide 2020 file lacks Pinal's and Yuma's presidential and Senate rows; their county files have them under other office names
 EXTRA = {2020: {"Pinal": "2020/counties/20201103__az__general__pinal__precinct.csv", "Yuma": "2020/counties/20201103__az__general__yuma__precinct.csv"}}
@@ -94,6 +100,9 @@ def main(local=None):
             for n, cs in by.items():
                 tw = sorted(cs.items(), key=lambda x: -x[1])[:seats]
                 out["winners"][lv][str(n)][f"{tag}{str(y)[2:]}"] = [[re.sub(r"^(\S+),\s*(.+)$", r"\2 \1", c).title(), party.get(c, "")] for c, _ in tw]
+    for c, v in PRES16_CO.items(): out["co"][c]["pres16"] = v
+    out["statewide"]["pres16"] = [sum(v[i] for v in PRES16_CO.values()) for i in range(3)]
+    print("pres16 statewide", out["statewide"]["pres16"])
     out["coverage"] = {lv: {k: round(sum(v[k][2] for v in out[lv].values() if k in v) / out["statewide"][k][2], 3) for k in out["statewide"]} for lv in ("ld", "cd", "co")}
     print("share of votes placed in a district:", out["coverage"])
     json.dump(out, open("data/old_results.json", "w"), separators=(",", ":"))
