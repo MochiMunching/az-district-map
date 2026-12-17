@@ -1,9 +1,9 @@
 {
  "source": "Legistar Web API (webapi.legistar.com)",
- "checked": "2026-12-16T19:34-07:00",
+ "checked": "2026-12-17T11:31-07:00",
  "window": {
-  "from": "2026-12-02",
-  "to": "2027-01-30"
+  "from": "2026-12-03",
+  "to": "2027-01-31"
  },
  "errors": [
   "Phoenix: couldn't read the Legistar API",
