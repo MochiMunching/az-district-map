@@ -4,8 +4,8 @@
   "standing": "https://www.azleg.gov/standing-committees/",
   "interim": "https://www.azleg.gov/interim-committee-agendas/"
  },
- "updated": "2026-12-17T11:31-07:00",
- "checked": "2026-12-17T11:31-07:00",
+ "updated": "2026-12-17T18:34-07:00",
+ "checked": "2026-12-17T18:34-07:00",
  "window": {
   "from": "2026-12-03",
   "to": "2027-01-31"
@@ -52,10 +52,10 @@
    "committee": "House Ad Hoc Committee on Fire District Funding",
    "committee_id": null,
    "kind": "interim",
-   "time": "10:00 A.M.",
+   "time": "CANCELLED - 10:00 A.M.",
    "room": "HHR 3",
    "revised": false,
-   "cancelled": false,
+   "cancelled": true,
    "agenda_url": "https://www.azleg.gov/iagenda/House/12212026houseahocfiredistrictfunding.1.2r.pdf",
    "chamber": "H",
    "members": [],
