@@ -18,6 +18,7 @@ with sync_playwright() as p:
         pg.evaluate("(()=>{const i=document.querySelector('#layers input[data-l=zoning]'); if(!i.checked) i.click();})()")
         pg.evaluate("""(()=>{const i=document.querySelector('#layers input[data-l=zoning]');const d=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'checked');window._st=[];
           Object.defineProperty(i,'checked',{get(){return d.get.call(this)},set(v){if(!v)window._st.push(new Error().stack);d.set.call(this,v)},configurable:true});
+          ['click','change','input'].forEach(t=>i.addEventListener(t,e=>window._st.push(t+' '+e.isTrusted+' '+i.checked+' '+new Error().stack.slice(0,600)),true));
           const ob=new MutationObserver(()=>{if(!document.contains(i))window._st.push('input removed from page')});ob.observe(document.body,{childList:true,subtree:true});})()""")
         out["chk2 " + n] = pg.evaluate("document.querySelector('#layers input[data-l=zoning]').checked")
         pg.evaluate("document.querySelector('#layers input[data-l=zoning]').click()"); pg.evaluate(f"azMap.setView([{la},{lo}],{z}),0"); pg.wait_for_timeout(12000)
