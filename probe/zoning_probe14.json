@@ -1,0 +1,214 @@
+{
+ "yav_layers": [
+  [
+   0,
+   "Parcels_YavapaiCounty",
+   "esriGeometryPolygon"
+  ]
+ ],
+ "yav_0": {
+  "name": "Parcels_YavapaiCounty",
+  "max": 2000,
+  "fmt": "JSON, geoJSON, PBF",
+  "cors": "*",
+  "a": [
+   {
+    "OBJECTID": 161304,
+    "SUBNAME": "PRESCOTT ORIGINAL TOWNSITE",
+    "SUBCOMMON": "PRESCOTT ORIGINAL TOWNSITE",
+    "PARCEL_ID": "1380011044209",
+    "PARLABEL": "800-11-044T",
+    "GlobalID": "6de48996-d366-4559-81ad-dabb08161f3f",
+    "RunDate": 1797548929000,
+    "Shape__Area": 1552585.8320922852,
+    "Shape__Length": 44644.3367165633
+   }
+  ]
+ },
+ "coc_layers": [
+  [
+   0,
+   "ParcelOwnerInfo",
+   "esriGeometryPolygon"
+  ]
+ ],
+ "coc_0": {
+  "name": "ParcelOwnerInfo",
+  "max": 2000,
+  "fmt": "JSON, geoJSON, PBF",
+  "cors": "*",
+  "a": []
+ },
+ "coch_layers": [
+  [
+   0,
+   "Cad_Parcel_TaxInfo",
+   "esriGeometryPolygon"
+  ]
+ ],
+ "coch_0": {
+  "name": "Cad_Parcel_TaxInfo",
+  "max": 2000,
+  "fmt": "JSON, geoJSON, PBF",
+  "cors": "*",
+  "a": []
+ },
+ "moh_layers": [
+  [
+   0,
+   "Tax Parcels",
+   null
+  ],
+  [
+   1,
+   "Parcel Hooks",
+   "esriGeometryPolyline"
+  ],
+  [
+   2,
+   "Tax Parcel (25,000 - 100,000)",
+   "esriGeometryPolygon"
+  ],
+  [
+   3,
+   "Tax Parcel (< 25,000)",
+   "esriGeometryPolygon"
+  ],
+  [
+   4,
+   "Site Address",
+   "esriGeometryPolygon"
+  ],
+  [
+   6,
+   "mcgis_MCIT_TAXPARCEL_LAST_SALE",
+   "esriGeometryPolygon"
+  ],
+  [
+   7,
+   "mcgis_MCIT_TAXPARCEL_Sales",
+   "esriGeometryPolygon"
+  ],
+  [
+   8,
+   "Tax Map Books",
+   "esriGeometryPolygon"
+  ],
+  [
+   9,
+   "Tax Area Codes",
+   "esriGeometryPolygon"
+  ],
+  [
+   10,
+   "Blocks",
+   "esriGeometryPolygon"
+  ],
+  [
+   11,
+   "Lots",
+   "esriGeometryPolygon"
+  ],
+  [
+   12,
+   "Recorded Distance",
+   "esriGeometryPolyline"
+  ],
+  [
+   13,
+   "Recorded Bearing",
+   "esriGeometryPolyline"
+  ],
+  [
+   14,
+   "ParcelQueryLayer",
+   "esriGeometryPolygon"
+  ],
+  [
+   15,
+   "BuildingFootprintsSitus",
+   "esriGeometryPolygon"
+  ],
+  [
+   16,
+   "mcgis_MCIT_TAXPARCELHist",
+   "esriGeometryPolygon"
+  ],
+  [
+   17,
+   "mcgis_mcit_TAXPARCEL_INFO_VIEW_IMPROV_BT",
+   "esriGeometryPolygon"
+  ]
+ ],
+ "moh_2": {
+  "name": "Tax Parcel (25,000 - 100,000)",
+  "max": 2000,
+  "fmt": "JSON, geoJSON, PBF",
+  "cors": "https://mochimunching.github.io",
+  "a": []
+ },
+ "moh_3": {
+  "name": "Tax Parcel (< 25,000)",
+  "max": 2000,
+  "fmt": "JSON, geoJSON, PBF",
+  "cors": "https://mochimunching.github.io",
+  "a": []
+ },
+ "moh_4": {
+  "name": "Site Address",
+  "max": 2000,
+  "fmt": "JSON, geoJSON, PBF",
+  "cors": "https://mochimunching.github.io",
+  "a": []
+ },
+ "moh_6": {
+  "name": "mcgis_MCIT_TAXPARCEL_LAST_SALE",
+  "max": 2000,
+  "fmt": "JSON, geoJSON, PBF",
+  "cors": "https://mochimunching.github.io",
+  "a": []
+ },
+ "yavsub_layers": [
+  [
+   1,
+   "Subdivisions",
+   "esriGeometryPolygon"
+  ]
+ ],
+ "yavsub_1": {
+  "name": "Subdivisions",
+  "max": 2000,
+  "fmt": "JSON, geoJSON, PBF",
+  "cors": "*",
+  "a": [
+   {
+    "OBJECTID": 2074,
+    "SUBNAME": "PRESCOTT ORIGINAL TOWNSITE",
+    "SUBCOMMON": "PRESCOTT ORIGINAL TOWNSITE",
+    "SUBDIVISION_LINK": "https://yavapaicountyaz-web.tylerhost.net/web/web/integration/document?DocumentNumberId=1938-0000008",
+    "MAPDOC": "M0004/0022",
+    "CITYDIST": "CITY OF PRESCOTT",
+    "INC_MUNI": "PRESCOTT",
+    "RUNDATE": 1797030371000,
+    "Shape__Area": 11774001.718200684,
+    "Shape__Length": 43981.65682679266
+   }
+  ]
+ },
+ "pinal_pf": null,
+ "fema_env": {
+  "ok": true,
+  "size": 75996,
+  "n": 1,
+  "zones": [
+   "X"
+  ]
+ },
+ "fema_sfha_count": {
+  "count": 716
+ },
+ "fema_max": [
+  2000,
+  "JSON, geoJSON, PBF"
+ ]
+}
