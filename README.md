@@ -423,6 +423,20 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - Chandler, Goodyear, Lake Havasu City, Bullhead City, Apache Junction, Maricopa (city), Pinal County and others don't
   publish a zoning map service this map can read; they get code links only.
 
+### Round 15: flood zones, lot lines, subdivisions, shareable lookups
+- **Flood zones (FEMA):** Map layers › Land use & zoning › Flood zones draws FEMA's National Flood Hazard Layer statewide
+  at neighbourhood zoom: regulatory floodways, high-risk (1% a year) and moderate-risk (0.2% a year) areas. "What can I
+  build here?" adds the flood zone, what it means for insurance and building, and any base flood elevation.
+- **Lot lines:** Map layers › Land use & zoning › Lot lines draws parcel outlines from the Maricopa County Assessor and
+  Pima County parcel maps at street zoom (the map can zoom closer while it's on). Hover a lot for its parcel number, size,
+  year built and subdivision; owner names are never shown.
+- **Subdivision and HOA reminder:** "What can I build here?" names the subdivision (Maricopa, Pima and Yavapai, with a
+  link to Yavapai's recorded plat) and reminds that HOA rules and CC&Rs can be stricter than zoning.
+- **Shareable lookups:** "Copy link" makes a `#build~lat,lon,label` link that opens the address and its "What can I
+  build here?" card.
+- Lot size for Pinal, Yavapai, Coconino, Mohave and Cochise was checked and left out: their public parcel maps either
+  returned nothing at test addresses or reported areas in units that couldn't be confirmed.
+
 ### Round 14: lots, military and airport areas, walking tours
 - **The lot:** "What can I build here?" now shows the lot's size, year built and parcel number from the Maricopa County
   Assessor or Pima County parcel maps (no owner names), and for single-family and rural districts compares it with the
