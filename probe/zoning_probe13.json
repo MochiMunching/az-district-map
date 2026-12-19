@@ -1,0 +1,677 @@
+{
+ "fema_layers": [
+  [
+   0,
+   "NFHL Availability"
+  ],
+  [
+   3,
+   "FIRM Panels"
+  ],
+  [
+   1,
+   "LOMRs"
+  ],
+  [
+   34,
+   "LOMAs"
+  ],
+  [
+   22,
+   "Political Jurisdictions"
+  ],
+  [
+   17,
+   "Profile Baselines"
+  ],
+  [
+   20,
+   "Water Lines"
+  ],
+  [
+   14,
+   "Cross-Sections"
+  ],
+  [
+   16,
+   "Base Flood Elevations"
+  ],
+  [
+   23,
+   "Levees"
+  ],
+  [
+   29,
+   "Seclusion Boundaries"
+  ],
+  [
+   15,
+   "Coastal Transects"
+  ],
+  [
+   18,
+   "Transect Baselines"
+  ],
+  [
+   24,
+   "General Structures"
+  ],
+  [
+   7,
+   "River Mile Markers"
+  ],
+  [
+   32,
+   "Water Areas"
+  ],
+  [
+   5,
+   "PLSS"
+  ],
+  [
+   19,
+   "Limit of Moderate Wave Action"
+  ],
+  [
+   27,
+   "Flood Hazard Boundaries"
+  ],
+  [
+   28,
+   "Flood Hazard Zones"
+  ],
+  [
+   25,
+   "Primary Frontal Dunes"
+  ],
+  [
+   4,
+   "Base Index"
+  ],
+  [
+   6,
+   "Topographic Low Confidence Areas"
+  ],
+  [
+   8,
+   "Datum Conversion Points"
+  ],
+  [
+   9,
+   "Coastal Gages"
+  ],
+  [
+   10,
+   "Gages"
+  ],
+  [
+   11,
+   "Nodes"
+  ],
+  [
+   12,
+   "High Water Marks"
+  ],
+  [
+   13,
+   "Station Start Points"
+  ],
+  [
+   26,
+   "Hydrologic Reaches"
+  ],
+  [
+   30,
+   "Alluvial Fans"
+  ],
+  [
+   31,
+   "Subbasins"
+  ]
+ ],
+ "fema_pt": {
+  "cors": "https://mochimunching.github.io",
+  "a": [
+   {
+    "GFID": "94b01f27-1b60-4fa9-bbe9-1aa48310e16d",
+    "OBJECTID": 29885472,
+    "DFIRM_ID": "04013C",
+    "VERSION_ID": "1.1.1.0",
+    "FLD_AR_ID": "04013C_12815",
+    "STUDY_TYP": "NP",
+    "FLD_ZONE": "X",
+    "ZONE_SUBTY": "0.2 PCT ANNUAL CHANCE FLOOD HAZARD",
+    "SFHA_TF": "F",
+    "STATIC_BFE": -9999.0,
+    "DEPTH": -9999.0,
+    "VELOCITY": -9999.0,
+    "BFE_REVERT": -9999.0,
+    "DEP_REVERT": -9999.0,
+    "SOURCE_CIT": "04013C_BASE1",
+    "GlobalID": "{7BB0D36C-D21C-4FB1-9D48-6A4C7644A821}",
+    "SHAPE.STArea()": 0.039330874570189474,
+    "SHAPE.STLength()": 3.078451956129489
+   }
+  ]
+ },
+ "fema_pt2": {
+  "cors": "https://mochimunching.github.io",
+  "a": [
+   {
+    "GFID": "94b01f27-1b60-4fa9-bbe9-1aa48310e16d",
+    "OBJECTID": 29885354,
+    "DFIRM_ID": "04013C",
+    "VERSION_ID": "1.1.1.1",
+    "FLD_AR_ID": "04013C_12691",
+    "STUDY_TYP": "SFHAs WITH LOW FLOOD RISK",
+    "FLD_ZONE": "X",
+    "ZONE_SUBTY": "0.2 PCT ANNUAL CHANCE FLOOD HAZARD",
+    "SFHA_TF": "F",
+    "STATIC_BFE": -9999.0,
+    "DEPTH": -9999.0,
+    "VELOCITY": -9999.0,
+    "BFE_REVERT": -9999.0,
+    "DEP_REVERT": -9999.0,
+    "SOURCE_CIT": "04013C_STUDY23",
+    "GlobalID": "{B4A7D864-D4EC-4909-838E-31FF1BA75AFC}",
+    "SHAPE.STArea()": 0.005685368509622907,
+    "SHAPE.STLength()": 0.7034153884225789
+   }
+  ]
+ },
+ "mca_flood": [
+  [
+   0,
+   "Flood"
+  ]
+ ],
+ "mca_flood_pt": {
+  "cors": "https://mochimunching.github.io",
+  "a": [
+   {
+    "OBJECTID": 1
+   }
+  ]
+ },
+ "fcd": "{'error': {'code': 404, 'details': [], 'message': 'Service not found'}}",
+ "mc_folders": [
+  "ACC",
+  "AQD",
+  "Basemap",
+  "BOS",
+  "COB",
+  "CompositeService",
+  "ENV",
+  "Geocode",
+  "GIO",
+  "HSD",
+  "IndividualService",
+  "MCSO",
+  "PHD",
+  "PND",
+  "PNR",
+  "PRK",
+  "RED",
+  "Reference",
+  "Utilities",
+  "WRRM"
+ ],
+ "mc_WRRM": [
+  "WRRM/Transfer_Stations"
+ ],
+ "mc_PND": [
+  "PND/Development",
+  "PND/District",
+  "PND/HazardParcel",
+  "PND/HazardZone",
+  "PND/HistoricCase",
+  "PND/Military",
+  "PND/NaturalResource",
+  "PND/PlanNet_2026",
+  "PND/PlanNet",
+  "PND/Planning",
+  "PND/USCensusUrbanArea"
+ ],
+ "mc_Reference": [
+  "Reference/CountyHighlight",
+  "Reference/MilePosts",
+  "Reference/ParcelCityCounty"
+ ],
+ "mc_IndividualService": [
+  "IndividualService/City",
+  "IndividualService/CountyClip",
+  "IndividualService/County",
+  "IndividualService/CountyMaricopa",
+  "IndividualService/MunicipalAnnexations",
+  "IndividualService/Parcel",
+  "IndividualService/Street",
+  "IndividualService/SupervisorialDistrict",
+  "IndividualService/TownshipRangeSection",
+  "IndividualService/ZipCode"
+ ],
+ "root_pinal_gis.pinal.gov": {
+  "folders": [
+   "ParcelFabric",
+   "SitusAddressing",
+   "Utilities"
+  ],
+  "services": [
+   "Administrative_Floodplains",
+   "Adopt_A_Highway",
+   "AgreementsManagement",
+   "AirQuality",
+   "Alluvial_Basins",
+   "AMA",
+   "Animal_Control_Boundaries",
+   "Anno_Twn_Rg",
+   "Arizona_Active_Land_Subsidence_Areas",
+   "AZ_Counties",
+   "AZ_Major_HWY",
+   "Board_of_Adjustment",
+   "Build_Inspect_Area",
+   "CAG_MetropolitanPlanningOrganization_Boundary",
+   "Canal",
+   "Census_Urbanized_Areas",
+   "Centerlines",
+   "CFD",
+   "CHAA_Pinal",
+   "CIDS",
+   "Closed_Range",
+   "Code_Inspect_Area",
+   "CommunityCollegeDistricts",
+   "ComPlan2009",
+   "CompPlan2019",
+   "Congress_Dist",
+   "Culvert",
+   "DelinquentTaxes",
+   "Development_Agreements",
+   "DWID",
+   "Earth_Fissures",
+   "Electric_Dist",
+   "ESN",
+   "FCD",
+   "FieldOfficeDistricts",
+   "Fire_Department",
+   "Fire_Dist",
+   "FLOW_HAZARDS",
+   "Foreman_Areas",
+   "FUDS",
+   "Group_Home",
+   "HUC12_Watersheds",
+   "HUC8_Watersheds",
+   "HURF",
+   "HWY",
+   "IFA_2010",
+   "IFA_2016",
+   "Impact_Fee_CIP_Roads",
+   "Inc_Cities",
+   "Industrial_Use_Permits",
+   "Institutes_of_Technology",
+   "Irrigation_Dist",
+   "IWDD",
+   "Justice_Precincts",
+   "Leg_Dist",
+   "LotLines",
+   "MAG_MetropolitanPlanningOrganization_Boundary",
+   "MAJOR_RIVERS",
+   "Mile_Posts",
+   "Municipal_Plan_Areas"
+  ],
+  "err": null
+ },
+ "root_pinal_rogue.casagrandeaz.gov": {
+  "folders": null,
+  "services": [],
+  "err": "Expecting value: line 2 column 1 (char 2)"
+ },
+ "root_yavapai_gis.yavapaiaz.gov": {
+  "folders": null,
+  "services": [],
+  "err": "Expecting value: line 1 column 1 (char 0)"
+ },
+ "root_yavapai_gis.yavapai.us": {
+  "folders": null,
+  "services": [],
+  "err": "HTTPSConnectionPool(host='gis.yavapai.us', port=443): Max retries exceeded with url: /arcgis/rest/services?f=json (Caused by ConnectTimeoutError(<HTTPSConnection(host='gis.yavapai.us', port=443) at 0x"
+ },
+ "root_coconino_gis.coconino.az.gov": {
+  "folders": null,
+  "services": [],
+  "err": "Expecting value: line 1 column 1 (char 0)"
+ },
+ "root_coconino_webmaps.coconino.az.gov": {
+  "folders": null,
+  "services": [],
+  "err": "HTTPSConnectionPool(host='webmaps.coconino.az.gov', port=443): Max retries exceeded with url: /arcgis/rest/services?f=json (Caused by ConnectTimeoutError(<HTTPSConnection(host='webmaps.coconino.az.gov"
+ },
+ "root_mohave_gis.mohave.gov": {
+  "folders": null,
+  "services": [],
+  "err": "Expecting value: line 1 column 1 (char 0)"
+ },
+ "root_mohave_mcgis.mohave.gov": {
+  "folders": [
+   "CountyProjects",
+   "GRANICUS",
+   "HousingStudyProject",
+   "Imagery",
+   "MCCWP_2019",
+   "PSAP",
+   "PW_ROW_Photos",
+   "Testing",
+   "Utilities"
+  ],
+  "services": [
+   "Accela_AMO",
+   "Accela_READ_ONLY",
+   "BHC_Zoning_Parcels",
+   "BOUNDARIES",
+   "CAMA",
+   "CapitalRoadProjects",
+   "CoB_TaxDeedSaleList",
+   "CoKgm_Zoning",
+   "ColoradoRiverPOI",
+   "CountyOwnedAPNs",
+   "DelinquentParcels",
+   "EH_Facilities",
+   "ELECTIONS",
+   "ERACE",
+   "FederalAdminAreasPW",
+   "GeocodeSitus",
+   "GVID1",
+   "HYDROLOGY",
+   "LAND_OWNERSHIP",
+   "LHC_Public",
+   "LHC_Zoning",
+   "Mohave",
+   "MohaveOverview",
+   "Mosquitos",
+   "PARCELS2",
+   "PARCELS",
+   "PavementSamples",
+   "PLACES",
+   "PLSS",
+   "PW_AssetsMapSvc",
+   "PW_BladeRoutes",
+   "PW_Watersheds",
+   "PZ_GeneralPlan",
+   "PZ_GeneralPlanNewStyle",
+   "RdMaintPetitionsAGOL",
+   "RdMaintPetitions",
+   "RightOfWay",
+   "ROADS2",
+   "ROADS",
+   "SchoolDistricts",
+   "SecCrnrMonumentRecords",
+   "TOPOGRAPHY"
+  ],
+  "err": null
+ },
+ "root_yuma_gis.yumacountyaz.gov": {
+  "folders": null,
+  "services": [],
+  "err": "HTTPSConnectionPool(host='gis.yumacountyaz.gov', port=443): Max retries exceeded with url: /arcgis/rest/services?f=json (Caused by NameResolutionError(\"HTTPSConnection(host='gis.yumacountyaz.gov', por"
+ },
+ "root_cochise_gis.cochise.az.gov": {
+  "folders": null,
+  "services": [],
+  "err": "HTTPSConnectionPool(host='gis.cochise.az.gov', port=443): Max retries exceeded with url: /arcgis/rest/services?f=json (Caused by NameResolutionError(\"HTTPSConnection(host='gis.cochise.az.gov', port=44"
+ },
+ "azgeo_parcel": [
+  "CC_Parcels_BV",
+  "CC_Parcels_BV_6_29",
+  "LitchfieldPark_Parcels",
+  "Parcels",
+  "Parcels_LitchfieldPark_Annexation",
+  "ParcelsWithAddress",
+  "ST Parcels In Urban Areas",
+  "ST Parcels In Urban Areas Points"
+ ],
+ "ago_Pinal County parcels": [
+  [
+   "Pinal County_Tax Parcel _Saddlebrooke Loop",
+   "Scormart",
+   "https://services8.arcgis.com/fqW4OZOL16y7Kl3a/arcgis/rest/services/Pinal_County_Tax_Parcel__Saddlebrooke_Loop/FeatureServer"
+  ],
+  [
+   "Parcels",
+   "gis_svc",
+   "https://services.arcgis.com/C34zQ7veRS0V1t04/arcgis/rest/services/Parcels/FeatureServer"
+  ],
+  [
+   "Pinal County Parcels",
+   "bznach",
+   "https://services8.arcgis.com/8zf3tcLVNwAYiRQ1/arcgis/rest/services/TaxParcels_Dec2023/FeatureServer"
+  ],
+  [
+   "PinalCountyParcels",
+   "boesterling_LoganSimpson",
+   "https://services5.arcgis.com/gJAeEJVykiKW6D8d/arcgis/rest/services/PinalCountyParcels/FeatureServer"
+  ],
+  [
+   "Existing Land Use for Maricopa and Pinal Counties, Arizona, 2026",
+   "jrhoward",
+   "https://services1.arcgis.com/MdyCMZnX1raZ7TS3/arcgis/rest/services/EXLU_2026/FeatureServer"
+  ],
+  [
+   "Developments in Maricopa and Pinal Counties, Arizona, 2025",
+   "jrhoward",
+   "https://services1.arcgis.com/MdyCMZnX1raZ7TS3/arcgis/rest/services/Developments_2025/FeatureServer"
+  ],
+  [
+   "pinal_county_arizona_tax_parcels",
+   "TelCyte",
+   "https://services8.arcgis.com/bspqcASG7WIqqFvk/arcgis/rest/services/pinal_county_arizona_tax_parcels/FeatureServer"
+  ],
+  [
+   "Superior_Vicinity_Parcels",
+   "rmiller_willdan",
+   "https://services.arcgis.com/I9CmIIXed3rYyHrA/arcgis/rest/services/Superior_Vicinity_Parcels/FeatureServer"
+  ]
+ ],
+ "ago_Yavapai County parcels": [
+  [
+   "Parcels in Yavapai County",
+   "yavgis_developers",
+   "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Parcels_in_Yavapai_County/FeatureServer"
+  ],
+  [
+   "Subdivisions in Yavapai County",
+   "yavgis_developers",
+   "https://services1.arcgis.com/BajuNXbtZNiBKFkx/ArcGIS/rest/services/Subdivisions/FeatureServer"
+  ],
+  [
+   "Lot Numbers in Yavapai County",
+   "yavgis_developers",
+   "https://services1.arcgis.com/BajuNXbtZNiBKFkx/ArcGIS/rest/services/Lot_Anno/FeatureServer/0"
+  ],
+  [
+   "Yavapai County Parcels 2025 Clipped to Riparian",
+   "verdegis",
+   "https://services5.arcgis.com/7RcOJzAvxPT2lnNk/arcgis/rest/services/Yavapai_County_Parcels_2025_Clipped_to_Riparian/FeatureServer"
+  ],
+  [
+   "Yavapai County Parcels",
+   "jpatel_mahydro",
+   "https://services.arcgis.com/0oJ4dmPrVzF2g9ay/arcgis/rest/services/Yavapai_County_Parcels/FeatureServer"
+  ],
+  [
+   "Developable Lands in Yavapai County AZ",
+   "YavapaiCountyGIS",
+   "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Developable_Lands_in_Yavapai_County_AZ/FeatureServer"
+  ],
+  [
+   "Yavapai_Parcels_21042025",
+   "Publisher_mahydro",
+   "https://services.arcgis.com/0oJ4dmPrVzF2g9ay/arcgis/rest/services/Yavapai_Parcels_21042025/FeatureServer"
+  ],
+  [
+   "Yavapai County Boundary",
+   "yavgis_developers",
+   "https://services1.arcgis.com/BajuNXbtZNiBKFkx/ArcGIS/rest/services/County_Boundary/FeatureServer/0"
+  ]
+ ],
+ "ago_Coconino County parcels": [
+  [
+   "Coconino County Parcels Open Data",
+   "CoconinoCountyGIS",
+   "https://services1.arcgis.com/Rlvx5g8pKeK13apH/arcgis/rest/services/Coconino_County_Parcels_Open_Data/FeatureServer"
+  ],
+  [
+   "Coconino County Parcels Public View",
+   "CoconinoCountyGIS",
+   "https://services1.arcgis.com/Rlvx5g8pKeK13apH/arcgis/rest/services/Coconino_County_Parcels_Public_View/FeatureServer"
+  ],
+  [
+   "Coconino_Parcels_HatRanch",
+   "mar924GRAIL",
+   "https://services1.arcgis.com/QweyPk0HoFrLzJR6/arcgis/rest/services/Parcels_HatRanch/FeatureServer"
+  ],
+  [
+   "Parcels",
+   "gis_svc",
+   "https://services.arcgis.com/C34zQ7veRS0V1t04/arcgis/rest/services/Parcels/FeatureServer"
+  ],
+  [
+   "Coconino County Owned Parcels",
+   "CoconinoCountyGIS",
+   "https://services1.arcgis.com/Rlvx5g8pKeK13apH/arcgis/rest/services/Coconino_County_Owned_Parcels/FeatureServer"
+  ],
+  [
+   "Coconino_Parcels_June2025",
+   "Publisher_mahydro",
+   "https://services.arcgis.com/0oJ4dmPrVzF2g9ay/arcgis/rest/services/Coconino_Parcels_June2025/FeatureServer"
+  ],
+  [
+   "Coconino County Parcels - copy",
+   "ShannonLong5",
+   "https://services1.arcgis.com/Rlvx5g8pKeK13apH/arcgis/rest/services/Coconino_County_Parcels/FeatureServer"
+  ],
+  [
+   "Coconino CWPP Land Ownership",
+   "CoconinoCountyGIS",
+   "https://services1.arcgis.com/Rlvx5g8pKeK13apH/arcgis/rest/services/Coconino_CWPP_Land_Ownership/FeatureServer"
+  ]
+ ],
+ "ago_Mohave County parcels": [
+  [
+   "Cityworks PLL Public Layers",
+   "shildebrand_EPCOR",
+   "https://services1.arcgis.com/v9DdOAEvgqIHMTjM/arcgis/rest/services/Cityworks_PLL_Public_Layers/FeatureServer"
+  ],
+  [
+   "mohavecountyarizonaparcels_ExportFeatures",
+   "PWilliamsGIS",
+   "https://services6.arcgis.com/2yF1BNcZtu43QAOt/arcgis/rest/services/mohavecountyarizonaparcels_ExportFeatures/FeatureServer"
+  ]
+ ],
+ "ago_Yuma County parcels": [
+  [
+   "Parcels",
+   "gis_svc",
+   "https://services.arcgis.com/C34zQ7veRS0V1t04/arcgis/rest/services/Parcels/FeatureServer"
+  ],
+  [
+   "Yuma Parcels Map Final_WFL1",
+   "cel382_NAU",
+   "https://services.arcgis.com/u2lwe9zFvnPuAwZs/arcgis/rest/services/Yuma_Parcels_Map_Final_WFL1/FeatureServer"
+  ],
+  [
+   "Parcels_Yuma",
+   "pabitra_Magnasoft",
+   "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcels_Yuma/FeatureServer"
+  ],
+  [
+   "yuma_parcels",
+   "Kristen.Ponak@jacobs.com_Jacobs",
+   "https://services9.arcgis.com/eNX73FDxjlKFtCtH/arcgis/rest/services/y/FeatureServer"
+  ],
+  [
+   "City of Yuma Owned Properties 2025",
+   "YumaAZ",
+   "https://services1.arcgis.com/tzW2OKwR84ufoH3y/arcgis/rest/services/City_of_Yuma_Owned_Properties_2025/FeatureServer"
+  ],
+  [
+   "YumaCOAddressSample",
+   "montes_Sidwell",
+   "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/YumaCOAddressSample/FeatureServer"
+  ]
+ ],
+ "ago_Cochise County parcels": [
+  [
+   "Parcel (Cochise County)",
+   "TerryCouchenour",
+   "https://services6.arcgis.com/Yxem0VOcqSy8T6TE/arcgis/rest/services/Cad_Parcel_Geometry/FeatureServer"
+  ],
+  [
+   "Parcel (Cochise County - Tax Information)",
+   "TerryCouchenour",
+   "https://services6.arcgis.com/Yxem0VOcqSy8T6TE/arcgis/rest/services/Cad_Parcel_TaxInfo/FeatureServer"
+  ],
+  [
+   "Parcel - (Cochise County - Tax Lien)",
+   "TerryCouchenour",
+   "https://services6.arcgis.com/Yxem0VOcqSy8T6TE/arcgis/rest/services/Cad_TaxLienParcel/FeatureServer"
+  ],
+  [
+   "Parcel (Cochise County - Non Tax)",
+   "TerryCouchenour",
+   "https://services6.arcgis.com/Yxem0VOcqSy8T6TE/arcgis/rest/services/Cad_Parcel_Geometry/FeatureServer"
+  ],
+  [
+   "Parcels",
+   "gis_svc",
+   "https://services.arcgis.com/C34zQ7veRS0V1t04/arcgis/rest/services/Parcels/FeatureServer"
+  ],
+  [
+   "Special Districts (Cochise County)",
+   "TerryCouchenour",
+   "https://services6.arcgis.com/Yxem0VOcqSy8T6TE/arcgis/rest/services/Cad_Taxcodes1/FeatureServer"
+  ],
+  [
+   "Cochise County Parcels",
+   "kurttowler",
+   "https://services6.arcgis.com/Yxem0VOcqSy8T6TE/arcgis/rest/services/Cad_Parcels/FeatureServer"
+  ],
+  [
+   "Cochise County Parcels",
+   "bznach",
+   "https://services6.arcgis.com/Yxem0VOcqSy8T6TE/arcgis/rest/services/Cad_Parcel_TaxInfo/FeatureServer"
+  ]
+ ],
+ "tz0_pt": {
+  "cors": "https://mochimunching.github.io",
+  "a": []
+ },
+ "pima_sub": {
+  "cors": "https://mochimunching.github.io",
+  "a": [
+   {
+    "OBJECTID": 3023,
+    "SUB_NAME": "MONTEREY ADDITION",
+    "BOOK_PAGE": "04085",
+    "JURIS": "TUC",
+    "SEQ_NUM": "0",
+    "LOT_COUNT": 225,
+    "BLOCK_CT": 48,
+    "REC_DATE": -1395446400000,
+    "PROJ_NUM1": "NONE",
+    "PAR_DENS": 3.08642125,
+    "AA_STATUS": "Active status",
+    "Shape.STArea()": 6209925.222755682,
+    "Shape.STLength()": 10991.01610128403,
+    "FREQUENCY": 440
+   }
+  ]
+ },
+ "mca_parcel_outline": [
+  [
+   0,
+   "Parcels"
+  ]
+ ],
+ "mca_maxrec": [
+  1000,
+  "JSON, geoJSON, PBF"
+ ]
+}
