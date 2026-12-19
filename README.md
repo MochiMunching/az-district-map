@@ -423,6 +423,18 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - Chandler, Goodyear, Lake Havasu City, Bullhead City, Apache Junction, Maricopa (city), Pinal County and others don't
   publish a zoning map service this map can read; they get code links only.
 
+### Round 16: ground, water, value, and two more cities' zoning
+- **Ground hazards:** "What can I build here?" flags mapped earth fissures within about 250 m and steep slopes of 15% or
+  more (Maricopa County and Pinal County maps), and ADWR's land subsidence areas statewide (also drawn in the overlay
+  layer), with what each means for building.
+- **Water:** the water provider (ADWR service areas in Maricopa County, Pinal County's provider map) and the
+  groundwater basin or Active Management Area, with a plain note on assured or adequate water supply rules.
+- **FEMA map changes:** letters of map amendment or revision on record within about 60 m, with case numbers.
+- **Value and sale:** the assessor's full cash value (Maricopa and Pima) and the last recorded sale price and date
+  (Maricopa), with a note that the assessor's value is for taxes. Still no owner names.
+- **Zoning for Lake Havasu City and Bullhead City** from Mohave County's map server: on the zoning layer, at addresses,
+  and in the zoning breakdown and comparison.
+
 ### Round 15: flood zones, lot lines, subdivisions, shareable lookups
 - **Flood zones (FEMA):** Map layers › Land use & zoning › Flood zones draws FEMA's National Flood Hazard Layer statewide
   at neighbourhood zoom: regulatory floodways, high-risk (1% a year) and moderate-risk (0.2% a year) areas. "What can I

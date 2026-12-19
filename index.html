@@ -5993,8 +5993,9 @@ async function openPctTable() {
 }
 
 // ---------- what's new in the app, on the Home page until dismissed ----------
-const WN_VER = "r15";
+const WN_VER = "r16";
 const WHATS_NEW = () => [
+  [T2("“What can I build here?” adds earth fissures, steep slopes, land subsidence, the water provider and groundwater area, FEMA flood map changes, and the assessor’s value and last sale; zoning for Lake Havasu City and Bullhead City", "«¿Qué puedo construir aquí?» agrega fisuras, pendientes, hundimiento, proveedor de agua, cambios al mapa de FEMA y valor catastral; zonificación de Lake Havasu City y Bullhead City"), "zoningmap"],
   [T2("Flood zones from FEMA (map layer and in “What can I build here?”), lot lines at street zoom, subdivision names with an HOA reminder, and a shareable link for “What can I build here?”", "Zonas de inundación de FEMA, líneas de lotes, nombres de subdivisiones y un enlace para compartir «¿Qué puedo construir aquí?»"), "zoningmap"],
   [T2("Lot size and whether it could be split, military base and airport areas, character areas, historic walking tours, saving “What can I build here?” to notes, and all rezoning alerts on one map", "Tamaño del lote y posible división, zonas militares y de aeropuertos, áreas de carácter, recorridos históricos a pie, guardar «¿Qué puedo construir aquí?» en notas y todas las alertas en un mapa"), "historic"],
   [T2("“What can I build here?” for any searched address (printable), historic places search, Phoenix permit trends by month, zoning compared across cities, and overlay districts in eight more cities", "«¿Qué puedo construir aquí?» para cualquier dirección, búsqueda de lugares históricos, tendencias de permisos, comparación de zonificación y superposiciones en ocho ciudades más"), "historic"],
@@ -6366,6 +6367,7 @@ const OVK = () => ({ historic: [T2("Historic preservation", "Preservación hist�
   infill: [T2("Infill incentive district", "Distrito de incentivo de relleno"), "#00b894", T2("Optional relaxed standards (parking, setbacks, height) to encourage building on vacant or underused lots.", "Normas opcionales más flexibles (estacionamiento, retiros, altura) para fomentar construir en lotes vacíos.")],
   rural: [T2("Rural residential overlay", "Superposición residencial rural"), "#008a17", T2("Keeps large lots, animal keeping and a rural character; smaller lots usually aren't allowed.", "Mantiene lotes grandes, animales y carácter rural.")],
   airport: [T2("Military base or airport area", "Zona de base militar o aeropuerto"), "#ec4647", T2("Near a military base or airport: new homes can be limited or need noise-reducing construction and a buyer disclosure, and the state casita rules have exceptions here.", "Cerca de una base militar o aeropuerto: las viviendas nuevas pueden estar limitadas o requerir construcción contra ruido y divulgación, y las reglas estatales de casitas tienen excepciones aquí.")],
+  hazard: [T2("Land subsidence", "Hundimiento del suelo"), "#c0622b", T2("The state has measured the ground sinking here from groundwater pumping; earth fissures are more likely nearby.", "El estado midió hundimiento del suelo aquí; las fisuras son más probables cerca.")],
   character: [T2("General plan character area", "Área de carácter del plan general"), "#8a8f94", T2("A planning area with its own goals for how it should look and grow; it guides rezonings but doesn't change the zoning itself.", "Un área de planificación con metas propias; orienta los cambios de zonificación pero no cambia la zonificación.")],
   special: [T2("Special planning district or overlay", "Distrito de planificación especial o superposición"), "#257de0", T2("An area plan, specific plan or overlay that adds its own rules on top of the base zoning.", "Un plan de área, plan específico o superposición con reglas propias además de la zonificación base.")] });
 function ovLabel(o, a) {
@@ -6392,7 +6394,7 @@ async function overlaysSync() {
   if (S.ovLoaded) return; S.ovLoaded = true; st(T2("loading…", "cargando…"));
   const all = await ovLoadAll(); let n = 0;
   for (const { o, F } of all) { n += F.length; const K = OVK()[o.kind];
-    L.geoJSON({ type: "FeatureCollection", features: F }, { pane: "ovp", style: () => ({ color: K[1], weight: o.kind === "character" ? 1.5 : 2, fillColor: K[1], fillOpacity: o.kind === "airport" || o.kind === "character" ? .05 : .14, dashArray: o.kind === "special" || o.kind === "character" ? "2 4" : null }),
+    L.geoJSON({ type: "FeatureCollection", features: F }, { pane: "ovp", style: () => ({ color: K[1], weight: o.kind === "character" ? 1.5 : 2, fillColor: K[1], fillOpacity: o.kind === "airport" || o.kind === "character" || o.kind === "hazard" ? .06 : .14, dashArray: o.kind === "special" || o.kind === "character" ? "2 4" : null }),
       pointToLayer: (f, ll) => L.circleMarker(ll, { pane: "ovp", radius: 5, weight: 1.5, color: "#fff", fillColor: K[1], fillOpacity: .95 }),
       onEachFeature: (f, l) => { const a = f.properties || {}, lab = ovLabel(o, a);
         l.bindTooltip(`<b>${esc(K[0])}</b>${lab ? `<br>${esc(lab)}` : ""}`, { sticky: !o.point });
@@ -6402,7 +6404,7 @@ async function overlaysSync() {
 }
 async function overlaysAt(lat, lon) {   // overlay districts covering a point
   const Z = await needAsync("zoning"), out = [];
-  await Promise.all((Z.overlays || []).filter(o => !o.point && zIn(o.ext, lat, lon)).map(async o => {
+  await Promise.all((Z.overlays || []).filter(o => !o.point && o.kind !== "hazard" && zIn(o.ext, lat, lon)).map(async o => {
     try { const j = await zFetch(`${o.url}/query?where=1%3D1&geometry=${lon},${lat}&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&f=json`, 12000);
       (j.features || []).forEach(f => out.push({ o, a: f.attributes || {} })); } catch (e) {} }));
   return out;
@@ -6464,13 +6466,13 @@ async function openPermitTrends() {
 
 // ---------- what can I build here: one card with zoning, overlays, the general plan, cases and state housing law ----------
 async function buildHereHTML(m) {
-  const w = whereIs(m.lat, m.lon), [r, ov, gp, cs, pc, fl, sd] = await Promise.all([zoneAt(m.lat, m.lon, w), overlaysAt(m.lat, m.lon), planAt(m.lat, m.lon), casesAt(m.lat, m.lon), parcelAt(m.lat, m.lon), floodAt(m.lat, m.lon), subdivisionAt(m.lat, m.lon)]), C = ZCLS(), K = OVK();
+  const w = whereIs(m.lat, m.lon), [r, ov, gp, cs, pc, fl, sd, hz, wt, lm] = await Promise.all([zoneAt(m.lat, m.lon, w), overlaysAt(m.lat, m.lon), planAt(m.lat, m.lon), casesAt(m.lat, m.lon), parcelAt(m.lat, m.lon), floodAt(m.lat, m.lon), subdivisionAt(m.lat, m.lon), hazardsAt(m.lat, m.lon), waterAt(m.lat, m.lon), lomasNear(m.lat, m.lon)]), C = ZCLS(), K = OVK();
   const key = r && r.key, z = r && r.z, H = { sf: T2("a house, and the casitas state law allows", "una casa y las casitas que permite la ley estatal"), mf: T2("apartments, townhomes or several homes on a lot, within the district's density limit", "apartamentos, casas adosadas o varias viviendas"), rural: T2("a house on a large lot, often with animals and farm uses", "una casa en un lote grande, a menudo con animales"), pud: T2("whatever the approved development plan for this area sets out", "lo que fije el plan de desarrollo aprobado"), mix: T2("shops, offices and homes together, depending on the district", "comercios, oficinas y viviendas juntos"), com: T2("shops, offices and services; homes usually need a rezoning or use permit", "comercios, oficinas y servicios; las viviendas suelen requerir un cambio"), ind: T2("industry, warehouses and some offices; not homes", "industria, bodegas y algunas oficinas; no viviendas"), park: T2("parks, schools and public buildings", "parques, escuelas y edificios públicos") };
   return `<div class="bh"><p class="meta" style="margin:0 0 6px">${esc(m.label || `${m.lat.toFixed(5)}, ${m.lon.toFixed(5)}`)}</p>
     <h3>1. ${T2("Zoning", "Zonificación")}</h3><div class="zcard">${zCardHTML(r)}</div>
     ${z && H[z.cls] ? `<p style="margin:6px 0"><b>${T2("In short:", "En resumen:")}</b> ${T2("this district is generally for", "este distrito es generalmente para")} ${esc(H[z.cls])}.</p>` : ""}
     <h3>2. ${T2("The lot", "El lote")}</h3>${lotHTML(pc, z)}${(sd && sd.name) || (pc && pc.sub) ? `<p style="margin:4px 0">${T2("Subdivision", "Subdivisión")}: <b>${esc((sd && sd.name) || pc.sub)}</b>${sd && sd.link ? ` · <a href="${esc(sd.link)}" target="_blank" rel="noopener">${T2("recorded plat", "plano registrado")} ↗</a>` : ""}. ${T2("A homeowners association or recorded deed restrictions (CC&Rs) can limit casitas, sheds and rentals more than zoning does; check them too.", "Una asociación de propietarios o restricciones registradas (CC&R) pueden limitar más que la zonificación; revíselas también.")}</p>` : ""}
-    <h3>3. ${T2("Flood risk", "Riesgo de inundación")}</h3>${floodHTML(fl)}
+    <h3>3. ${T2("Flood, ground and water", "Inundación, suelo y agua")}</h3>${floodHTML(fl)}${hazWaterHTML(hz, wt, lm)}
     <h3>4. ${T2("Overlay districts", "Distritos superpuestos")}</h3>${ov.some(x => x.o.kind === "airport") ? `<p style="margin:4px 0"><b>⚠ ${T2("Military or airport area:", "Zona militar o de aeropuerto:")}</b> ${T2("the state casita laws let cities and counties restrict casitas near military airports and some other airports, so check with the planning desk before planning one.", "las leyes estatales de casitas permiten restringirlas cerca de aeropuertos militares y otros aeropuertos; consulte antes de planear una.")}</p>` : ""}${ov.length ? ov.map(x => `<p style="margin:4px 0"><span class="zsw" style="background:${K[x.o.kind][1]};display:inline-block;vertical-align:middle"></span> <b>${esc(K[x.o.kind][0])}</b>${ovLabel(x.o, x.a) ? `: ${esc(ovLabel(x.o, x.a))}` : ""}. ${esc(K[x.o.kind][2])}</p>`).join("") : `<p class="meta" style="margin:4px 0">${T2("None found here (only some cities publish overlays).", "No se encontró ninguno (solo algunas ciudades publican superposiciones).")}</p>`}
     <h3>5. ${T2("General plan", "Plan general")}</h3>${gp ? `<p style="margin:4px 0">${T2("Future land use", "Uso futuro del suelo")}: <b>${esc(gp.desc || "–")}</b> (${esc((C[gp.cls] || C.other)[0])}).${z && gp.cls !== z.cls && gp.cls !== "other" && z.cls !== "pud" ? ` ${T2("This differs from today's zoning, so a rezoning toward the plan's use could be supported.", "Difiere de la zonificación actual, así que un cambio hacia el uso del plan podría apoyarse.")}` : ""}</p>` : `<p class="meta" style="margin:4px 0">${T2("Not covered by the statewide general plan compilation.", "No está en la compilación estatal de planes generales.")}</p>`}
     <h3>6. ${T2("Zoning cases on this spot", "Casos de zonificación en este punto")}</h3>${cs.length ? cs.map(c => `<div class="zcase">${caseHTML(c)}</div>`).join("") : `<p class="meta" style="margin:4px 0">${T2("None on record (Phoenix, Tucson, Gilbert and unincorporated Maricopa County publish cases).", "Ninguno registrado.")}</p>`}
@@ -6612,10 +6614,10 @@ function zLotSf(code) { const c = (code || "").toUpperCase().replace(/^R-1-/, "R
 async function parcelAt(lat, lon) {
   const Z = await needAsync("zoning");
   for (const P of (Z.parcels || []).filter(p => zIn(p.ext, lat, lon))) {
-    try { const j = await zFetch(`${P.url}/query?where=1%3D1&geometry=${lon},${lat}&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=${[P.sqft, P.area, P.acres, P.apn, P.year, P.link, P.sub].filter(Boolean).join(",")}&returnGeometry=false&f=json`, 12000);
+    try { const j = await zFetch(`${P.url}/query?where=1%3D1&geometry=${lon},${lat}&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=${[P.sqft, P.area, P.acres, P.apn, P.year, P.link, P.sub, P.fcv, P.taxyr, P.saledate, P.saleprice].filter(Boolean).join(",")}&returnGeometry=false&f=json`, 12000);
       const a = ((j.features || [])[0] || {}).attributes; if (!a) continue;
       const sf = P.sqft && +a[P.sqft] > 0 ? +a[P.sqft] : P.acres && +a[P.acres] > 0 ? +a[P.acres] * 43560 : P.area && +a[P.area] > 0 ? +a[P.area] : null;
-      return { sf, apn: a[P.apn] || "", year: P.year && /^\d{4}$/.test(String(a[P.year]).trim()) ? String(a[P.year]).trim() : "", link: P.link && a[P.link] ? String(a[P.link]).toLowerCase().replace(/^http:/, "https:") : "", sub: P.sub && a[P.sub] ? String(a[P.sub]).replace(/\s+/g, " ").trim() : "", src: P.name }; } catch (e) {} }
+      return { sf, apn: a[P.apn] || "", year: P.year && /^\d{4}$/.test(String(a[P.year]).trim()) ? String(a[P.year]).trim() : "", link: P.link && a[P.link] ? String(a[P.link]).toLowerCase().replace(/^http:/, "https:") : "", sub: P.sub && a[P.sub] ? String(a[P.sub]).replace(/\s+/g, " ").trim() : "", fcv: P.fcv ? +String(a[P.fcv] || "").replace(/[^\d.]/g, "") || null : null, taxyr: P.taxyr ? String(a[P.taxyr] || "").trim() : "", sdate: P.saledate && a[P.saledate] ? a[P.saledate] : null, sprice: P.saleprice ? +String(a[P.saleprice] || "").replace(/[^\d.]/g, "") || null : null, src: P.name }; } catch (e) {} }
   return null;
 }
 function lotHTML(pc, z) {
@@ -6625,7 +6627,7 @@ function lotHTML(pc, z) {
   const verdict = !min ? "" : n >= 2 ? T2(`The district's minimum is about ${fmt(min)} sq ft per home, so on paper this lot is about ${n} times that: a lot split might be possible, subject to street frontage, access, utilities and the city's or county's land-division review.`, `El mínimo del distrito es de unos ${fmt(min)} pies² por vivienda; en papel este lote es unas ${n} veces eso: una división podría ser posible, sujeta a revisión.`)
     : pc.sf < min * .95 ? T2(`That's smaller than the district's usual minimum of about ${fmt(min)} sq ft; older lots like this are usually allowed to stay as they are.`, `Es menor que el mínimo usual del distrito (unos ${fmt(min)} pies²); los lotes antiguos así suelen poder quedarse como están.`)
     : T2(`That meets the district's minimum of about ${fmt(min)} sq ft per home but isn't big enough to split.`, `Cumple el mínimo del distrito (unos ${fmt(min)} pies²) pero no alcanza para dividirse.`);
-  return `<p style="margin:4px 0">${T2("Lot", "Lote")}: <b>${size}</b>${pc.year ? ` · ${T2("built", "construido")} ${esc(pc.year)}` : ""}${pc.apn ? ` · ${T2("parcel", "parcela")} ${pc.link ? `<a href="${esc(pc.link)}" target="_blank" rel="noopener">${esc(pc.apn)}</a>` : esc(pc.apn)}` : ""}</p>${verdict ? `<p style="margin:4px 0">${verdict}</p>` : ""}<p class="meta" style="margin:2px 0">${T2(`Lot size from ${esc(pc.src)}.`, `Tamaño del lote: ${esc(pc.src)}.`)}</p>`;
+  return `<p style="margin:4px 0">${T2("Lot", "Lote")}: <b>${size}</b>${pc.year ? ` · ${T2("built", "construido")} ${esc(pc.year)}` : ""}${pc.apn ? ` · ${T2("parcel", "parcela")} ${pc.link ? `<a href="${esc(pc.link)}" target="_blank" rel="noopener">${esc(pc.apn)}</a>` : esc(pc.apn)}` : ""}</p>${verdict ? `<p style="margin:4px 0">${verdict}</p>` : ""}${pc.fcv ? `<p style="margin:4px 0">${T2("Assessor's full cash value", "Valor catastral total")}${pc.taxyr ? ` (${T2("tax year", "año fiscal")} ${esc(pc.taxyr)})` : ""}: <b>$${fmt(Math.round(pc.fcv))}</b>${pc.sprice ? ` · ${T2("last recorded sale", "última venta registrada")} $${fmt(Math.round(pc.sprice))}${pc.sdate ? ` (${esc(isNaN(+pc.sdate) ? String(pc.sdate) : new Date(+pc.sdate).toLocaleDateString(LANG() === "es" ? "es-US" : "en-US", { year: "numeric", month: "short" }))})` : ""}` : ""}. <span class="meta">${T2("The assessor's value is for taxes and often differs from market price.", "El valor catastral es para impuestos y suele diferir del precio de mercado.")}</span></p>` : ""}<p class="meta" style="margin:2px 0">${T2(`Lot size from ${esc(pc.src)}.`, `Tamaño del lote: ${esc(pc.src)}.`)}</p>`;
 }
 
 // ---------- historic walking tours: order the matching buildings into a walk, draw it, print it ----------
@@ -6731,6 +6733,40 @@ async function subdivisionAt(lat, lon) {
     try { const j = await zFetch(`${d.url}/query?where=1%3D1&geometry=${lon},${lat}&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&f=json`, 12000);
       const a = ((j.features || [])[0] || {}).attributes; if (a && a[d.name]) return { name: String(a[d.name]).trim(), link: d.link && a[d.link] ? String(a[d.link]) : "" }; } catch (e) {} }
   return null;
+}
+
+// ---------- ground hazards, water and FEMA map changes at a point ----------
+async function hazardsAt(lat, lon) {
+  const Z = await needAsync("zoning"), out = [];
+  await Promise.all((Z.hazards || []).filter(h => zIn(h.ext, lat, lon)).map(async h => {
+    try { const j = await zFetch(`${h.url}/query?where=1%3D1&geometry=${lon},${lat}&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects${h.dist ? `&distance=${h.dist}&units=esriSRUnit_Meter` : ""}&outFields=${h.label.join(",")}&returnGeometry=false&resultRecordCount=3&f=json`, 15000);
+      if ((j.features || []).length) out.push({ h, a: j.features[0].attributes || {}, n: j.features.length }); } catch (e) {} }));
+  return out;
+}
+async function waterAt(lat, lon) {
+  const Z = await needAsync("zoning"), out = { covered: (Z.water || []).some(w => w.kind === "provider" && zIn(w.ext, lat, lon)) };
+  await Promise.all((Z.water || []).filter(w => zIn(w.ext, lat, lon)).map(async w => {
+    try { const j = await zFetch(`${w.url}/query?where=1%3D1&geometry=${lon},${lat}&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=${w.label.join(",")}&returnGeometry=false&f=json`, 15000);
+      const a = ((j.features || [])[0] || {}).attributes; if (a && !out[w.kind]) out[w.kind] = a; } catch (e) {} }));
+  return out;
+}
+async function lomasNear(lat, lon) {
+  const Z = await needAsync("zoning"); if (!Z.loma) return [];
+  try { const j = await zFetch(`${Z.loma.url}/query?where=1%3D1&geometry=${lon},${lat}&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&distance=60&units=esriSRUnit_Meter&outFields=CASENUMBER,PROJECTCATEGORY,DATEENDED,OUTCOME,PDFHYPERLINKID,STATUS&returnGeometry=false&f=json`, 15000);
+    return (j.features || []).map(f => f.attributes).filter(a => a.CASENUMBER).sort((a, b) => (b.DATEENDED || 0) - (a.DATEENDED || 0)).slice(0, 3); } catch (e) { return []; }
+}
+const titleCase = s => String(s || "").toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase()).replace(/\bAma\b/, "AMA").replace(/\bLlc\b/, "LLC");
+function hazWaterHTML(hz, wt, lm) {
+  const T = { fissure: [T2("Earth fissure nearby", "Fisura de tierra cercana"), T2("Mapped within about 250 m (800 ft). Fissures form where groundwater pumping makes the ground sink; they can open under foundations, roads and pipes. A geotechnical report is wise before building.", "Mapeada a unos 250 m. Las fisuras se forman donde el bombeo de agua subterránea hunde el suelo; se recomienda un estudio geotécnico antes de construir.")],
+    slope: [T2("Steep slope (15% or more)", "Pendiente pronunciada (15% o más)"), T2("Hillside rules usually limit grading and require engineered foundations and drainage.", "Las reglas de laderas suelen limitar la nivelación y exigir cimientos y drenaje diseñados.")],
+    subsidence: [T2("Mapped land subsidence area", "Zona de hundimiento del suelo mapeada"), T2("The Arizona Department of Water Resources measured the ground sinking across this area by satellite, usually an inch or less a year, from groundwater pumping. It matters most for long pipes, canals and large slabs.", "El Departamento de Recursos Hídricos midió por satélite hundimiento del suelo en esta zona, por lo general una pulgada o menos al año.")] };
+  let h = hz.length ? hz.map(x => `<p style="margin:4px 0">⚠ <b>${esc(T[x.h.kind][0])}</b>${x.h.label.map(f => x.a[f]).filter(Boolean).length ? ` (${esc(x.h.label.map(f => x.a[f]).filter(Boolean).join(" · ").replace(/\s*(\d{1,2})\/\d{1,2}\/(\d{4})\s*to\s*(\d{1,2})\/\d{1,2}\/(\d{4})/i, (q, a, y1, b, y2) => ", " + T2(`measured ${y1} to ${y2}`, `medido ${y1} a ${y2}`)))})` : ""}. ${esc(T[x.h.kind][1])}</p>`).join("")
+    : `<p class="meta" style="margin:4px 0">${T2("No mapped earth fissures, steep slopes or land subsidence here (fissures and slopes are mapped for Maricopa and Pinal counties).", "Sin fisuras, pendientes ni hundimiento mapeados aquí (Maricopa y Pinal).")}</p>`;
+  const basin = wt.basin && (wt.basin.PLANNING_A || wt.basin.BASIN_NAME) || "", ama = /AMA/i.test(basin);
+  h += `<p style="margin:6px 0 4px">💧 ${wt.provider ? `${T2("Water provider", "Proveedor de agua")}: <b>${esc(titleCase(wt.provider.WATERCO || wt.provider.LABEL))}</b>` : (wt.covered ? T2("No mapped water provider here: homes may rely on a private or shared well.", "Sin proveedor de agua mapeado: las viviendas pueden depender de un pozo.") : T2("Water provider isn't mapped here (Maricopa and Pinal counties are covered); ask the city or the seller.", "El proveedor de agua no está mapeado aquí (se cubren Maricopa y Pinal)."))}${basin ? ` · ${T2("groundwater area", "zona de agua subterránea")}: <b>${esc(titleCase(basin))}</b>` : ""}</p>`
+    + (basin ? `<p class="meta" style="margin:2px 0">${ama ? T2("In an Active Management Area, new subdivisions need a 100-year assured water supply from the state, and new wells are limited; a single home on an existing lot usually isn't affected.", "En una Zona de Manejo Activo, las subdivisiones nuevas necesitan un suministro garantizado de 100 años; una vivienda en un lote existente normalmente no se ve afectada.") : T2("Outside the Active Management Areas, new subdivisions get a state water-adequacy finding that buyers must be told about, rather than a 100-year guarantee; a well's depth and yield are worth checking.", "Fuera de las Zonas de Manejo Activo, las subdivisiones reciben una determinación de suficiencia de agua que se debe informar a los compradores; conviene revisar el pozo.")}</p>` : "");
+  if (lm.length) h += `<p style="margin:6px 0 4px">📄 ${T2("FEMA flood map changes on record within about 60 m", "Cambios al mapa de FEMA registrados a unos 60 m")}: ${lm.map(a => `<b>${esc(a.PROJECTCATEGORY || "LOMC")} ${esc(a.CASENUMBER)}</b>${a.DATEENDED ? ` (${new Date(a.DATEENDED).getFullYear()})` : ""}${a.OUTCOME ? `, ${esc(String(a.OUTCOME).toLowerCase())}` : ""}`).join("; ")}. ${T2("A letter of map amendment can take a specific building out of the high-risk area for insurance; look up the case number at", "Una carta de enmienda puede sacar un edificio específico de la zona de alto riesgo; busque el número en")} <a href="https://msc.fema.gov/portal/home" target="_blank" rel="noopener">${T2("FEMA's Map Service Center", "el Centro de Mapas de FEMA")} ↗</a>.</p>`;
+  return h;
 }
 
 // ---------- the Tools menu ----------
