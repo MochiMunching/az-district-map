@@ -1,0 +1,660 @@
+{
+ "pinal_cp_layers": [
+  [
+   0,
+   "sde.PCGIS.LU_POI_2019",
+   "esriGeometryPoint"
+  ],
+  [
+   1,
+   "sde.PCGIS.LU_TRANSIT_CENTERS_2019",
+   "esriGeometryPoint"
+  ],
+  [
+   2,
+   "sde.PCGIS.LU_BUTTERFIELD_STAGE_CORRIDOR_2019",
+   "esriGeometryPolyline"
+  ],
+  [
+   3,
+   "sde.PCGIS.LU_COPPER_CORRIDOR_2019",
+   "esriGeometryPolyline"
+  ],
+  [
+   4,
+   "sde.PCGIS.LU_HIGH_CAPACITY_CORRIDORS_2019",
+   "esriGeometryPolyline"
+  ],
+  [
+   5,
+   "sde.PCGIS.LU_INTERSTATE_2019",
+   "esriGeometryPolyline"
+  ],
+  [
+   6,
+   "sde.PCGIS.LU_POTENTIAL_FUTURE_HIGH_CAPACITY_CORRIDOR_2019",
+   "esriGeometryPolyline"
+  ],
+  [
+   7,
+   "sde.PCGIS.LU_RIVERS_2019",
+   "esriGeometryPolyline"
+  ],
+  [
+   8,
+   "sde.PCGIS.LU_ROADWAYS_2019",
+   "esriGeometryPolyline"
+  ],
+  [
+   9,
+   "sde.PCGIS.LU_TOPOGRAPHY_2019",
+   "esriGeometryPolyline"
+  ],
+  [
+   10,
+   "sde.PCGIS.LU_TRAILS_2019",
+   "esriGeometryPolyline"
+  ],
+  [
+   11,
+   "sde.PCGIS.LU_TRANSIT_2019",
+   "esriGeometryPolyline"
+  ],
+  [
+   12,
+   "sde.PCGIS.PotentialPassengerRail_2019",
+   "esriGeometryPolyline"
+  ],
+  [
+   13,
+   "sde.PCGIS.LU_Categories_2019",
+   "esriGeometryPolygon"
+  ],
+  [
+   14,
+   "sde.PCGIS.LU_CSS_CORRIDOR_2019",
+   "esriGeometryPolygon"
+  ],
+  [
+   15,
+   "sde.PCGIS.LU_GROWTH_AREAS_2019",
+   "esriGeometryPolygon"
+  ],
+  [
+   16,
+   "sde.PCGIS.LU_OPEN_SPACE_2019",
+   "esriGeometryPolygon"
+  ],
+  [
+   17,
+   "sde.PCGIS.LU_SUPERSTITION_VISTAS_PLANNING_AREA_2019",
+   "esriGeometryPolygon"
+  ],
+  [
+   18,
+   "sde.PCGIS.SanTanValley_SAP_2019",
+   "esriGeometryPolygon"
+  ]
+ ],
+ "pinal_cp_13": {
+  "name": "sde.PCGIS.LU_Categories_2019",
+  "geom": "esriGeometryPolygon",
+  "fields": [
+   "OBJECTID",
+   "PZ_CASE_NUM",
+   "CASE_NAME",
+   "CURRENT_LU_CATEGORY",
+   "OLD_LU_CATEGORY",
+   "DATE_",
+   "AMEND_TYPE",
+   "COMMENT",
+   "GlobalID",
+   "SHAPE",
+   "SHAPE.STArea()",
+   "SHAPE.STLength()"
+  ],
+  "err": null,
+  "oid": null,
+  "cors": "https://mochimunching.github.io",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "CURRENT_LU_CATEGORY": 10
+   },
+   {
+    "OBJECTID": 3,
+    "CURRENT_LU_CATEGORY": 12
+   },
+   {
+    "OBJECTID": 4,
+    "CURRENT_LU_CATEGORY": 21
+   }
+  ],
+  "count": 1401,
+  "pt": [
+   {
+    "OBJECTID": 1192,
+    "CURRENT_LU_CATEGORY": 5
+   }
+  ]
+ },
+ "pinal_cp_14": {
+  "name": "sde.PCGIS.LU_CSS_CORRIDOR_2019",
+  "geom": "esriGeometryPolygon",
+  "fields": [
+   "OBJECTID",
+   "BUFFER_DIST",
+   "GlobalID",
+   "SHAPE",
+   "SHAPE.STArea()",
+   "SHAPE.STLength()"
+  ],
+  "err": null,
+  "oid": null,
+  "cors": "https://mochimunching.github.io",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "BUFFER_DIST": 5280
+   }
+  ],
+  "count": 1,
+  "pt": []
+ },
+ "pinal_cp_15": {
+  "name": "sde.PCGIS.LU_GROWTH_AREAS_2019",
+  "geom": "esriGeometryPolygon",
+  "fields": [
+   "OBJECTID",
+   "Id",
+   "Area_Name",
+   "GlobalID",
+   "Shape",
+   "Shape.STArea()",
+   "Shape.STLength()"
+  ],
+  "err": null,
+  "oid": null,
+  "cors": "https://mochimunching.github.io",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "Id": 0,
+    "Area_Name": "Gateway/Superstition Vistas"
+   },
+   {
+    "OBJECTID": 2,
+    "Id": 0,
+    "Area_Name": "Tri-Communities"
+   },
+   {
+    "OBJECTID": 3,
+    "Id": 0,
+    "Area_Name": "Red Rock"
+   }
+  ],
+  "count": 4,
+  "pt": [
+   {
+    "OBJECTID": 4,
+    "Id": 0,
+    "Area_Name": "West Pinal"
+   }
+  ]
+ },
+ "pinal_cp_16": {
+  "name": "sde.PCGIS.LU_OPEN_SPACE_2019",
+  "geom": "esriGeometryPolygon",
+  "fields": [
+   "OBJECTID",
+   "Acres",
+   "Type",
+   "GlobalID",
+   "Shape",
+   "Shape.STArea()",
+   "Shape.STLength()"
+  ],
+  "err": null,
+  "oid": null,
+  "cors": "https://mochimunching.github.io",
+  "sample": [
+   {
+    "OBJECTID": 138,
+    "Acres": 808443.87850199,
+    "Type": "Proposed Open Space"
+   },
+   {
+    "OBJECTID": 139,
+    "Acres": 373926.08283794,
+    "Type": "Existing Open Space"
+   },
+   {
+    "OBJECTID": 140,
+    "Acres": 21172.49508931,
+    "Type": "Restricted Use Open Space"
+   }
+  ],
+  "count": 11,
+  "pt": []
+ },
+ "pinal_cp_17": {
+  "name": "sde.PCGIS.LU_SUPERSTITION_VISTAS_PLANNING_AREA_2019",
+  "geom": "esriGeometryPolygon",
+  "fields": [
+   "OBJECTID",
+   "Id",
+   "GlobalID",
+   "Shape",
+   "Shape.STArea()",
+   "Shape.STLength()"
+  ],
+  "err": null,
+  "oid": null,
+  "cors": "https://mochimunching.github.io",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "Id": 0
+   }
+  ],
+  "count": 1,
+  "pt": []
+ },
+ "pinal_cp_18": {
+  "name": "sde.PCGIS.SanTanValley_SAP_2019",
+  "geom": "esriGeometryPolygon",
+  "fields": [
+   "OBJECTID",
+   "Use_",
+   "Ac",
+   "PlaceType",
+   "Shape",
+   "GlobalID",
+   "Shape.STArea()",
+   "Shape.STLength()"
+  ],
+  "err": null,
+  "oid": null,
+  "cors": "https://mochimunching.github.io",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "Use_": "Special District",
+    "Ac": 822.25594892,
+    "PlaceType": 10
+   },
+   {
+    "OBJECTID": 4,
+    "Use_": "Military",
+    "Ac": 537.0419243,
+    "PlaceType": 3
+   },
+   {
+    "OBJECTID": 5,
+    "Use_": "Rural Living",
+    "Ac": 1958.64301244,
+    "PlaceType": 4
+   }
+  ],
+  "count": 23,
+  "pt": []
+ },
+ "moh_gp1": {
+  "name": "Land Use General Plan Grouped",
+  "geom": "esriGeometryPolygon",
+  "fields": [
+   "OBJECTID",
+   "Shape",
+   "AreaName",
+   "MainSource",
+   "Reso1",
+   "URL1",
+   "URL2",
+   "URL3",
+   "URL4",
+   "Reso2",
+   "Reso3",
+   "Reso4",
+   "APNs",
+   "SubArea",
+   "LandUse",
+   "LandUse_Abbr",
+   "LandUse_Verbatim",
+   "Notes",
+   "URL_Launching",
+   "Reso_Launching",
+   "TAXPIN",
+   "last_edited_user",
+   "last_edited_date",
+   "GlobalID",
+   "created_user",
+   "created_date",
+   "Shape_Length",
+   "Shape_Area"
+  ],
+  "err": null,
+  "oid": null,
+  "cors": "https://mochimunching.github.io",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "LandUse": "Suburban Development Area",
+    "LandUse_Abbr": "SDA",
+    "TAXPIN": "402-15-077"
+   },
+   {
+    "OBJECTID": 2,
+    "LandUse": "Suburban Development Area",
+    "LandUse_Abbr": "SDA",
+    "TAXPIN": "402-15-078"
+   },
+   {
+    "OBJECTID": 3,
+    "LandUse": "Suburban Development Area",
+    "LandUse_Abbr": "SDA",
+    "TAXPIN": "402-15-079"
+   }
+  ],
+  "count": 174397,
+  "pt": [
+   {
+    "OBJECTID": 41354,
+    "AreaName": "Planning Area Types",
+    "MainSource": "1995-024",
+    "Reso1": "1995-024",
+    "URL1": "https://lfp.mohave.gov/bos/0/doc/17333/Page1.aspx",
+    "SubArea": "5",
+    "LandUse": "Rural Development Area",
+    "LandUse_Abbr": "RDA",
+    "LandUse_Verbatim": "Rural Development Area",
+    "Notes": " ",
+    "URL_Launching": "https://lfp.mohave.gov/bos/0/doc/17333/Page1.aspx",
+    "TAXPIN": "209-12-073",
+    "last_edited_user": "MCIT",
+    "last_edited_date": 1712936858000
+   }
+  ]
+ },
+ "moh_gp_landuse": [
+  [
+   "Suburban Development Area",
+   14575
+  ],
+  [
+   "Commercial Recreation",
+   599
+  ],
+  [
+   "General Commercial",
+   4172
+  ],
+  [
+   "Alternative Energy",
+   49
+  ],
+  [
+   "Light Industrial",
+   1084
+  ],
+  [
+   "Medium Density Residential",
+   12387
+  ],
+  [
+   "High Density Residential",
+   1480
+  ],
+  [
+   "Low Density Residential",
+   22738
+  ],
+  [
+   "Neighborhood Commercial",
+   436
+  ],
+  [
+   "Public Facilities",
+   96
+  ],
+  [
+   "Urban Development Area",
+   2643
+  ],
+  [
+   "Suburban Residential",
+   16353
+  ],
+  [
+   "Public Lands",
+   138
+  ],
+  [
+   "Public Park",
+   75
+  ],
+  [
+   "Rural Residential",
+   7680
+  ],
+  [
+   "Airport Industrial",
+   75
+  ],
+  [
+   "AIrport Industrial",
+   1
+  ],
+  [
+   "Suburban Estate",
+   1
+  ],
+  [
+   "Suburban Estates",
+   5858
+  ],
+  [
+   "Rural Industrial",
+   26
+  ],
+  [
+   "Rural Development Area",
+   83027
+  ],
+  [
+   "Heavy Industrial",
+   415
+  ],
+  [
+   "Light Industrial/PUD",
+   243
+  ],
+  [
+   "Medium Density Resid/PUD",
+   105
+  ],
+  [
+   "Open Space / Drainage",
+   3
+  ],
+  [
+   null,
+   122
+  ],
+  [
+   "Suburband Development Area",
+   4
+  ],
+  [
+   "RDA",
+   12
+  ]
+ ],
+ "pima_Utilities": "{'error': {'code': 404, 'message': 'Service not found', 'details': []}}",
+ "pima_Boundaries": [
+  [
+   14,
+   "Davis Monthan Air Force Base"
+  ],
+  [
+   0,
+   "Airport Environs Height Overlay Zone"
+  ],
+  [
+   1,
+   "Airport Environs Land Use Overlay Zone"
+  ],
+  [
+   2,
+   "Airport Environs Noise Overlay Zone"
+  ],
+  [
+   3,
+   "Annexation and Deannexation Boundaries"
+  ],
+  [
+   4,
+   "Districts - Fire Taxation"
+  ],
+  [
+   5,
+   "Districts - Pima County Board of Supervisors"
+  ],
+  [
+   6,
+   "Districts - State Legislative in Pima County"
+  ],
+  [
+   7,
+   "Districts - United States Congressional"
+  ],
+  [
+   8,
+   "Districts - Voter Precincts"
+  ],
+  [
+   9,
+   "Green Valley Planning Boundary"
+  ],
+  [
+   10,
+   "Indian Nations"
+  ],
+  [
+   11,
+   "Jurisdictional Boundaries"
+  ],
+  [
+   12,
+   "Justice Precincts"
+  ],
+  [
+   13,
+   "Pima County Boundary"
+  ],
+  [
+   15,
+   "Districts - Pima Community College Taxation"
+  ]
+ ],
+ "pima_Environmental": [
+  [
+   0,
+   "Conservation Lands System Categories"
+  ],
+  [
+   1,
+   "Conservation Lands System Scientific Research Areas"
+  ],
+  [
+   2,
+   "Conservation Lands System Special Species Management Areas (SSMAs)"
+  ],
+  [
+   3,
+   "Protected Lands of Pima County"
+  ],
+  [
+   4,
+   "Riparian classifications, 2005 FC2"
+  ],
+  [
+   5,
+   "Water Provider Service Areas Except Tucson Water"
+  ],
+  [
+   6,
+   "Wilderness Areas - Federally Designated"
+  ],
+  [
+   7,
+   "Regulatory Springs"
+  ],
+  [
+   8,
+   "Springs - Pima County"
+  ],
+  [
+   9,
+   "Shallow Groundwater Areas"
+  ],
+  [
+   10,
+   "Harris Riparian"
+  ],
+  [
+   11,
+   "Riparian and Hydromeso Habitats, 1999 FC1"
+  ],
+  [
+   12,
+   "Sonoran Desert Conservation Plan - Planning Subareas"
+  ],
+  [
+   13,
+   "Section 10 Certificate of Coverage Areas"
+  ],
+  [
+   14,
+   "CIP Projects Subject to MSCP Mitigation"
+  ],
+  [
+   15,
+   "Section 10 Mitigation Lands"
+  ]
+ ],
+ "pima_open": [
+  "GISOpenData/Addresses",
+  "GISOpenData/Boundaries2",
+  "GISOpenData/Boundaries",
+  "GISOpenData/Community2",
+  "GISOpenData/Community",
+  "GISOpenData/Demographics",
+  "GISOpenData/Elevation",
+  "GISOpenData/Environmental",
+  "GISOpenData/FloodControl2",
+  "GISOpenData/FloodControl",
+  "GISOpenData/LandRecords",
+  "GISOpenData/OverlayAirports",
+  "GISOpenData/OverlayCompPlan",
+  "GISOpenData/OverlayDevelopment",
+  "GISOpenData/OverlayElevation",
+  "GISOpenData/OverlayFloodplainPCRFCD",
+  "GISOpenData/OverlayGrids",
+  "GISOpenData/OverlayIncentive",
+  "GISOpenData/OverlayJurisdictions",
+  "GISOpenData/OverlayJustice40",
+  "GISOpenData/OverlayLandscape",
+  "GISOpenData/OverlayMisc",
+  "GISOpenData/OverlayOtherRegulatoryArea",
+  "GISOpenData/OverlayPCGPR",
+  "GISOpenData/OverlayPublicSafety",
+  "GISOpenData/OverlaySchools",
+  "GISOpenData/OverlayTransportation",
+  "GISOpenData/OverlayUtilities",
+  "GISOpenData/OverlayZoningBase",
+  "GISOpenData/Reference",
+  "GISOpenData/Transportation",
+  "GISOpenData/WaterReclamation"
+ ],
+ "permits_pt": []
+}
