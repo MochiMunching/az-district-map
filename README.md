@@ -423,6 +423,24 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - Chandler, Goodyear, Lake Havasu City, Bullhead City, Apache Junction, Maricopa (city), Pinal County and others don't
   publish a zoning map service this map can read; they get code links only.
 
+### Round 12: overlays, permits, zoning tables and rezoning alerts
+- **Overlay districts:** Map layers › Land use & zoning › Overlay districts outlines historic preservation districts and
+  properties, neighborhood preservation zones, hillside protection, infill incentive districts and special planning
+  districts or overlays (Phoenix and Tucson publish these). Clicking one explains in plain words what it changes, and
+  for Phoenix says whether its rules are binding or only a policy guide.
+- **Building permits:** permits issued in the last 12 months (City of Phoenix, the only Arizona city that publishes them
+  as a map service) appear as dots at street zoom: new homes, new commercial and industrial buildings, additions and
+  remodels, solar and batteries, and other work. Hover a dot for the scope, address, date and contractor.
+- **Zoning breakdown:** a city's or county's Zoning section has "Zoning breakdown (table)": the share and acres of land
+  in each kind of district and the 25 largest districts, with a CSV download. It works where the zoning map reports
+  areas (every source except Phoenix and Scottsdale).
+- **Rezoning alerts:** Tools › Rezoning alerts lists zoning cases filed or decided in the last four months, or in review
+  from the last two years, within a mile of saved places or in cities you watch ("🔕 Watch rezonings here" in a city's
+  Zoning section). New cases add to the Tools badge; checked at most every 12 hours on this device.
+- **Hearing dates:** not added. Phoenix and Tucson post hearing agendas as PDFs and calendar pages with no data feed,
+  so the case links go to each case's own page, which lists its hearings.
+- The weekly zoning check also covers the overlay and permit services.
+
 ### Round 11: zoning add-ons
 - **Future land use (general plans):** Map layers › Land use & zoning › Future land use draws what each general plan
   intends for the land (dashed outlines in the zoning colours), from the AZGeo Sun Cloud compilation of general plans
