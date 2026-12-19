@@ -1,27 +1,47 @@
 {
  "chk1 Scottsdale": false,
  "chk2 Scottsdale": true,
- "stack Scottsdale": [],
+ "stack Scottsdale": [
+  "click false false Error\n    at HTMLInputElement.eval (eval at evaluate (:377:30), <anonymous>:3:125)\n    at eval (eval at evaluate (:377:30), <anonymous>:1:56)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:377:30)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
+  "input true false Error\n    at HTMLInputElement.eval (eval at evaluate (:377:30), <anonymous>:3:125)\n    at eval (eval at evaluate (:377:30), <anonymous>:1:56)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:377:30)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
+  "change true false Error\n    at HTMLInputElement.eval (eval at evaluate (:377:30), <anonymous>:3:125)\n    at eval (eval at evaluate (:377:30), <anonymous>:1:56)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:377:30)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)"
+ ],
  "layer Scottsdale": " | checked=false z=15 data=true",
  "tip Scottsdale": "LD 8 \u00b7 244,166 people",
  "chk1 Mesa": false,
  "chk2 Mesa": true,
- "stack Mesa": [],
+ "stack Mesa": [
+  "click false false Error\n    at HTMLInputElement.eval (eval at evaluate (:377:30), <anonymous>:3:125)\n    at eval (eval at evaluate (:377:30), <anonymous>:1:56)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:377:30)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
+  "input true false Error\n    at HTMLInputElement.eval (eval at evaluate (:377:30), <anonymous>:3:125)\n    at eval (eval at evaluate (:377:30), <anonymous>:1:56)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:377:30)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
+  "change true false Error\n    at HTMLInputElement.eval (eval at evaluate (:377:30), <anonymous>:3:125)\n    at eval (eval at evaluate (:377:30), <anonymous>:1:56)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:377:30)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)"
+ ],
  "layer Mesa": " | checked=false z=14 data=true",
  "tip Mesa": "LD 8 \u00b7 244,166 people",
  "chk1 Flagstaff": false,
  "chk2 Flagstaff": true,
- "stack Flagstaff": [],
+ "stack Flagstaff": [
+  "click false false Error\n    at HTMLInputElement.eval (eval at evaluate (:377:30), <anonymous>:3:125)\n    at eval (eval at evaluate (:377:30), <anonymous>:1:56)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:377:30)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
+  "input true false Error\n    at HTMLInputElement.eval (eval at evaluate (:377:30), <anonymous>:3:125)\n    at eval (eval at evaluate (:377:30), <anonymous>:1:56)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:377:30)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
+  "change true false Error\n    at HTMLInputElement.eval (eval at evaluate (:377:30), <anonymous>:3:125)\n    at eval (eval at evaluate (:377:30), <anonymous>:1:56)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:377:30)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)"
+ ],
  "layer Flagstaff": " | checked=false z=14 data=true",
  "tip Flagstaff": "LD 6 \u00b7 225,474 people",
  "chk1 Sun City": false,
  "chk2 Sun City": true,
- "stack Sun City": [],
+ "stack Sun City": [
+  "click false false Error\n    at HTMLInputElement.eval (eval at evaluate (:377:30), <anonymous>:3:125)\n    at eval (eval at evaluate (:377:30), <anonymous>:1:56)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:377:30)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
+  "input true false Error\n    at HTMLInputElement.eval (eval at evaluate (:377:30), <anonymous>:3:125)\n    at eval (eval at evaluate (:377:30), <anonymous>:1:56)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:377:30)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
+  "change true false Error\n    at HTMLInputElement.eval (eval at evaluate (:377:30), <anonymous>:3:125)\n    at eval (eval at evaluate (:377:30), <anonymous>:1:56)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:377:30)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)"
+ ],
  "layer Sun City": " | checked=false z=14 data=true",
  "tip Sun City": "LD 28 \u00b7 228,803 people",
  "chk1 Kingman": false,
  "chk2 Kingman": true,
- "stack Kingman": [],
+ "stack Kingman": [
+  "click false false Error\n    at HTMLInputElement.eval (eval at evaluate (:377:30), <anonymous>:3:125)\n    at eval (eval at evaluate (:377:30), <anonymous>:1:56)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:377:30)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
+  "input true false Error\n    at HTMLInputElement.eval (eval at evaluate (:377:30), <anonymous>:3:125)\n    at eval (eval at evaluate (:377:30), <anonymous>:1:56)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:377:30)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
+  "change true false Error\n    at HTMLInputElement.eval (eval at evaluate (:377:30), <anonymous>:3:125)\n    at eval (eval at evaluate (:377:30), <anonymous>:1:56)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:377:30)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)"
+ ],
  "layer Kingman": " | checked=false z=14 data=true",
  "tip Kingman": "LD 30 \u00b7 237,999 people",
  "errors": []
