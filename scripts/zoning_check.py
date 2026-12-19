@@ -11,7 +11,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 Z = json.loads((ROOT / "data/zoning.json").read_text())
 S = requests.Session(); S.headers["User-Agent"] = "az-district-map zoning check (github.com/MochiMunching/az-district-map)"
 out = {"checked": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"), "services": {}}
-for s in Z["services"] + ([Z["plan"]] if Z.get("plan") else []) + [dict(c, id="case_" + c["id"]) for c in Z.get("cases", [])] + [dict(o, id="ov_" + o["id"]) for o in Z.get("overlays", [])] + ([Z["permits"]] if Z.get("permits") else []) + [dict(x, id="parcel_" + x["id"]) for x in Z.get("parcels", [])] + [dict(x, id="sub_" + x["id"]) for x in Z.get("subdivisions", [])] + ([Z["flood"]] if Z.get("flood") else []) + [dict(x, id="haz_" + x["id"]) for x in Z.get("hazards", [])] + [dict(x, id="water_" + x["id"]) for x in Z.get("water", [])]:
+for s in Z["services"] + ([Z["plan"]] if Z.get("plan") else []) + [dict(c, id="case_" + c["id"]) for c in Z.get("cases", [])] + [dict(o, id="ov_" + o["id"]) for o in Z.get("overlays", [])] + ([Z["permits"]] if Z.get("permits") else []) + [dict(x, id="parcel_" + x["id"]) for x in Z.get("parcels", [])] + [dict(x, id="sub_" + x["id"]) for x in Z.get("subdivisions", [])] + ([Z["flood"]] if Z.get("flood") else []) + [dict(x, id="haz_" + x["id"]) for x in Z.get("hazards", [])] + [dict(x, id="water_" + x["id"]) for x in Z.get("water", [])] + [dict(x, id="plan_" + x["id"]) for x in Z.get("plans2", [])]:
     res = {"ok": False}
     for attempt in range(3):
         t0 = time.time()

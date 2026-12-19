@@ -423,6 +423,16 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - Chandler, Goodyear, Lake Havasu City, Bullhead City, Apache Junction, Maricopa (city), Pinal County and others don't
   publish a zoning map service this map can read; they get code links only.
 
+### Round 17: fissure lines, permits on the lot, nearby cases, comparing two places
+- **Earth fissures:** Map layers › Land use & zoning › Earth fissures draws continuous (solid) and discontinuous (dashed)
+  fissures from the Maricopa County and Pinal County maps at city zoom.
+- **Permits on the lot:** for Phoenix addresses, "What can I build here?" lists City of Phoenix permits issued on the lot
+  in the last five years.
+- **Nearby zoning cases:** zoning cases within half a mile from the last three years (in review from the last five).
+- **More water and plan coverage:** Pima County's water provider map (every provider except Tucson Water, so other spots
+  read "Tucson Water or a private well"), and the Mohave County General Plan's land use for unincorporated Mohave.
+- **Compare two places:** "Compare…" in "What can I build here?" puts it side by side with a saved place.
+
 ### Round 16: ground, water, value, and two more cities' zoning
 - **Ground hazards:** "What can I build here?" flags mapped earth fissures within about 250 m and steep slopes of 15% or
   more (Maricopa County and Pinal County maps), and ADWR's land subsidence areas statewide (also drawn in the overlay
