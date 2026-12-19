@@ -283,6 +283,7 @@ body.hcmap .mc,body.hcmap .clbl,body.hcmap .dlbl{font-weight:800!important;text-
 .lgdesc{font-size:12px;margin-top:6px;display:block}
 .colitems{padding-left:22px}.colitem{margin:6px 0}.colitem.off{opacity:.5}.colrow{display:flex;gap:6px;align-items:center}.colname{flex:1;min-width:0}.colitem textarea{width:100%;font:inherit;font-size:13px;margin-top:3px}.pbtn.sm{padding:2px 8px;min-height:0}
 #walkPrint{display:none}@media print{body.printwalk .leaflet-dist-pane,body.printwalk .leaflet-trib-pane{opacity:.25}body.printwalk header,body.printwalk #panel,body.printwalk #dtdock,body.printwalk #legend,body.printwalk .leaflet-control-container,body.printwalk #sheetH,body.printwalk .cmpwrap,body.printwalk #embedCard{display:none!important}body.printwalk main{display:block!important;height:auto!important}body.printwalk .mapwrap{height:13cm!important;width:100%!important}body.printwalk #walkPrint{display:block}.walkt{width:100%;border-collapse:collapse}.walkt td,.walkt th{border:1px solid #999;padding:4px 6px;text-align:left}.walkt td:nth-child(3){width:45%}}
+.zhead{display:flex;align-items:center;gap:6px;font-size:14px}.zsw{display:inline-block;width:12px;height:12px;border-radius:3px;flex:none;box-shadow:0 0 0 1px #0003}.zcard p{font-size:12.5px}.zpop{max-width:300px}.zpop p{font-size:12.5px}
 .npbar{position:absolute;z-index:1000;top:10px;left:50%;transform:translateX(-50%);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;box-shadow:0 2px 10px #0003;max-width:calc(100% - 120px)}.npbar select{font:inherit;padding:2px 4px}.nplg{display:flex;gap:8px;flex-wrap:wrap;color:var(--mut)}.nplg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px;border:1px solid #fff}
 .ptbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.ptbar input{flex:1 1 220px;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.ptbar select{font:inherit;padding:5px}
 .pttab{border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:13px}.ptrow{display:grid;align-items:center;height:34px;padding:0 10px;gap:8px;border-bottom:1px solid var(--line)}.ptrow>div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ptrow>div:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}.pthead{background:var(--soft);font-weight:600}.pthead>div:nth-child(n+3){text-align:right}
@@ -359,6 +360,8 @@ body.embed header,body.embed #panel,body.embed #dtdock,body.embed #showPanel{dis
   <label><input type="checkbox" data-l="bigusers"><span class="sw" style="width:8px;height:8px;background:#444;border:1px solid #fff;box-shadow:0 0 0 1px #444;transform:rotate(45deg)"></span>Large energy users</label>
   <label><input type="checkbox" data-l="fires"><span class="sw" style="width:9px;height:9px;border-radius:50%;background:#e25822;border:1px solid #fff;box-shadow:0 0 0 1px #e25822"></span>Active wildfires <span class="mut" id="fireCnt" style="margin-left:4px">live</span></label>
   <label><input type="checkbox" data-l="schools"><span class="sw" style="width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid #1f5f8b"></span>Schools</label>
+  <label><input type="checkbox" data-l="zoning"><span class="sw" style="background:linear-gradient(90deg,#f2a600 25%,#f47230 25% 50%,#ec4647 50% 75%,#6a4ce2 75%);border:1px solid #888"></span>Zoning <span class="mut" id="zonSt" style="margin-left:4px"></span></label>
+  <div class="mleg" id="zonLeg" style="margin:-2px 0 4px 26px"></div>
   <label><input type="checkbox" data-l="crashes"><span class="sw" style="width:8px;height:8px;border-radius:50%;background:#c0392b;border:1px solid #fff;box-shadow:0 0 0 1px #c0392b"></span>Fatal crashes<span class="mut" id="crashYr" style="margin-left:4px"></span></label>
   <div class="lh" style="margin-top:6px">Transportation</div>
   <label><input type="checkbox" data-l="airports"><span class="sw" style="width:10px;height:10px;border-radius:50%;background:#1d4f8c;border:2px solid #fff;box-shadow:0 0 0 1px #1d4f8c"></span>Airports <span class="mut" style="margin-left:4px">sized by passengers</span></label>
@@ -434,6 +437,7 @@ function applyTheme(t) {
   const dark = isDark();
   $("themeBtn").innerHTML = dark ? ICON_SUN + "Light theme" : ICON_MOON + "Dark theme";
   if (S.layers.ld) { for (const k of ["states", "counties", "ldo", "cdo", "cities"]) S.layers[k].setStyle(S.layers[k].options.style); restyle(); }
+  if (S.zon) { S.zonDark = dark; zRestyle(); }
 
 }
 $("themeBtn").onclick = () => { const t = isDark() ? "light" : "dark"; store("azmap-theme", t); applyTheme(t); };
@@ -732,7 +736,7 @@ function build() {
 const on = l => document.querySelector(`#layers input[data-l=${l}]`).checked;
 // ---------- layer menu in collapsible groups ----------
 const LGROUPS = [["base", "Boundaries & places", ["counties", "cities", "tribal", "supdist", "council", "precincts", "other", "old", "major", "fac", "labels", "tiles"]],
-  ["energy", "Energy & water", ["water", "utilities", "plants", "bigusers"]], ["safety", "Safety & services", ["fires", "schools", "crashes"]],
+  ["energy", "Energy & water", ["water", "utilities", "plants", "bigusers"]], ["safety", "Safety & services", ["fires", "schools", "crashes"]], ["land", "Land use & zoning", ["zoning"]],
   ["transport", "Transportation", ["airports", "transit", "busstops", "rail", "traffic"]], ["internet", "Internet", ["broadband"]], ["heat", "Heat", ["cooling", "heatcsa", "heatrisk"]]];
 function groupLayers() {
   const lp = $("layers"); if (!lp || lp.querySelector(".lgrp")) return;
@@ -787,7 +791,7 @@ function groupCounts() {
 }
 // ---------- profile tabs switch their section's map layers: click once to show them, click the same tab again to hide ----------
 const TABLAYERS = { water: ["water"], health: ["crashes"], transport: ["airports", "transit", "busstops", "rail", "traffic"], heat: ["cooling", "heatcsa", "heatrisk"],
-  internet: ["broadband"], energy: ["utilities", "plants", "bigusers"], schools: ["schools"], env: ["fires"] };
+  internet: ["broadband"], energy: ["utilities", "plants", "bigusers"], schools: ["schools"], env: ["fires"], zoning: ["zoning"] };
 S.tabOn = null;   // the tab whose layers a tab click turned on
 function setTabLayers(list, v) { list.forEach(l => { const i = document.querySelector(`#layers input[data-l=${l}]`); if (i) i.checked = v; }); }
 function tabLayers(k, same) {
@@ -801,7 +805,7 @@ function tabLayers(k, same) {
   }
   applyLayers();
 }
-const CITYSW = [["water", "Water"], ["health", "Crashes"], ["transport", "Transportation"], ["heat", "Heat"], ["internet", "Internet"], ["energy", "Energy"], ["schools", "Schools"], ["env", "Wildfires"]];
+const CITYSW = [["water", "Water"], ["health", "Crashes"], ["transport", "Transportation"], ["heat", "Heat"], ["internet", "Internet"], ["energy", "Energy"], ["schools", "Schools"], ["env", "Wildfires"], ["zoning", "Zoning"]];
 function tabLyrMark() { document.querySelectorAll(".dtab.haslyr").forEach(t => { const ls = TABLAYERS[t.dataset.dtab]; t.classList.toggle("lyron", !!ls && ls.some(on)); });
   document.querySelectorAll("[data-tabl]").forEach(b => b.setAttribute("aria-pressed", TABLAYERS[b.dataset.tabl].some(on))); }
 function layerCount() { tabLyrMark(); groupCounts(); $("layersCnt").textContent = [...document.querySelectorAll("#layers label")].filter(l => l.style.display !== "none" && l.querySelector("input").checked).length + " on"; }
@@ -828,6 +832,7 @@ function applyLayers() {
   transportLayers(); routePicker(); busStopLayer(); broadbandLayer(); heatLayers(); heatRiskLayer();
   if (on("schools")) { needSchools(); const sl = schoolLayer(); if (sl) sl.addTo(map); } else if (S.layers.schools) S.layers.schools.remove();
   if (on("fires")) fireLayer().then(l => { if (on("fires")) l.addTo(map); }); else if (S.layers.fires) S.layers.fires.remove();
+  zoningSync(); if (S.zonDark !== isDark()) { S.zonDark = isDark(); zRestyle(); }
   if (on("tiles") && !tiles) {
     tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" }).addTo(map);
     let failed = 0; tiles.on("tileerror", () => { if (++failed === 4) { tiles.remove(); tiles = null; const i = document.querySelector("#layers input[data-l=tiles]"); i.checked = false; i.parentElement.lastChild.textContent = "Street basemap (unavailable in this viewer)"; } });
@@ -1039,6 +1044,7 @@ function panel() {
     ["internet", "Internet", "broadband coverage", bbTab(lv, lv === "co" ? p.name : String(d), dname(lv, p))],
     ["energy", "Energy", "utilities, power & use", energyPanel(lv, lv === "co" ? p.name : String(d), dname(lv, p))],
     ["schools", "Schools", "districts, schools & grades", schoolsPanel(lv, lv === "co" ? p.name : String(d), dname(lv, p))],
+    ["zoning", "Zoning", "codes, casitas & the zoning map", zoningTab(lv, d, i, p)],
     ["env", "Environment", "air, heat & fires · live", envShell("envBox")],
     ["news", "Local news", news.length ? `${news.length} headline${news.length > 1 ? "s" : ""}` : "no recent news", newsPanel(lv, co ? p.name : d, dname(lv, p))],
   ];
@@ -2630,7 +2636,7 @@ Object.assign(ES_EXACT, { "Tools": "Herramientas", "My 2026 ballot": "Mi boleta 
   "Display and accessibility": "Pantalla y accesibilidad", "larger text, high contrast, less motion": "texto más grande, alto contraste, menos movimiento", "Embed this view": "Insertar esta vista", "code for another website": "código para otro sitio web",
   "Compare with another precinct": "Comparar con otro precinto", "✉ Write or call": "✉ Escribir o llamar", "☆ Follow": "☆ Seguir", "★ Following": "★ Siguiendo", "Larger text": "Texto más grande", "High contrast": "Alto contraste", "Less motion": "Menos movimiento",
   "Panel, header and cards at 115%": "Panel, encabezado y tarjetas al 115%", "Darker text, stronger lines and outlines": "Texto más oscuro, líneas y contornos más marcados", "Jump instead of animated zooms": "Saltar en lugar de acercamientos animados",
-  "Copy code": "Copiar código", "My notes on the map": "Mis notas en el mapa", "a pin for each noted place, district and precinct": "un marcador por cada lugar, distrito y precinto con nota", "All precincts table": "Tabla de todos los precintos", "search, sort and download every precinct": "buscar, ordenar y descargar cada precinto", "What's new in the app": "Novedades de la aplicación", "recently added features": "funciones añadidas hace poco", "1 team": "1 equipo", "2 teams": "2 equipos", "3 teams": "3 equipos", "Walk sheet teams": "Equipos de la hoja de recorrido", "Turnout vs. the state": "Participación frente al estado", "QR code for this view": "Código QR de esta vista", "for flyers, slides and meetings": "para volantes, presentaciones y reuniones", "President 2016 (today's lines)": "Presidente 2016 (líneas actuales)", "What changed in the data": "Qué cambió en los datos", "a log of each daily update": "un registro de cada actualización diaria", "Walk sheet (print)": "Hoja de recorrido (imprimir)", "Describe the map": "Describir el mapa", "Who won the old districts": "Quién ganó los distritos anteriores", "Turnout, 2018–2026": "Participación, 2018–2026", "Simpler wording": "Lenguaje más sencillo", "Shorter sentences and rounded numbers in summaries and explanations": "Oraciones más cortas y números redondeados en resúmenes y explicaciones", "High-contrast map": "Mapa de alto contraste", "Thicker, darker district outlines and bolder map labels": "Contornos de distritos más gruesos y oscuros y etiquetas más marcadas",
+  "Copy code": "Copiar código", "Zoning": "Zonificación", "Land use & zoning": "Uso del suelo y zonificación", "codes, casitas & the zoning map": "códigos, casitas y el mapa de zonificación", "Zoning here": "Zonificación aquí", "My notes on the map": "Mis notas en el mapa", "a pin for each noted place, district and precinct": "un marcador por cada lugar, distrito y precinto con nota", "All precincts table": "Tabla de todos los precintos", "search, sort and download every precinct": "buscar, ordenar y descargar cada precinto", "What's new in the app": "Novedades de la aplicación", "recently added features": "funciones añadidas hace poco", "1 team": "1 equipo", "2 teams": "2 equipos", "3 teams": "3 equipos", "Walk sheet teams": "Equipos de la hoja de recorrido", "Turnout vs. the state": "Participación frente al estado", "QR code for this view": "Código QR de esta vista", "for flyers, slides and meetings": "para volantes, presentaciones y reuniones", "President 2016 (today's lines)": "Presidente 2016 (líneas actuales)", "What changed in the data": "Qué cambió en los datos", "a log of each daily update": "un registro de cada actualización diaria", "Walk sheet (print)": "Hoja de recorrido (imprimir)", "Describe the map": "Describir el mapa", "Who won the old districts": "Quién ganó los distritos anteriores", "Turnout, 2018–2026": "Participación, 2018–2026", "Simpler wording": "Lenguaje más sencillo", "Shorter sentences and rounded numbers in summaries and explanations": "Oraciones más cortas y números redondeados en resúmenes y explicaciones", "High-contrast map": "Mapa de alto contraste", "Thicker, darker district outlines and bolder map labels": "Contornos de distritos más gruesos y oscuros y etiquetas más marcadas",
   "This week": "Esta semana", "hearings, dates and changes for you": "audiencias, fechas y cambios para usted", "Compare my places": "Comparar mis lugares", "saved addresses side by side": "direcciones guardadas lado a lado", "Data freshness": "Actualidad de los datos", "when each dataset was last updated": "cuándo se actualizó cada conjunto de datos",
   "Legislative districts and legislators": "Distritos legislativos y legisladores", "Election results by district": "Resultados electorales por distrito", "Capitol hearings": "Audiencias en el Capitolio", "Local news": "Noticias locales", "City council meetings": "Reuniones de concejos municipales", "Population estimates": "Estimaciones de población", "Voter registration": "Registro de votantes", "Precinct results": "Resultados por precinto", "Transit schedules": "Horarios de transporte", "Transportation": "Transporte", "Campaign money": "Dinero de campaña", "Voting locations": "Lugares de votación", "Taxes": "Impuestos", "Schools": "Escuelas", "Heat": "Calor", "Broadband": "Banda ancha", "Housing": "Vivienda", "Water": "Agua", "City economies": "Economías municipales", "Energy": "Energía",
   "Before the 2022 redistricting": "Antes de la redistribución de 2022", "President 2020 (old lines)": "Presidente 2020 (líneas anteriores)", "Governor 2018 (old lines)": "Gobernador 2018 (líneas anteriores)", "Share a collection": "Compartir una colección", "places, districts and notes in one link": "lugares, distritos y notas en un enlace", "Annotate the map": "Anotar el mapa", "labels, arrows and highlights": "etiquetas, flechas y resaltados",
@@ -3787,6 +3793,7 @@ function addrCard(m, w) {
     <div class="ad-loc"><p class="meta" style="font-size:11.5px;margin:4px 0">Finding county supervisor and council districts…</p></div>
     <div class="ic-l">This week's HeatRisk · NWS forecast</div><div class="adhr"><p class="meta" style="font-size:11.5px;margin:0">Loading the forecast…</p></div>
     <div class="ic-l">Property tax rate here</div><div class="adpt"><p class="meta" style="font-size:11.5px;margin:0">Looking up…</p></div>
+    <div class="ic-l">Zoning here</div><div class="adzon"><p class="meta" style="font-size:11.5px;margin:0">Looking up…</p></div>
     <div class="adnear"></div>
     <div class="ic-l">Where to vote</div><div class="adpct"></div><div class="advote">${voteBlock(co && co.name)}</div>
     <div class="adsave"><button class="pbtn adsv"></button></div>
@@ -3798,6 +3805,7 @@ function addrCard(m, w) {
   const pop = L.popup({ maxWidth: 320, minWidth: 260, maxHeight: Math.max(220, map.getSize().y - 80), className: "icpop", autoPanPadding: L.point(20, 20), offset: L.point(0, -28) }).setLatLng([m.lat, m.lon]).setContent(html).openOn(map);
   const grow = () => { if (pop.isOpen()) { pop._updateLayout(); pop._updatePosition(); pop._adjustPan(); } };   // the card grew: keep it on screen
   hrPointBlock(m.lat, m.lon, pop.getElement().querySelector(".adhr")).then(grow);
+  zoneAt(m.lat, m.lon, w).then(r => { const el = pop.getElement().querySelector(".adzon"); if (el) { el.innerHTML = `<div class="zcard">${zCardHTML(r)}</div>`; grow(); } }).catch(() => { const el = pop.getElement().querySelector(".adzon"); if (el) el.innerHTML = `<p class="meta" style="font-size:11.5px;margin:0">${T2("Zoning lookup failed.", "Falló la consulta de zonificación.")}</p>`; });
   const pe = pop.getElement(), pp = propAt(m.lat, m.lon, w, pe.querySelector(".adpt")).catch(e => console.warn(e)).then(grow), pn = nearAt(m.lat, m.lon, pe.querySelector(".adnear")).catch(e => console.warn(e)).then(grow);
   const pl = localAt(m.lat, m.lon).catch(() => ({})), pq = precinctAt(m.lat, m.lon).catch(() => null);
   Promise.all([pp, pn, pl, pq]).then(([, , loc, pct]) => { const cur = { m, w, prop: (pe.querySelector(".adpt") || {})._prop, near: (pe.querySelector(".adnear") || {})._near, loc, pct }; S.addrLast = cur; const cb = pe.querySelector(".adcmp"); if (cb) cb.disabled = false;
@@ -4317,6 +4325,7 @@ function cityPanel(name) {
   h += `<div class="cmapsw"><span>Show on map:</span>${CITYSW.map(([k, l]) => `<button data-tabl="${k}" aria-pressed="${TABLAYERS[k].some(on)}">${l}</button>`).join("")}</div>`;
   h += trendsBlock(name);
   h += cityHousing(name);
+  h += cityZoning(name);
   h += cityWater(name);
   h += cityHealth(name);
   h += energyPanel("cities", name, name);
@@ -5593,7 +5602,7 @@ function incumbentsHTML(lv, d, p) {
 const RQ = [[/\b(state )?senator\b/, "sen"], [/\b(state )?(rep|representative)s?\b|\bassembly|state house\b/, "rep"], [/\bcongress|u\.?s\.? (house|rep)|congressman|congresswoman\b/, "ush"], [/\bu\.?s\.? senators?\b/, "uss"], [/\bsupervisor\b/, "sup"], [/\bcouncil/, "council"], [/\bgovernor\b/, "gov"], [/\bwhere (do|can) i vote|polling|vote center/, "vote"], [/\bdistrict\b|\bwho represents\b/, "all"]];
 async function answerQuestion(raw) {
   S.forceLang = isSpanishQ(raw) ? "es" : /[a-z]/i.test(raw) && !isSpanishQ(raw) ? "en" : null; S.lastQ = raw; S.offlineMiss = false;
-  try { if (await answerMore(raw)) return; if (await answerResult(raw)) return; return await answerQuestion2(raw); } finally { S.forceLang = null; S.lastQ = null; }
+  try { if (await answerMore(raw)) return; if (await answerZoning(raw)) return; if (await answerResult(raw)) return; return await answerQuestion2(raw); } finally { S.forceLang = null; S.lastQ = null; }
 }
 async function answerQuestion2(raw) {
   const q = raw.toLowerCase(), kind = (RQ.find(([re]) => re.test(q)) || [, "all"])[1];
@@ -5960,8 +5969,9 @@ async function openPctTable() {
 }
 
 // ---------- what's new in the app, on the Home page until dismissed ----------
-const WN_VER = "r9";
+const WN_VER = "r10";
 const WHATS_NEW = () => [
+  [T2("Zoning: a zoning map layer for 40 cities, towns and counties, the zoning at any searched address, links to every zoning code, and the state casita and duplex rules", "Zonificación: capa de mapa de zonificación para 40 ciudades, pueblos y condados, la zonificación de cualquier dirección, enlaces a los códigos y las reglas estatales de casitas y dúplex"), "zoningmap"],
   [T2("Ask more: “Who ran for state senate in Tempe?”, “When is the next election?”, “Where do I vote near…?”", "Pregunte más: «¿Quiénes se postularon en Tempe?», «¿Cuándo es la próxima elección?»"), null],
   [T2("Share an answer as a link or a QR code", "Comparta una respuesta con un enlace o un código QR"), null],
   [T2("A table of all precincts that scrolls quickly", "Una tabla de todos los precintos"), "pcttable"],
@@ -5979,10 +5989,238 @@ function whatsNew(box) {
 function openWhatsNew() { closeTools(); const box = dlg("wnew", dtop(T2("New in the app", "Novedades")) + `<div class="cmp-scroll">${wnList()}<p class="meta"><a href="#changes" data-x>${T2("Changes to the data", "Cambios en los datos")} →</a></p></div>`, 560);
   box.querySelectorAll("[data-wn]").forEach(b => b.onclick = () => { box.hidden = true; runTool(b.dataset.wn); }); }
 
+// ====================== Zoning: code links, the zoning at an address, a zoning map layer and plain-language summaries ======================
+// data/zoning.json lists the public zoning map services (ArcGIS) that Arizona cities, towns and counties publish, plus links to each
+// place's zoning ordinance. The map asks those services directly, so the zoning shown is what the city or county publishes today.
+// the kind of district from a district's code and description: one of sf, mf, rural, com, mix, ind, pud, open, other
+function zClass(code, desc, gen) {
+  const g = (gen || "").toLowerCase();
+  if (/^(WU|DTC)\b/i.test((code || "").trim())) return "mix";
+  if (g) { const m = { "sf residential": "sf", "mf residential": "mf", commercial: "com", industrial: "ind", pud: "pud", "downtown code": "mix", "non-developable": "open", county: "other" }[g]; if (m) return m; }
+  const d = (desc || "").toLowerCase(), c = (code || "").toUpperCase().trim().replace(/\s+/g, " ");
+  if (d) {
+    if (/right[- ]of[- ]way|^none$|unspecified|uncategori|^unknown|^other$|special use|county/.test(d)) return "other";
+    if (/business park|employment|industr|commerce park|research and development|warehouse|airport/.test(d) && !/park, recreation/.test(d)) return "ind";
+    if (/planned resid|planned (area|unit) dev/.test(d)) return "pud";
+    if (/agr\.|agr res/.test(d)) return "rural";
+    if (/res\. single fam/.test(d)) return /(\d+(\s1\/2)?)\s?ac/i.test(d) ? "rural" : "sf";
+    if (/small[- ]lot single/.test(d)) return "sf";
+    if (/lodging|resort|hotel/.test(d)) return "com";
+    if (/^t\d|city center|infill district|heritage district/.test(d)) return "mix";
+    if (/manufactured hous|manufac\.|manufactured home|mobile home|multi[- ]?famil|multiple[- ](famil|residen)|apartment|high density|medium density|two[- ]famil|small[- ]lot|townh|mixed housing|duplex|recreational vehicle|rv (park|subdiv)|mixed residential|single family\/ ?multi/.test(d)) return "mf";
+    if (/open space|parks?\b|recreation|semi-public|public and semi|conservation|public (facilit|land|lands|quasi)|quasi[- ]public|institutional|community facilit|natural feature|preserve|federal land|state of arizona land|undevelopable|golf|^public$|parking/.test(d)) return "open";
+    if (/mixed[- ]?use|downtown|central business|town center|transect|form[- ]based|urban code|village center|residential and services|residential\/office|commercial residential|gateway/.test(d)) return "mix";
+    if (/industr|manufacturing|employment|business park|warehouse|airport|office\/industrial|\bindustrial park|commerce park/.test(d)) return "ind";
+    if (/planned (area|unit|community|development|residential)|specific plan|master[- ]plan/.test(d)) return "pud";
+    if (/commerc|commerical|office|business|retail|shopping|sales and services|service|resort|hotel|non-residential/.test(d)) return "com";
+    if (/rural|ranch|agricult|agritain|estate|homestead|general-\d+ ?ac|general rural|large lot/.test(d)) return "rural";
+    if (/single[- ]?famil|single residen|residential|dwelling unit|sq\.? ?ft|s\.f\./.test(d)) return "sf";
+  }
+  if (!c || /^(COUNTY|CNTY|CITY|ROW|RIGHT|NONE|UNKNOWN|UNSPECIFIED|OTHER|STATE|US LAND|STATE LAND|UNDV|ADOT)\b/.test(c)) return c ? (/^UNDV/.test(c) ? "open" : "other") : "other";
+  if (/^D\/|^DTC|^SHD/.test(c)) return "mix";
+  if (/-PDZ\b/.test(c)) return "pud";
+  const b = c.split(/[ /(]/)[0];   // base code, before overlays like "R1-18 ESL" or "SF-9 (PAD)"
+  const X = { "R-O": "com", "PSC": "com", "PNC": "com", "CSC": "com", "S-R": "mix", "GVC": "mix", "CMU": "mix", "DR": "mix", "TCCD": "mix", "ID-1": "mix", "ID-2": "mix", "MX": "mix", "UR": "mf", "EMPL": "ind", "ILM": "ind", "BPI": "ind", "IH": "ind", "LDR": "sf", "MDR": "mf", "HDR": "mf", "AT": "rural", "OSP": "open", "COS": "open", "FP": "open", "T-P": "open", "WASH": "open", "SCHOOL": "open", "TH": "mf", "RVC": "com", "L-2": "com", "L-3": "com", "SR1": "sf", "SR2": "sf", "SR3": "sf", "RX-1": "sf", "RX-2": "sf", "R-36": "sf", "ROAD": "other", "INC": "other" }[c.split(" ")[0]];
+  if (X) return X;
+  if (/^SB\d/.test(c)) return "com";
+  if (/^(PAD|PUD|PC|PCD|PRD|PR|PD|PDZ|SP|SPA|MPC|L-MPC|CMP|PDC|PDR|PDRM|PDI|SPC|TND|RUPD)(\b|-|$)/.test(b) || /^(SP|PAD)$/.test(b)) return "pud";
+  if (/^(DTC|DC|DB-?\d|DR-?\d|DD-?\d|DTB|CBD|MU|NMU|RMU|T\d|T3N|T4N|T5|WU|UC|TOD|GBC|HVC|CCD|BLVDD|MSED|OCR|C-E|MR-1\/CL)/.test(b) || /^MU-?\d?$/.test(b)) return "mix";
+  if (/^(OS|POS|NOS|NF|PL|PF|PF\/I|P|PI|PQP|PS|PK|PARK|CF|PUBLIC|OSR|OSC|GCO|S-?1|S-?2|PRC|IR|PLF|L)$/.test(b) || /^(OS-|PF-)/.test(b)) return "open";
+  if (/^(IND|I-?\d|I|M-?\d|M\d|LI|GI|HI|IP|IG|IL|IT|BP|EMP|CI-?\d|CI|CP|L-I|H-I|PI-\d|P-I|GID|LID|HID|CPI|AD-\d|IND-\d|PM|SI\d|RD-\d+|CI-B|IR?-?\d?)(\b|-|$)/.test(b) && !/^IR$/.test(b)) return "ind";
+  if (/^(R-?[2-6][A-Z]?|R[2-6]|RM|RM-|MF|MF-|RH-\d|MR|MR-|MH|MH-|RMH|R-MH|MHP|MHS|SMH|CMH|RVS|RVC|TR|R-4R|MFR|HR|HDR|MDR|RX-?\d|HO-?\d|NR-?\d|R-3R|SR\d|RMM|R2-|R3|R4|RCD|RM-?\d|R-2-5|CR-[45]|SDH)/.test(b) && !/^(SR-?\d{2,}|SR-0|SR-1|SR-2\.5|SR-2$)/.test(b)) return "mf";
+  if (/^(C-?\d|C\d|C|CC|CG|CN|CS|CH|CL|CO|C-O|C-S|GC|GO|NC|NO|RC|SC|LC|OC|O-?\d|O|RO|BG|BR|NOB|RS$|B-?\d|B|SB1|SB2A|CB-\d|CR$|VC|E|HC|HC-?\d|NB|GB|CSS|PCC-\d|RCC|CE)(\b|-|$)/.test(b)) return "com";
+  if (/^(AG|A-?\d|A|AR|AR-|RR|RR-|RU|RU-|RCU|GR|GR-|SR|SR-|SH|RH|RE|RE-|R-1-40|R1-?(43|54|70|72|144|175|190|300)|RU-?\d+|R1L-(70|175|2A)|ER|R-?144|R-36|RD|RD-|GA|RURAL|G|SR-\d)(\b|-|$)/.test(b)) return "rural";
+  if (/^(R1|R-1|R1L|RS|RS-|SF|SF-|SFR|R-?1|CR-[1-3]|R1-|RL|RU|R|SR1|RX|R-6|R-7|R-8|R-10|R-3\.5|R-4\b)/.test(b)) return "sf";
+  return "other";
+}
+const ZCLS = () => { const dk = isDark(); return {
+  sf: [T2("Single-family homes", "Viviendas unifamiliares"), dk ? "#d28e05" : "#f2a600"],
+  mf: [T2("Apartments, townhomes & manufactured homes", "Apartamentos, casas adosadas y prefabricadas"), dk ? "#e76624" : "#f47230"],
+  rural: [T2("Rural, ranch & farm", "Rural, ranchos y agrícola"), dk ? "#00a888" : "#00b894"],
+  com: [T2("Shops & offices", "Comercios y oficinas"), dk ? "#eb6263" : "#ec4647"],
+  mix: [T2("Mixed use & downtown", "Uso mixto y centro"), dk ? "#e24d8b" : "#ee7fac"],
+  ind: [T2("Industrial & employment", "Industrial y empleo"), dk ? "#9887ef" : "#6a4ce2"],
+  pud: [T2("Planned developments", "Desarrollos planificados"), dk ? "#338ced" : "#257de0"],
+  open: [T2("Parks, open space & public", "Parques, espacios abiertos y públicos"), dk ? "#0aac23" : "#008a17"],
+  other: [T2("Other / not zoned here", "Otro / sin zonificación aquí"), dk ? "#6b7178" : "#9aa0a6"] }; };
+const ZSUM = k => ({
+  sf: T2("Mostly detached houses, one main home per lot. Home businesses are usually allowed with limits; shops and apartment buildings usually aren't.", "Sobre todo casas independientes, una vivienda principal por lote. Los negocios en casa suelen permitirse con límites; los comercios y edificios de apartamentos normalmente no."),
+  mf: T2("Allows more than one home per lot: duplexes, apartments, townhomes or manufactured-home parks, depending on the district.", "Permite más de una vivienda por lote: dúplex, apartamentos, casas adosadas o parques de casas prefabricadas, según el distrito."),
+  rural: T2("Large lots for homes, farming and animals, usually about an acre or more per house.", "Lotes grandes para viviendas, agricultura y animales, normalmente un acre o más por casa."),
+  com: T2("Stores, restaurants, offices and services. Most commercial districts don't allow new homes, though some allow apartments above shops.", "Tiendas, restaurantes, oficinas y servicios. La mayoría de los distritos comerciales no permiten viviendas nuevas, aunque algunos permiten apartamentos sobre los comercios."),
+  mix: T2("A mix of homes, shops and offices, often with taller buildings and less parking, as in downtowns and town centers.", "Una mezcla de viviendas, comercios y oficinas, a menudo con edificios más altos y menos estacionamiento, como en los centros urbanos."),
+  ind: T2("Factories, warehouses, workshops, data centers and other employers. New homes generally aren't allowed.", "Fábricas, almacenes, talleres, centros de datos y otros empleadores. Por lo general no se permiten viviendas nuevas."),
+  pud: T2("A planned development (PAD, PUD, planned community or specific plan) with its own rules adopted for that project; check the project's approved plan, not just the base code.", "Un desarrollo planificado (PAD, PUD, comunidad planificada o plan específico) con sus propias reglas para ese proyecto; consulte el plan aprobado, no solo el código base."),
+  open: T2("Parks, preserves, schools, government buildings and other public uses.", "Parques, reservas, escuelas, edificios de gobierno y otros usos públicos."),
+  other: T2("This spot has no district on the published zoning map (for example a road, county land inside the city map, state land or a reservation).", "Este punto no tiene distrito en el mapa de zonificación publicado (por ejemplo una calle, terreno del condado, terreno estatal o una reserva).") })[k];
+function zLot(code) {   // "R1-6" usually means 6,000 square feet per home; "RU-43" about an acre
+  const c = (code || "").toUpperCase().replace(/^R-1-/, "R1-").split(/[ /(]/)[0], m = c.match(/^(R1L?|RS|SF|SFR|RE|RU|RR|R1)-?(\d+(?:\.\d+)?)(A|AC)?$/);
+  if (!m) return null; const n = +m[2];
+  if (m[3]) return n >= 1 ? T2(`about ${n} acre${n === 1 ? "" : "s"}`, `unos ${n} acres`) : null;
+  if (n < 4 || n > 400) return null; const sf = n * 1000;
+  return sf >= 40000 ? T2(`about ${(sf / 43560).toFixed(sf >= 87000 ? 0 : 1)} acre${sf >= 87000 ? "s" : ""} (${fmt(sf)} sq ft)`, `unos ${(sf / 43560).toFixed(1)} acres (${fmt(sf)} pies²)`) : T2(`${fmt(sf)} square feet`, `${fmt(sf)} pies cuadrados`);
+}
+const zPop = name => { const P = ((S.data.population || {}).cities || {})[name]; return P ? P.pop : ((S.data.cities.features.find(f => f.properties.name === name) || {}).properties || {}).pop; };
+function zRules(key) {   // what state housing law adds for this place
+  const Z = S.data.zoning || {}, L = Z.laws || {}, a = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
+  if (!key) return "";
+  if (key.startsWith("co:")) return `<p class="meta" style="margin:6px 0">${T2(`Unincorporated county land: since January 1, 2026, state law (${a(L.adu_county, "A.R.S. 11-810.01")}) requires counties to allow an attached and a detached accessory dwelling unit (casita) on lots where a house is allowed, except near military airports, near noisy airports and on tribal land.`, `Terreno no incorporado del condado: desde el 1 de enero de 2026, la ley estatal (${a(L.adu_county, "A.R.S. 11-810.01")}) exige que los condados permitan una unidad de vivienda accesoria (casita) adosada y otra independiente en los lotes donde se permite una casa, salvo cerca de aeropuertos militares, aeropuertos ruidosos y en tierras tribales.`)}</p>`;
+  const pop = zPop(key);
+  if (pop > 75000) return `<p class="meta" style="margin:6px 0">${T2(`${esc(key)} has more than 75,000 people, so state law applies: it must allow at least one attached and one detached accessory dwelling unit (casita) on lots where a house is allowed (${a(L.adu_city, "A.R.S. 9-461.18")}), and since January 1, 2026, duplexes, triplexes, fourplexes and townhouses in some single-family areas, including near downtown (${a(L.middle, "HB 2721, 2024")}).`, `${esc(key)} tiene más de 75,000 habitantes, así que aplica la ley estatal: debe permitir al menos una unidad de vivienda accesoria (casita) adosada y otra independiente en los lotes donde se permite una casa (${a(L.adu_city, "A.R.S. 9-461.18")}) y, desde el 1 de enero de 2026, dúplex, tríplex, cuádruplex y casas adosadas en algunas zonas unifamiliares, incluso cerca del centro (${a(L.middle, "HB 2721, 2024")}).`)}</p>`;
+  return `<p class="meta" style="margin:6px 0">${T2(`The state casita (ADU) and middle-housing mandates apply to cities of more than 75,000 people; ${esc(key)} sets its own rules for these in its zoning code.`, `Las leyes estatales sobre casitas (ADU) y vivienda intermedia aplican a ciudades de más de 75,000 habitantes; ${esc(key)} fija sus propias reglas en su código de zonificación.`)}</p>`;
+}
+function zCodeLink(key) {
+  const Z = S.data.zoning || {}, c = (Z.codes || {})[key], nm = key.startsWith("co:") ? key.slice(3) + T2(" County", " (condado)") : key;
+  if (c) return `<a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(nm)}: ${esc(c.t)}</a>`;
+  const lg = S.data.localgov || {}, web = key.startsWith("co:") ? ((lg.counties || {})[key.slice(3)] || {}).website : ((lg.cities || {})[key] || {}).website;
+  return `${web ? `<a href="${esc(web)}" target="_blank" rel="noopener">${esc(nm)} ${T2("website", "sitio web")}</a> · ` : esc(nm) + ": "}${T2("its code is in the", "su código está en las bibliotecas")} <a href="${esc((Z.libraries || {}).municode || "https://library.municode.com/az")}" target="_blank" rel="noopener">Municode</a> ${T2("or", "o")} <a href="${esc((Z.libraries || {}).amlegal || "https://codelibrary.amlegal.com/regions/az")}" target="_blank" rel="noopener">American Legal</a> ${T2("libraries", "")}`;
+}
+const zKey = w => w.city ? w.city.properties.name : w.co ? "co:" + w.co.properties.name : null;
+const zSvcs = key => ((S.data.zoning || {}).services || []).filter(s => s.juris.includes(key));
+const zIn = (e, la, lo) => e && lo >= e[0] - .01 && lo <= e[2] + .01 && la >= e[1] - .01 && la <= e[3] + .01;
+async function zFetch(u, ms = 15000) { const ac = new AbortController(), t = setTimeout(() => ac.abort(), ms);
+  try { const r = await fetch(u, { signal: ac.signal }); if (!r.ok) throw new Error(r.status); const j = await r.json(); if (j.error) throw new Error(j.error.message || "service error"); return j; } finally { clearTimeout(t); } }
+function zRead(s, a) {
+  const dv = (f, v) => v == null ? "" : String(((s.dom || {})[f] || {})[String(v)] ?? v).trim();
+  let code = s.code ? dv(s.code, a[s.code]) : ""; if (s.codeSplit) code = code.split(s.codeSplit)[0].trim();
+  const desc = s.desc ? dv(s.desc, a[s.desc]) : "", under = s.under ? dv(s.under, a[s.under]) : "", label = s.label ? dv(s.label, a[s.label]) : "", gen = s.gen ? dv(s.gen, a[s.gen]) : "";
+  let jur = null; if (s.jfield) { const m = String(a[s.jfield] || "").trim().split(" ").pop(); jur = (s.jmap || {})[m] || null; }
+  const cls = zClass(under && /^(PAD|PUD|PC)\b/i.test(code) ? under : code, under ? "" : desc, gen);
+  return { code: code || desc, label: label && label !== code ? label : "", desc: desc && desc !== code ? desc : "", under, cls, jur, name2: s.name2 ? dv(s.name2, a[s.name2]) : "" };
+}
+async function zoneAt(lat, lon, w) {
+  const Z = await needAsync("zoning"), key = zKey(w);
+  if (w.tribal && !w.city) return { key, tribal: w.tribal.properties.name };
+  const svcs = (Z.services || []).filter(s => zIn(s.ext, lat, lon) && s.juris.includes(key));
+  if (!svcs.length) return { key, none: true };
+  let err = false;
+  for (const s of svcs) {
+    try { const j = await zFetch(`${s.url}/query?where=${encodeURIComponent(s.where || "1=1")}&geometry=${lon},${lat}&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&f=json`);
+      const f = (j.features || []).map(x => zRead(s, x.attributes)).find(r => r.code || r.desc); if (f) return { key: f.jur || key, s, z: f }; } catch (e) { err = true; }
+  }
+  return { key, s: svcs[0], miss: true, err };
+}
+function zCardHTML(r, compact) {
+  const C = ZCLS(), nm = k => k && k.startsWith("co:") ? T2(`unincorporated ${k.slice(3)} County`, `condado de ${k.slice(3)} (no incorporado)`) : esc(k || "");
+  if (!r || !r.key) return `<p class="meta">${T2("No zoning information for this spot.", "No hay información de zonificación para este punto.")}</p>`;
+  if (r.tribal) return `<p class="meta" style="margin:0">${T2(`${esc(r.tribal)}: land use on tribal land is set by the tribe, not by the state, county or city.`, `${esc(r.tribal)}: el uso del suelo en tierras tribales lo decide la tribu, no el estado, el condado ni la ciudad.`)}</p>`;
+  let h = "";
+  if (r.z) { const z = r.z, c = C[z.cls] || C.other, lot = z.cls === "sf" || z.cls === "rural" ? zLot(z.code) : null;
+    h += `<div class="zhead"><span class="zsw" style="background:${c[1]}"></span><b>${esc(z.code)}</b>${z.desc ? ` · ${esc(z.desc)}` : ""}</div>
+      <div class="meta" style="margin:2px 0 4px">${esc(c[0])}${z.label ? ` · ${T2("full designation", "designación completa")} <b>${esc(z.label)}</b>` : ""}${z.under ? ` · ${T2("underlying zoning", "zonificación base")} <b>${esc(z.under)}</b>` : ""}${z.name2 ? ` · ${esc(z.name2)}` : ""} · ${nm(r.key)}</div>
+      ${compact ? "" : `<p style="margin:4px 0">${ZSUM(z.cls)}</p>`}${lot ? `<p class="meta" style="margin:4px 0">${T2(`In most Arizona codes the number in ${esc(z.code)} is the minimum lot size per home: ${lot}. Check the code for the exact figure.`, `En la mayoría de los códigos de Arizona, el número en ${esc(z.code)} es el tamaño mínimo de lote por vivienda: ${lot}. Confirme la cifra en el código.`)}</p>` : ""}`; }
+  else if (r.none) h += `<p class="meta" style="margin:0 0 4px">${T2(`${r.key && r.key.startsWith("co:") ? "This county" : esc(r.key)} doesn't publish a zoning map service that this map can read; its zoning code is linked below, and its planning department can tell you a property's zoning.`, `${r.key && r.key.startsWith("co:") ? "Este condado" : esc(r.key)} no publica un servicio de mapa de zonificación que este mapa pueda leer; abajo está su código, y su departamento de planificación puede indicarle la zonificación de una propiedad.`)}</p>`;
+  else h += `<p class="meta" style="margin:0 0 4px">${r.err ? T2(`${esc(r.s.name)}'s zoning map didn't respond; try again in a moment.`, `El mapa de zonificación de ${esc(r.s.name)} no respondió; inténtelo de nuevo.`) : T2("No zoning district found at this exact spot (it may be a street or right-of-way).", "No se encontró un distrito de zonificación en este punto exacto (puede ser una calle).")}</p>`;
+  if (!compact) h += zRules(r.key);
+  h += `<p class="note" style="margin:4px 0 0">${T2("Zoning code", "Código de zonificación")}: ${zCodeLink(r.key)}.${r.s ? ` ${T2(`Map: ${esc(r.s.name)}'s public zoning map, read live.`, `Mapa: el mapa público de zonificación de ${esc(r.s.name)}, consultado en vivo.`)}` : ""} ${T2("Overlays, conditions and recent rezonings can change what's allowed; confirm with the planning department before you buy, build or apply.", "Las superposiciones, condiciones y rezonificaciones recientes pueden cambiar lo permitido; confirme con el departamento de planificación antes de comprar, construir o solicitar.")}</p>`;
+  return h;
+}
+
+// ---------- the zoning map layer: polygons fetched tile by tile from each service in view, coloured by kind of district ----------
+S.zon = { got: new Set(), ids: new Set(), busy: 0, q: [] };
+function zLegend() { const el = $("zonLeg"); if (!el) return; const C = ZCLS();
+  el.innerHTML = ["sf", "mf", "rural", "pud", "mix", "com", "ind", "open"].map(k => `<span><i style="background:${C[k][1]}"></i>${esc(C[k][0])}</span>`).join(""); }
+function zStyle(f) { const C = ZCLS(), k = f.properties._c || "other"; return { color: isDark() ? "#11161b" : "#fff", weight: .6, fillColor: (C[k] || C.other)[1], fillOpacity: k === "other" ? .15 : .5 }; }
+function zStatus(t) { const el = $("zonSt"); if (el) el.textContent = t; }
+function zoningSync() {
+  if (!on("zoning")) { if (S.layers.zoning) S.layers.zoning.remove(); zStatus(""); return; }
+  if (!S.data.zoning) { zStatus(T2("loading…", "cargando…")); needAsync("zoning").then(() => zoningSync()); return; }
+  if (!map.getPane("zonp")) map.createPane("zonp").style.zIndex = 410;
+  if (!S.zonR) S.zonR = L.canvas({ pane: "zonp", padding: .2 });
+  if (!S.layers.zoning) S.layers.zoning = L.layerGroup();
+  S.layers.zoning.addTo(map); zLegend();
+  if (!S.zonMove) { S.zonMove = true; map.on("moveend", () => { clearTimeout(S.zonT); S.zonT = setTimeout(() => on("zoning") && zoningSync(), 250); }); }
+  if (S.zon.ids.size > 60000 && !S.zon.busy) { S.layers.zoning.clearLayers(); S.zon.ids.clear(); S.zon.got.clear(); }   // a long session of panning: start over rather than hold everything
+  const z = map.getZoom(), B = map.getBounds();
+  if (z < 13) { S.layers.zoning.remove(); zStatus(T2("zoom in to street level to see it", "acérquese a nivel de calle para verla")); return; }
+  const svcs = S.data.zoning.services.filter(s => s.ext[0] < B.getEast() && s.ext[2] > B.getWest() && s.ext[1] < B.getNorth() && s.ext[3] > B.getSouth());
+  if (!svcs.length) { zStatus(T2("no zoning map is published for this area", "no hay mapa de zonificación publicado para esta zona")); return; }
+  const t2x = (lo, zz) => Math.floor((lo + 180) / 360 * 2 ** zz), t2y = (la, zz) => Math.floor((1 - Math.log(Math.tan(la * Math.PI / 180) + 1 / Math.cos(la * Math.PI / 180)) / Math.PI) / 2 * 2 ** zz);
+  const x2lo = (x, zz) => x / 2 ** zz * 360 - 180, y2la = (y, zz) => { const n = Math.PI - 2 * Math.PI * y / 2 ** zz; return 180 / Math.PI * Math.atan(.5 * (Math.exp(n) - Math.exp(-n))); };
+  let want = 0;
+  for (const s of svcs) {
+    const zz = Math.max(13, s.minZ || 13); if (z < zz) continue;
+    const x0 = t2x(Math.max(B.getWest(), s.ext[0]), zz), x1 = t2x(Math.min(B.getEast(), s.ext[2]), zz), y0 = t2y(Math.min(B.getNorth(), s.ext[3]), zz), y1 = t2y(Math.max(B.getSouth(), s.ext[1]), zz);
+    if ((x1 - x0 + 1) * (y1 - y0 + 1) > 40) continue;
+    for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) { const k = `${s.id}/${zz}/${x}/${y}`; if (S.zon.got.has(k)) continue; S.zon.got.add(k); want++;
+      S.zon.q.push({ s, k, bb: [x2lo(x, zz), y2la(y + 1, zz), x2lo(x + 1, zz), y2la(y, zz)], off: 180 / 256 / 2 ** zz }); }
+  }
+  zPump(); if (!want && !S.zon.busy) zStatus(T2(`${fmt(S.zon.ids.size)} districts drawn`, `${fmt(S.zon.ids.size)} distritos dibujados`));
+}
+function zPump() {
+  while (S.zon.busy < 6 && S.zon.q.length) { const t = S.zon.q.shift(); S.zon.busy++; zStatus(T2("loading…", "cargando…"));
+    const s = t.s, fl = [s.oid, s.code, s.desc, s.gen, s.label, s.under, s.jfield].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(",");
+    zFetch(`${s.url}/query?where=${encodeURIComponent(s.where || "1=1")}&geometry=${t.bb.map(v => v.toFixed(6)).join(",")}&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=${encodeURIComponent(fl)}&returnGeometry=true&outSR=4326&geometryPrecision=6&maxAllowableOffset=${t.off.toFixed(8)}&f=${s.fmt === "json" ? "json" : "geojson"}`, 25000)
+      .then(fc => { if (s.fmt === "json") fc = esriToGeo(fc, s.oid); const fid = f => { if (f.id != null) return s.id + ":" + f.id; let c = f.geometry.coordinates, n = 0; while (Array.isArray(c[0])) { n += c.length; c = c[0]; }   // no object id: the first vertex, size and code identify it
+          return s.id + ":" + c.map(v => v.toFixed(6)).join(",") + ":" + n + ":" + JSON.stringify(f.properties || {}); };
+        const F = (fc.features || []).filter(f => f.geometry && f.geometry.coordinates && !S.zon.ids.has(f._k = fid(f)));
+        F.forEach(f => { S.zon.ids.add(f._k); const r = zRead(s, f.properties || {}); f.properties = { _c: r.cls, _r: r, _s: s.id }; });
+        if (F.length && on("zoning")) L.geoJSON({ type: "FeatureCollection", features: F }, { renderer: S.zonR, pane: "zonp", style: zStyle,
+          onEachFeature: (f, l) => { const r = f.properties._r; l.bindTooltip(`<b>${esc(r.code || "–")}</b> · ${esc((ZCLS()[r.cls] || ZCLS().other)[0])}${r.desc ? `<br><span style="opacity:.8">${esc(r.desc)}</span>` : ""}`, { sticky: true, direction: "top", offset: [0, -6] });
+            l.on("click", e => { L.DomEvent.stopPropagation(e); const ll = e.latlng, w = whereIs(ll.lat, ll.lng), sv = S.data.zoning.services.find(x => x.id === f.properties._s);
+              L.popup({ maxWidth: 320, className: "icpop" }).setLatLng(ll).setContent(`<div class="ic zpop">${zCardHTML({ key: r.jur || zKey(w), s: sv, z: r })}</div>`).openOn(map); }); } }).addTo(S.layers.zoning); })
+      .catch(() => { S.zon.got.delete(t.k); S.zon.failed = (S.zon.failed || 0) + 1; })
+      .finally(() => { S.zon.busy--; if (S.zon.q.length) zPump(); else if (!S.zon.busy) zStatus(S.zon.ids.size ? T2(`${fmt(S.zon.ids.size)} districts drawn`, `${fmt(S.zon.ids.size)} distritos dibujados`) : S.zon.failed ? T2("the zoning map didn't respond", "el mapa de zonificación no respondió") : T2("none in view", "ninguno a la vista")); });
+  }
+}
+function esriToGeo(j, oid) {   // Esri JSON polygons (clockwise outer rings, counter-clockwise holes) to GeoJSON
+  const cw = r => { let a = 0; for (let i = 0; i < r.length - 1; i++) a += (r[i + 1][0] - r[i][0]) * (r[i + 1][1] + r[i][1]); return a > 0; };
+  return { type: "FeatureCollection", features: (j.features || []).filter(f => f.geometry && f.geometry.rings).map(f => { const P = [];
+    for (const r of f.geometry.rings) { if (cw(r) || !P.length) P.push([r]); else P[P.length - 1].push(r); }
+    return { type: "Feature", id: oid ? f.attributes[oid] : undefined, properties: f.attributes, geometry: { type: "MultiPolygon", coordinates: P } }; }) };
+}
+function zRestyle() { if (S.layers.zoning) S.layers.zoning.eachLayer(g => g.setStyle && g.setStyle(zStyle)); zLegend(); }
+
+// ---------- the Zoning tab of a district or county, and the zoning section of a city ----------
+function zoningTab(lv, d, i, p) {
+  if (!S.data.zoning) { need("zoning"); return `<h3>${T2("Zoning", "Zonificación")}</h3><p class="meta">${T2("Loading…", "Cargando…")}</p>`; }
+  const C = i.cities || [], CO = lv === "co" ? [p.name] : (i.counties || []).map(c => c.name);
+  const row = key => { const sv = zSvcs(key).length; return `<li><span><b>${esc(key.startsWith("co:") ? key.slice(3) + T2(" County (unincorporated areas)", " (zonas no incorporadas del condado)") : key)}</b>
+    <span class="meta" style="display:block">${zCodeLink(key)}</span><span class="meta" style="display:block">${sv ? "🗺 " + T2("zoning map on this map", "mapa de zonificación en este mapa") : T2("no public zoning map service", "sin servicio público de mapa de zonificación")}${!key.startsWith("co:") && zPop(key) > 75000 ? " · " + T2("state casita (ADU) and middle-housing rules apply", "aplican las leyes estatales de casitas y vivienda intermedia") : ""}</span></span></li>`; };
+  const cities = C.map(c => c.name).filter((v, k, a) => a.indexOf(v) === k);
+  return `<h3>${T2("Zoning", "Zonificación")}</h3>
+    <p class="meta" style="margin:4px 0 8px">${T2("Zoning is set by each city or town, and by the county outside them. Turn on the zoning map (button below or Map layers › Zoning) and zoom in to a street to see each property's district; search an address to see its zoning, what that district allows and the rules that apply.", "La zonificación la fija cada ciudad o pueblo, y el condado fuera de ellos. Active el mapa de zonificación y acérquese a una calle para ver el distrito de cada propiedad; busque una dirección para ver su zonificación y lo que permite.")}</p>
+    <button class="pbtn" data-tabl="zoning" aria-pressed="${on("zoning")}">${T2("Show zoning on the map", "Mostrar zonificación en el mapa")}</button>
+    ${cities.length ? `<div style="font-weight:600;font-size:14px;margin-top:12px">${T2("Cities and towns", "Ciudades y pueblos")}</div><ul class="l">${cities.map(row).join("")}</ul>` : ""}
+    <div style="font-weight:600;font-size:14px;margin-top:12px">${T2("Counties", "Condados")}</div><ul class="l">${CO.map(c => row("co:" + c)).join("")}</ul>
+    <div style="font-weight:600;font-size:14px;margin-top:12px">${T2("State housing laws", "Leyes estatales de vivienda")}</div>
+    <p class="meta" style="margin:4px 0">${T2(`Cities of more than 75,000 people must allow casitas (accessory dwelling units) on lots where a house is allowed (2024, <a href="${esc(S.data.zoning.laws.adu_city)}" target="_blank" rel="noopener">A.R.S. 9-461.18</a>) and, since January 1, 2026, duplexes to fourplexes and townhouses in some single-family areas (<a href="${esc(S.data.zoning.laws.middle)}" target="_blank" rel="noopener">HB 2721</a>). Counties must allow casitas too since January 1, 2026 (<a href="${esc(S.data.zoning.laws.adu_county)}" target="_blank" rel="noopener">A.R.S. 11-810.01</a>).`, `Las ciudades de más de 75,000 habitantes deben permitir casitas (unidades de vivienda accesorias) en los lotes donde se permite una casa (2024, A.R.S. 9-461.18) y, desde el 1 de enero de 2026, dúplex a cuádruplex y casas adosadas en algunas zonas unifamiliares (HB 2721). Los condados también deben permitir casitas desde el 1 de enero de 2026 (A.R.S. 11-810.01).`)}</p>
+    <p class="note">${T2("Zoning maps come straight from each city's or county's public GIS service and can lag recent rezonings. Codes: city and county code publishers.", "Los mapas de zonificación vienen directamente del servicio GIS público de cada ciudad o condado y pueden ir atrasados respecto a rezonificaciones recientes.")}</p>`;
+}
+function cityZoning(name) {
+  if (!S.data.zoning) { need("zoning"); return ""; }
+  const sv = zSvcs(name).length;
+  return `<h3>${T2("Zoning", "Zonificación")}</h3><p class="meta" style="margin:4px 0">${zCodeLink(name)}</p>
+    ${sv ? `<p class="meta" style="margin:4px 0">🗺 ${T2(`${esc(name)} publishes its zoning map; turn it on and zoom in to a street to see each property's district.`, `${esc(name)} publica su mapa de zonificación; actívelo y acérquese a una calle para ver el distrito de cada propiedad.`)}</p><button class="pbtn" data-tabl="zoning" aria-pressed="${on("zoning")}">${T2("Show zoning on the map", "Mostrar zonificación en el mapa")}</button>`
+      : `<p class="meta" style="margin:4px 0">${T2(`${esc(name)} doesn't publish a zoning map service this map can read; ask its planning department for a property's zoning.`, `${esc(name)} no publica un servicio de mapa de zonificación que este mapa pueda leer.`)}</p>`}${zRules(name)}`;
+}
+
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-tabl]"); if (!b || b.onclick) return;
+  const ls = TABLAYERS[b.dataset.tabl]; if (!ls) return; const anyOn = ls.some(on); setTabLayers(ls, !anyOn); applyLayers(); });
+map.on("overlayadd zoomend", () => { if (on("zoning") && map.getZoom() < 13 && !S.zonHint) { S.zonHint = true; toast(T2("Zoning is on: zoom in to a street (or search an address) to see it", "Zonificación activada: acérquese a una calle o busque una dirección")); } });
+// ---------- asking about zoning: "What's the zoning at 123 Main St, Mesa?", "Can I build a casita in Tempe?" ----------
+async function answerZoning(raw) {
+  const q = raw.toLowerCase();
+  if (!/\bzon(ing|ed|e)\b|zonificaci|\badus?\b|casita|accessory dwelling|granny flat|guest house|duplex|middle housing/.test(q)) return false;
+  await needAsync("zoning");
+  const A = resolveArea(q);
+  if (A && (A.lv === "city" || A.lv === "co") && !/\d{2,}/.test(q)) { const key = A.lv === "city" ? A.name : "co:" + A.name.replace(/ County$/, "");
+    const tmp = document.createElement("div"); tmp.innerHTML = (A.lv === "city" ? `${zCodeLink(key)}. ` : "") + zRules(key);
+    S.ansSrc = T2("From state law and the city's or county's zoning code.", "De la ley estatal y del código de zonificación."); speakBox(tmp.textContent.replace(/\s+/g, " ").trim(), null); return true; }
+  const pt = await placeFromQ(q); if (!pt) { speakBox(tellWhere(), null); return true; }
+  const w = whereIs(pt.lat, pt.lon), r = await zoneAt(pt.lat, pt.lon, w), C = ZCLS();
+  let say;
+  if (r.z) say = T2(`At ${pt.label}, the zoning is ${r.z.code}${r.z.desc ? ` (${r.z.desc})` : ""}: ${C[r.z.cls][0].toLowerCase()}. ${ZSUM(r.z.cls)}`, `En ${pt.label}, la zonificación es ${r.z.code}${r.z.desc ? ` (${r.z.desc})` : ""}: ${C[r.z.cls][0].toLowerCase()}. ${ZSUM(r.z.cls)}`);
+  else { const tmp = document.createElement("div"); tmp.innerHTML = zCardHTML(r, true); say = T2(`At ${pt.label}: `, `En ${pt.label}: `) + tmp.textContent.replace(/\s+/g, " ").trim(); }
+  const tmp = document.createElement("div"); tmp.innerHTML = zRules(r.key); say += " " + tmp.textContent.replace(/\s+/g, " ").trim();
+  S.ansSrc = r.s ? T2(`From ${r.s.name}'s public zoning map, read live, and state law. Confirm with the planning department.`, `Del mapa público de zonificación de ${r.s.name}, consultado en vivo, y de la ley estatal.`) : T2("From state law and the zoning code.", "De la ley estatal y del código de zonificación.");
+  speakBox(say, null); return true;
+}
+
 // ---------- the Tools menu ----------
 function closeTools() { const d = $("toolsMenu"); if (d) d.open = false; }
 $("toolsMenu").querySelector("div").addEventListener("click", e => { const b = e.target.closest("[data-tool]"); if (b) runTool(b.dataset.tool); });
-function runTool(t) { closeTools(); if (t === "pcttable") return openPctTable(); if (t === "notesmap") return openNotesMap(); if (t === "whatsnew") return openWhatsNew();
+function runTool(t) { closeTools(); if (t === "pcttable") return openPctTable(); if (t === "zoningmap") { const i = document.querySelector("#layers input[data-l=zoning]"); i.checked = true; applyLayers(); if (map.getZoom() < 13) toast(T2("Zoning is on: zoom in to a street (or search an address) to see it", "Zonificación activada: acérquese a una calle o busque una dirección")); return; } if (t === "notesmap") return openNotesMap(); if (t === "whatsnew") return openWhatsNew();
   if (t === "qr") openQR(location.href.split("#")[0].replace(/[?&]embed=1/, "") + (location.hash || ""), S.city || (S.sel ? dname(S.sel[0], feat(S.sel[0], S.sel[1]).properties) : T2("Arizona district map", "Mapa de distritos de Arizona")));
   if (t === "changes") openChanges(); if (t === "digest") openDigest(); if (t === "pcompare") openPlaceCompare(); if (t === "fresh") openFreshness();
   if (t === "collection") openCollectionMaker(); if (t === "annotate") startAnnotate(); if (t === "offline") openOffline(); if (t === "a11y") runA11yAudit();

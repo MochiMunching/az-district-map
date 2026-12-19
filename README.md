@@ -403,6 +403,25 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - **All precincts table:** Tools › All precincts table — search, filter by county, sort, download, click through; only
   the visible rows are drawn, so it scrolls smoothly.
 - **What's new:** a card on the Home page lists recent features until dismissed (also Tools › What's new in the app).
+
+### Round 10: zoning
+- **Zoning map layer** (Map layers › Land use & zoning › Zoning): zoom in to street level and each property's zoning
+  district is drawn, coloured by kind (single-family, multifamily, rural, planned, mixed use, commercial, industrial, public
+  and open space), with the code on hover and a summary on click. Polygons come live from the public zoning map services
+  of 39 publishers covering 44 cities, towns and counties (Phoenix, Tucson and the rest of Pima County, Mesa, Gilbert,
+  Tempe, Scottsdale, Glendale, Peoria, Surprise, Buckeye, Avondale, Queen Creek, Flagstaff, Yuma, Prescott, Prescott Valley,
+  Kingman, Casa Grande and more, plus unincorporated Maricopa, Pima, Yavapai, Coconino, Navajo and Cochise counties),
+  listed in `data/zoning.json`.
+- **Zoning at an address:** the address card shows the district (e.g. R1-6), what it allows in plain language, the usual
+  minimum lot size the code implies, the state casita (ADU) and middle-housing rules that apply there, and a link to the
+  zoning code.
+- **Zoning codes:** every city profile and a new Zoning tab on districts and counties link to the zoning ordinance of
+  each city, town and county (or the city's website and the Municode / American Legal libraries where no direct link was
+  found), say whether a zoning map is available, and summarise the state housing laws: A.R.S. 9-461.18 (casitas in cities
+  over 75,000), HB 2721 (middle housing, from January 1, 2026) and A.R.S. 11-810.01 (county casitas, from January 1, 2026).
+- **Questions:** "Can I build a casita in Tempe?" and "What's the zoning at 123 Main St, Mesa?" are answered.
+- Chandler, Goodyear, Lake Havasu City, Bullhead City, Apache Junction, Maricopa (city), Pinal County and others don't
+  publish a zoning map service this map can read; they get code links only.
 - **Rank summary:** "Copy summary" in the Rank table copies a short written summary (top three, bottom three, middle
   value) with a link to that ranking.
 - **Representatives in Spanish, and for all saved places:** the representatives card has an Español / English switch
