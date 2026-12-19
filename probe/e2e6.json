@@ -1,23 +1,15 @@
 {
- "flood_phx": "47 flood areas",
- "flood_phx tips": [
-  "Moderate risk (0.2% a year) \u00b7 FEMA zone X"
- ],
- "flood_tucson": "307 flood areas",
- "flood_tucson tips": [
-  "High risk (1% a year) \u00b7 FEMA zone AE"
- ],
- "parcels_phx": "zoom in close to a street to see lot lines",
+ "parcels_phx zoom": 16.5,
+ "parcels_phx": "2,073 lots",
  "parcels_phx tips": [
-  "LD 5 \u00b7 239,088 people"
+  "Parcel 111-34-076\n11,303 sq ft\nSIMMS ADDITION PORTION OF BLK 1 & 2 REPLAT"
  ],
- "parcels_tucson": "zoom in close to a street to see lot lines",
+ "parcels_tucson zoom": 16.5,
+ "parcels_tucson": "1,057 lots",
  "parcels_tucson tips": [
-  "LD 20 \u00b7 238,486 people"
+  "Parcel 11504495A\n25,903 sq ft",
+  "Parcel 12404086D\n18.75 acres"
  ],
- "build Phoenix Roosevelt": "2. The lot Lot: 10,150 sq ft (0.23 acre) \u00b7 built 1906 \u00b7 parcel 111-32-024 Lot size from the the Maricopa County Assessor's parcel map. Subdivision: KENILWORTH BLKS 7-14. A homeowners association or recorded deed restrictions (CC&Rs) can limit casitas, sheds and rentals more than zoning does; check them too. 3. Flood risk Moderate risk (0.2% a year) \u00b7 FEMA zone X. Outside the high-risk area; flood insurance is optional but often inexpensive. From FEMA's National Flood Hazard Layer. County flood control districts may map more washes. 4. Overlay districts Infill incentive district. Optional relaxed standards (parking, setbacks, height) to encourage building on vacant or underused lots. Special planning district or overlay: Roosevelt Neighborhood SPD. An area plan, specific plan or overlay tha",
- "build Tucson": "2. The lot Lot: 19 acres (816,612 sq ft) \u00b7 parcel 12404086D Lot size from the Pima County's parcel map. Subdivision: OLIVE HILL / UNIVERSITY TERRACE. A homeowners association or recorded deed restrictions (CC&Rs) can limit casitas, sheds and rentals more than zoning does; check them too. 3. Flood risk Minimal risk \u00b7 FEMA zone X. Outside the mapped flood areas. Desert storms can still flood streets and washes. From FEMA's National Flood Hazard Layer. County flood control districts may map more washes. 4. Overlay districts \u26a0 Military or airport area: the state casita laws let cities and counties restrict casitas near military airports and some other airports, so check with the planning desk before planning one. Military base or airport area: Davis-Monthan AFB vicinity. Near a military base o",
- "build Prescott": "2. The lot Lot size isn't available here (Maricopa and Pima county parcels are covered). Subdivision: PRESCOTT ORIGINAL TOWNSITE \u00b7 recorded plat \u2197. A homeowners association or recorded deed restrictions (CC&Rs) can limit casitas, sheds and rentals more than zoning does; check them too. 3. Flood risk Minimal risk \u00b7 FEMA zone X. Outside the mapped flood areas. Desert storms can still flood streets and washes. From FEMA's National Flood Hazard Layer. County flood control districts may map more washes. 4. Overlay districts None found here (only some cities publish overlays). 5. General plan Not covered by the statewide general plan compilation. 6. Zoning cases on this spot None on record (Phoenix, Tucson, Gilbert and unincorporated Maricopa County publish cases). A starting point, not a permit",
- "build Phoenix wash": "2. The lot Lot: 64 acres (2,789,800 sq ft) \u00b7 built 1997 \u00b7 parcel 103-08-211 Lot size from the the Maricopa County Assessor's parcel map. Subdivision: MARYVALE SPORTS FACILITY. A homeowners association or recorded deed restrictions (CC&Rs) can limit casitas, sheds and rentals more than zoning does; check them too. 3. Flood risk Moderate risk (0.2% a year) \u00b7 FEMA zone X. Outside the high-risk area; flood insurance is optional but often inexpensive. From FEMA's National Flood Hazard Layer. County flood control districts may map more washes. 4. Overlay districts None found here (only some cities publish overlays). 5. General plan Future land use: Parks/Open Space - Publicly Owned (Parks, open space & public). This differs from today's zoning, so a rezoning toward the plan's use could be suppor",
+ "build Phoenix Roosevelt": "2. The lot Lot: 10,150 sq ft (0.23 acre) \u00b7 built 1906 \u00b7 parcel 111-32-024 Lot size from the Maricopa County Assessor's parcel map. Subdivision: KENILWORTH BLKS 7-14. A homeowners association or recorded deed restrictions (CC&Rs) can limit casitas, sheds and rentals more than zoning does; check them too. 3. Flood risk Moderate risk (0.2% a year) \u00b7 FEMA zone X. Outside the high-risk area; flood insurance is optional but often inexpensive. From FEMA's National Flood Hazard Layer. County flood control districts may map more washes. 4. Overlay districts Special planning district or overlay: Roosevelt Neighborhood SPD. An area plan, specific plan or overlay that adds its own rules on top of the base zoning. Historic preservation: Roosevelt Historic District \u00b7 Roosevelt Multiple Resource Area \u00b7 L",
  "errors": []
 }
