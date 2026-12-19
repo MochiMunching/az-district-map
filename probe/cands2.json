@@ -1,0 +1,119 @@
+[
+{
+"url": "https://maps.phoenix.gov/pub/rest/services/Public/Zoning/MapServer/0"
+},
+{
+"url": "https://gis.tucsonaz.gov/public/rest/services/PublicMaps/Zoning/MapServer/31"
+},
+{
+"url": "https://gis.maricopa.gov/arcgis/rest/services/PND/PlanNet/MapServer/11"
+},
+{
+"url": "https://gis.peoriaaz.gov/arcgis/rest/services/CD/Peoria_Zoning/MapServer/20"
+},
+{
+"url": "https://maps.scottsdaleaz.gov/arcgis/rest/services/OpenData/MapServer/24"
+},
+{
+"url": "https://services1.arcgis.com/JLuzSHjNrLL4Okwb/arcgis/rest/services/Gilbert_Zoning/FeatureServer/0"
+},
+{
+"url": "https://maps.gilbertaz.gov/arcgis/rest/services/OD/Growth_Development_Maps_1/MapServer/8"
+},
+{
+"url": "https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/zoning_districts/FeatureServer/0"
+},
+{
+"url": "https://services1.arcgis.com/9fVTQQSiODPjLUTa/arcgis/rest/services/Glendale_Zoning/FeatureServer/0"
+},
+{
+"url": "https://services.arcgis.com/rAkRDX3xCHZjZTGW/arcgis/rest/services/Surprise_Zoning/FeatureServer/0"
+},
+{
+"url": "https://services1.arcgis.com/sixrqw8b8BHDvWq2/arcgis/rest/services/Zoning/FeatureServer/0"
+},
+{
+"url": "https://services1.arcgis.com/t16ZiY9Utsg4bsyA/arcgis/rest/services/Queen_Creek_Zoning_Districts/FeatureServer/0"
+},
+{
+"url": "https://gis.casagrandeaz.gov/arcgis/rest/services/Planning/Zoning/FeatureServer/0"
+},
+{
+"url": "https://services6.arcgis.com/CNNo1rxoi1NqCYkY/arcgis/rest/services/ZoningRegulatedUse_20260923/FeatureServer/0"
+},
+{
+"url": "https://services7.arcgis.com/9nxU5UZJKjZetQ16/arcgis/rest/services/Kingman_Zoning_Districts_2026_Updated_Dec26/FeatureServer/0"
+},
+{
+"url": "https://mcgis.mohave.gov/arcgis/rest/services/CoKgm_Zoning/MapServer/1"
+},
+{
+"url": "https://services5.arcgis.com/A6QJYdVM7iLWspvE/arcgis/rest/services/Prescott_Zoning_Public/FeatureServer/4"
+},
+{
+"url": "https://services1.arcgis.com/BajuNXbtZNiBKFkx/ArcGIS/rest/services/CountyZoning/FeatureServer/1"
+},
+{
+"url": "https://services1.arcgis.com/Rlvx5g8pKeK13apH/arcgis/rest/services/County_Zoning/FeatureServer/0"
+},
+{
+"url": "https://services.arcgis.com/cghC2lEIpJ2TRrs5/arcgis/rest/services/Zoning/FeatureServer/0"
+},
+{
+"url": "https://services.arcgis.com/NxZdAmj8rBzdRpTr/arcgis/rest/services/PV_ZONING/FeatureServer/3"
+},
+{
+"url": "https://services1.arcgis.com/MdyCMZnX1raZ7TS3/arcgis/rest/services/Fountain_Hills_Zoning/FeatureServer/0"
+},
+{
+"url": "https://services5.arcgis.com/BRJOZNVfgvIZho5O/arcgis/rest/services/Nogales_Zoning_Map___September_2025_WFL1/FeatureServer/0"
+},
+{
+"url": "https://services3.arcgis.com/jlVr3cAu49DkX9ri/arcgis/rest/services/Page_AZ_Zoning/FeatureServer/0"
+},
+{
+"url": "https://services8.arcgis.com/CId9zss9qRBKDjB0/arcgis/rest/services/WINSLOW_ZONING/FeatureServer/9"
+},
+{
+"url": "https://services7.arcgis.com/VfOwt1fngp5cVBlk/arcgis/rest/services/EloyZoning_view_Public/FeatureServer/0"
+},
+{
+"url": "https://services7.arcgis.com/m9jXR8uuRRFlNAmV/arcgis/rest/services/Land_Use_Zoning/FeatureServer/0"
+},
+{
+"url": "https://services9.arcgis.com/i3qUnF4Y18Qp5Dp2/arcgis/rest/services/Chino_Valley_Zoning_Web/FeatureServer/3"
+},
+{
+"url": "https://services1.arcgis.com/hnot1QWoGcUQ9WmN/arcgis/rest/services/Zoning/FeatureServer/3"
+},
+{
+"url": "https://services1.arcgis.com/tzW2OKwR84ufoH3y/arcgis/rest/services/PAN_Zoning_ADU_view/FeatureServer/0"
+},
+{
+"url": "https://gis.pinal.gov/mapping/rest/services/Zoning_2010/MapServer/0"
+},
+{
+"url": "https://services1.arcgis.com/bjrqSw6mT69D2CVA/arcgis/rest/services/Zoning_OpenData/FeatureServer/10"
+},
+{
+"url": "https://services6.arcgis.com/Yxem0VOcqSy8T6TE/arcgis/rest/services/Dev_Zoning/FeatureServer/0"
+},
+{
+"url": "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/Zoning/FeatureServer/2"
+},
+{
+"url": "https://services6.arcgis.com/qsfT0E2It2u5vqBg/arcgis/rest/services/Zoning"
+},
+{
+"url": "Sierra"
+},
+{
+"url": "Vista/FeatureServer/0"
+},
+{
+"url": "https://services7.arcgis.com/taxrXv3wELVrPFY3/arcgis/rest/services/SanTanValley_ZoningOrd_gdb/FeatureServer/9"
+},
+{
+"url": "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/Navajo_Co_Zoning/FeatureServer/3"
+}
+]
