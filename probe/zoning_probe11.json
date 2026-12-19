@@ -1,0 +1,789 @@
+{
+ "plannet": [
+  [
+   0,
+   "Land Use Case"
+  ],
+  [
+   1,
+   "Variance"
+  ],
+  [
+   2,
+   "Comprehensive Plan Amendment"
+  ],
+  [
+   3,
+   "Development Master Plan"
+  ],
+  [
+   4,
+   "Subdivision"
+  ],
+  [
+   5,
+   "Military Compatibility Permit"
+  ],
+  [
+   6,
+   "Special Use Permit"
+  ],
+  [
+   7,
+   "Zoning Overlay"
+  ],
+  [
+   8,
+   "Rezoning Case"
+  ],
+  [
+   9,
+   "Zoning Case"
+  ],
+  [
+   10,
+   "All Cases"
+  ],
+  [
+   11,
+   "Zoning"
+  ],
+  [
+   20,
+   "Planning"
+  ],
+  [
+   21,
+   "Area Plan"
+  ],
+  [
+   22,
+   "Area Plan Land Use"
+  ],
+  [
+   23,
+   "Scenic Corridor"
+  ],
+  [
+   24,
+   "Patent Easement"
+  ],
+  [
+   25,
+   "Municipal Planning Areas 2019"
+  ],
+  [
+   26,
+   "Gateway Airport Planning Area"
+  ],
+  [
+   27,
+   "Gateway Airport Noise Contour"
+  ],
+  [
+   30,
+   "Development"
+  ],
+  [
+   31,
+   "Building Drainage Inspection Area"
+  ],
+  [
+   32,
+   "Code Enforcement Areas"
+  ],
+  [
+   33,
+   "Native American Land"
+  ],
+  [
+   34,
+   "Land Ownership"
+  ],
+  [
+   35,
+   "Western Maricopa Enterprise Zone"
+  ],
+  [
+   40,
+   "District"
+  ],
+  [
+   41,
+   "Supervisor District"
+  ],
+  [
+   42,
+   "Elementary School District"
+  ],
+  [
+   43,
+   "High School District"
+  ],
+  [
+   44,
+   "Unified School District"
+  ],
+  [
+   45,
+   "Technical School District"
+  ],
+  [
+   46,
+   "Area of Interest"
+  ],
+  [
+   47,
+   "Irrigation District"
+  ],
+  [
+   48,
+   "Water Provider"
+  ],
+  [
+   49,
+   "ADWR Municipal Service Area"
+  ],
+  [
+   50,
+   "Sewer Provider"
+  ],
+  [
+   52,
+   "Fire District"
+  ],
+  [
+   53,
+   "Mining District"
+  ],
+  [
+   54,
+   "PM10 Non-Attainment Area"
+  ],
+  [
+   55,
+   "ZIP Code"
+  ],
+  [
+   12,
+   "Improvement Association"
+  ],
+  [
+   60,
+   "Natural Resource"
+  ],
+  [
+   61,
+   "County Park"
+  ],
+  [
+   62,
+   "Sonoran Desert National Monument"
+  ],
+  [
+   63,
+   "Fissure"
+  ],
+  [
+   64,
+   "Active Management Area"
+  ],
+  [
+   65,
+   "15% Slope"
+  ],
+  [
+   66,
+   "Land Subsidence"
+  ],
+  [
+   71,
+   "Miltary"
+  ],
+  [
+   72,
+   "Military Facility"
+  ],
+  [
+   73,
+   "Luke AFB Vicinity"
+  ],
+  [
+   74,
+   "Luke AFB Noise Contour"
+  ],
+  [
+   75,
+   "Luke AFB APZ"
+  ],
+  [
+   76,
+   "Luke AFB Aux1 Vicinity"
+  ],
+  [
+   77,
+   "Luke AFB Aux1 Noise Contour"
+  ],
+  [
+   78,
+   "Luke AFB Aux1 APZ"
+  ],
+  [
+   79,
+   "Gila Bend Noise Contour"
+  ],
+  [
+   80,
+   "Gila Bend APZ"
+  ],
+  [
+   90,
+   "Historic Case (before June 2024)"
+  ],
+  [
+   91,
+   "Variance"
+  ],
+  [
+   92,
+   "Comprehensive Plan Amendment"
+  ],
+  [
+   93,
+   "Development Master Plan"
+  ],
+  [
+   94,
+   "Subdivision"
+  ],
+  [
+   95,
+   "Military Compatibility Permit"
+  ],
+  [
+   96,
+   "Land Use Case"
+  ],
+  [
+   97,
+   "Special Use Permit"
+  ],
+  [
+   98,
+   "Zoning Overlay"
+  ],
+  [
+   99,
+   "Rezoning Case"
+  ],
+  [
+   100,
+   "Zoning Case"
+  ]
+ ],
+ "tuc_zoning": [
+  [
+   0,
+   "AEZ"
+  ],
+  [
+   1,
+   "AEZ_HZ"
+  ],
+  [
+   2,
+   "AEZ_LU"
+  ],
+  [
+   3,
+   "AEZ_LANDUSE"
+  ],
+  [
+   4,
+   "AEZ_NOISE"
+  ],
+  [
+   5,
+   "AIRBOUND"
+  ],
+  [
+   6,
+   "AREA_ZONE_VIEW"
+  ],
+  [
+   7,
+   "AVI_ESMT"
+  ],
+  [
+   8,
+   "CITYLIMITS_10101953"
+  ],
+  [
+   9,
+   "CM_ENTERTAINMENTDISTRICT"
+  ],
+  [
+   10,
+   "CM_GEDD"
+  ],
+  [
+   11,
+   "DMADC"
+  ],
+  [
+   12,
+   "DM_AICUZ"
+  ],
+  [
+   13,
+   "DM_NCD"
+  ],
+  [
+   14,
+   "DMAFBVIC"
+  ],
+  [
+   15,
+   "ERZPROP2"
+  ],
+  [
+   16,
+   "HCD_MSRATTRI"
+  ],
+  [
+   17,
+   "HCD_MSRINTER"
+  ],
+  [
+   18,
+   "MAJSTRRTES"
+  ],
+  [
+   20,
+   "PDSD_AEZ_HZ_BND"
+  ],
+  [
+   21,
+   "PDSD_ERZ"
+  ],
+  [
+   22,
+   "PDSD_HDZ"
+  ],
+  [
+   46,
+   "PDSD_IID_UOD"
+  ],
+  [
+   23,
+   "PROP29"
+  ],
+  [
+   24,
+   "STMSSR"
+  ],
+  [
+   25,
+   "WASH_CI"
+  ],
+  [
+   26,
+   "WASH_ERZ"
+  ],
+  [
+   27,
+   "WASH_ERZ_PROPOSED"
+  ],
+  [
+   28,
+   "WASH_ERZ_REGULATORY"
+  ],
+  [
+   29,
+   "WASH_ORD"
+  ],
+  [
+   30,
+   "WASHERZ"
+  ],
+  [
+   31,
+   "ZONE_ALL"
+  ],
+  [
+   32,
+   "ZONE_COT"
+  ],
+  [
+   35,
+   "ZONE_DIM_LINE"
+  ],
+  [
+   36,
+   "ZONE_MAR"
+  ],
+  [
+   37,
+   "ZONE_OCZ"
+  ],
+  [
+   38,
+   "ZONE_OV"
+  ],
+  [
+   39,
+   "ZONE_HPZ"
+  ],
+  [
+   40,
+   "ZONE_NPZ"
+  ],
+  [
+   41,
+   "ZONE_URBAN"
+  ],
+  [
+   42,
+   "ZONE_SAH"
+  ],
+  [
+   43,
+   "ZONECNTY"
+  ],
+  [
+   44,
+   "ZONESTUC"
+  ],
+  [
+   48,
+   "ZONE_OVERLAY"
+  ]
+ ],
+ "mca_root": {
+  "currentVersion": 11.5,
+  "folders": [
+   "GeoSketch",
+   "Imagery",
+   "Utilities"
+  ],
+  "services": [
+   {
+    "name": "AssessorCompositeLocator",
+    "type": "GeocodeServer"
+   },
+   {
+    "name": "Basemap",
+    "type": "MapServer"
+   },
+   {
+    "name": "Empty_Background",
+    "type": "MapServer"
+   },
+   {
+    "name": "Flood",
+    "type": "MapServer"
+   },
+   {
+    "name": "MapIDs",
+    "type": "MapServer"
+   },
+   {
+    "name": "MaricopaDynamicQueryService",
+    "type": "MapServer"
+   },
+   {
+    "name": "MineralRightsParcels",
+    "type": "MapServer"
+   },
+   {
+    "name": "ParcelLabel",
+    "type": "MapServer"
+   },
+   {
+    "name": "ParcelOutline",
+    "type": "MapServer"
+   },
+   {
+    "name": "Parcels",
+    "type": "MapServer"
+   },
+   {
+    "name": "SampleWorldCities",
+    "type": "MapServer"
+   },
+   {
+    "name": "Sections",
+    "type": "MapServer"
+   },
+   {
+    "name": "Streets",
+    "type": "MapServer"
+   },
+   {
+    "name": "SubdivisionOutline",
+    "type": "MapServer"
+   },
+   {
+    "name": "Subdivisions",
+    "type": "MapServer"
+   }
+  ]
+ },
+ "mca_parcels": [
+  [
+   0,
+   "Parcels"
+  ]
+ ],
+ "maricopa_root": [
+  "SampleWorldCities",
+  "ACC",
+  "AQD",
+  "Basemap",
+  "BOS",
+  "COB",
+  "CompositeService",
+  "ENV",
+  "Geocode",
+  "GIO",
+  "HSD",
+  "IndividualService",
+  "MCSO",
+  "PHD",
+  "PND",
+  "PNR",
+  "PRK",
+  "RED",
+  "Reference",
+  "Utilities",
+  "WRRM"
+ ],
+ "pima_root": [
+  "GISOpenData",
+  "Utilities"
+ ],
+ "pima_gisopen": [
+  [
+   0,
+   "Parcel Centroids"
+  ],
+  [
+   1,
+   "Parcel Access"
+  ],
+  [
+   2,
+   "Parcel - Lines Regional (With Tax Codes)"
+  ],
+  [
+   3,
+   "Building Footprints - BING"
+  ],
+  [
+   4,
+   "City of Tucson Real Property Inventory"
+  ],
+  [
+   5,
+   "Comprehensive Plan Land Use Intensity--Pima Prospers 2025"
+  ],
+  [
+   6,
+   "Davis Monthan AFB Approach-Departure Corridors"
+  ],
+  [
+   7,
+   "Development Permits"
+  ],
+  [
+   8,
+   "Development Plans"
+  ],
+  [
+   9,
+   "Development Plans - Historical"
+  ],
+  [
+   10,
+   "Development Plans - Incorporated Areas"
+  ],
+  [
+   11,
+   "Historical Parcels - Non-Taxcoded Areas"
+  ],
+  [
+   12,
+   "Parcels - Regional"
+  ],
+  [
+   13,
+   "Parcels - Regional (Tax Code Only)"
+  ],
+  [
+   14,
+   "Pima County Owned Subsurface Parcels"
+  ],
+  [
+   15,
+   "Subdivisions"
+  ],
+  [
+   16,
+   "Taxcoded Pima County Owned Parcels"
+  ],
+  [
+   17,
+   "PCGPR Acquisition Deeds and Leases - Merged"
+  ],
+  [
+   18,
+   "PCGPR Relinquishment Deeds - Merged"
+  ],
+  [
+   19,
+   "PCGPR Subdivision data Recorded by Plat - Merged"
+  ],
+  [
+   20,
+   "Rural Historic Landscapes"
+  ]
+ ],
+ "pt_mca": [
+  {
+   "OBJECTID": 183154,
+   "APN": "11132024",
+   "FLOOR": 1,
+   "BOOK": "111",
+   "MAP": "32",
+   "ITEM": "024",
+   "OWNER_NAME": "M2D2 LLC",
+   "MAIL_ADDR1": "322 W ROOSEVELT ST",
+   "MAIL_ADDR2": null,
+   "MAIL_CITY": "PHOENIX",
+   "MAIL_STATE": "AZ",
+   "MAIL_ZIP": "85003",
+   "PHYSICAL_STREET_NUM": "322",
+   "PHYSICAL_STREET_DIR": "W",
+   "PHYSICAL_STREET_NAME": "ROOSEVELT",
+   "PHYSICAL_STREET_TYPE": "ST",
+   "PHYSICAL_SUITE": null,
+   "PHYSICAL_CITY": "PHOENIX",
+   "PHYSICAL_ZIP": "85003",
+   "Shape_Length": 157.4677645109147,
+   "Shape_Area": 1358.792222574525,
+   "APN_DASH": "111-32-024",
+   "LONGITUDE": -112.07902978032934,
+   "LATITUDE": 33.45895923038936,
+   "PHYSICAL_ADDRESS": "322 W ROOSEVELT ST   PHOENIX  85003",
+   "MAIL_ADDRESS": "322 W ROOSEVELT ST PHOENIX AZ USA 85003",
+   "MAIL_CNTRY": "USA",
+   "PHYSICAL_STREET_SUFFIX": "",
+   "PHYSICAL_STREET_POSTDIR": null,
+   "DEED_NUMBER": "20150697073",
+   "DEED_DATE": 1443398400000,
+   "SALE_DATE": null,
+   "SALE_PRICE": null,
+   "MCRNUM": "8-39",
+   "SUBNAME": "KENILWORTH  BLKS 7-14",
+   "LAND_SIZE": 10150,
+   "LOT_NUM": "5",
+   "STR": "5 1N 3E",
+   "CONST_YEAR": "1906",
+   "LIVING_SPACE": null,
+   "INCAREOF": null,
+   "TAX_YR_CUR": "2027",
+   "FCV_CUR": "     974,800",
+   "LPV_CUR": "     516,153",
+   "TAX_YR_PREV": "2026",
+   "FCV_PREV": "     916,200",
+   "LPV_PREV": "     491,575",
+   "PUC": "1512",
+   "MCR_BOOK": "8",
+   "MCR_PAGE": "39",
+   "CITY_ZONING": "CONTACT LOCAL JURISDICTION",
+   "JURISDICTION": "PHOENIX",
+   "LC_CUR": "1.12",
+   "LC_PREV": "1.12",
+   "BLOCK": "2",
+   "TRACT": null
+  }
+ ],
+ "cors_mca": "https://mochimunching.github.io",
+ "pt_pima": [
+  {
+   "OBJECTID": 117783,
+   "PARCEL": "12401001H",
+   "GISAREA": 7863062.18054606,
+   "GISACRES": 180.51106934,
+   "X_HPGN": 998778.63642864,
+   "Y_HPGN": 449057.87372727,
+   "LON": -110.95042224,
+   "LAT": 32.23085615,
+   "LOT_R": "",
+   "LINK": "HTTPS://GIS.PIMA.GOV/D.HTM?P=12401001H",
+   "TRS_OL": "141407E",
+   "MP_OL": "03005",
+   "SEQ_NUM_S": "0",
+   "JURIS_OL": "TUCSON",
+   "CURZONE_OL": "R-2",
+   "ADDRESS_OL": null,
+   "ADR_STATUS": "MULTIPLE",
+   "SEQ_NUM_D": 20101070492.0,
+   "PARCEL_USE": "9590",
+   "LANDMEAS": 179.97,
+   "LANDUNIT": "A",
+   "LASTCHANGE": 1730353815000,
+   "LEGAL1": "PTN N2 SEC 7 LYG  BTWN PARK AVE & 2ND ST",
+   "LEGAL2": "CAMPBELL AVE  & SIXTH ST 180 AC SEC 7-14-14E",
+   "LEGAL3": null,
+   "LEGAL4": null,
+   "LEGAL5": null,
+   "LOT": "",
+   "MAIL1": "ARIZONA BOARD OF REGENTS",
+   "MAIL2": "PO BOX 210186",
+   "MAIL3": "TUCSON AZ",
+   "MAIL4": "",
+   "MAIL5": "",
+   "MP": null,
+   "PAGE": null,
+   "RECORDDATE": "20100604",
+   "DOCKET": null,
+   "RECTRACT": " ",
+   "SECTMODIF": " ",
+   "TAXAREA": "0150",
+   "ZIP": "85721",
+   "ZIP4": "0186",
+   "TAXYR": "2026",
+   "LIMNET": 0.0,
+   "FCV": 402577082.0,
+   "Shape.STArea()": 7863052.548890004,
+   "Shape.STLength()": 12838.089054957944,
+   "last_edited_user": "u156101@CENTRAL",
+   "last_edited_date": 1684519641000,
+   "PC_RESTRIC": null
+  }
+ ],
+ "cors_pima": "https://mochimunching.github.io",
+ "azgeo_hits": [
+  "Airport",
+  "Airports",
+  "AirportsSASP",
+  "CC_Parcels_BV",
+  "CC_Parcels_BV_6_29",
+  "Davis_Monthan_Air_Force_Base",
+  "LitchfieldPark_LukeAFBAPZ",
+  "LitchfieldPark_LukeAFBContours",
+  "LitchfieldPark_LukeAFBNoise",
+  "LitchfieldPark_LukeAFBVicinity",
+  "LitchfieldPark_Parcels",
+  "Luke_AFB_Auxiliary_Air_Field",
+  "Military_Operations_Area",
+  "Military_Training_Routes",
+  "Military_Training_Routes_Buffers",
+  "Parcels",
+  "Parcels_LitchfieldPark_Annexation",
+  "ParcelsWithAddress",
+  "ST Parcels In Urban Areas",
+  "ST Parcels In Urban Areas Points"
+ ]
+}
