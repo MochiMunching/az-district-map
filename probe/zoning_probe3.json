@@ -1,0 +1,5720 @@
+{
+ "svc": {
+  "https://geo.azmag.gov/arcgis/rest/services/Hosted?f=json": {
+   "services": [
+    {
+     "name": "Hosted/5310_Map_Submissions",
+     "type": "FeatureServer"
+    },
+    {
+     "name": "Hosted/ACSLatest",
+     "type": "FeatureServer"
+    },
+    {
+     "name": "Hosted/Arterial_Rehabilitation_Program",
+     "type": "FeatureServer"
+    },
+    {
+     "name": "Hosted/Arterial_Widening_Program",
+     "type": "FeatureServer"
+    },
+    {
+     "name": "Hosted/Bikeways_Feedback_Missing_Facility_Submissions",
+     "type": "FeatureServer"
+    },
+    {
+     "name": "Hosted/Bikeways_Feedback_Photos",
+     "type": "FeatureServer"
+    },
+    {
+     "name": "Hosted/Bikeways_Feedback_Tool_Existing_Facility_Comments_or_Edits",
+     "type": "FeatureServer"
+    },
+    {
+     "name": "Hosted/cave_creek_rd_widening_comments",
+     "type": "FeatureServer"
+    },
+    {
+     "name": "Hosted/CommunityDataExplorer",
+     "type": "FeatureServer"
+    },
+    {
+     "name": "Hosted/conformity_network_feedback_master",
+     "type": "FeatureServer"
+    },
+    {
+     "name": "Hosted/Contextual_Intersections_for_Continuous_Data_Collection_Map",
+     "type": "FeatureServer"
+    },
+    {
+     "name": "Hosted/grand_ave_corridor_comments",
+     "type": "FeatureServer"
+    },
+    {
+     "name": "Hosted/Homeless_Outreach_Data",
+     "type": "FeatureServer"
+    },
+    {
+     "name": "Hosted/meridian_rd_study_comments",
+     "type": "FeatureServer"
+    },
+    {
+     "name": "Hosted/Missing_Bike_Crossings",
+     "type": "FeatureServer"
+    },
+    {
+     "name": "Hosted/MPA_2024",
+     "type": "FeatureServer"
+    },
+    {
+     "name": "Hosted/NonMotorizedInjuryFatalities",
+     "type": "FeatureServer"
+    },
+    {
+     "name": "Hosted/PIT_Data",
+     "type": "FeatureServer"
+    },
+    {
+     "name": "Hosted/Project_Card_Lines",
+     "type": "FeatureServer"
+    },
+    {
+     "name": "Hosted/Project_Card_Points",
+     "type": "FeatureServer"
+    },
+    {
+     "name": "Hosted/sr74_corridor_comments",
+     "type": "FeatureServer"
+    },
+    {
+     "name": "Hosted/Staged_Project_Card_Lines_20210107",
+     "type": "FeatureServer"
+    },
+    {
+     "name": "Hosted/Staged_Project_Card_Points_20210107",
+     "type": "FeatureServer"
+    },
+    {
+     "name": "Hosted/TSG_DATA",
+     "type": "FeatureServer"
+    },
+    {
+     "name": "Hosted/Unpaved_Roads_Review_gdb",
+     "type": "FeatureServer"
+    }
+   ],
+   "folders": [],
+   "layers": null,
+   "_status": null,
+   "_err": null
+  },
+  "https://geo.azmag.gov/arcgis/rest/services?f=json": {
+   "services": null,
+   "folders": null,
+   "layers": null,
+   "_status": 403,
+   "_err": null
+  },
+  "https://gis.yavapaiaz.gov/ArcGIS/rest/services/Zoning/MapServer?f=json": {
+   "services": null,
+   "folders": null,
+   "layers": null,
+   "_status": 403,
+   "_err": null
+  },
+  "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/IncorporatedZoning/FeatureServer?f=json": {
+   "services": null,
+   "folders": null,
+   "layers": [
+    {
+     "id": 11,
+     "name": "Peoria Zoning",
+     "parentLayerId": -1,
+     "defaultVisibility": true,
+     "subLayerIds": null,
+     "minScale": 72000,
+     "maxScale": 0,
+     "type": "Feature Layer",
+     "geometryType": "esriGeometryPolygon"
+    },
+    {
+     "id": 0,
+     "name": "Wickenburg Zoning",
+     "parentLayerId": -1,
+     "defaultVisibility": true,
+     "subLayerIds": null,
+     "minScale": 72000,
+     "maxScale": 0,
+     "type": "Feature Layer",
+     "geometryType": "esriGeometryPolygon"
+    },
+    {
+     "id": 1,
+     "name": "Sedona Zoning",
+     "parentLayerId": -1,
+     "defaultVisibility": true,
+     "subLayerIds": null,
+     "minScale": 72000,
+     "maxScale": 0,
+     "type": "Feature Layer",
+     "geometryType": "esriGeometryPolygon"
+    },
+    {
+     "id": 2,
+     "name": "Prescott Valley Zoning",
+     "parentLayerId": -1,
+     "defaultVisibility": true,
+     "subLayerIds": null,
+     "minScale": 72000,
+     "maxScale": 0,
+     "type": "Feature Layer",
+     "geometryType": "esriGeometryPolygon"
+    },
+    {
+     "id": 3,
+     "name": "Prescott Zoning",
+     "parentLayerId": -1,
+     "defaultVisibility": true,
+     "subLayerIds": null,
+     "minScale": 72000,
+     "maxScale": 0,
+     "type": "Feature Layer",
+     "geometryType": "esriGeometryPolygon"
+    },
+    {
+     "id": 4,
+     "name": "Jerome Zoning",
+     "parentLayerId": -1,
+     "defaultVisibility": true,
+     "subLayerIds": null,
+     "minScale": 72000,
+     "maxScale": 0,
+     "type": "Feature Layer",
+     "geometryType": "esriGeometryPolygon"
+    },
+    {
+     "id": 5,
+     "name": "Cottonwood Zoning",
+     "parentLayerId": -1,
+     "defaultVisibility": true,
+     "subLayerIds": null,
+     "minScale": 72000,
+     "maxScale": 0,
+     "type": "Feature Layer",
+     "geometryType": "esriGeometryPolygon"
+    },
+    {
+     "id": 6,
+     "name": "Dewey Humboldt Zoning",
+     "parentLayerId": -1,
+     "defaultVisibility": true,
+     "subLayerIds": null,
+     "minScale": 72000,
+     "maxScale": 0,
+     "type": "Feature Layer",
+     "geometryType": "esriGeometryPolygon"
+    },
+    {
+     "id": 7,
+     "name": "Chino Valley Zoning",
+     "parentLayerId": -1,
+     "defaultVisibility": true,
+     "subLayerIds": null,
+     "minScale": 72000,
+     "maxScale": 0,
+     "type": "Feature Layer",
+     "geometryType": "esriGeometryPolygon"
+    },
+    {
+     "id": 8,
+     "name": "Clarkdale Zoning",
+     "parentLayerId": -1,
+     "defaultVisibility": true,
+     "subLayerIds": null,
+     "minScale": 72000,
+     "maxScale": 0,
+     "type": "Feature Layer",
+     "geometryType": "esriGeometryPolygon"
+    },
+    {
+     "id": 9,
+     "name": "Camp Verde Zoning",
+     "parentLayerId": -1,
+     "defaultVisibility": true,
+     "subLayerIds": null,
+     "minScale": 72000,
+     "maxScale": 0,
+     "type": "Feature Layer",
+     "geometryType": "esriGeometryPolygon"
+    }
+   ],
+   "_status": null,
+   "_err": null
+  },
+  "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/IncorporatedZoning/FeatureServer/11": {
+   "name": "Peoria Zoning",
+   "fields": [
+    "OBJECTID",
+    "CASE_NUM",
+    "ORD_NUM",
+    "ZONE_CODE",
+    "SUBTYPE",
+    "GIS_MODDATE",
+    "ACRES",
+    "X",
+    "Y",
+    "TARGET_DU_ACRES",
+    "DOCLINK",
+    "MCR_ZONING",
+    "CreationDate",
+    "Creator",
+    "EditDate",
+    "Editor",
+    "Shape__Area",
+    "Shape__Length"
+   ],
+   "stats": {
+    "ZONE_CODE": [
+     [
+      "PAD",
+      163
+     ],
+     [
+      "C-2",
+      115
+     ],
+     [
+      "RM-1",
+      97
+     ],
+     [
+      "R1-8",
+      81
+     ],
+     [
+      "AG",
+      55
+     ],
+     [
+      "SR-43",
+      55
+     ],
+     [
+      "R1-6",
+      38
+     ],
+     [
+      "R1-18",
+      32
+     ],
+     [
+      "I-1",
+      27
+     ],
+     [
+      "R1-7",
+      24
+     ],
+     [
+      "R1-35",
+      19
+     ],
+     [
+      "RMH-2",
+      17
+     ],
+     [
+      "R1-12",
+      15
+     ],
+     [
+      "R1-10",
+      15
+     ],
+     [
+      "PUD",
+      12
+     ],
+     [
+      "C-4",
+      11
+     ],
+     [
+      "C-3",
+      10
+     ],
+     [
+      "O-1",
+      10
+     ],
+     [
+      "MC",
+      9
+     ],
+     [
+      "SR-35",
+      9
+     ],
+     [
+      "PCD",
+      8
+     ],
+     [
+      "C-1",
+      5
+     ],
+     [
+      "PI-1",
+      5
+     ],
+     [
+      "I-2",
+      5
+     ],
+     [
+      "CCM",
+      4
+     ],
+     [
+      "SU",
+      4
+     ],
+     [
+      "FP",
+      2
+     ],
+     [
+      "C-5",
+      2
+     ],
+     [
+      "CAP",
+      2
+     ],
+     [
+      "CRM",
+      2
+     ],
+     [
+      "BPI",
+      1
+     ],
+     [
+      "RMH-1",
+      1
+     ],
+     [
+      "N/A",
+      1
+     ],
+     [
+      "Lake",
+      1
+     ],
+     [
+      "R1-43",
+      1
+     ],
+     [
+      "PC-1",
+      1
+     ],
+     [
+      "ADOT",
+      1
+     ]
+    ],
+    "MCR_ZONING": [
+     [
+      "370-22_PAD",
+      1
+     ],
+     [
+      "370-22_R1-6",
+      1
+     ],
+     [
+      null,
+      0
+     ]
+    ]
+   },
+   "ext": {
+    "xmin": -112.4481392109168,
+    "ymin": 33.55022339172507,
+    "xmax": -112.20237126452398,
+    "ymax": 33.95736522102444,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "doms": {}
+  },
+  "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/IncorporatedZoning/FeatureServer/0": {
+   "name": "Wickenburg Zoning",
+   "fields": [
+    "OBJECTID",
+    "CODE",
+    "Description",
+    "Label",
+    "Sort",
+    "CreationDate",
+    "Creator",
+    "EditDate",
+    "Editor",
+    "Shape__Area",
+    "Shape__Length"
+   ],
+   "stats": {
+    "CODE": [
+     [
+      "R1-6",
+      108
+     ],
+     [
+      "C-3",
+      56
+     ],
+     [
+      "R1-35",
+      49
+     ],
+     [
+      "R1-12",
+      35
+     ],
+     [
+      "C-2",
+      30
+     ],
+     [
+      "RM-1",
+      29
+     ],
+     [
+      "IND-2",
+      12
+     ],
+     [
+      "RM-2",
+      11
+     ],
+     [
+      "MHP",
+      9
+     ],
+     [
+      "R1-6 PAD",
+      9
+     ],
+     [
+      "R1L-175",
+      8
+     ],
+     [
+      "C-1",
+      5
+     ],
+     [
+      "R1-6-CU",
+      5
+     ],
+     [
+      "RM-1-CU",
+      5
+     ],
+     [
+      "C-3-CU",
+      4
+     ],
+     [
+      "R1-35-PAD",
+      4
+     ],
+     [
+      "R1-9",
+      4
+     ],
+     [
+      "R1-5A",
+      3
+     ],
+     [
+      "C-3-PAD",
+      2
+     ],
+     [
+      "IND-2-CU",
+      2
+     ],
+     [
+      "R1-35-CU",
+      2
+     ],
+     [
+      "RM-1-PAD",
+      2
+     ],
+     [
+      "IND-1",
+      1
+     ],
+     [
+      "IND-3",
+      1
+     ],
+     [
+      "PAD",
+      1
+     ],
+     [
+      "PSC",
+      1
+     ],
+     [
+      "R1-18",
+      1
+     ],
+     [
+      "R1-87",
+      1
+     ],
+     [
+      "RR",
+      1
+     ],
+     [
+      "RVP",
+      1
+     ]
+    ],
+    "Description": [
+     [
+      "Single-Family Residential",
+      209
+     ],
+     [
+      "Major Street Commercial",
+      56
+     ],
+     [
+      "Multiple Family Residential",
+      40
+     ],
+     [
+      "Central Business",
+      30
+     ],
+     [
+      "Single-Family Residential - PAD",
+      13
+     ],
+     [
+      "Light Industrial",
+      12
+     ],
+     [
+      "Mobile Home Park Residential",
+      9
+     ],
+     [
+      "Single-Family Residential - Conditional Use",
+      7
+     ],
+     [
+      "Multiple Family Residential - Conditional Use",
+      5
+     ],
+     [
+      "Neighborhood Commercial",
+      5
+     ],
+     [
+      "Major Street Commercial - Conditional Use",
+      4
+     ],
+     [
+      "Light Industrial - Conditional Use",
+      2
+     ],
+     [
+      "Major Street Commercial - PAD",
+      2
+     ],
+     [
+      "Multiple Family Residential - PAD",
+      2
+     ],
+     [
+      "Heavy Industrial",
+      1
+     ],
+     [
+      "Planned Area Development",
+      1
+     ],
+     [
+      "Planned Industrial",
+      1
+     ],
+     [
+      "Planned Shopping Center",
+      1
+     ],
+     [
+      "Recreational Vehicle Park",
+      1
+     ],
+     [
+      "Resort and Recreational",
+      1
+     ]
+    ],
+    "Label": [
+     [
+      "R1-6: Single-Family Residential",
+      108
+     ],
+     [
+      "C-3: Major Street Commercial",
+      56
+     ],
+     [
+      "R1-35: Single-Family Residential",
+      49
+     ],
+     [
+      "R1-12: Single-Family Residential",
+      35
+     ],
+     [
+      "C-2: Central Business",
+      30
+     ],
+     [
+      "RM-1: Multiple Family Residential",
+      29
+     ],
+     [
+      "IND-2: Light Industrial",
+      12
+     ],
+     [
+      "RM-2: Multiple Family Residential",
+      11
+     ],
+     [
+      "MHP: Mobile Home Park Residential",
+      9
+     ],
+     [
+      "R1-6 PAD: Single-Family Residential - PAD",
+      9
+     ],
+     [
+      "R1L-175: Single-Family Residential",
+      8
+     ],
+     [
+      "C-1: Neighborhood Commercial",
+      5
+     ],
+     [
+      "R1-6-CU: Single-Family Residential - Conditional Use",
+      5
+     ],
+     [
+      "RM-1-CU: Multiple Family Residential - Conditional Use",
+      5
+     ],
+     [
+      "C-3-CU: Major Street Commercial - Conditional Use",
+      4
+     ],
+     [
+      "R1-35-PAD: Single-Family Residential - PAD",
+      4
+     ],
+     [
+      "R1-9: Single-Family Residential",
+      4
+     ],
+     [
+      "R1-5A: Single-Family Residential",
+      3
+     ],
+     [
+      "C-3-PAD: Major Street Commercial - PAD",
+      2
+     ],
+     [
+      "IND-2-CU: Light Industrial - Conditional Use",
+      2
+     ],
+     [
+      "R1-35-CU: Single-Family Residential - Conditional Use",
+      2
+     ],
+     [
+      "RM-1-PAD: Multiple Family Residential - PAD",
+      2
+     ],
+     [
+      "IND-1: Planned Industrial",
+      1
+     ],
+     [
+      "IND-3: Heavy Industrial",
+      1
+     ],
+     [
+      "PAD: Planned Area Development",
+      1
+     ],
+     [
+      "PSC: Planned Shopping Center",
+      1
+     ],
+     [
+      "R1-18: Single-Family Residential",
+      1
+     ],
+     [
+      "R1-87: Single-Family Residential",
+      1
+     ],
+     [
+      "RR: Resort and Recreational",
+      1
+     ],
+     [
+      "RVP: Recreational Vehicle Park",
+      1
+     ]
+    ]
+   },
+   "ext": {
+    "xmin": -112.82943947999436,
+    "ymin": 33.93170711193194,
+    "xmax": -112.70177866860062,
+    "ymax": 34.05870493979412,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "doms": {}
+  },
+  "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/IncorporatedZoning/FeatureServer/1": {
+   "name": "Sedona Zoning",
+   "fields": [
+    "OBJECTID",
+    "ZONING",
+    "PERIMETER",
+    "ACRES",
+    "UPDATED",
+    "ORDINANCE_NUM",
+    "ORDINANCE_NAM",
+    "ORDINANCE_DAT",
+    "ORDINANCE_LINK",
+    "CASE_NUM",
+    "GlobalID",
+    "CreationDate",
+    "Creator",
+    "EditDate",
+    "Editor",
+    "Shape__Area",
+    "Shape__Length"
+   ],
+   "stats": {
+    "ZONING": [
+     [
+      "CO",
+      47
+     ],
+     [
+      "PD",
+      32
+     ],
+     [
+      "L",
+      26
+     ],
+     [
+      "RS-10",
+      22
+     ],
+     [
+      "RS-18",
+      20
+     ],
+     [
+      "RS-35",
+      17
+     ],
+     [
+      "CF",
+      14
+     ],
+     [
+      "NF",
+      13
+     ],
+     [
+      "M2",
+      12
+     ],
+     [
+      "RM-2",
+      11
+     ],
+     [
+      "SU",
+      10
+     ],
+     [
+      "RM-1",
+      7
+     ],
+     [
+      "RM-3",
+      7
+     ],
+     [
+      "P",
+      6
+     ],
+     [
+      "RS-70",
+      6
+     ],
+     [
+      "RS-6",
+      5
+     ],
+     [
+      "OS",
+      4
+     ],
+     [
+      "RMH",
+      3
+     ],
+     [
+      "IN",
+      2
+     ],
+     [
+      "M3",
+      2
+     ],
+     [
+      "M1",
+      1
+     ],
+     [
+      "OC",
+      1
+     ],
+     [
+      "RS-5A",
+      1
+     ]
+    ]
+   },
+   "ext": {
+    "xmin": -111.90103692363132,
+    "ymin": 34.81412524716089,
+    "xmax": -111.74284561729614,
+    "ymax": 34.890261809383325,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "doms": {}
+  },
+  "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/IncorporatedZoning/FeatureServer/2": {
+   "name": "Prescott Valley Zoning",
+   "fields": [
+    "OBJECTID",
+    "ZONING",
+    "ZONETYPE",
+    "OVERLAY",
+    "DENSITY",
+    "COMBINED",
+    "HISTORY",
+    "ORD",
+    "PREV_ORD",
+    "COMMENTS",
+    "BOOK",
+    "PAGE",
+    "TC_DATE",
+    "ZMC_DATE",
+    "ZMC_NUM",
+    "RECNUMBER",
+    "ZONECAT",
+    "CreatedBy",
+    "CreatedOn",
+    "LastEditedUser",
+    "LastEditedDate",
+    "CreationDate",
+    "Creator",
+    "EditDate",
+    "Editor",
+    "Shape__Area",
+    "Shape__Length"
+   ],
+   "stats": {
+    "ZONING": [
+     [
+      "RL",
+      84
+     ],
+     [
+      "RS",
+      80
+     ],
+     [
+      "CG",
+      70
+     ],
+     [
+      "PL",
+      70
+     ],
+     [
+      "MF",
+      61
+     ],
+     [
+      "CI",
+      53
+     ],
+     [
+      "RU",
+      40
+     ],
+     [
+      "CN",
+      29
+     ],
+     [
+      "IG",
+      23
+     ],
+     [
+      "RM",
+      17
+     ],
+     [
+      "MH",
+      14
+     ],
+     [
+      "PK",
+      8
+     ],
+     [
+      "PM",
+      7
+     ],
+     [
+      "AG",
+      1
+     ],
+     [
+      "IH",
+      1
+     ]
+    ],
+    "ZONETYPE": [
+     [
+      "R",
+      297
+     ],
+     [
+      "C",
+      151
+     ],
+     [
+      "PL",
+      69
+     ],
+     [
+      "M",
+      24
+     ],
+     [
+      "P",
+      8
+     ],
+     [
+      "PM",
+      7
+     ],
+     [
+      "AG",
+      1
+     ],
+     [
+      null,
+      0
+     ]
+    ],
+    "ZONECAT": [
+     [
+      "Residential (Single Family Limited)",
+      81
+     ],
+     [
+      "Residential and Services",
+      80
+     ],
+     [
+      "Commercial; General Sales and Services",
+      70
+     ],
+     [
+      "Public Lands",
+      70
+     ],
+     [
+      "Residential; Multi-family Dwelling Units",
+      61
+     ],
+     [
+      "Commercial; Minor Industrial",
+      53
+     ],
+     [
+      "Residential; Single Family Rural",
+      40
+     ],
+     [
+      "Commercial; Neighborhood Sales and Services",
+      29
+     ],
+     [
+      "Industrial; General Limited",
+      23
+     ],
+     [
+      "Residential (Single Family Mixed Housing)",
+      17
+     ],
+     [
+      "Residential; Single Family Manufactured Homes",
+      14
+     ],
+     [
+      "Parking",
+      8
+     ],
+     [
+      "Performance Manufacturing",
+      7
+     ],
+     [
+      "Residential: Single Family Limited",
+      3
+     ],
+     [
+      "Agricultural",
+      1
+     ],
+     [
+      "Industrial; Heavy",
+      1
+     ]
+    ]
+   },
+   "ext": {
+    "xmin": -112.38726311654786,
+    "ymin": 34.527547102853156,
+    "xmax": -112.21868037229663,
+    "ymax": 34.67286564969462,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "doms": {}
+  },
+  "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/IncorporatedZoning/FeatureServer/3": {
+   "name": "Prescott Zoning",
+   "fields": [
+    "OBJECTID",
+    "ZONE1",
+    "ZONE2",
+    "ZONING",
+    "ACRES",
+    "REND_ZONE",
+    "CreationDate",
+    "Creator",
+    "EditDate",
+    "Editor",
+    "Shape__Area",
+    "Shape__Length"
+   ],
+   "stats": {
+    "ZONE1": [
+     [
+      "MF-M",
+      59
+     ],
+     [
+      "BG",
+      51
+     ],
+     [
+      "MF-H",
+      47
+     ],
+     [
+      "SF-35",
+      43
+     ],
+     [
+      "SF-9",
+      43
+     ],
+     [
+      "SF-18",
+      29
+     ],
+     [
+      "BR",
+      28
+     ],
+     [
+      "NOS",
+      27
+     ],
+     [
+      "SF-12",
+      26
+     ],
+     [
+      "IT",
+      21
+     ],
+     [
+      "RS",
+      21
+     ],
+     [
+      "RO",
+      20
+     ],
+     [
+      "RE-2 AC",
+      15
+     ],
+     [
+      "IL",
+      13
+     ],
+     [
+      "NOB",
+      10
+     ],
+     [
+      "SPC",
+      7
+     ],
+     [
+      "IG",
+      6
+     ],
+     [
+      "SF-6",
+      6
+     ],
+     [
+      "MU",
+      2
+     ],
+     [
+      "DTB",
+      1
+     ]
+    ],
+    "ZONE2": [
+     [
+      "",
+      348
+     ],
+     [
+      "PAD",
+      77
+     ],
+     [
+      "MH",
+      10
+     ],
+     [
+      "2 ACRE MIN",
+      7
+     ],
+     [
+      "NOS",
+      3
+     ],
+     [
+      "<Null>",
+      2
+     ],
+     [
+      "BR",
+      2
+     ],
+     [
+      "IL",
+      2
+     ],
+     [
+      "MF-H",
+      2
+     ],
+     [
+      "MF-M",
+      2
+     ],
+     [
+      "RE-2 AC",
+      2
+     ],
+     [
+      "SF-6",
+      2
+     ],
+     [
+      "IT",
+      1
+     ],
+     [
+      "MH PAD",
+      1
+     ],
+     [
+      "MU",
+      1
+     ],
+     [
+      "SF-18",
+      1
+     ],
+     [
+      "SPC",
+      1
+     ],
+     [
+      null,
+      0
+     ]
+    ],
+    "ZONING": [
+     [
+      "BG",
+      44
+     ],
+     [
+      "MF-H",
+      44
+     ],
+     [
+      "MF-M",
+      40
+     ],
+     [
+      "SF-35",
+      34
+     ],
+     [
+      "SF-9",
+      28
+     ],
+     [
+      "NOS",
+      27
+     ],
+     [
+      "BR",
+      26
+     ],
+     [
+      "IT",
+      20
+     ],
+     [
+      "RO",
+      20
+     ],
+     [
+      "RS",
+      19
+     ],
+     [
+      "SF-18",
+      19
+     ],
+     [
+      "RE-2 ACRE",
+      15
+     ],
+     [
+      "SF-9 (PAD)",
+      15
+     ],
+     [
+      "SF-12",
+      14
+     ],
+     [
+      "IL",
+      13
+     ],
+     [
+      "MF-M (PAD)",
+      11
+     ],
+     [
+      "SF-12 (PAD)",
+      10
+     ],
+     [
+      "SF-18 (PAD)",
+      10
+     ],
+     [
+      "SF-35 (PAD)",
+      9
+     ],
+     [
+      "BG (PAD)",
+      8
+     ],
+     [
+      "NOB",
+      8
+     ],
+     [
+      "SPC",
+      7
+     ],
+     [
+      "IG",
+      6
+     ],
+     [
+      "MF-M (MH)",
+      6
+     ],
+     [
+      "SF-6",
+      4
+     ],
+     [
+      "MF-H (PAD)",
+      3
+     ],
+     [
+      "MU",
+      2
+     ],
+     [
+      "NOB (PAD)",
+      2
+     ],
+     [
+      "RS (PAD)",
+      2
+     ],
+     [
+      "SF-6 (MH)",
+      2
+     ],
+     [
+      "BR (PAD)",
+      1
+     ],
+     [
+      "DTB",
+      1
+     ],
+     [
+      "IT (PAD)",
+      1
+     ],
+     [
+      "MF-M (MH) (PAD)",
+      1
+     ],
+     [
+      "MF-M (MH)(PAD)",
+      1
+     ],
+     [
+      "SF-12 (MH)",
+      1
+     ],
+     [
+      "SF-12 (MH) (PAD)",
+      1
+     ]
+    ],
+    "REND_ZONE": [
+     [
+      "SF-#",
+      151
+     ],
+     [
+      "BG",
+      52
+     ],
+     [
+      "MF-M",
+      51
+     ],
+     [
+      "MF-H",
+      47
+     ],
+     [
+      "NOS",
+      27
+     ],
+     [
+      "BR",
+      24
+     ],
+     [
+      "IT",
+      21
+     ],
+     [
+      "RS",
+      21
+     ],
+     [
+      "RO",
+      20
+     ],
+     [
+      "IL",
+      13
+     ],
+     [
+      "NOB",
+      10
+     ],
+     [
+      "MF-M MH",
+      9
+     ],
+     [
+      "RE-2 ACRE",
+      7
+     ],
+     [
+      "SPC",
+      7
+     ],
+     [
+      "IG",
+      6
+     ],
+     [
+      "MU",
+      2
+     ],
+     [
+      "RE2",
+      2
+     ],
+     [
+      "SF-6",
+      2
+     ],
+     [
+      "DTB",
+      1
+     ],
+     [
+      "SF6",
+      1
+     ],
+     [
+      null,
+      0
+     ]
+    ]
+   },
+   "ext": {
+    "xmin": -112.53096424716634,
+    "ymin": 34.51215076595691,
+    "xmax": -112.37639682529357,
+    "ymax": 34.687529062266655,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "doms": {}
+  },
+  "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/IncorporatedZoning/FeatureServer/4": {
+   "name": "Jerome Zoning",
+   "fields": [
+    "OBJECTID",
+    "ZONING",
+    "CreationDate",
+    "Creator",
+    "EditDate",
+    "Editor",
+    "Shape__Area",
+    "Shape__Length"
+   ],
+   "stats": {
+    "ZONING": [
+     [
+      "R1-5",
+      30
+     ],
+     [
+      "C-1",
+      16
+     ],
+     [
+      "CITY",
+      13
+     ],
+     [
+      "AR",
+      8
+     ],
+     [
+      "ROW",
+      4
+     ],
+     [
+      "I-1",
+      2
+     ],
+     [
+      "R-2",
+      2
+     ],
+     [
+      "R1-10",
+      1
+     ]
+    ]
+   },
+   "ext": {
+    "xmin": -112.11946946145773,
+    "ymin": 34.739659098423246,
+    "xmax": -112.09491626302875,
+    "ymax": 34.75403700665647,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "doms": {}
+  },
+  "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/IncorporatedZoning/FeatureServer/5": {
+   "name": "Cottonwood Zoning",
+   "fields": [
+    "OBJECTID",
+    "Ord",
+    "ZONE_desc",
+    "Acres",
+    "ZONE",
+    "CreationDate",
+    "Creator",
+    "EditDate",
+    "Editor",
+    "Shape__Area",
+    "Shape__Length"
+   ],
+   "stats": {
+    "ZONE_desc": [
+     [
+      "Single Family Residential",
+      71
+     ],
+     [
+      "Light Commercial",
+      64
+     ],
+     [
+      "Single Family/Multi-Family Residential",
+      42
+     ],
+     [
+      "Planned Area Development",
+      38
+     ],
+     [
+      "Agricultural Residential",
+      30
+     ],
+     [
+      "Heavy Commercial",
+      30
+     ],
+     [
+      "Multi-Family Residential",
+      27
+     ],
+     [
+      "Single Family/ Multi-Family/ Manufactured Home",
+      22
+     ],
+     [
+      "Community Facility",
+      16
+     ],
+     [
+      "Natural Features & Open Space",
+      12
+     ],
+     [
+      "Heavy Industrial",
+      11
+     ],
+     [
+      "Commercial Residential",
+      9
+     ],
+     [
+      "Manufactured Home",
+      7
+     ],
+     [
+      "General Agricultural",
+      3
+     ],
+     [
+      "Light Industrial",
+      1
+     ]
+    ],
+    "ZONE": [
+     [
+      "R-1",
+      70
+     ],
+     [
+      "C-1",
+      64
+     ],
+     [
+      "R-2",
+      43
+     ],
+     [
+      "PAD",
+      38
+     ],
+     [
+      "C-2",
+      30
+     ],
+     [
+      "R-3",
+      27
+     ],
+     [
+      "R-4",
+      22
+     ],
+     [
+      "CF",
+      16
+     ],
+     [
+      "NF",
+      12
+     ],
+     [
+      "AR-20",
+      11
+     ],
+     [
+      "I-2",
+      11
+     ],
+     [
+      "AR-43",
+      9
+     ],
+     [
+      "AR-70",
+      9
+     ],
+     [
+      "CR",
+      9
+     ],
+     [
+      "MH",
+      7
+     ],
+     [
+      "GA",
+      3
+     ],
+     [
+      "AR-87",
+      1
+     ],
+     [
+      "I-1",
+      1
+     ]
+    ]
+   },
+   "ext": {
+    "xmin": -112.0538583890474,
+    "ymin": 34.650717084943444,
+    "xmax": -111.91224988371242,
+    "ymax": 34.8180785667731,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "doms": {}
+  },
+  "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/IncorporatedZoning/FeatureServer/6": {
+   "name": "Dewey Humboldt Zoning",
+   "fields": [
+    "OBJECTID",
+    "ZONE_USE",
+    "ZONE_DENSE",
+    "FULLZONE",
+    "GlobalID",
+    "created_user",
+    "created_date",
+    "last_edited_user",
+    "last_edited_date",
+    "Shape__Area",
+    "Shape__Length"
+   ],
+   "stats": {
+    "ZONE_USE": [
+     [
+      "R1",
+      118
+     ],
+     [
+      "C2",
+      31
+     ],
+     [
+      "R1L",
+      21
+     ],
+     [
+      "ROW",
+      19
+     ],
+     [
+      "RCU",
+      4
+     ],
+     [
+      "RS",
+      4
+     ],
+     [
+      "C3",
+      3
+     ],
+     [
+      "C1",
+      2
+     ],
+     [
+      "M1",
+      2
+     ],
+     [
+      "M2",
+      2
+     ],
+     [
+      "PAD",
+      1
+     ],
+     [
+      "RMM",
+      1
+     ]
+    ],
+    "ZONE_DENSE": [
+     [
+      "70",
+      63
+     ],
+     [
+      "10",
+      32
+     ],
+     [
+      "1",
+      27
+     ],
+     [
+      "35",
+      25
+     ],
+     [
+      "",
+      24
+     ],
+     [
+      "12",
+      19
+     ],
+     [
+      "4",
+      8
+     ],
+     [
+      "2A",
+      5
+     ],
+     [
+      "25",
+      3
+     ],
+     [
+      "175",
+      1
+     ],
+     [
+      "2",
+      1
+     ]
+    ],
+    "FULLZONE": [
+     [
+      "R1-70",
+      47
+     ],
+     [
+      "R1-10",
+      31
+     ],
+     [
+      "C2-1",
+      23
+     ],
+     [
+      "R1-35",
+      22
+     ],
+     [
+      "ROW",
+      19
+     ],
+     [
+      "R1-12",
+      17
+     ],
+     [
+      "R1L-70",
+      16
+     ],
+     [
+      "C2-4",
+      7
+     ],
+     [
+      "R1L-25",
+      3
+     ],
+     [
+      "RCU-2A",
+      3
+     ],
+     [
+      "M1",
+      2
+     ],
+     [
+      "C1-1",
+      1
+     ],
+     [
+      "C1-2",
+      1
+     ],
+     [
+      "C2-35",
+      1
+     ],
+     [
+      "C3",
+      1
+     ],
+     [
+      "C3-1",
+      1
+     ],
+     [
+      "C3-35",
+      1
+     ],
+     [
+      "M2",
+      1
+     ],
+     [
+      "M2-1",
+      1
+     ],
+     [
+      "PAD",
+      1
+     ],
+     [
+      "R1-2A",
+      1
+     ],
+     [
+      "R1L-175",
+      1
+     ],
+     [
+      "R1L-35",
+      1
+     ],
+     [
+      "RCU-12",
+      1
+     ],
+     [
+      "RMM-2A",
+      1
+     ],
+     [
+      "RS-10",
+      1
+     ],
+     [
+      "RS-12",
+      1
+     ],
+     [
+      "RS-4",
+      1
+     ],
+     [
+      "RS-70",
+      1
+     ]
+    ]
+   },
+   "ext": {
+    "xmin": -112.30949070995868,
+    "ymin": 34.484148359544186,
+    "xmax": -112.19974016433015,
+    "ymax": 34.54322188548189,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "doms": {}
+  },
+  "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/IncorporatedZoning/FeatureServer/7": {
+   "name": "Chino Valley Zoning",
+   "fields": [
+    "OBJECTID",
+    "zoning",
+    "CreationDate",
+    "Creator",
+    "EditDate",
+    "Editor",
+    "Shape__Area",
+    "Shape__Length"
+   ],
+   "stats": {
+    "zoning": [
+     [
+      "SR-1",
+      1925
+     ],
+     [
+      "SR-0.16",
+      1775
+     ],
+     [
+      "MR-1/MHP-4/PAD",
+      564
+     ],
+     [
+      "MR-1/CL/PAD",
+      492
+     ],
+     [
+      "SR-2.5",
+      464
+     ],
+     [
+      "CL",
+      431
+     ],
+     [
+      "AR-5",
+      418
+     ],
+     [
+      "SR-2",
+      325
+     ],
+     [
+      "CH",
+      161
+     ],
+     [
+      "MR-1/MHP-4",
+      146
+     ],
+     [
+      "AR-4",
+      111
+     ],
+     [
+      "PL",
+      35
+     ],
+     [
+      "STATE",
+      20
+     ],
+     [
+      "I",
+      14
+     ],
+     [
+      "SR-0.16/PAD",
+      12
+     ],
+     [
+      "CL/PAD",
+      10
+     ],
+     [
+      "CH/AR-5",
+      7
+     ],
+     [
+      "SR-1.6",
+      6
+     ],
+     [
+      "I/CH",
+      5
+     ],
+     [
+      "MHP-4",
+      5
+     ],
+     [
+      "MR-1",
+      5
+     ],
+     [
+      "CL/AR-5",
+      3
+     ],
+     [
+      "MR",
+      3
+     ],
+     [
+      "SR-12000",
+      2
+     ]
+    ]
+   },
+   "ext": {
+    "xmin": -112.50211274848628,
+    "ymin": 34.700787064334634,
+    "xmax": -112.30652622530303,
+    "ymax": 34.86946845588057,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "doms": {}
+  },
+  "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/IncorporatedZoning/FeatureServer/8": {
+   "name": "Clarkdale Zoning",
+   "fields": [
+    "OBJECTID",
+    "ZONING",
+    "PERIMETER",
+    "CLKZONE_",
+    "CLKZONE_ID",
+    "COUNT_",
+    "CreationDate",
+    "Creator",
+    "EditDate",
+    "Editor",
+    "Shape__Area",
+    "Shape__Length"
+   ],
+   "stats": {
+    "ZONING": [
+     [
+      "C",
+      7
+     ],
+     [
+      "R2",
+      7
+     ],
+     [
+      "R3",
+      4
+     ],
+     [
+      "I",
+      3
+     ],
+     [
+      "PAD",
+      3
+     ],
+     [
+      "R1-A",
+      3
+     ],
+     [
+      "R1",
+      2
+     ],
+     [
+      "R1-L",
+      2
+     ],
+     [
+      "R4",
+      2
+     ],
+     [
+      "R4-A",
+      2
+     ],
+     [
+      "CB",
+      1
+     ],
+     [
+      "RS3",
+      1
+     ]
+    ],
+    "CLKZONE_": [
+     [
+      0,
+      4
+     ],
+     [
+      24,
+      2
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      9,
+      1
+     ],
+     [
+      10,
+      1
+     ],
+     [
+      11,
+      1
+     ],
+     [
+      12,
+      1
+     ],
+     [
+      13,
+      1
+     ],
+     [
+      14,
+      1
+     ],
+     [
+      15,
+      1
+     ],
+     [
+      16,
+      1
+     ],
+     [
+      17,
+      1
+     ],
+     [
+      18,
+      1
+     ],
+     [
+      19,
+      1
+     ],
+     [
+      20,
+      1
+     ],
+     [
+      21,
+      1
+     ],
+     [
+      22,
+      1
+     ],
+     [
+      23,
+      1
+     ],
+     [
+      25,
+      1
+     ],
+     [
+      26,
+      1
+     ],
+     [
+      27,
+      1
+     ],
+     [
+      28,
+      1
+     ],
+     [
+      29,
+      1
+     ],
+     [
+      30,
+      1
+     ],
+     [
+      31,
+      1
+     ],
+     [
+      32,
+      1
+     ],
+     [
+      null,
+      0
+     ]
+    ],
+    "CLKZONE_ID": [
+     [
+      9,
+      7
+     ],
+     [
+      11,
+      5
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      10,
+      3
+     ],
+     [
+      12,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      13,
+      1
+     ],
+     [
+      null,
+      0
+     ]
+    ]
+   },
+   "ext": {
+    "xmin": -112.07979427865521,
+    "ymin": 34.70332332928609,
+    "xmax": -112.02696093237208,
+    "ymax": 34.78774202250753,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "doms": {}
+  },
+  "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/IncorporatedZoning/FeatureServer/9": {
+   "name": "Camp Verde Zoning",
+   "fields": [
+    "OBJECTID",
+    "ZONE_VALUE",
+    "CreationDate",
+    "Creator",
+    "EditDate",
+    "Editor",
+    "Shape__Area",
+    "Shape__Length"
+   ],
+   "stats": {
+    "ZONE_VALUE": [
+     [
+      "ROW",
+      33
+     ],
+     [
+      "R1L-35",
+      24
+     ],
+     [
+      "C2",
+      21
+     ],
+     [
+      "C3",
+      21
+     ],
+     [
+      "RR-2A",
+      18
+     ],
+     [
+      "R1L-70",
+      16
+     ],
+     [
+      "C2-PAD",
+      12
+     ],
+     [
+      "R1-10",
+      12
+     ],
+     [
+      "C2-4",
+      11
+     ],
+     [
+      "PAD-R1L",
+      10
+     ],
+     [
+      "R1-18",
+      10
+     ],
+     [
+      "R1-35",
+      10
+     ],
+     [
+      "R1L-18",
+      9
+     ],
+     [
+      "M1",
+      8
+     ],
+     [
+      "C1",
+      7
+     ],
+     [
+      "R1-70",
+      7
+     ],
+     [
+      "R2-4",
+      7
+     ],
+     [
+      "OPEN SPACE",
+      6
+     ],
+     [
+      "PAD",
+      5
+     ],
+     [
+      "C2-1",
+      4
+     ],
+     [
+      "C2-2",
+      4
+     ],
+     [
+      "R1L-175",
+      4
+     ],
+     [
+      "YAV_APACHE",
+      4
+     ],
+     [
+      "PUD",
+      3
+     ],
+     [
+      "RS",
+      3
+     ],
+     [
+      "C1-4",
+      2
+     ],
+     [
+      "C3-4",
+      2
+     ],
+     [
+      "C3-PAD",
+      2
+     ],
+     [
+      "M1-10A",
+      2
+     ],
+     [
+      "R1-12",
+      2
+     ],
+     [
+      "R1L-10",
+      2
+     ],
+     [
+      "R2",
+      2
+     ],
+     [
+      "C1-3",
+      1
+     ],
+     [
+      "C2-2A",
+      1
+     ],
+     [
+      "C3-2",
+      1
+     ],
+     [
+      "C3-2A",
+      1
+     ],
+     [
+      "C3-70",
+      1
+     ],
+     [
+      "M1-12",
+      1
+     ],
+     [
+      "M1-35",
+      1
+     ],
+     [
+      "M1-PAD",
+      1
+     ],
+     [
+      "PM",
+      1
+     ],
+     [
+      "PUD-3",
+      1
+     ],
+     [
+      "R1-25",
+      1
+     ],
+     [
+      "R1L",
+      1
+     ],
+     [
+      "R1L-12",
+      1
+     ],
+     [
+      "R1L-5",
+      1
+     ],
+     [
+      "R1L-7.5",
+      1
+     ],
+     [
+      "R1-PAD",
+      1
+     ],
+     [
+      "R2-2",
+      1
+     ],
+     [
+      "R2-PAD",
+      1
+     ],
+     [
+      "RR-70",
+      1
+     ],
+     [
+      "RS-35",
+      1
+     ],
+     [
+      "RS-4",
+      1
+     ],
+     [
+      "RS-PAD",
+      1
+     ],
+     [
+      "STATE_LAND",
+      1
+     ]
+    ]
+   },
+   "ext": {
+    "xmin": -111.96566870115416,
+    "ymin": 34.495943794905195,
+    "xmax": -111.76064572787962,
+    "ymax": 34.67789768664022,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "doms": {}
+  },
+  "https://services1.arcgis.com/MdyCMZnX1raZ7TS3/arcgis/rest/services/Wickenburg_Zoning_Codes/FeatureServer?f=json": {
+   "services": null,
+   "folders": null,
+   "layers": [],
+   "_status": null,
+   "_err": null
+  },
+  "https://services1.arcgis.com/MdyCMZnX1raZ7TS3/arcgis/rest/services/Guadalupe_Zoning/FeatureServer?f=json": {
+   "services": null,
+   "folders": null,
+   "layers": [
+    {
+     "id": 0,
+     "name": "Guadalupe Zoning",
+     "parentLayerId": -1,
+     "defaultVisibility": true,
+     "subLayerIds": null,
+     "minScale": 0,
+     "maxScale": 0,
+     "type": "Feature Layer",
+     "geometryType": "esriGeometryPolygon"
+    }
+   ],
+   "_status": null,
+   "_err": null
+  },
+  "https://services1.arcgis.com/MdyCMZnX1raZ7TS3/arcgis/rest/services/Guadalupe_Zoning/FeatureServer/0": {
+   "name": "Guadalupe Zoning",
+   "fields": [
+    "OBJECTID",
+    "PG_APN",
+    "PG_RETIRED",
+    "PG_DBT_BEGIN",
+    "PG_BEGIN_DATE",
+    "PG_FLOOR",
+    "PG_AREA",
+    "APN",
+    "PHYSICAL_STREET_NUM",
+    "PHYSICAL_STREET_DIR",
+    "PHYSICAL_STREET_NAME",
+    "PHYSICAL_STREET_TYPE",
+    "PHYSICAL_SUITE",
+    "PHYSICAL_CITY",
+    "PHYSICAL_ZIP",
+    "ZONING",
+    "Shape__Area",
+    "Shape__Length"
+   ],
+   "stats": {
+    "PHYSICAL_CITY": [
+     [
+      "GUADALUPE",
+      1502
+     ],
+     [
+      "TEMPE",
+      5
+     ],
+     [
+      null,
+      0
+     ]
+    ],
+    "ZONING": [
+     [
+      "R1-6",
+      532
+     ],
+     [
+      "R-2",
+      379
+     ],
+     [
+      "C-2",
+      213
+     ],
+     [
+      "R1-9",
+      209
+     ],
+     [
+      "C-1",
+      78
+     ],
+     [
+      "R-4",
+      73
+     ],
+     [
+      "C-E",
+      37
+     ],
+     [
+      "PF",
+      5
+     ],
+     [
+      "PAD",
+      4
+     ],
+     [
+      "OS",
+      3
+     ],
+     [
+      "R-3",
+      3
+     ]
+    ]
+   },
+   "ext": {
+    "xmin": -111.96909070572704,
+    "ymin": 33.35640460696186,
+    "xmax": -111.95639462348394,
+    "ymax": 33.37809635388707,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "doms": {}
+  },
+  "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/TOC_Zoning/FeatureServer?f=json": {
+   "services": null,
+   "folders": null,
+   "layers": [
+    {
+     "id": 104,
+     "name": "Zoning_lyr - 10-10 Edits Made - Single Shapes",
+     "parentLayerId": -1,
+     "defaultVisibility": true,
+     "subLayerIds": null,
+     "minScale": 0,
+     "maxScale": 0,
+     "type": "Feature Layer",
+     "geometryType": "esriGeometryPolygon"
+    }
+   ],
+   "_status": null,
+   "_err": null
+  },
+  "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/TOC_Zoning/FeatureServer/104": {
+   "name": "Zoning_lyr - 10-10 Edits Made - Single Shapes",
+   "fields": [
+    "OBJECTID",
+    "Zoning",
+    "LandUse",
+    "Shape__Area",
+    "Shape__Length"
+   ],
+   "stats": {
+    "Zoning": [
+     [
+      "",
+      5
+     ],
+     [
+      "R1-18",
+      2
+     ],
+     [
+      "Rural-70",
+      2
+     ],
+     [
+      "C",
+      1
+     ],
+     [
+      "GO",
+      1
+     ],
+     [
+      "L (Resort)",
+      1
+     ],
+     [
+      "R1-10",
+      1
+     ],
+     [
+      "R1-35",
+      1
+     ],
+     [
+      "R-3",
+      1
+     ],
+     [
+      "RUPD",
+      1
+     ],
+     [
+      "Rural-190",
+      1
+     ],
+     [
+      "Rural-43",
+      1
+     ]
+    ]
+   },
+   "ext": {
+    "xmin": -111.96512110347025,
+    "ymin": 33.799276134865174,
+    "xmax": -111.87386917702965,
+    "ymax": 33.857373636928784,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "doms": {}
+  },
+  "https://services5.arcgis.com/gJAeEJVykiKW6D8d/arcgis/rest/services/Tolleson_Zoning_WFL1/FeatureServer?f=json": {
+   "services": null,
+   "folders": null,
+   "layers": [
+    {
+     "id": 0,
+     "name": "Tolleson MPA Boundary (3809.55 Acres)",
+     "parentLayerId": -1,
+     "defaultVisibility": true,
+     "subLayerIds": null,
+     "minScale": 0,
+     "maxScale": 0,
+     "type": "Feature Layer",
+     "geometryType": "esriGeometryPolygon"
+    },
+    {
+     "id": 2,
+     "name": "Tolleson MPA Boundary (3809.55 Acres)",
+     "parentLayerId": -1,
+     "defaultVisibility": true,
+     "subLayerIds": null,
+     "minScale": 0,
+     "maxScale": 0,
+     "type": "Feature Layer",
+     "geometryType": "esriGeometryPolygon"
+    },
+    {
+     "id": 4,
+     "name": "Tolleson City Boundary (3475.5 Acres)",
+     "parentLayerId": -1,
+     "defaultVisibility": false,
+     "subLayerIds": null,
+     "minScale": 0,
+     "maxScale": 0,
+     "type": "Feature Layer",
+     "geometryType": "esriGeometryPolygon"
+    },
+    {
+     "id": 3,
+     "name": "Buildings",
+     "parentLayerId": -1,
+     "defaultVisibility": true,
+     "subLayerIds": null,
+     "minScale": 0,
+     "maxScale": 0,
+     "type": "Feature Layer",
+     "geometryType": "esriGeometryPolygon"
+    },
+    {
+     "id": 9,
+     "name": "Railroad",
+     "parentLayerId": -1,
+     "defaultVisibility": true,
+     "subLayerIds": null,
+     "minScale": 0,
+     "maxScale": 0,
+     "type": "Feature Layer",
+     "geometryType": "esriGeometryPolyline"
+    },
+    {
+     "id": 10,
+     "name": "Freeways_Labels",
+     "parentLayerId": -1,
+     "defaultVisibility": true,
+     "subLayerIds": null,
+     "minScale": 0,
+     "maxScale": 0,
+     "type": "Feature Layer",
+     "geometryType": "esriGeometryPolyline"
+    },
+    {
+     "id": 11,
+     "name": "Road_Labels",
+     "parentLayerId": -1,
+     "defaultVisibility": true,
+     "subLayerIds": null,
+     "minScale": 0,
+     "maxScale": 0,
+     "type": "Feature Layer",
+     "geometryType": "esriGeometryPolyline"
+    },
+    {
+     "id": 12,
+     "name": "Streams & Canals",
+     "parentLayerId": -1,
+     "defaultVisibility": true,
+     "subLayerIds": null,
+     "minScale": 0,
+     "maxScale": 0,
+     "type": "Feature Layer",
+     "geometryType": "esriGeometryPolyline"
+    },
+    {
+     "id": 13,
+     "name": "Parks",
+     "parentLayerId": -1,
+     "defaultVisibility": false,
+     "subLayerIds": null,
+     "minScale": 0,
+     "maxScale": 0,
+     "type": "Feature Layer",
+     "geometryType": "esriGeometryPolygon"
+    },
+    {
+     "id": 15,
+     "name": "Roads",
+     "parentLayerId": -1,
+     "defaultVisibility": true,
+     "subLayerIds": null,
+     "minScale": 0,
+     "maxScale": 0,
+     "type": "Feature Layer",
+     "geometryType": "esriGeometryPolyline"
+    },
+    {
+     "id": 17,
+     "name": "Roads_Maricopa",
+     "parentLayerId": -1,
+     "defaultVisibility": true,
+     "subLayerIds": null,
+     "minScale": 0,
+     "maxScale": 0,
+     "type": "Feature Layer",
+     "geometryType": "esriGeometryPolyline"
+    },
+    {
+     "id": 18,
+     "name": "StreetCenterlines_Pinal",
+     "parentLayerId": -1,
+     "defaultVisibility": false,
+     "subLayerIds": null,
+     "minScale": 0,
+     "maxScale": 0,
+     "type": "Feature Layer",
+     "geometryType": "esriGeometryPolyline"
+    },
+    {
+     "id": 19,
+     "name": "Zoning",
+     "parentLayerId": -1,
+     "defaultVisibility": true,
+     "subLayerIds": null,
+     "minScale": 0,
+     "maxScale": 0,
+     "type": "Feature Layer",
+     "geometryType": "esriGeometryPolygon"
+    }
+   ],
+   "_status": null,
+   "_err": null
+  },
+  "https://services5.arcgis.com/gJAeEJVykiKW6D8d/arcgis/rest/services/Tolleson_Zoning_WFL1/FeatureServer/0": {
+   "name": "Tolleson MPA Boundary (3809.55 Acres)",
+   "fields": [
+    "OBJECTID",
+    "Entity",
+    "Handle",
+    "Layer",
+    "LyrColor",
+    "LyrLnType",
+    "LyrLineWt",
+    "LyrFrzn",
+    "LyrOn",
+    "Color",
+    "Linetype",
+    "Elevation",
+    "LineWt",
+    "RefName",
+    "DocName",
+    "DocPath",
+    "DocType",
+    "DocVer",
+    "DocUpdate",
+    "DocId",
+    "GlobalWidth",
+    "Comments",
+    "Item",
+    "Project",
+    "Acres",
+    "created_user",
+    "created_date",
+    "last_edited_user",
+    "last_edited_date",
+    "Shape__Area",
+    "Shape__Length"
+   ],
+   "stats": {},
+   "ext": {
+    "xmin": -112.28983340853827,
+    "ymin": 33.4354959227063,
+    "xmax": -112.2210230380864,
+    "ymax": 33.46532035056031,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "doms": {}
+  },
+  "https://services5.arcgis.com/gJAeEJVykiKW6D8d/arcgis/rest/services/Tolleson_Zoning_WFL1/FeatureServer/2": {
+   "name": "Tolleson MPA Boundary (3809.55 Acres)",
+   "fields": [
+    "OBJECTID",
+    "Entity",
+    "Handle",
+    "Layer",
+    "LyrColor",
+    "LyrLnType",
+    "LyrLineWt",
+    "LyrFrzn",
+    "LyrOn",
+    "Color",
+    "Linetype",
+    "Elevation",
+    "LineWt",
+    "RefName",
+    "DocName",
+    "DocPath",
+    "DocType",
+    "DocVer",
+    "DocUpdate",
+    "DocId",
+    "GlobalWidth",
+    "Comments",
+    "Item",
+    "Project",
+    "Acres",
+    "created_user",
+    "created_date",
+    "last_edited_user",
+    "last_edited_date",
+    "Shape__Area",
+    "Shape__Length"
+   ],
+   "stats": {},
+   "ext": {
+    "xmin": -112.28983340853827,
+    "ymin": 33.4354959227063,
+    "xmax": -112.2210230380864,
+    "ymax": 33.46532035056031,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "doms": {}
+  },
+  "https://services5.arcgis.com/gJAeEJVykiKW6D8d/arcgis/rest/services/Tolleson_Zoning_WFL1/FeatureServer/4": {
+   "name": "Tolleson City Boundary (3475.5 Acres)",
+   "fields": [
+    "FID",
+    "Name",
+    "Region_Cod",
+    "FIPS",
+    "AreaType",
+    "POP",
+    "POPDATE",
+    "PCT_CHG",
+    "POP2020",
+    "POP2021",
+    "POP2022",
+    "POP2023",
+    "POP2024",
+    "SQ_Miles",
+    "SQ_Acres",
+    "Shape__Area",
+    "Shape__Length"
+   ],
+   "stats": {},
+   "ext": {
+    "xmin": -112.28973530933699,
+    "ymin": 33.4356392557471,
+    "xmax": -112.2212345786129,
+    "ymax": 33.465172195840246,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "doms": {}
+  },
+  "https://services5.arcgis.com/gJAeEJVykiKW6D8d/arcgis/rest/services/Tolleson_Zoning_WFL1/FeatureServer/3": {
+   "name": "Buildings",
+   "fields": [
+    "OBJECTID",
+    "F_id",
+    "addr_city",
+    "addr_country",
+    "addr_housenumber",
+    "addr_postcode",
+    "addr_state",
+    "addr_street",
+    "building",
+    "name",
+    "type",
+    "source",
+    "brand",
+    "brand_wikidata",
+    "second_hand",
+    "shop",
+    "website",
+    "healthcare",
+    "phone",
+    "man_made",
+    "amenity",
+    "brand_short",
+    "layer",
+    "opening_hours",
+    "self_service",
+    "short_name",
+    "air_conditioning",
+    "check_date",
+    "building_levels",
+    "height",
+    "addr_unit",
+    "office",
+    "check_date_opening_hours",
+    "cuisine",
+    "takeaway",
+    "drive_through",
+    "drive_in",
+    "generator_method",
+    "generator_output_electricity",
+    "generator_source"
+   ],
+   "stats": {
+    "addr_city": [
+     [
+      "Tolleson",
+      1573
+     ],
+     [
+      "Phoenix",
+      37
+     ],
+     [
+      "Phoenix;Tolleson",
+      2
+     ],
+     [
+      null,
+      0
+     ]
+    ],
+    "addr_postcode": [
+     [
+      "85353",
+      1572
+     ],
+     [
+      "85037",
+      3
+     ],
+     [
+      "85043",
+      3
+     ],
+     [
+      "85323",
+      1
+     ],
+     [
+      null,
+      0
+     ]
+    ],
+    "generator_output_electricity": [
+     [
+      "yes",
+      15
+     ],
+     [
+      null,
+      0
+     ]
+    ]
+   },
+   "ext": {
+    "xmin": -112.28955389999992,
+    "ymin": 33.43626890000012,
+    "xmax": -112.221345,
+    "ymax": 33.465063100000116,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "doms": {}
+  },
+  "https://services5.arcgis.com/gJAeEJVykiKW6D8d/arcgis/rest/services/Tolleson_Zoning_WFL1/FeatureServer/9": {
+   "name": "Railroad",
+   "fields": [
+    "OBJECTID",
+    "TYPE",
+    "FEEDS",
+    "COMMENTS",
+    "STATUS",
+    "created_user",
+    "created_date",
+    "last_edited_user",
+    "last_edited_date",
+    "Shape__Length"
+   ],
+   "stats": {},
+   "ext": {
+    "xmin": -112.33029000214924,
+    "ymin": 33.43550639456799,
+    "xmax": -112.18696138209981,
+    "ymax": 33.448951376614275,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "doms": {}
+  },
+  "https://services5.arcgis.com/gJAeEJVykiKW6D8d/arcgis/rest/services/Tolleson_Zoning_WFL1/FeatureServer/10": {
+   "name": "Freeways_Labels",
+   "fields": [
+    "OBJECTID",
+    "OBJECTID_1",
+    "CLASS",
+    "TYPE",
+    "NAME",
+    "YEAR",
+    "ALT_NAME",
+    "PROP",
+    "Shape_STLe",
+    "Shape__Length"
+   ],
+   "stats": {},
+   "ext": {
+    "xmin": -113.33365904122783,
+    "ymin": 32.400839878340484,
+    "xmax": -111.13072483203838,
+    "ymax": 34.04619880249818,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "doms": {}
+  },
+  "https://services5.arcgis.com/gJAeEJVykiKW6D8d/arcgis/rest/services/Tolleson_Zoning_WFL1/FeatureServer/11": {
+   "name": "Road_Labels",
+   "fields": [
+    "OBJECTID",
+    "Label",
+    "Shape__Length"
+   ],
+   "stats": {
+    "Label": [
+     [
+      "Harrison St",
+      1
+     ],
+     [
+      "N 91st Ave",
+      1
+     ],
+     [
+      "S 107th Ave",
+      1
+     ],
+     [
+      "S 75th Ave",
+      1
+     ],
+     [
+      "S 83rd Ave",
+      1
+     ],
+     [
+      "S 99th Ave",
+      1
+     ],
+     [
+      "W Buckeye Rd",
+      1
+     ],
+     [
+      "W McDowell Rd",
+      1
+     ],
+     [
+      "W Van Buren St",
+      1
+     ],
+     [
+      null,
+      0
+     ]
+    ]
+   },
+   "ext": {
+    "xmin": -112.2897171686335,
+    "ymin": 33.436284946228454,
+    "xmax": -112.2212660426935,
+    "ymax": 33.46511143397129,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "doms": {}
+  },
+  "https://services5.arcgis.com/gJAeEJVykiKW6D8d/arcgis/rest/services/Tolleson_Zoning_WFL1/FeatureServer/12": {
+   "name": "Streams & Canals",
+   "fields": [
+    "FID",
+    "FNODE_",
+    "TNODE_",
+    "LPOLY_",
+    "RPOLY_",
+    "LENGTH",
+    "STREAMS_",
+    "STREAMS_ID",
+    "CU",
+    "SEG",
+    "MILE",
+    "PER",
+    "DAF",
+    "DAT",
+    "DATNAME",
+    "CO",
+    "NAME",
+    "CLASS",
+    "RF3RCHID",
+    "AZN",
+    "AZC",
+    "DAFDAT",
+    "PERDAF",
+    "PERDAT",
+    "REG",
+    "SUB",
+    "ACC",
+    "CAT",
+    "REGSUB",
+    "REGACC",
+    "SUBACC",
+    "SUBCAT",
+    "ACCCAT",
+    "Shape__Length"
+   ],
+   "stats": {},
+   "ext": {
+    "xmin": -114.81660249818779,
+    "ymin": 31.33238230292487,
+    "xmax": -109.04522611944316,
+    "ymax": 37.00001731293395,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "doms": {}
+  },
+  "https://services5.arcgis.com/gJAeEJVykiKW6D8d/arcgis/rest/services/Tolleson_Zoning_WFL1/FeatureServer/13": {
+   "name": "Parks",
+   "fields": [
+    "OBJECTID",
+    "F_id",
+    "addr_city",
+    "addr_housenumber",
+    "addr_postcode",
+    "addr_state",
+    "addr_street",
+    "designation",
+    "leisure",
+    "source",
+    "Acres",
+    "Shape__Area",
+    "Shape__Length"
+   ],
+   "stats": {
+    "addr_city": [
+     [
+      "Tolleson",
+      1
+     ],
+     [
+      null,
+      0
+     ]
+    ],
+    "addr_postcode": [
+     [
+      "85353",
+      1
+     ],
+     [
+      null,
+      0
+     ]
+    ]
+   },
+   "ext": {
+    "xmin": -112.26527880000003,
+    "ymin": 33.4472361,
+    "xmax": -112.24332913922672,
+    "ymax": 33.45803782534001,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "doms": {}
+  },
+  "https://services5.arcgis.com/gJAeEJVykiKW6D8d/arcgis/rest/services/Tolleson_Zoning_WFL1/FeatureServer/15": {
+   "name": "Roads",
+   "fields": [
+    "OBJECTID",
+    "LSt_PreDir",
+    "LSt_Name",
+    "LSt_Type",
+    "IncMuni_L",
+    "IncMuni_R",
+    "PostCode_L",
+    "PostCode_R",
+    "lzLeft",
+    "lzRight",
+    "AltStreetN",
+    "FromLeft",
+    "FromRight",
+    "ToLeft",
+    "ToRight",
+    "PreDir",
+    "StreetName",
+    "StreetType",
+    "created_user",
+    "created_date",
+    "last_edited_user",
+    "last_edited_date",
+    "FullStreetName",
+    "StreetCategory",
+    "Comments",
+    "SpeedLimitL",
+    "SpeedLimitR",
+    "Shape__Length"
+   ],
+   "stats": {
+    "PostCode_L": [
+     [
+      "85353",
+      449
+     ],
+     [
+      " ",
+      64
+     ],
+     [
+      "85043",
+      27
+     ],
+     [
+      "85037",
+      14
+     ],
+     [
+      "85323",
+      7
+     ],
+     [
+      "85392",
+      5
+     ],
+     [
+      null,
+      0
+     ]
+    ],
+    "PostCode_R": [
+     [
+      "85353",
+      449
+     ],
+     [
+      " ",
+      64
+     ],
+     [
+      "85043",
+      27
+     ],
+     [
+      "85037",
+      14
+     ],
+     [
+      "85323",
+      7
+     ],
+     [
+      "85392",
+      5
+     ],
+     [
+      null,
+      0
+     ]
+    ]
+   },
+   "ext": {
+    "xmin": -112.28983340853824,
+    "ymin": 33.435495922706416,
+    "xmax": -112.2210230380864,
+    "ymax": 33.46532404806219,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "doms": {}
+  },
+  "https://services5.arcgis.com/gJAeEJVykiKW6D8d/arcgis/rest/services/Tolleson_Zoning_WFL1/FeatureServer/17": {
+   "name": "Roads_Maricopa",
+   "fields": [
+    "FID",
+    "FAddLfActl",
+    "FAddRtActl",
+    "TAddLfActl",
+    "TAddRtActl",
+    "FAddLfTheo",
+    "FAddRtTheo",
+    "TAddLfTheo",
+    "TAddRtTheo",
+    "AddType",
+    "StDir",
+    "StName",
+    "StType",
+    "StSufx",
+    "ZipLeft",
+    "ZipRight",
+    "CityLeft",
+    "CityRight",
+    "MunL",
+    "MunR",
+    "RouteNum",
+    "SubClass",
+    "FElev",
+    "TElev",
+    "OneWay",
+    "IsDeadEnd",
+    "SpeedLimit",
+    "Height",
+    "Width",
+    "Weight",
+    "IsBuilt",
+    "MCSONotes",
+    "Notes",
+    "Source",
+    "SegmentID",
+    "ProjectID",
+    "RouteName",
+    "TravelDir",
+    "IsPublic",
+    "BuildDate"
+   ],
+   "stats": {
+    "CityLeft": [
+     [
+      "PHOENIX",
+      73053
+     ],
+     [
+      "MESA",
+      36468
+     ],
+     [
+      "SCOTTSDALE",
+      32267
+     ],
+     [
+      "GILBERT",
+      17870
+     ],
+     [
+      "CHANDLER",
+      17815
+     ],
+     [
+      "GLENDALE",
+      17755
+     ],
+     [
+      "PEORIA",
+      13265
+     ],
+     [
+      "SURPRISE",
+      12845
+     ],
+     [
+      "BUCKEYE",
+      10428
+     ],
+     [
+      "TEMPE",
+      9123
+     ],
+     [
+      "GOODYEAR",
+      8566
+     ],
+     [
+      "QUEEN CREEK",
+      5827
+     ],
+     [
+      "AVONDALE",
+      4771
+     ],
+     [
+      "SUN CITY",
+      3873
+     ],
+     [
+      "LAVEEN",
+      3776
+     ],
+     [
+      "CAVE CREEK",
+      3594
+     ],
+     [
+      "LITCHFIELD PARK",
+      3286
+     ],
+     [
+      "FOUNTAIN HILLS",
+      2861
+     ],
+     [
+      "SUN CITY WEST",
+      2840
+     ],
+     [
+      "TONOPAH",
+      2660
+     ],
+     [
+      "TOLLESON",
+      2489
+     ],
+     [
+      "WITTMANN",
+      2026
+     ],
+     [
+      "WICKENBURG",
+      1577
+     ],
+     [
+      "EL MIRAGE",
+      1551
+     ],
+     [
+      "WADDELL",
+      1376
+     ],
+     [
+      "SUN LAKES",
+      1312
+     ],
+     [
+      "NEW RIVER",
+      1062
+     ],
+     [
+      "RIO VERDE",
+      973
+     ],
+     [
+      "APACHE JUNCTION",
+      727
+     ],
+     [
+      "GILA BEND",
+      639
+     ],
+     [
+      "CAREFREE",
+      613
+     ],
+     [
+      "PARADISE VALLEY",
+      487
+     ],
+     [
+      "MORRISTOWN",
+      403
+     ],
+     [
+      " ",
+      331
+     ],
+     [
+      "YOUNGTOWN",
+      305
+     ],
+     [
+      "AGUILA",
+      293
+     ],
+     [
+      "FORT MCDOWELL",
+      281
+     ],
+     [
+      "ARLINGTON",
+      210
+     ],
+     [
+      "GUADALUPE",
+      201
+     ],
+     [
+      "MARICOPA",
+      124
+     ],
+     [
+      "DATELAND",
+      82
+     ],
+     [
+      "PALO VERDE",
+      29
+     ],
+     [
+      "LUKE AIR FORCE BASE",
+      11
+     ]
+    ],
+    "CityRight": [
+     [
+      "PHOENIX",
+      73210
+     ],
+     [
+      "MESA",
+      36481
+     ],
+     [
+      "SCOTTSDALE",
+      32370
+     ],
+     [
+      "GILBERT",
+      17867
+     ],
+     [
+      "CHANDLER",
+      17763
+     ],
+     [
+      "GLENDALE",
+      17536
+     ],
+     [
+      "PEORIA",
+      13281
+     ],
+     [
+      "SURPRISE",
+      12840
+     ],
+     [
+      "BUCKEYE",
+      10392
+     ],
+     [
+      "TEMPE",
+      9155
+     ],
+     [
+      "GOODYEAR",
+      8572
+     ],
+     [
+      "QUEEN CREEK",
+      5843
+     ],
+     [
+      "AVONDALE",
+      4809
+     ],
+     [
+      "SUN CITY",
+      3896
+     ],
+     [
+      "LAVEEN",
+      3775
+     ],
+     [
+      "CAVE CREEK",
+      3557
+     ],
+     [
+      "LITCHFIELD PARK",
+      3290
+     ],
+     [
+      "FOUNTAIN HILLS",
+      2859
+     ],
+     [
+      "SUN CITY WEST",
+      2825
+     ],
+     [
+      "TONOPAH",
+      2649
+     ],
+     [
+      "TOLLESON",
+      2492
+     ],
+     [
+      "WITTMANN",
+      2025
+     ],
+     [
+      "EL MIRAGE",
+      1563
+     ],
+     [
+      "WICKENBURG",
+      1563
+     ],
+     [
+      "WADDELL",
+      1372
+     ],
+     [
+      "SUN LAKES",
+      1318
+     ],
+     [
+      "NEW RIVER",
+      1053
+     ],
+     [
+      "RIO VERDE",
+      984
+     ],
+     [
+      "APACHE JUNCTION",
+      753
+     ],
+     [
+      "GILA BEND",
+      643
+     ],
+     [
+      "CAREFREE",
+      603
+     ],
+     [
+      "PARADISE VALLEY",
+      455
+     ],
+     [
+      "MORRISTOWN",
+      400
+     ],
+     [
+      " ",
+      338
+     ],
+     [
+      "AGUILA",
+      293
+     ],
+     [
+      "FORT MCDOWELL",
+      281
+     ],
+     [
+      "YOUNGTOWN",
+      276
+     ],
+     [
+      "ARLINGTON",
+      216
+     ],
+     [
+      "GUADALUPE",
+      196
+     ],
+     [
+      "MARICOPA",
+      125
+     ],
+     [
+      "DATELAND",
+      85
+     ],
+     [
+      "PALO VERDE",
+      28
+     ],
+     [
+      "LUKE AIR FORCE BASE",
+      13
+     ]
+    ]
+   },
+   "ext": {
+    "xmin": -113.35818682852344,
+    "ymin": 32.49996235307109,
+    "xmax": -111.33747047420832,
+    "ymax": 34.04737207444929,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "doms": {}
+  },
+  "https://services5.arcgis.com/gJAeEJVykiKW6D8d/arcgis/rest/services/Tolleson_Zoning_WFL1/FeatureServer/18": {
+   "name": "StreetCenterlines_Pinal",
+   "fields": [
+    "FID",
+    "LLO",
+    "LHI",
+    "RLO",
+    "RHI",
+    "PRD",
+    "STN",
+    "STS",
+    "POD",
+    "ASN",
+    "ROC",
+    "MCL",
+    "MCR",
+    "L_ZIP",
+    "R_ZIP",
+    "ONW",
+    "PARITY_L",
+    "PARITY_R",
+    "COUNTRY_L",
+    "COUNTRY_R",
+    "STATE_L",
+    "STATE_R",
+    "COUNTY_L",
+    "COUNTY_R",
+    "SpeedLimit",
+    "fullname",
+    "FromElev",
+    "ToElev",
+    "Shape__Length"
+   ],
+   "stats": {},
+   "ext": {
+    "xmin": -112.2021073059265,
+    "ymin": 32.50612442002757,
+    "xmax": -110.50044650227574,
+    "ymax": 33.38221711680835,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "doms": {}
+  },
+  "https://services5.arcgis.com/gJAeEJVykiKW6D8d/arcgis/rest/services/Tolleson_Zoning_WFL1/FeatureServer/19": {
+   "name": "Zoning",
+   "fields": [
+    "OBJECTID",
+    "COMMONNAME",
+    "JURISDICTION",
+    "DOC_TYPE",
+    "DOC_NAME",
+    "COMMENTS",
+    "TYPE",
+    "created_user",
+    "created_date",
+    "last_edited_user",
+    "last_edited_date",
+    "Acres",
+    "Shape__Area",
+    "Shape__Length"
+   ],
+   "stats": {
+    "JURISDICTION": [
+     [
+      "TOLLESON",
+      97
+     ],
+     [
+      "COUNTY",
+      11
+     ],
+     [
+      "ADOT",
+      1
+     ],
+     [
+      "RAILROAD",
+      1
+     ],
+     [
+      "RID",
+      1
+     ]
+    ]
+   },
+   "ext": {
+    "xmin": -112.28964382718239,
+    "ymin": 33.435595948460886,
+    "xmax": -112.22122372441582,
+    "ymax": 33.465163672712954,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "doms": {
+    "JURISDICTION": [
+     {
+      "name": "ADOT",
+      "code": "ADOT"
+     },
+     {
+      "name": "RID",
+      "code": "RID"
+     },
+     {
+      "name": "COUNTY",
+      "code": "COUNTY"
+     },
+     {
+      "name": "TOLLESON",
+      "code": "TOLLESON"
+     },
+     {
+      "name": "PHOENIX",
+      "code": "PHOENIX"
+     },
+     {
+      "name": "RAILROAD",
+      "code": "RAILROAD"
+     },
+     {
+      "name": "UNKNOWN",
+      "code": "UNKNOWN"
+     }
+    ],
+    "TYPE": [
+     {
+      "name": "AD-2",
+      "code": "AD-2"
+     },
+     {
+      "name": "ADOT",
+      "code": "ADOT"
+     },
+     {
+      "name": "AG",
+      "code": "AG"
+     },
+     {
+      "name": "C-1",
+      "code": "C-1"
+     },
+     {
+      "name": "C-2",
+      "code": "C-2"
+     },
+     {
+      "name": "C-3",
+      "code": "C-3"
+     },
+     {
+      "name": "CORE",
+      "code": "CORE"
+     },
+     {
+      "name": "GVT",
+      "code": "GVT"
+     },
+     {
+      "name": "I-1",
+      "code": "I-1"
+     },
+     {
+      "name": "I-2",
+      "code": "I-2"
+     },
+     {
+      "name": "IND-2",
+      "code": "IND-2"
+     },
+     {
+      "name": "IND-2p",
+      "code": "IND-2p"
+     },
+     {
+      "name": "IND-3",
+      "code": "IND-3"
+     },
+     {
+      "name": "IND-3p",
+      "code": "IND-3p"
+     },
+     {
+      "name": "PAD",
+      "code": "PAD"
+     },
+     {
+      "name": "PARK",
+      "code": "PARK"
+     },
+     {
+      "name": "R-2",
+      "code": "R-2"
+     },
+     {
+      "name": "R-MHP",
+      "code": "R-MHP"
+     },
+     {
+      "name": "R1-18",
+      "code": "R1-18"
+     },
+     {
+      "name": "R1-35",
+      "code": "R1-35"
+     },
+     {
+      "name": "R1-7",
+      "code": "R1-7"
+     },
+     {
+      "name": "RID",
+      "code": "RID"
+     },
+     {
+      "name": "RU-42",
+      "code": "RU-42"
+     },
+     {
+      "name": "SCHOOL",
+      "code": "SCHOOL"
+     },
+     {
+      "name": "WELL",
+      "code": "WELL"
+     }
+    ]
+   }
+  },
+  "https://gis.chandleraz.gov/arcgis/rest/services?f=json": {
+   "services": null,
+   "folders": null,
+   "layers": null,
+   "_status": 404,
+   "_err": null
+  },
+  "https://maps.chandleraz.gov/arcgis/rest/services?f=json": {
+   "services": null,
+   "folders": null,
+   "layers": null,
+   "_status": null,
+   "_err": "HTTPSConnectionPool(host='maps.chandleraz.gov', port=443): Max retries exceeded with url: /arcgis/rest/services?f=json (Caused by NameResolutionError(\"HTTPSConnection(host='maps.chandleraz.gov', port="
+  },
+  "https://gis.chandleraz.gov/server/rest/services?f=json": {
+   "services": null,
+   "folders": null,
+   "layers": null,
+   "_status": 404,
+   "_err": null
+  },
+  "https://mapserver.chandleraz.gov/arcgis/rest/services?f=json": {
+   "services": null,
+   "folders": null,
+   "layers": null,
+   "_status": null,
+   "_err": "HTTPSConnectionPool(host='mapserver.chandleraz.gov', port=443): Max retries exceeded with url: /arcgis/rest/services?f=json (Caused by NameResolutionError(\"HTTPSConnection(host='mapserver.chandleraz.g"
+  },
+  "https://gis.lhcaz.gov/arcgis/rest/services?f=json": {
+   "services": null,
+   "folders": null,
+   "layers": null,
+   "_status": null,
+   "_err": "HTTPSConnectionPool(host='gis.lhcaz.gov', port=443): Max retries exceeded with url: /arcgis/rest/services?f=json (Caused by NameResolutionError(\"HTTPSConnection(host='gis.lhcaz.gov', port=443): Failed"
+  },
+  "https://gis.bullheadcity.com/arcgis/rest/services?f=json": {
+   "services": null,
+   "folders": null,
+   "layers": null,
+   "_status": null,
+   "_err": "HTTPSConnectionPool(host='gis.bullheadcity.com', port=443): Max retries exceeded with url: /arcgis/rest/services?f=json (Caused by NameResolutionError(\"HTTPSConnection(host='gis.bullheadcity.com', por"
+  }
+ },
+ "links": {
+  "https://www.codepublishing.com/AZ/Phoenix/": [
+   403,
+   "https://www.codepublishing.com/AZ/Phoenix/"
+  ],
+  "https://phoenix.municipal.codes/ZO": [
+   403,
+   "https://phoenix.municipal.codes/ZO"
+  ],
+  "https://codelibrary.amlegal.com/codes/tucson/latest/tucson_az_udc/0-0-0-1": [
+   403,
+   "https://codelibrary.amlegal.com/codes/tucson/latest/tucson_az_udc/0-0-0-1"
+  ],
+  "https://tucsonaz.gov/Departments/Planning-Development-Services/Codes-and-Plans/Zoning-Code": [
+   403,
+   "https://www.tucsonaz.gov/Departments/Planning-Development-Services/Codes-and-Plans/Zoning-Code"
+  ],
+  "https://www.mesaaz.gov/Business-Development/Development-Services/Development-Codes-Ordinances-Regulations": [
+   403,
+   "https://www.mesaaz.gov/Business-Development/Development-Services/Development-Codes-Ordinances-Regulations"
+  ],
+  "https://www.chandleraz.gov/government/departments/development-services/planning-and-zoning/zoning-code-and-zoning-code-amendments": [
+   200,
+   "https://www.chandleraz.gov/government/departments/development-services/planning-and-zoning/zoning-code-and-zoning-code-amendments"
+  ],
+  "https://gilbertaz.gov/home/showpublisheddocument/42419/637716250998330000": [
+   403,
+   "https://www.gilbertaz.gov/home/showpublisheddocument/42419/637716250998330000"
+  ],
+  "https://www.glendaleaz.gov/files/assets/city/v/1/development-services/documents/planning-amp-zoning/udc_121223_final.pdf": [
+   403,
+   "https://www.glendaleaz.gov/files/assets/city/v/1/development-services/documents/planning-amp-zoning/udc_121223_final.pdf"
+  ],
+  "https://www.scottsdaleaz.gov/codes/zoning": [
+   200,
+   "https://www.scottsdaleaz.gov/codes-and-ordinances/zoning"
+  ],
+  "https://codelibrary.amlegal.com/codes/peoriaaz/latest/peoria_az/0-0-0-40066": [
+   403,
+   "https://codelibrary.amlegal.com/codes/peoriaaz/latest/peoria_az/0-0-0-40066"
+  ],
+  "https://tempe.gov/government/community-development/planning/zoning-and-development-code": [
+   403,
+   "https://www.tempe.gov/government/community-development/planning/zoning-and-development-code"
+  ],
+  "https://www.buckeyeaz.gov/business/development-services/general-plan-development-code": [
+   403,
+   "https://www.buckeyeaz.gov/business/development-services/general-plan-development-code"
+  ],
+  "https://goodyear.municipal.codes/ZoningOrds/1-1-1": [
+   403,
+   "https://goodyear.municipal.codes/ZoningOrds/1-1-1"
+  ],
+  "https://www.goodyearaz.gov/government/departments/engineering-development-services/development-services/planning-zoning/zoning-ordinance": [
+   403,
+   "https://www.goodyearaz.gov/government/departments/engineering-development-services/development-services/planning-zoning/zoning-ordinance"
+  ],
+  "https://www.queencreekaz.gov/home/showpublisheddocument/40576/638997517570170000": [
+   403,
+   "https://www.queencreekaz.gov/home/showpublisheddocument/40576/638997517570170000"
+  ],
+  "https://codelibrary.amlegal.com/codes/casagrande/latest/casagrande_az/0-0-0-411": [
+   403,
+   "https://codelibrary.amlegal.com/codes/casagrande/latest/casagrande_az/0-0-0-411"
+  ],
+  "https://codelibrary.amlegal.com/codes/yuma/latest/yuma_az/0-0-0-43962": [
+   403,
+   "https://codelibrary.amlegal.com/codes/yuma/latest/yuma_az/0-0-0-43962"
+  ],
+  "https://codelibrary.amlegal.com/codes/elmirage/latest/elmirage_az/0-0-0-12591": [
+   403,
+   "https://codelibrary.amlegal.com/codes/elmirage/latest/elmirage_az/0-0-0-12591"
+  ],
+  "https://codelibrary.amlegal.com/codes/eloyaz/latest/eloy_az/0-0-0-8394": [
+   403,
+   "https://codelibrary.amlegal.com/codes/eloyaz/latest/eloy_az/0-0-0-8394"
+  ],
+  "https://codelibrary.amlegal.com/codes/lakehavasucity/latest/lakehavasu_az/0-0-0-1782": [
+   403,
+   "https://codelibrary.amlegal.com/codes/lakehavasucity/latest/lakehavasu_az/0-0-0-1782"
+  ],
+  "https://codelibrary.amlegal.com/codes/sierravista/latest/sierravistaUDO/0-0-0-3565": [
+   403,
+   "https://codelibrary.amlegal.com/codes/sierravista/latest/sierravistaUDO/0-0-0-3565"
+  ],
+  "https://www.codepublishing.com/AZ/Flagstaff/": [
+   403,
+   "https://www.codepublishing.com/AZ/Flagstaff/"
+  ],
+  "https://www.codepublishing.com/AZ/Kingman/": [
+   403,
+   "https://www.codepublishing.com/AZ/Kingman/"
+  ],
+  "https://www.codepublishing.com/AZ/Prescott/": [
+   403,
+   "https://www.codepublishing.com/AZ/Prescott/"
+  ],
+  "https://www.codepublishing.com/AZ/Sahuarita/": [
+   403,
+   "https://www.codepublishing.com/AZ/Sahuarita/"
+  ],
+  "https://www.codepublishing.com/AZ/HuachucaCity/": [
+   403,
+   "https://www.codepublishing.com/AZ/HuachucaCity/"
+  ],
+  "https://www.codepublishing.com/AZ/PinetopLakeside/": [
+   403,
+   "https://www.codepublishing.com/AZ/PinetopLakeside/"
+  ],
+  "https://www.codepublishing.com/AZ/Taylor/": [
+   403,
+   "https://www.codepublishing.com/AZ/Taylor/"
+  ],
+  "https://www.codepublishing.com/AZ/Winslow/": [
+   403,
+   "https://www.codepublishing.com/AZ/Winslow/"
+  ],
+  "https://clarkdale.town.codes/CTC": [
+   403,
+   "https://clarkdale.town.codes/CTC"
+  ],
+  "https://fountainhills.town.codes/TC": [
+   403,
+   "https://fountainhills.town.codes/TC"
+  ],
+  "https://orovalley.town.codes/": [
+   403,
+   "https://orovalley.town.codes/"
+  ],
+  "https://maricopa.municipal.codes/": [
+   403,
+   "https://maricopa.municipal.codes/"
+  ],
+  "https://sedona.municipal.codes/": [
+   403,
+   "https://sedona.municipal.codes/"
+  ],
+  "https://showlow.municipal.codes/": [
+   403,
+   "https://showlow.municipal.codes/"
+  ],
+  "https://www.bensonaz.gov/government/city_code_2/index.php": [
+   404,
+   "https://www.bensonaz.gov/government/city_code_2/index.php"
+  ],
+  "https://codelibrary.amlegal.com/codes/pimacounty/latest/pimacounty_az/0-0-0-15299": [
+   403,
+   "https://codelibrary.amlegal.com/codes/pimacounty/latest/pimacounty_az/0-0-0-15299"
+  ],
+  "https://www.maricopa.gov/6159/Zoning-Ordinance": [
+   200,
+   "https://www.maricopa.gov/6159/Zoning-Ordinance"
+  ],
+  "https://library.municode.com/az/pinal_county/codes/development_services_code_and_floodplain_management": [
+   403,
+   "https://library.municode.com/az/pinal_county/codes/development_services_code_and_floodplain_management"
+  ],
+  "http://www.co.apache.az.us/community-development/planning-and-zoning-division/zoning-ordinances/": [
+   403,
+   "https://apachecountyaz.gov"
+  ],
+  "https://www.cochise.az.gov/231/Planning-Zoning-Division": [
+   200,
+   "https://www.cochise.az.gov/231/Planning-Zoning-Division"
+  ],
+  "http://www.coconino.az.gov/622/Planning-and-Zoning": [
+   403,
+   "https://www.coconino.az.gov/622/Planning-and-Zoning"
+  ],
+  "http://www.gilacountyaz.gov/government/community_development/planning_and_zoning.php": [
+   200,
+   "https://www.gilacountyaz.gov/government/community_development/planning_and_zoning.php"
+  ],
+  "https://www.graham.az.gov/286/Ordinances": [
+   403,
+   "https://www.graham.az.gov/286/Ordinances"
+  ],
+  "https://www.co.greenlee.az.us/departments/planning-and-zoning": [
+   null,
+   "HTTPSConnectionPool(host='www.co.greenlee.az.us', port=443): Max retries exceeded with url: /departm"
+  ],
+  "http://www.co.la-paz.az.us/348/PLANNING-ZONING": [
+   200,
+   "https://www.lapaz.gov/348/9-1-1-ADDRESSING-ZONING"
+  ],
+  "https://www.mohave.gov/ContentPage.aspx?id=124": [
+   404,
+   "https://www.mohave.gov/ContentPage.aspx?id=124"
+  ],
+  "http://www.navajocountyaz.gov/Departments/Planning-and-Zoning": [
+   403,
+   "http://www.navajocountyaz.gov/Departments/Planning-and-Zoning"
+  ],
+  "https://www.santacruzcountyaz.gov/162/Planning-Zoning-Commission": [
+   403,
+   "https://www.santacruzcountyaz.gov/162/Planning-Zoning-Commission"
+  ],
+  "https://yavapaiaz.gov/ordinances-and-regulations": [
+   403,
+   "https://www.yavapaiaz.gov/ordinances-and-regulations"
+  ],
+  "https://www.yumacountyaz.gov/home/showdocument?id=42183": [
+   403,
+   "https://www.yumacountyaz.gov/home/showdocument?id=42183"
+  ],
+  "https://library.municode.com/az": [
+   403,
+   "https://library.municode.com/az"
+  ],
+  "https://codelibrary.amlegal.com/regions/az": [
+   403,
+   "https://codelibrary.amlegal.com/regions/az"
+  ],
+  "https://cityofpage.org/wp-content/uploads/2023/05/Zoning_Code_FINAL_APPROVED_DRAFT_-_Finished_Copy_3-29-23-ZPM.pdf": [
+   200,
+   "https://cityofpage.org/wp-content/uploads/2023/05/Zoning_Code_FINAL_APPROVED_DRAFT_-_Finished_Copy_3-29-23-ZPM.pdf"
+  ],
+  "https://www.azleg.gov/ars/9/00461-18.htm": [
+   200,
+   "https://www.azleg.gov/ars/9/00461-18.htm"
+  ],
+  "https://www.azleg.gov/ars/9/00462-10.htm": [
+   200,
+   "https://www.azleg.gov/ars/9/00462-10.htm"
+  ],
+  "https://www.azleg.gov/ars/11/00810-01.htm": [
+   200,
+   "https://www.azleg.gov/ars/11/00810-01.htm"
+  ],
+  "https://www.azleg.gov/legtext/57leg/1R/laws/0217.htm": [
+   200,
+   "https://www.azleg.gov/legtext/57leg/1R/laws/0217.htm"
+  ],
+  "https://www.azleg.gov/legtext/56leg/2r/laws/0197.htm": [
+   200,
+   "https://www.azleg.gov/legtext/56leg/2r/laws/0197.htm"
+  ]
+ },
+ "agol": [
+  {
+   "q": "Chandler zoning",
+   "title": "Zoning Overlays",
+   "url": "https://services1.arcgis.com/j8dqo2DJE7mVUBU1/arcgis/rest/services/Zoning_Overlays/FeatureServer",
+   "owner": "WorcesterGIS",
+   "extent": [
+    [
+     -71.88253629404207,
+     42.214676078989925
+    ],
+    [
+     -71.75744326337227,
+     42.3369140007716
+    ]
+   ]
+  },
+  {
+   "q": "Chandler zoning",
+   "title": "Chandler Ordinances Public View",
+   "url": "https://services1.arcgis.com/El3FlxqNK5DIGQ1r/arcgis/rest/services/Chandler_Ordinances_Public_View/FeatureServer",
+   "owner": "ChandlerCM2023",
+   "extent": [
+    [
+     -96.98308455241877,
+     35.69056648353414
+    ],
+    [
+     -96.81782174033067,
+     35.76265710789961
+    ]
+   ]
+  },
+  {
+   "q": "Chandler zoning",
+   "title": "CARTO_AllHwysofInterest_HwyPriorityZones_NoUGB_WMAS_py",
+   "url": "https://services1.arcgis.com/CD5mKowwN6nIaqd8/arcgis/rest/services/CARTO_AllHwysofInterest_HwyPriorityZones_NoUGB_WMAS_py/FeatureServer",
+   "owner": "poppd@oregonstate.edu_OSUGISci",
+   "extent": [
+    [
+     -124.81558698273959,
+     41.91861719608333
+    ],
+    [
+     -116.6862025787655,
+     46.22061010011222
+    ]
+   ]
+  },
+  {
+   "q": "Chandler zoning",
+   "title": "Park Land Public Engagement",
+   "url": "https://services2.arcgis.com/lwCBy4rf304Mr16J/arcgis/rest/services/Park_Land_Public_Engagement/FeatureServer",
+   "owner": "jeffrey.cary1",
+   "extent": [
+    [
+     -179.99999550841466,
+     -88.99999992161116
+    ],
+    [
+     179.99999550841466,
+     88.99999992161116
+    ]
+   ]
+  },
+  {
+   "q": "Chandler zoning",
+   "title": "Combined High Hazard by Jordan Chandler",
+   "url": "https://services2.arcgis.com/gLqJjQ3IsrrqW0Hc/arcgis/rest/services/Combined High Hazard by Jordan Chandler/FeatureServer",
+   "owner": "727593",
+   "extent": [
+    [
+     -155.46122587587058,
+     19.144616112618237
+    ],
+    [
+     -154.8066401309958,
+     19.571616575237442
+    ]
+   ]
+  },
+  {
+   "q": "Chandler zoning",
+   "title": "Fresno Chandler Executive Hub",
+   "url": "https://services2.arcgis.com/WkBUojyNPhsWOk1W/arcgis/rest/services/Fresno_Chandler_Executive_Hub/FeatureServer",
+   "owner": "FresnoGIS",
+   "extent": [
+    [
+     -119.85794298300134,
+     36.70388118655127
+    ],
+    [
+     -119.78380266184882,
+     36.76095897290437
+    ]
+   ]
+  },
+  {
+   "q": "Chandler zoning",
+   "title": "Chandler Zoning",
+   "url": "https://services2.arcgis.com/82iS1Pc7dgs3LFZv/arcgis/rest/services/Chandler_Zoning/FeatureServer",
+   "owner": "marketing@naihorizon.com_CCIM",
+   "extent": [
+    [
+     -111.9717554097843,
+     33.2039172456844
+    ],
+    [
+     -111.75551272323356,
+     33.3613426075753
+    ]
+   ]
+  },
+  {
+   "q": "Chandler zoning",
+   "title": "ZONING AREAS _ EAST VALLEY_WFL1",
+   "url": "https://services8.arcgis.com/bspqcASG7WIqqFvk/arcgis/rest/services/ZONING_AREAS___EAST_VALLEY_WFL1/FeatureServer",
+   "owner": "TelCyte",
+   "extent": [
+    [
+     -111.97036609769572,
+     33.21674224789813
+    ],
+    [
+     -111.58141488388975,
+     33.506336692979595
+    ]
+   ]
+  },
+  {
+   "q": "Chandler zoning",
+   "title": "Growth Areas",
+   "url": "https://services1.arcgis.com/JLuzSHjNrLL4Okwb/arcgis/rest/services/Growth_Areas/FeatureServer",
+   "owner": "Jeff.Sauder@gilbertaz.gov_TOG",
+   "extent": [
+    [
+     -111.79634623809018,
+     33.26319048658747
+    ],
+    [
+     -111.6870163106054,
+     33.38583609090453
+    ]
+   ]
+  },
+  {
+   "q": "Chandler zoning",
+   "title": "D-09, Gravity Stations",
+   "url": "https://services.arcgis.com/8df8p0NlLFEShl0r/arcgis/rest/services/gravity_sta_2018_gdb/FeatureServer",
+   "owner": "mgsgis_UMN",
+   "extent": [
+    [
+     -97.2698739218773,
+     43.43539187736502
+    ],
+    [
+     -89.3971267829156,
+     49.40454334284044
+    ]
+   ]
+  },
+  {
+   "q": "Chandler zoning",
+   "title": "Flex Rides to School 2023",
+   "url": "https://services1.arcgis.com/HIBNcuytta1apnkB/arcgis/rest/services/Flex_Rides_to_School_2023/FeatureServer",
+   "owner": "blake.terhune",
+   "extent": [
+    [
+     -111.90250348588407,
+     33.2322687621462
+    ],
+    [
+     -111.82199502925123,
+     33.32101023825612
+    ]
+   ]
+  },
+  {
+   "q": "Chandler zoning",
+   "title": "Five Most Dangerous School Zones ChandlerR",
+   "url": "https://services1.arcgis.com/sQOueNHZBxRJjRN3/arcgis/rest/services/Five Most Dangerous School Zones ChandlerR/FeatureServer",
+   "owner": "U38163475_usflibrary",
+   "extent": [
+    [
+     -118.18113885133705,
+     34.12043648773724
+    ],
+    [
+     -118.0387565300827,
+     34.20914471579332
+    ]
+   ]
+  },
+  {
+   "q": "Chandler zoning",
+   "title": "Kennebec County Natural Hazard Mitigation Plan Jurisdictional Survey_form",
+   "url": "https://services1.arcgis.com/Eezgqs6vTjFytlQk/arcgis/rest/services/service_a66d9cd2080d4513afd329c3d00bcc53_form/FeatureServer",
+   "owner": "ArtTrue",
+   "extent": [
+    [
+     -180,
+     -90
+    ],
+    [
+     180,
+     90
+    ]
+   ]
+  },
+  {
+   "q": "City of Chandler zoning districts",
+   "title": "Zoning Overlays",
+   "url": "https://services1.arcgis.com/j8dqo2DJE7mVUBU1/arcgis/rest/services/Zoning_Overlays/FeatureServer",
+   "owner": "WorcesterGIS",
+   "extent": [
+    [
+     -71.88253629404207,
+     42.214676078989925
+    ],
+    [
+     -71.75744326337227,
+     42.3369140007716
+    ]
+   ]
+  },
+  {
+   "q": "Bullhead City zoning",
+   "title": "School Bus Route Zone",
+   "url": "https://services3.arcgis.com/rRTjlyWSFgHycUXH/arcgis/rest/services/School_Bus_Route_Zone/FeatureServer",
+   "owner": "BHC_Data_Admin",
+   "extent": [
+    [
+     -114.64796735428419,
+     35.02550917155545
+    ],
+    [
+     -114.45541311933249,
+     35.22833928425233
+    ]
+   ]
+  },
+  {
+   "q": "Apache Junction zoning",
+   "title": "Apache_Junction_Landfill",
+   "url": "https://services1.arcgis.com/q8sarOko6mCDwiGm/arcgis/rest/services/Apache_Junction_Landfill/FeatureServer",
+   "owner": "Steven.Sifferman@mbakerintl.com_Baker",
+   "extent": [
+    [
+     -115.02730809654564,
+     31.277143833969287
+    ],
+    [
+     -108.9143452922795,
+     37.12960569748031
+    ]
+   ]
+  },
+  {
+   "q": "Apache Junction zoning",
+   "title": "Southern Ave _ Signal Butte_WFL1",
+   "url": "https://services2.arcgis.com/82iS1Pc7dgs3LFZv/arcgis/rest/services/Southern_Ave___Signal_Butte_WFL1/FeatureServer",
+   "owner": "marketing@naihorizon.com_CCIM",
+   "extent": [
+    [
+     -112.79341718349558,
+     32.85772855576668
+    ],
+    [
+     -111.39609902571794,
+     34.01436529932953
+    ]
+   ]
+  },
+  {
+   "q": "Apache Junction zoning",
+   "title": "Land_Ownership",
+   "url": "https://services1.arcgis.com/q8sarOko6mCDwiGm/arcgis/rest/services/Land_Ownership/FeatureServer",
+   "owner": "Steven.Sifferman@mbakerintl.com_Baker",
+   "extent": [
+    [
+     -115.02730809654564,
+     31.277143833969287
+    ],
+    [
+     -108.9143452922795,
+     37.12960569748031
+    ]
+   ]
+  },
+  {
+   "q": "Apache Junction zoning",
+   "title": "Webmap_WFL1",
+   "url": "https://services1.arcgis.com/q8sarOko6mCDwiGm/arcgis/rest/services/Webmap_WFL1/FeatureServer",
+   "owner": "Steven.Sifferman@mbakerintl.com_Baker",
+   "extent": [
+    [
+     -115.02730809654564,
+     31.277143833969287
+    ],
+    [
+     -108.9143452922795,
+     37.12960569748031
+    ]
+   ]
+  },
+  {
+   "q": "Maricopa AZ zoning districts",
+   "title": "BLM AZ Gila-San Simon Travel Management Plan Public Web Map Data Layers",
+   "url": "https://services1.arcgis.com/KbxwQRRfWyEYLgp4/arcgis/rest/services/BLM_AZ_Gila_San_Simon_Travel_Management_Plan_Web_Map_Data_Layers_view/FeatureServer",
+   "owner": "rluu@blm.gov_BLM_EGIS",
+   "extent": [
+    [
+     -111.61003774929308,
+     32.082131176242044
+    ],
+    [
+     -108.89149525720711,
+     34.45096198994687
+    ]
+   ]
+  },
+  {
+   "q": "Maricopa AZ zoning districts",
+   "title": "Maricopa DPH AZHZ Sites 2019",
+   "url": "https://services1.arcgis.com/Ezk9fcjSUkeadg6u/arcgis/rest/services/Maricopa_DPH_AZHZ/FeatureServer",
+   "owner": "kalynq_uagis",
+   "extent": [
+    [
+     -113.17244510988647,
+     32.94068277111806
+    ],
+    [
+     -111.5861812996317,
+     33.96081081630182
+    ]
+   ]
+  },
+  {
+   "q": "Maricopa AZ zoning districts",
+   "title": "MSP Weather Forecast Zone",
+   "url": "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Forecast_Zone/FeatureServer",
+   "owner": "FCD_FloodWarning",
+   "extent": [
+    [
+     -113.3402592752859,
+     32.63719576640111
+    ],
+    [
+     -111.14264292601746,
+     34.22148267158498
+    ]
+   ]
+  },
+  {
+   "q": "Maricopa AZ zoning districts",
+   "title": "Surprise_AZ_Case Study_WFL1",
+   "url": "https://services6.arcgis.com/IX0rbbPRMd0YfCJN/arcgis/rest/services/Surprise_AZ_Case_Study_WFL1/FeatureServer",
+   "owner": "dbaez26",
+   "extent": [
+    [
+     -174.1985939997133,
+     -14.34892399984267
+    ],
+    [
+     145.7844299997447,
+     71.30033699995266
+    ]
+   ]
+  },
+  {
+   "q": "Maricopa AZ zoning districts",
+   "title": "Land_Ownership",
+   "url": "https://services1.arcgis.com/q8sarOko6mCDwiGm/arcgis/rest/services/Land_Ownership/FeatureServer",
+   "owner": "Steven.Sifferman@mbakerintl.com_Baker",
+   "extent": [
+    [
+     -115.02730809654564,
+     31.277143833969287
+    ],
+    [
+     -108.9143452922795,
+     37.12960569748031
+    ]
+   ]
+  },
+  {
+   "q": "Maricopa AZ zoning districts",
+   "title": "STV Incorporation Area",
+   "url": "https://services8.arcgis.com/5IyQ1JuhYY9hrQL9/arcgis/rest/services/STV_Incorporation_Area/FeatureServer",
+   "owner": "Adrien",
+   "extent": [
+    [
+     -114.80744247234954,
+     31.332640869017016
+    ],
+    [
+     -109.0451827096705,
+     37.00373067433701
+    ]
+   ]
+  },
+  {
+   "q": "Maricopa AZ zoning districts",
+   "title": "Apache_Junction_Landfill",
+   "url": "https://services1.arcgis.com/q8sarOko6mCDwiGm/arcgis/rest/services/Apache_Junction_Landfill/FeatureServer",
+   "owner": "Steven.Sifferman@mbakerintl.com_Baker",
+   "extent": [
+    [
+     -115.02730809654564,
+     31.277143833969287
+    ],
+    [
+     -108.9143452922795,
+     37.12960569748031
+    ]
+   ]
+  },
+  {
+   "q": "Maricopa AZ zoning districts",
+   "title": "STV Incorporation Area_WFL2",
+   "url": "https://services8.arcgis.com/5IyQ1JuhYY9hrQL9/arcgis/rest/services/STV_Incorporation_Area_WFL2/FeatureServer",
+   "owner": "Adrien",
+   "extent": [
+    [
+     -114.80744247234954,
+     31.332640869017016
+    ],
+    [
+     -109.0451827096705,
+     37.00373067433701
+    ]
+   ]
+  },
+  {
+   "q": "Maricopa AZ zoning districts",
+   "title": "Webmap_WFL1",
+   "url": "https://services1.arcgis.com/q8sarOko6mCDwiGm/arcgis/rest/services/Webmap_WFL1/FeatureServer",
+   "owner": "Steven.Sifferman@mbakerintl.com_Baker",
+   "extent": [
+    [
+     -115.02730809654564,
+     31.277143833969287
+    ],
+    [
+     -108.9143452922795,
+     37.12960569748031
+    ]
+   ]
+  },
+  {
+   "q": "El Mirage zoning",
+   "title": "Dispensary_Overlay_2024 ",
+   "url": "https://services.arcgis.com/OfAHRiWmqictxCRg/arcgis/rest/services/Dispensary_Overlay_2024_/FeatureServer",
+   "owner": "NLoyd_adelanto",
+   "extent": [
+    [
+     -117.48632415344508,
+     34.50623548673729
+    ],
+    [
+     -117.39011233545986,
+     34.61978519421924
+    ]
+   ]
+  },
+  {
+   "q": "El Mirage zoning",
+   "title": "Parcels_HFLV",
+   "url": "https://services7.arcgis.com/CRH3aZydoRH1XVod/arcgis/rest/services/Parcels_HFLV/FeatureServer",
+   "owner": "jrhodes_elmirage",
+   "extent": [
+    [
+     -112.35069383064466,
+     33.5510580712913
+    ],
+    [
+     -112.30284049175872,
+     33.630848547561406
+    ]
+   ]
+  },
+  {
+   "q": "El Mirage zoning",
+   "title": "Parcels",
+   "url": "https://services7.arcgis.com/CRH3aZydoRH1XVod/arcgis/rest/services/Parcels/FeatureServer",
+   "owner": "jrhodes_elmirage",
+   "extent": [
+    [
+     -112.35040843409713,
+     33.55116490695704
+    ],
+    [
+     -112.30310934781423,
+     33.638522611278646
+    ]
+   ]
+  },
+  {
+   "q": "El Mirage zoning",
+   "title": "Water Assets and Accounts",
+   "url": "https://services7.arcgis.com/CRH3aZydoRH1XVod/arcgis/rest/services/Water_Assets_and_Accounts/FeatureServer",
+   "owner": "jrhodes_elmirage",
+   "extent": [
+    [
+     -112.35077652356242,
+     33.550744687796644
+    ],
+    [
+     -112.3028358201584,
+     33.63878802089098
+    ]
+   ]
+  },
+  {
+   "q": "Sedona zoning",
+   "title": "Sedona Preplanned Evacuation Areas",
+   "url": "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Sedona_Preplanned_Evacuation_Areas/FeatureServer",
+   "owner": "yavgis_developers",
+   "extent": [
+    [
+     -111.90100338599996,
+     34.81424441100006
+    ],
+    [
+     -111.74289783599994,
+     34.89023836200005
+    ]
+   ]
+  },
+  {
+   "q": "Sedona zoning",
+   "title": "EVACUATION_STATUS VIEW",
+   "url": "https://services.arcgis.com/nwMhqPmlv3dUTwxd/arcgis/rest/services/EVACUATION_STATUS_VIEW/FeatureServer",
+   "owner": "apseifert",
+   "extent": [
+    [
+     -111.90100373616619,
+     34.81412233171891
+    ],
+    [
+     -111.74284561729809,
+     34.89026180420131
+    ]
+   ]
+  },
+  {
+   "q": "Sedona zoning",
+   "title": "Evacuation Zones",
+   "url": "https://services.arcgis.com/pFzi7bOdCZMDuqYB/arcgis/rest/services/Evacuation_Zones/FeatureServer",
+   "owner": "GIS_SFD",
+   "extent": [
+    [
+     -111.84747376615195,
+     34.818041906892546
+    ],
+    [
+     -111.74284561729804,
+     34.89024308724869
+    ]
+   ]
+  },
+  {
+   "q": "Sedona zoning",
+   "title": "Zoning for Yavapai County",
+   "url": "https://gis.YavapaiAZ.gov/ArcGIS/rest/services/Zoning/MapServer",
+   "owner": "yavgis_developers",
+   "extent": [
+    [
+     -113.3344,
+     33.8825
+    ],
+    [
+     -111.4605,
+     35.5311
+    ]
+   ]
+  },
+  {
+   "q": "Sedona zoning",
+   "title": "Sedona Flood Hazard Areas",
+   "url": "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Sedona_Flood_Hazard_Areas/FeatureServer",
+   "owner": "yavgis_developers",
+   "extent": [
+    [
+     -111.84722809427501,
+     34.818060441778
+    ],
+    [
+     -111.74299621257761,
+     34.89024397822839
+    ]
+   ]
+  },
+  {
+   "q": "Sedona zoning",
+   "title": "Landing Zones",
+   "url": "https://services.arcgis.com/pFzi7bOdCZMDuqYB/arcgis/rest/services/LandingZones/FeatureServer",
+   "owner": "GIS_SFD",
+   "extent": [
+    [
+     -112.15022552650186,
+     34.40411904063169
+    ],
+    [
+     -111.6153574687659,
+     35.03216834452901
+    ]
+   ]
+  },
+  {
+   "q": "Sedona zoning",
+   "title": "West Evacuation Sectors",
+   "url": "https://services.arcgis.com/pFzi7bOdCZMDuqYB/arcgis/rest/services/West_Evacuation_Sectors/FeatureServer",
+   "owner": "GIS_SFD",
+   "extent": [
+    [
+     -111.83649376983743,
+     34.842715962938925
+    ],
+    [
+     -111.77624829049797,
+     34.88778164516035
+    ]
+   ]
+  },
+  {
+   "q": "Sedona zoning",
+   "title": "Red Rock Loop Rd Evacuation Sectors",
+   "url": "https://services.arcgis.com/pFzi7bOdCZMDuqYB/arcgis/rest/services/Red_Rock_Loop_Rd_Evacuation_Sectors/FeatureServer",
+   "owner": "GIS_SFD",
+   "extent": [
+    [
+     -111.87496688482602,
+     34.804408213995785
+    ],
+    [
+     -111.804764437022,
+     34.84697274661892
+    ]
+   ]
+  },
+  {
+   "q": "Sedona zoning",
+   "title": "East Evacuation Sectors",
+   "url": "https://services.arcgis.com/pFzi7bOdCZMDuqYB/arcgis/rest/services/East_Evacuation_Sectors/FeatureServer",
+   "owner": "GIS_SFD",
+   "extent": [
+    [
+     -111.79628074954537,
+     34.8245258457663
+    ],
+    [
+     -111.7494940757265,
+     34.88254973725724
+    ]
+   ]
+  },
+  {
+   "q": "Sedona zoning",
+   "title": "VOC Evacuation Sectors",
+   "url": "https://services.arcgis.com/pFzi7bOdCZMDuqYB/arcgis/rest/services/VOC_Evacuation_Sectors/FeatureServer",
+   "owner": "GIS_SFD",
+   "extent": [
+    [
+     -111.80795450056969,
+     34.76287032539241
+    ],
+    [
+     -111.71604122079536,
+     34.81388565776737
+    ]
+   ]
+  },
+  {
+   "q": "Sedona zoning",
+   "title": "Oak Creek Canyon Evacuation Sectors",
+   "url": "https://services.arcgis.com/pFzi7bOdCZMDuqYB/arcgis/rest/services/Oak_Creek_Canyon_Evacuation_Sectors/FeatureServer",
+   "owner": "GIS_SFD",
+   "extent": [
+    [
+     -111.75739166662511,
+     34.892537274704495
+    ],
+    [
+     -111.71696356281372,
+     35.03067942139774
+    ]
+   ]
+  },
+  {
+   "q": "Sedona zoning",
+   "title": "Road Closure Areas for Traffic Management view",
+   "url": "https://services.arcgis.com/nwMhqPmlv3dUTwxd/arcgis/rest/services/Road_Closure_Areas_view/FeatureServer",
+   "owner": "apseifert",
+   "extent": [
+    [
+     -179.99999550841463,
+     -88.99999992161116
+    ],
+    [
+     179.99999550841463,
+     88.99999992161116
+    ]
+   ]
+  },
+  {
+   "q": "Sedona zoning",
+   "title": "Flood Zones 2022",
+   "url": "https://services.arcgis.com/nwMhqPmlv3dUTwxd/arcgis/rest/services/Flood_Zones_2022/FeatureServer",
+   "owner": "apseifert",
+   "extent": [
+    [
+     -111.83653105745785,
+     34.824040597197516
+    ],
+    [
+     -111.75291613397516,
+     34.887834145889464
+    ]
+   ]
+  },
+  {
+   "q": "Sedona zoning",
+   "title": "Sedona Shuttle Connect Microtransit Zone",
+   "url": "https://services5.arcgis.com/OCY4MgI6bGqUzBPm/arcgis/rest/services/Sedona_Shuttle_Connect_Microtransit_Zone/FeatureServer",
+   "owner": "Mihir.Aranala@aecom.com_aecom",
+   "extent": [
+    [
+     -111.83812936228402,
+     34.84309701870522
+    ],
+    [
+     -111.754149176436,
+     34.878597610382585
+    ]
+   ]
+  },
+  {
+   "q": "Sedona zoning",
+   "title": "Yavapai County Zoning 2",
+   "url": "https://gis.YavapaiAZ.gov/ArcGIS/rest/services/Zoning/MapServer",
+   "owner": "Chelsea.George@trulieve.com_Trulieve",
+   "extent": [
+    [
+     -113.33435921234322,
+     33.88246908499178
+    ],
+    [
+     -111.46053962950513,
+     35.53119414344656
+    ]
+   ]
+  },
+  {
+   "q": "Sedona zoning",
+   "title": "IncorporatedZoning",
+   "url": "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/IncorporatedZoning/FeatureServer",
+   "owner": "yavgis_developers",
+   "extent": [
+    [
+     -112.83851051766088,
+     33.54802844455522
+    ],
+    [
+     -111.74284561729618,
+     34.89026279956613
+    ]
+   ]
+  },
+  {
+   "q": "Sedona zoning",
+   "title": "Developable Lands in Yavapai County AZ",
+   "url": "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Developable_Lands_in_Yavapai_County_AZ/FeatureServer",
+   "owner": "YavapaiCountyGIS",
+   "extent": [
+    [
+     -112.07966634405317,
+     34.526863395976356
+    ],
+    [
+     -111.75031483751343,
+     34.87852333765354
+    ]
+   ]
+  },
+  {
+   "q": "Sedona zoning",
+   "title": "Interactive",
+   "url": "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Interactive/FeatureServer",
+   "owner": "yavgis_developers",
+   "extent": [
+    [
+     -113.33436091734562,
+     33.55073522684587
+    ],
+    [
+     -111.46053962950513,
+     35.53119414344656
+    ]
+   ]
+  },
+  {
+   "q": "Sedona zoning",
+   "title": "Labels",
+   "url": "https://gis.yavapaiaz.gov/arcgis/rest/services/Labels/MapServer",
+   "owner": "yavgis_developers",
+   "extent": [
+    [
+     -114.816,
+     31.3321
+    ],
+    [
+     -109.0452,
+     37
+    ]
+   ]
+  },
+  {
+   "q": "Sedona zoning",
+   "title": "NWS Flagstaff Cities",
+   "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/NAZ_Cities/FeatureServer",
+   "owner": "NWS.FGZ_noaa",
+   "extent": [
+    [
+     -113.1737115405973,
+     34.23730516279062
+    ],
+    [
+     -109.06441047071175,
+     36.96480576920409
+    ]
+   ]
+  },
+  {
+   "q": "Sedona zoning",
+   "title": "SedonaFloodplains",
+   "url": "https://services.arcgis.com/u2lwe9zFvnPuAwZs/arcgis/rest/services/SedonaFloodplains/FeatureServer",
+   "owner": "rb2564_NAU",
+   "extent": [
+    [
+     -111.847228094275,
+     34.81806044177801
+    ],
+    [
+     -111.74299621257757,
+     34.89024397822839
+    ]
+   ]
+  },
+  {
+   "q": "Sedona zoning",
+   "title": "SedonaBuoildingRiskAssessment_Floodplains",
+   "url": "https://services.arcgis.com/u2lwe9zFvnPuAwZs/arcgis/rest/services/SedonaBuoildingRiskAssessment_Floodplains/FeatureServer",
+   "owner": "rb2564_NAU",
+   "extent": [
+    [
+     -111.84722809427502,
+     34.81805953834912
+    ],
+    [
+     -111.74299621242604,
+     34.89024498921098
+    ]
+   ]
+  },
+  {
+   "q": "Goodyear zoning districts",
+   "title": "Business Improvement Districts (BID)",
+   "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Business_Improvement_Districts/FeatureServer",
+   "owner": "GIS@LADCP",
+   "extent": [
+    [
+     -118.60643144120394,
+     33.729767659042714
+    ],
+    [
+     -118.1858921436902,
+     34.26826630562263
+    ]
+   ]
+  },
+  {
+   "q": "Goodyear zoning districts",
+   "title": "AZ Select Cities and Zoning Self Storage_WFL1",
+   "url": "https://services2.arcgis.com/82iS1Pc7dgs3LFZv/arcgis/rest/services/AZ_Select_Cities_and_Zoning_Self_Storage_WFL1/FeatureServer",
+   "owner": "marketing@naihorizon.com_CCIM",
+   "extent": [
+    [
+     -150.20792799171815,
+     18.005332949221202
+    ],
+    [
+     -66.91666868484492,
+     66.76410650557791
+    ]
+   ]
+  },
+  {
+   "q": "Pinal County zoning districts",
+   "title": "CG_DT_Zoning",
+   "url": "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/CG_DT_Zoning/FeatureServer",
+   "owner": "mnejadra_asu",
+   "extent": [
+    [
+     -111.91223872583278,
+     32.7772954556924
+    ],
+    [
+     -111.60987081996517,
+     32.996632034719774
+    ]
+   ]
+  },
+  {
+   "q": "Pinal County zoning districts",
+   "title": "Districts_symbolized",
+   "url": "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/Districts_symbolized/FeatureServer",
+   "owner": "mnejadra_asu",
+   "extent": [
+    [
+     -111.91223872583278,
+     32.7772954556924
+    ],
+    [
+     -111.60987081996517,
+     32.996632034719774
+    ]
+   ]
+  },
+  {
+   "q": "Pinal County zoning districts",
+   "title": "School Attendance Boundaries (SCHATBND)",
+   "url": "https://utility.arcgis.com/usrsvcs/servers/49d45bb009954db58688fa33e9037854/rest/services/PublicMaps/CultureRecreation/MapServer/61",
+   "owner": "City_Of_Tucson",
+   "extent": [
+    [
+     -112.9341,
+     31.4457
+    ],
+    [
+     -110.4405,
+     32.5158
+    ]
+   ]
+  },
+  {
+   "q": "Pinal County zoning districts",
+   "title": "Districts",
+   "url": "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/Districts/FeatureServer",
+   "owner": "mnejadra_asu",
+   "extent": [
+    [
+     -111.91223872583278,
+     32.7772954556924
+    ],
+    [
+     -111.60987081996517,
+     32.996632034719774
+    ]
+   ]
+  },
+  {
+   "q": "Pinal County zoning districts",
+   "title": "Water Companies nonTucson Water_HFL",
+   "url": "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/Water_Companies_nonTucson_Water_HFL/FeatureServer",
+   "owner": "Daniel.Jackson_Reeves4@tucsonaz.gov_cotgis",
+   "extent": [
+    [
+     -112.93555857113368,
+     31.56682347826679
+    ],
+    [
+     -110.57872071618795,
+     32.64217814865577
+    ]
+   ]
+  },
+  {
+   "q": "Pinal County zoning districts",
+   "title": "School Attendance Boundaries HFL",
+   "url": "https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/School_Attendance_Boundaries_HFL/FeatureServer",
+   "owner": "vberg2_cotgis",
+   "extent": []
+  },
+  {
+   "q": "Pinal County zoning districts",
+   "title": "STV Incorporation Area",
+   "url": "https://services8.arcgis.com/5IyQ1JuhYY9hrQL9/arcgis/rest/services/STV_Incorporation_Area/FeatureServer",
+   "owner": "Adrien",
+   "extent": [
+    [
+     -114.80744247234954,
+     31.332640869017016
+    ],
+    [
+     -109.0451827096705,
+     37.00373067433701
+    ]
+   ]
+  },
+  {
+   "q": "Pinal County zoning districts",
+   "title": "STV Incorporation Area_WFL2",
+   "url": "https://services8.arcgis.com/5IyQ1JuhYY9hrQL9/arcgis/rest/services/STV_Incorporation_Area_WFL2/FeatureServer",
+   "owner": "Adrien",
+   "extent": [
+    [
+     -114.80744247234954,
+     31.332640869017016
+    ],
+    [
+     -109.0451827096705,
+     37.00373067433701
+    ]
+   ]
+  },
+  {
+   "q": "Pinal County zoning districts",
+   "title": "Land_Ownership",
+   "url": "https://services1.arcgis.com/q8sarOko6mCDwiGm/arcgis/rest/services/Land_Ownership/FeatureServer",
+   "owner": "Steven.Sifferman@mbakerintl.com_Baker",
+   "extent": [
+    [
+     -115.02730809654564,
+     31.277143833969287
+    ],
+    [
+     -108.9143452922795,
+     37.12960569748031
+    ]
+   ]
+  },
+  {
+   "q": "Pinal County zoning districts",
+   "title": "Background_Layers",
+   "url": "https://services5.arcgis.com/gJAeEJVykiKW6D8d/arcgis/rest/services/Background_Layers/FeatureServer",
+   "owner": "btaylor_LoganSimpson",
+   "extent": [
+    [
+     -115.02769514437023,
+     31.27711659635227
+    ],
+    [
+     -108.91445301195978,
+     37.039409186071396
+    ]
+   ]
+  },
+  {
+   "q": "Pinal County zoning districts",
+   "title": "Apache_Junction_Landfill",
+   "url": "https://services1.arcgis.com/q8sarOko6mCDwiGm/arcgis/rest/services/Apache_Junction_Landfill/FeatureServer",
+   "owner": "Steven.Sifferman@mbakerintl.com_Baker",
+   "extent": [
+    [
+     -115.02730809654564,
+     31.277143833969287
+    ],
+    [
+     -108.9143452922795,
+     37.12960569748031
+    ]
+   ]
+  },
+  {
+   "q": "Pinal County zoning districts",
+   "title": "Webmap_WFL1",
+   "url": "https://services1.arcgis.com/q8sarOko6mCDwiGm/arcgis/rest/services/Webmap_WFL1/FeatureServer",
+   "owner": "Steven.Sifferman@mbakerintl.com_Baker",
+   "extent": [
+    [
+     -115.02730809654564,
+     31.277143833969287
+    ],
+    [
+     -108.9143452922795,
+     37.12960569748031
+    ]
+   ]
+  },
+  {
+   "q": "Pinal County zoning districts",
+   "title": "TSP 2040 Data",
+   "url": "https://services2.arcgis.com/jCPZmQjF0kIPAohC/arcgis/rest/services/TSP_2040_Data/FeatureServer",
+   "owner": "mike.huff@burgessniple.com",
+   "extent": [
+    [
+     -114.67771948922125,
+     31.30952902302039
+    ],
+    [
+     -109.2250069558699,
+     36.05563761599521
+    ]
+   ]
+  },
+  {
+   "q": "Pinal County zoning districts",
+   "title": "311_PND_View",
+   "url": "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/311_PND_View/FeatureServer",
+   "owner": "Andrew.Weflen@Maricopa.Gov_Maricopa",
+   "extent": [
+    [
+     -180,
+     -90
+    ],
+    [
+     180,
+     90
+    ]
+   ]
+  },
+  {
+   "q": "Pinal County zoning districts",
+   "title": "311_ENV_View",
+   "url": "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/311_ENV_View/FeatureServer",
+   "owner": "Andrew.Weflen@Maricopa.Gov_Maricopa",
+   "extent": [
+    [
+     -180,
+     -90
+    ],
+    [
+     180,
+     90
+    ]
+   ]
+  },
+  {
+   "q": "Pinal County zoning districts",
+   "title": "NewStudyAreaWithPoints_WFL1",
+   "url": "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/NewStudyAreaWithPoints_WFL1/FeatureServer",
+   "owner": "sslord_asu",
+   "extent": [
+    [
+     -114.37047697014172,
+     31.359391000314588
+    ],
+    [
+     -87.72261398261857,
+     41.74338798087852
+    ]
+   ]
+  },
+  {
+   "q": "Pinal County zoning districts",
+   "title": "260416_Eloy Future Land Use Comments",
+   "url": "https://services5.arcgis.com/gJAeEJVykiKW6D8d/arcgis/rest/services/260416_Eloy_Future_Land_Use_Comments/FeatureServer",
+   "owner": "bryan_LoganSimpson",
+   "extent": [
+    [
+     -156.92705213252282,
+     -89.00000000000001
+    ],
+    [
+     -66.91666523216745,
+     89
+    ]
+   ]
+  },
+  {
+   "q": "Pinal County zoning districts",
+   "title": "Complaint Request Intake",
+   "url": "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/service_991385db031c454ca52023cc3c83b152/FeatureServer",
+   "owner": "Andrew.Weflen@Maricopa.Gov_Maricopa",
+   "extent": [
+    [
+     -180,
+     -90
+    ],
+    [
+     180,
+     90
+    ]
+   ]
+  },
+  {
+   "q": "Pinal County zoning districts",
+   "title": "Ppl_Near_24_Bdwy",
+   "url": "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/Ppl_Near_24_Bdwy/FeatureServer",
+   "owner": "nmmorro1_asu",
+   "extent": [
+    [
+     -117.80782858699995,
+     31.83714254800003
+    ],
+    [
+     -73.78459724199996,
+     41.94585121800002
+    ]
+   ]
+  }
+ ]
+}
