@@ -437,6 +437,7 @@ function applyTheme(t) {
   const dark = isDark();
   $("themeBtn").innerHTML = dark ? ICON_SUN + "Light theme" : ICON_MOON + "Dark theme";
   if (S.layers.ld) { for (const k of ["states", "counties", "ldo", "cdo", "cities"]) S.layers[k].setStyle(S.layers[k].options.style); restyle(); }
+  if (S.zon) { S.zonDark = dark; zRestyle(); }
 
 }
 $("themeBtn").onclick = () => { const t = isDark() ? "light" : "dark"; store("azmap-theme", t); applyTheme(t); };
@@ -5994,6 +5995,7 @@ function openWhatsNew() { closeTools(); const box = dlg("wnew", dtop(T2("New in 
 // the kind of district from a district's code and description: one of sf, mf, rural, com, mix, ind, pud, open, other
 function zClass(code, desc, gen) {
   const g = (gen || "").toLowerCase();
+  if (/^(WU|DTC)\b/i.test((code || "").trim())) return "mix";
   if (g) { const m = { "sf residential": "sf", "mf residential": "mf", commercial: "com", industrial: "ind", pud: "pud", "downtown code": "mix", "non-developable": "open", county: "other" }[g]; if (m) return m; }
   const d = (desc || "").toLowerCase(), c = (code || "").toUpperCase().trim().replace(/\s+/g, " ");
   if (d) {
@@ -6128,6 +6130,7 @@ function zoningSync() {
   if (!S.layers.zoning) S.layers.zoning = L.layerGroup();
   S.layers.zoning.addTo(map); zLegend();
   if (!S.zonMove) { S.zonMove = true; map.on("moveend", () => { clearTimeout(S.zonT); S.zonT = setTimeout(() => on("zoning") && zoningSync(), 250); }); }
+  if (S.zon.ids.size > 60000 && !S.zon.busy) { S.layers.zoning.clearLayers(); S.zon.ids.clear(); S.zon.got.clear(); }   // a long session of panning: start over rather than hold everything
   const z = map.getZoom(), B = map.getBounds();
   if (z < 13) { S.layers.zoning.remove(); zStatus(T2("zoom in to street level to see it", "acérquese a nivel de calle para verla")); return; }
   const svcs = S.data.zoning.services.filter(s => s.ext[0] < B.getEast() && s.ext[2] > B.getWest() && s.ext[1] < B.getNorth() && s.ext[3] > B.getSouth());
