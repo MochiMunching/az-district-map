@@ -6625,7 +6625,7 @@ function lotHTML(pc, z) {
   const verdict = !min ? "" : n >= 2 ? T2(`The district's minimum is about ${fmt(min)} sq ft per home, so on paper this lot is about ${n} times that: a lot split might be possible, subject to street frontage, access, utilities and the city's or county's land-division review.`, `El mínimo del distrito es de unos ${fmt(min)} pies² por vivienda; en papel este lote es unas ${n} veces eso: una división podría ser posible, sujeta a revisión.`)
     : pc.sf < min * .95 ? T2(`That's smaller than the district's usual minimum of about ${fmt(min)} sq ft; older lots like this are usually allowed to stay as they are.`, `Es menor que el mínimo usual del distrito (unos ${fmt(min)} pies²); los lotes antiguos así suelen poder quedarse como están.`)
     : T2(`That meets the district's minimum of about ${fmt(min)} sq ft per home but isn't big enough to split.`, `Cumple el mínimo del distrito (unos ${fmt(min)} pies²) pero no alcanza para dividirse.`);
-  return `<p style="margin:4px 0">${T2("Lot", "Lote")}: <b>${size}</b>${pc.year ? ` · ${T2("built", "construido")} ${esc(pc.year)}` : ""}${pc.apn ? ` · ${T2("parcel", "parcela")} ${pc.link ? `<a href="${esc(pc.link)}" target="_blank" rel="noopener">${esc(pc.apn)}</a>` : esc(pc.apn)}` : ""}</p>${verdict ? `<p style="margin:4px 0">${verdict}</p>` : ""}<p class="meta" style="margin:2px 0">${T2(`Lot size from the ${esc(pc.src)}.`, `Tamaño del lote de ${esc(pc.src)}.`)}</p>`;
+  return `<p style="margin:4px 0">${T2("Lot", "Lote")}: <b>${size}</b>${pc.year ? ` · ${T2("built", "construido")} ${esc(pc.year)}` : ""}${pc.apn ? ` · ${T2("parcel", "parcela")} ${pc.link ? `<a href="${esc(pc.link)}" target="_blank" rel="noopener">${esc(pc.apn)}</a>` : esc(pc.apn)}` : ""}</p>${verdict ? `<p style="margin:4px 0">${verdict}</p>` : ""}<p class="meta" style="margin:2px 0">${T2(`Lot size from ${esc(pc.src)}.`, `Tamaño del lote: ${esc(pc.src)}.`)}</p>`;
 }
 
 // ---------- historic walking tours: order the matching buildings into a walk, draw it, print it ----------
@@ -6701,13 +6701,14 @@ function floodSync() {
 // ---------- parcel lines at street zoom (Maricopa and Pima county parcel maps; no owner names) ----------
 S.pl = { got: new Set(), ids: new Set(), busy: 0, q: [] };
 function parcelsSync() {
-  if (!on("parcels")) { if (S.layers.parcels) S.layers.parcels.remove(); const el = $("plSt"); if (el) el.textContent = ""; return; }
+  if (!on("parcels")) { if (S.layers.parcels) S.layers.parcels.remove(); const el = $("plSt"); if (el) el.textContent = ""; if (map.getMaxZoom() > 15) { if (map.getZoom() > 15) map.setZoom(15); map.setMaxZoom(15); } return; }
+  if (map.getMaxZoom() < 18) map.setMaxZoom(18);   // lot lines need closer zoom than the rest of the map
   const st = t => { const el = $("plSt"); if (el) el.textContent = t; };
   if (!S.data.zoning) { needAsync("zoning").then(parcelsSync); return; }
   if (!S.layers.parcels) { if (!map.getPane("plp")) map.createPane("plp").style.zIndex = 415; S.plR = L.canvas({ pane: "plp" }); S.layers.parcels = L.layerGroup(); }
   S.layers.parcels.addTo(map);
   if (!S.plMove) { S.plMove = true; map.on("moveend", () => { clearTimeout(S.plT); S.plT = setTimeout(() => on("parcels") && parcelsSync(), 300); }); }
-  const z = map.getZoom(), B = map.getBounds(); if (z < 17) { st(T2("zoom in close to a street to see lot lines", "acérquese mucho a una calle para ver los lotes")); return; }
+  const z = map.getZoom(), B = map.getBounds(); if (z < 16) { st(T2("zoom in close to a street to see lot lines", "acérquese mucho a una calle para ver los lotes")); return; }
   const P = S.data.zoning.parcels.filter(p => p.ext[0] < B.getEast() && p.ext[2] > B.getWest() && p.ext[1] < B.getNorth() && p.ext[3] > B.getSouth());
   if (!P.length) { st(T2("only Maricopa and Pima counties are covered", "solo Maricopa y Pima")); return; }
   const zz = 17, t2x = lo => Math.floor((lo + 180) / 360 * 2 ** zz), t2y = la => Math.floor((1 - Math.log(Math.tan(la * Math.PI / 180) + 1 / Math.cos(la * Math.PI / 180)) / Math.PI) / 2 * 2 ** zz);
