@@ -14,9 +14,11 @@ with sync_playwright() as p:
     for n, la, lo, z in [("Scottsdale", 33.4950, -111.9200, 15), ("Mesa", 33.4152, -111.8315, 14), ("Flagstaff", 35.1983, -111.6513, 14), ("Sun City", 33.6000, -112.2800, 14), ("Kingman", 35.19, -114.05, 14)]:
         pg.goto("http://localhost:8766/?r=" + n.replace(" ", "") + "#ld"); pg.wait_for_function("window.azMap && !document.getElementById('status')", timeout=60000); pg.wait_for_timeout(2000)
         pg.evaluate("localStorage.removeItem('azmap-layers')")
+        out["chk1 " + n] = pg.evaluate("document.querySelector('#layers input[data-l=zoning]').checked")
         pg.evaluate("(()=>{const i=document.querySelector('#layers input[data-l=zoning]'); if(!i.checked) i.click();})()")
+        out["chk2 " + n] = pg.evaluate("document.querySelector('#layers input[data-l=zoning]').checked")
         pg.evaluate("document.querySelector('#layers input[data-l=zoning]').click()"); pg.evaluate(f"azMap.setView([{la},{lo}],{z}),0"); pg.wait_for_timeout(12000)
-        out["layer " + n] = pg.evaluate("document.getElementById('zonSt').textContent"); print("layer", n, out["layer " + n], flush=True)
+        out["layer " + n] = pg.evaluate("document.getElementById('zonSt').textContent + ' | checked=' + document.querySelector('#layers input[data-l=zoning]').checked + ' z=' + azMap.getZoom() + ' data=' + !!document.getElementById('zonLeg').innerHTML"); print("layer", n, out["layer " + n], flush=True)
         pg.screenshot(path=f"probe/e2e_{n.replace(' ', '')}.png")
         pg.mouse.move(300, 450); pg.wait_for_timeout(600); out["tip " + n] = pg.evaluate("(()=>{const t=document.querySelector('.leaflet-tooltip');return t?t.innerText:'none'})()"); print("tip", out["tip " + n], flush=True)
     out["errors"] = errs
