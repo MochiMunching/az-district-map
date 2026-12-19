@@ -423,6 +423,22 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - Chandler, Goodyear, Lake Havasu City, Bullhead City, Apache Junction, Maricopa (city), Pinal County and others don't
   publish a zoning map service this map can read; they get code links only.
 
+### Round 13: what can I build here, historic places, permit trends, zoning comparisons
+- **What can I build here?** The address card's zoning section has a "What can I build here?" button. It gathers, for that
+  spot, the zoning district and a plain summary of what it is generally for, any overlay districts, the general plan's
+  future land use (and whether it differs from today's zoning), zoning cases on record, and state casita and duplex law,
+  with a Print button for a one-page sheet.
+- **Overlays in more cities:** historic districts in Mesa, Tempe and Casa Grande (Evergreen), Peoria's specific and
+  redevelopment plans, Buckeye's zoning overlay and downtown incentive districts, and Surprise's rural residential overlay;
+  historic buildings in Mesa, Flagstaff and Yuma appear as dots. 22 sources in all.
+- **Historic places:** Tools › Historic places searches about 1,950 historic districts and buildings in 7 cities by name,
+  street or district and shows any on the map with its description.
+- **Permit trends:** Tools › Permit trends charts Phoenix permits issued each month for two years (all permits, new
+  buildings, solar and batteries), for the whole city or the area on screen, with a table and CSV. The note warns that
+  the city's map can lag by months, so a recent drop may be a reporting delay.
+- **Compare zoning:** Tools › Compare zoning (or "Compare…" in a city's zoning breakdown) puts two or three cities'
+  shares of each kind of zoning side by side, with a CSV.
+
 ### Round 12: overlays, permits, zoning tables and rezoning alerts
 - **Overlay districts:** Map layers › Land use & zoning › Overlay districts outlines historic preservation districts and
   properties, neighborhood preservation zones, hillside protection, infill incentive districts and special planning
