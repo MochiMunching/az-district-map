@@ -423,6 +423,22 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - Chandler, Goodyear, Lake Havasu City, Bullhead City, Apache Junction, Maricopa (city), Pinal County and others don't
   publish a zoning map service this map can read; they get code links only.
 
+### Round 14: lots, military and airport areas, walking tours
+- **The lot:** "What can I build here?" now shows the lot's size, year built and parcel number from the Maricopa County
+  Assessor or Pima County parcel maps (no owner names), and for single-family and rural districts compares it with the
+  district's minimum lot size: whether it meets it, is an older smaller lot, or is big enough on paper to split.
+- **Military base and airport areas:** the overlay layer adds Luke AFB, its Auxiliary Field 1 and Gila Bend vicinity,
+  noise contours and accident potential zones, Phoenix-Mesa Gateway's planning area and noise contours (Maricopa County),
+  and Davis-Monthan AFB's vicinity, noise and accident zones and approach corridors (Tucson, Pima County). "What can I
+  build here?" flags them, since state casita law lets cities and counties restrict casitas there.
+- **Character areas:** Tempe, Gilbert and Surprise general plan character areas as dashed outlines.
+- **Historic walking tours:** when a Historic places search finds buildings within a few miles of each other, "Walking
+  tour" orders up to 25 into a walk, draws it with numbered stops, links walking directions for the first 10 and prints.
+- **Save to notes:** "What can I build here?" can be saved to My notes and shows as a pin on the notes map.
+- **Rezoning alerts map:** "Show all on the map" rings every alert case and zooms to them.
+- **Printed pages in Spanish:** printed sheets follow the language switch (heading, date and page language).
+- The weekly zoning check covers 39 overlay sources and both parcel maps.
+
 ### Round 13: what can I build here, historic places, permit trends, zoning comparisons
 - **What can I build here?** The address card's zoning section has a "What can I build here?" button. It gathers, for that
   spot, the zoning district and a plain summary of what it is generally for, any overlay districts, the general plan's
