@@ -102,13 +102,7 @@
 "url": "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/Zoning/FeatureServer/2"
 },
 {
-"url": "https://services6.arcgis.com/qsfT0E2It2u5vqBg/arcgis/rest/services/Zoning"
-},
-{
-"url": "Sierra"
-},
-{
-"url": "Vista/FeatureServer/0"
+"url": "https://services6.arcgis.com/qsfT0E2It2u5vqBg/arcgis/rest/services/Zoning%20Sierra%20Vista/FeatureServer/0"
 },
 {
 "url": "https://services7.arcgis.com/taxrXv3wELVrPFY3/arcgis/rest/services/SanTanValley_ZoningOrd_gdb/FeatureServer/9"

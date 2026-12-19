@@ -6,6 +6,11 @@ def js(u, **k):
     except Exception as e: return {"_err": str(e)[:200]}
 C = json.load(open("probe/cands2.json"))
 def info(u):
+  try:
+    return info2(u)
+  except Exception as e:
+    return u, {"_err": str(e)[:300]}
+def info2(u):
     m = js(u + "?f=json")
     fl = [(f["name"], f.get("type"), f.get("alias"), bool(f.get("domain"))) for f in m.get("fields", []) or []]
     doms = {f["name"]: f["domain"].get("codedValues") for f in m.get("fields", []) or [] if f.get("domain") and f["domain"].get("codedValues")}
@@ -21,8 +26,10 @@ def info(u):
         vals = [(x["attributes"].get(f), x["attributes"].get("n")) for x in r.get("features", [])] if "features" in r else r
         stats[f] = vals if isinstance(vals, dict) else sorted(vals, key=lambda v: -(v[1] or 0))[:400]
     out["stats"] = stats
-    g = S.get(u + "/query", params={"where": "1=1", "outFields": "*", "resultRecordCount": 1, "outSR": "4326", "f": "geojson"}, timeout=40)
-    out["geojson"] = g.ok and g.text.startswith("{") and '"FeatureCollection"' in g.text[:200]
+    try:
+        g = S.get(u + "/query", params={"where": "1=1", "outFields": "*", "resultRecordCount": 1, "outSR": "4326", "f": "geojson"}, timeout=40)
+        out["geojson"] = g.ok and g.text.startswith("{") and '"FeatureCollection"' in g.text[:200]
+    except Exception as e: out["geojson"] = str(e)[:100]
     return u, out
 res = {}
 with cf.ThreadPoolExecutor(8) as ex:
