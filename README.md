@@ -422,6 +422,20 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - **Questions:** "Can I build a casita in Tempe?" and "What's the zoning at 123 Main St, Mesa?" are answered.
 - Chandler, Goodyear, Lake Havasu City, Bullhead City, Apache Junction, Maricopa (city), Pinal County and others don't
   publish a zoning map service this map can read; they get code links only.
+
+### Round 11: zoning add-ons
+- **Future land use (general plans):** Map layers › Land use & zoning › Future land use draws what each general plan
+  intends for the land (dashed outlines in the zoning colours), from the AZGeo Sun Cloud compilation of general plans
+  (Phoenix-area cities, Tucson, Pima County and others). The address card adds the planned use and flags when it differs
+  from today's zoning.
+- **Rezoning cases:** pending and last-three-years zoning cases from Phoenix (proposed zoning), Tucson, Gilbert and
+  unincorporated Maricopa County, coloured in review / approved / denied or withdrawn, with case numbers, requested
+  zoning and links; the address card lists any case on that spot.
+- **Colour by homes allowed:** the zoning legend can switch to show where state law guarantees casitas (cities over
+  75,000 and county land), where towns set their own rules, where apartments are allowed and where homes aren't.
+- **Streets underneath:** turning zoning on also turns on the street basemap (and off again with it).
+- **Weekly check:** `.github/workflows/zoning.yml` runs `scripts/zoning_check.py` every Monday and writes
+  `data/zoning_status.json`; the map skips any zoning service that stopped answering and says so.
 - **Rank summary:** "Copy summary" in the Rank table copies a short written summary (top three, bottom three, middle
   value) with a link to that ranking.
 - **Representatives in Spanish, and for all saved places:** the representatives card has an Español / English switch

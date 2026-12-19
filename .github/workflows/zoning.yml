@@ -1,0 +1,39 @@
+name: Zoning services check
+
+# Asks every city and county zoning map service in data/zoning.json whether it still answers, and records
+# the result in data/zoning_status.json so the map can skip (and mention) any that have stopped.
+# Runs Mondays at 5:17 AM Arizona time (12:17 UTC).
+on:
+  schedule:
+    - cron: "17 12 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-updates
+  cancel-in-progress: false
+
+jobs:
+  zoning:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+
+      - name: Check the zoning services
+        run: python scripts/zoning_check.py
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name "MochiMunching"
+          git config user.email "96800094+MochiMunching@users.noreply.github.com"
+          git add data/zoning_status.json
+          git diff --cached --quiet || git commit -m "Zoning services check $(date -u +%F)"
+          git pull --rebase --quiet || true
+          git push
