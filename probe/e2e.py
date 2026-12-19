@@ -21,7 +21,7 @@ with sync_playwright() as p:
           ['click','change','input'].forEach(t=>i.addEventListener(t,e=>window._st.push(t+' '+e.isTrusted+' '+i.checked+' '+new Error().stack.slice(0,600)),true));
           const ob=new MutationObserver(()=>{if(!document.contains(i))window._st.push('input removed from page')});ob.observe(document.body,{childList:true,subtree:true});})()""")
         out["chk2 " + n] = pg.evaluate("document.querySelector('#layers input[data-l=zoning]').checked")
-        pg.evaluate("document.querySelector('#layers input[data-l=zoning]').click()"); pg.evaluate(f"azMap.setView([{la},{lo}],{z}),0"); pg.wait_for_timeout(12000)
+        pg.evaluate(f"azMap.setView([{la},{lo}],{z}),0"); pg.wait_for_timeout(12000)
         out["stack " + n] = pg.evaluate("window._st"); out["layer " + n] = pg.evaluate("document.getElementById('zonSt').textContent + ' | checked=' + document.querySelector('#layers input[data-l=zoning]').checked + ' z=' + azMap.getZoom() + ' data=' + !!document.getElementById('zonLeg').innerHTML"); print("layer", n, out["layer " + n], flush=True)
         pg.screenshot(path=f"probe/e2e_{n.replace(' ', '')}.png")
         pg.mouse.move(300, 450); pg.wait_for_timeout(600); out["tip " + n] = pg.evaluate("(()=>{const t=document.querySelector('.leaflet-tooltip');return t?t.innerText:'none'})()"); print("tip", out["tip " + n], flush=True)
