@@ -1,0 +1,1608 @@
+{
+ "layers": {
+  "mesa": {
+   "n": 387,
+   "err": null,
+   "hits": [
+    [
+     "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/City_of_Mesa_Historic_Districts/FeatureServer",
+     "City_of_Mesa_Historic_Districts"
+    ],
+    [
+     "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/City_of_Mesa_Historic_Sites/FeatureServer",
+     "City_of_Mesa_Historic_Sites"
+    ],
+    [
+     "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/DowntownMesa/FeatureServer",
+     "DowntownMesa"
+    ],
+    [
+     "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/Historic_Properties/FeatureServer",
+     "Historic_Properties"
+    ],
+    [
+     "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/HistoricDistricts/FeatureServer",
+     "HistoricDistricts"
+    ],
+    [
+     "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/Lehi Historic Boundary/FeatureServer",
+     "Lehi Historic Boundary"
+    ],
+    [
+     "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/Pre_Historic Canals_WFL1/FeatureServer",
+     "Pre_Historic Canals_WFL1"
+    ]
+   ],
+   "expand": [
+    [
+     "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/City_of_Mesa_Historic_Districts/FeatureServer/0",
+     "HistoricDistrictsPoint",
+     "esriGeometryPoint"
+    ],
+    [
+     "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/City_of_Mesa_Historic_Sites/FeatureServer/0",
+     "City of Mesa Historic Properties ",
+     "esriGeometryPoint"
+    ],
+    [
+     "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/DowntownMesa/FeatureServer/0",
+     "DowntownMesa",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/Historic_Properties/FeatureServer/0",
+     "City of Mesa Historic Properties ",
+     "esriGeometryPoint"
+    ],
+    [
+     "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/HistoricDistricts/FeatureServer/0",
+     "HistoricDistricts",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/Lehi Historic Boundary/FeatureServer/0",
+     "Lehi Historic Boundary",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/Pre_Historic Canals_WFL1/FeatureServer/0",
+     "HL_CurrentCanals",
+     "esriGeometryPolyline"
+    ],
+    [
+     "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/Pre_Historic Canals_WFL1/FeatureServer/1",
+     "HL_Lehi_NeighborhoodBoundary",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/Pre_Historic Canals_WFL1/FeatureServer/2",
+     "HL_HydroPolys",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/Pre_Historic Canals_WFL1/FeatureServer/3",
+     "HL_HistoricCanals",
+     "esriGeometryPolyline"
+    ],
+    [
+     "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/Pre_Historic Canals_WFL1/FeatureServer/4",
+     "HL_PrehistoricCanals",
+     "esriGeometryPolyline"
+    ],
+    [
+     "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/Pre_Historic Canals_WFL1/FeatureServer/5",
+     "tl_2023_us_state",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/Pre_Historic Canals_WFL1/FeatureServer/6",
+     "HL_Lehi_Canals",
+     "esriGeometryPolyline"
+    ],
+    [
+     "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/Pre_Historic Canals_WFL1/FeatureServer/7",
+     "Incorporated_City_Boundaries",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services2.arcgis.com/1gVyYKfYgW5Nxb1V/arcgis/rest/services/Pre_Historic Canals_WFL1/FeatureServer/8",
+     "HL_SaltRiverPrimaMaricopaIndianCommunityBoundary",
+     "esriGeometryPolygon"
+    ]
+   ]
+  },
+  "tempe": {
+   "n": 593,
+   "err": null,
+   "hits": [
+    [
+     "https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/CensusHistory2000_2010/FeatureServer",
+     "CensusHistory2000_2010"
+    ],
+    [
+     "https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/CharacterAreaBoundary/FeatureServer",
+     "CharacterAreaBoundary"
+    ],
+    [
+     "https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/COVID_Case_History/FeatureServer",
+     "COVID_Case_History"
+    ],
+    [
+     "https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/Historic_District/FeatureServer",
+     "Historic_District"
+    ],
+    [
+     "https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/HistoricTourASU/FeatureServer",
+     "HistoricTourASU"
+    ],
+    [
+     "https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/History_Museum_Story_Map_data/FeatureServer",
+     "History_Museum_Story_Map_data"
+    ],
+    [
+     "https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/LowResponseHistory/FeatureServer",
+     "LowResponseHistory"
+    ]
+   ],
+   "expand": [
+    [
+     "https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/CensusHistory2000_2010/FeatureServer/0",
+     "CensusResponseHistory",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/CharacterAreaBoundary/FeatureServer/0",
+     "Character Area Boundaries",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/COVID_Case_History/FeatureServer/0",
+     "Arizona Postal Code",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/Historic_District/FeatureServer/0",
+     "Historic District",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/HistoricTourASU/FeatureServer/0",
+     "Path",
+     "esriGeometryPolyline"
+    ],
+    [
+     "https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/HistoricTourASU/FeatureServer/1",
+     "Building",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/History_Museum_Story_Map_data/FeatureServer/0",
+     "Sheet1",
+     "esriGeometryPoint"
+    ],
+    [
+     "https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/LowResponseHistory/FeatureServer/0",
+     "LowReponseandHistoryFinal",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/LowResponseHistory/FeatureServer/1",
+     "CensusResponseHistory",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/LowResponseHistory/FeatureServer/2",
+     "gisdata.GIS.Tracts",
+     "esriGeometryPolygon"
+    ]
+   ]
+  },
+  "scottsdale": {
+   "n": 39,
+   "err": null,
+   "hits": [
+    [
+     "https://maps.scottsdaleaz.gov/arcgis/rest/services/OpenData/MapServer/10",
+     "Preserve Trails"
+    ],
+    [
+     "https://maps.scottsdaleaz.gov/arcgis/rest/services/OpenData/MapServer/37",
+     "Preserve Boundary"
+    ]
+   ],
+   "expand": [
+    [
+     "https://maps.scottsdaleaz.gov/arcgis/rest/services/OpenData/MapServer/10",
+     "Preserve Trails",
+     "esriGeometryPolyline",
+     707775.2001312338
+    ],
+    [
+     "https://maps.scottsdaleaz.gov/arcgis/rest/services/OpenData/MapServer/37",
+     "Preserve Boundary",
+     "esriGeometryPolygon",
+     697321.0600393713
+    ]
+   ]
+  },
+  "glendale": {
+   "n": 24,
+   "err": null,
+   "hits": [
+    [
+     "https://services1.arcgis.com/9fVTQQSiODPjLUTa/arcgis/rest/services/Glendale_Fire_Incidents_Historic/FeatureServer",
+     "Glendale_Fire_Incidents_Historic"
+    ]
+   ],
+   "expand": [
+    [
+     "https://services1.arcgis.com/9fVTQQSiODPjLUTa/arcgis/rest/services/Glendale_Fire_Incidents_Historic/FeatureServer/0",
+     "Glendale Fire Incidents Historic",
+     "esriGeometryPoint"
+    ]
+   ]
+  },
+  "peoria": {
+   "n": 22,
+   "err": null,
+   "hits": [
+    [
+     "https://gis.peoriaaz.gov/arcgis/rest/services/CD/Peoria_Zoning/MapServer/7",
+     "Central Peoria Specific Plan"
+    ],
+    [
+     "https://gis.peoriaaz.gov/arcgis/rest/services/CD/Peoria_Zoning/MapServer/8",
+     "Downtown Redevelopment Plan"
+    ],
+    [
+     "https://gis.peoriaaz.gov/arcgis/rest/services/CD/Peoria_Zoning/MapServer/13",
+     "North Peoria Redevelopment Plan"
+    ],
+    [
+     "https://gis.peoriaaz.gov/arcgis/rest/services/CD/Peoria_Zoning/MapServer/14",
+     "North Valley Specific Plan"
+    ],
+    [
+     "https://gis.peoriaaz.gov/arcgis/rest/services/CD/Peoria_Zoning/MapServer/15",
+     "Old Town Specific Plan"
+    ]
+   ],
+   "expand": [
+    [
+     "https://gis.peoriaaz.gov/arcgis/rest/services/CD/Peoria_Zoning/MapServer/7",
+     "Central Peoria Specific Plan",
+     "esriGeometryPolygon",
+     -12517593.743632995
+    ],
+    [
+     "https://gis.peoriaaz.gov/arcgis/rest/services/CD/Peoria_Zoning/MapServer/8",
+     "Downtown Redevelopment Plan",
+     "esriGeometryPolygon",
+     -12517593.743632995
+    ],
+    [
+     "https://gis.peoriaaz.gov/arcgis/rest/services/CD/Peoria_Zoning/MapServer/13",
+     "North Peoria Redevelopment Plan",
+     "esriGeometryPolygon",
+     -12517593.743632995
+    ],
+    [
+     "https://gis.peoriaaz.gov/arcgis/rest/services/CD/Peoria_Zoning/MapServer/14",
+     "North Valley Specific Plan",
+     "esriGeometryPolygon",
+     -12517593.743632995
+    ],
+    [
+     "https://gis.peoriaaz.gov/arcgis/rest/services/CD/Peoria_Zoning/MapServer/15",
+     "Old Town Specific Plan",
+     "esriGeometryPolygon",
+     -12517593.743632995
+    ]
+   ]
+  },
+  "gilbert": {
+   "n": 215,
+   "err": null,
+   "hits": [
+    [
+     "https://services1.arcgis.com/JLuzSHjNrLL4Okwb/arcgis/rest/services/Historical_Secondary_Property_Taxes/FeatureServer",
+     "Historical_Secondary_Property_Taxes"
+    ],
+    [
+     "https://services1.arcgis.com/JLuzSHjNrLL4Okwb/arcgis/rest/services/Opportunity_Zone_Layer/FeatureServer",
+     "Opportunity_Zone_Layer"
+    ],
+    [
+     "https://services1.arcgis.com/JLuzSHjNrLL4Okwb/arcgis/rest/services/Regional_Airports/FeatureServer",
+     "Regional_Airports"
+    ],
+    [
+     "https://services1.arcgis.com/JLuzSHjNrLL4Okwb/arcgis/rest/services/Character_Areas/FeatureServer",
+     "Character_Areas"
+    ]
+   ],
+   "expand": [
+    [
+     "https://services1.arcgis.com/JLuzSHjNrLL4Okwb/arcgis/rest/services/Opportunity_Zone_Layer/FeatureServer/0",
+     "OpportunityZone",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/JLuzSHjNrLL4Okwb/arcgis/rest/services/Regional_Airports/FeatureServer/0",
+     "Regional_Airports",
+     "esriGeometryPoint"
+    ],
+    [
+     "https://services1.arcgis.com/JLuzSHjNrLL4Okwb/arcgis/rest/services/Character_Areas/FeatureServer/0",
+     "Character Areas",
+     "esriGeometryPolygon"
+    ]
+   ]
+  },
+  "flagstaff": {
+   "n": 211,
+   "err": null,
+   "hits": [
+    [
+     "https://services6.arcgis.com/CNNo1rxoi1NqCYkY/arcgis/rest/services/Closures_preserves/FeatureServer",
+     "Closures_preserves"
+    ],
+    [
+     "https://services6.arcgis.com/CNNo1rxoi1NqCYkY/arcgis/rest/services/Historic_Property_(GIS_Data)/FeatureServer",
+     "Historic_Property_(GIS_Data)"
+    ],
+    [
+     "https://services6.arcgis.com/CNNo1rxoi1NqCYkY/arcgis/rest/services/Landmarks/FeatureServer",
+     "Landmarks"
+    ],
+    [
+     "https://services6.arcgis.com/CNNo1rxoi1NqCYkY/arcgis/rest/services/Preserves/FeatureServer",
+     "Preserves"
+    ]
+   ],
+   "expand": [
+    [
+     "https://services6.arcgis.com/CNNo1rxoi1NqCYkY/arcgis/rest/services/Closures_preserves/FeatureServer/3",
+     "Closures_preserves",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services6.arcgis.com/CNNo1rxoi1NqCYkY/arcgis/rest/services/Historic_Property_(GIS_Data)/FeatureServer/0",
+     "Sheet1",
+     "esriGeometryPoint"
+    ],
+    [
+     "https://services6.arcgis.com/CNNo1rxoi1NqCYkY/arcgis/rest/services/Landmarks/FeatureServer/0",
+     "Landmarks",
+     "esriGeometryPoint"
+    ],
+    [
+     "https://services6.arcgis.com/CNNo1rxoi1NqCYkY/arcgis/rest/services/Preserves/FeatureServer/0",
+     "Preserves",
+     "esriGeometryPolygon"
+    ]
+   ]
+  },
+  "yuma": {
+   "n": 164,
+   "err": null,
+   "hits": [
+    [
+     "https://services1.arcgis.com/tzW2OKwR84ufoH3y/arcgis/rest/services/5_Year_Preservation_Map_WFL1/FeatureServer",
+     "5_Year_Preservation_Map_WFL1"
+    ],
+    [
+     "https://services1.arcgis.com/tzW2OKwR84ufoH3y/arcgis/rest/services/HistoricBuildings_AGOL/FeatureServer",
+     "HistoricBuildings_AGOL"
+    ],
+    [
+     "https://services1.arcgis.com/tzW2OKwR84ufoH3y/arcgis/rest/services/Natonal_Historic_Landmarks/FeatureServer",
+     "Natonal_Historic_Landmarks"
+    ]
+   ],
+   "expand": [
+    [
+     "https://services1.arcgis.com/tzW2OKwR84ufoH3y/arcgis/rest/services/5_Year_Preservation_Map_WFL1/FeatureServer/3",
+     "2020 Fall Chip",
+     "esriGeometryPolyline"
+    ],
+    [
+     "https://services1.arcgis.com/tzW2OKwR84ufoH3y/arcgis/rest/services/5_Year_Preservation_Map_WFL1/FeatureServer/6",
+     "2022 Spring Chip Seal",
+     "esriGeometryPolyline"
+    ],
+    [
+     "https://services1.arcgis.com/tzW2OKwR84ufoH3y/arcgis/rest/services/5_Year_Preservation_Map_WFL1/FeatureServer/7",
+     "2022 Fall Chip Seal",
+     "esriGeometryPolyline"
+    ],
+    [
+     "https://services1.arcgis.com/tzW2OKwR84ufoH3y/arcgis/rest/services/5_Year_Preservation_Map_WFL1/FeatureServer/9",
+     "2023 Spring Chip Seal",
+     "esriGeometryPolyline"
+    ],
+    [
+     "https://services1.arcgis.com/tzW2OKwR84ufoH3y/arcgis/rest/services/5_Year_Preservation_Map_WFL1/FeatureServer/12",
+     "2019 Fall Oil",
+     "esriGeometryPolyline"
+    ],
+    [
+     "https://services1.arcgis.com/tzW2OKwR84ufoH3y/arcgis/rest/services/5_Year_Preservation_Map_WFL1/FeatureServer/13",
+     "2019 Spring Oil",
+     "esriGeometryPolyline"
+    ],
+    [
+     "https://services1.arcgis.com/tzW2OKwR84ufoH3y/arcgis/rest/services/5_Year_Preservation_Map_WFL1/FeatureServer/15",
+     "2020 Fall Oil",
+     "esriGeometryPolyline"
+    ],
+    [
+     "https://services1.arcgis.com/tzW2OKwR84ufoH3y/arcgis/rest/services/5_Year_Preservation_Map_WFL1/FeatureServer/16",
+     "2020 Spring Oil",
+     "esriGeometryPolyline"
+    ],
+    [
+     "https://services1.arcgis.com/tzW2OKwR84ufoH3y/arcgis/rest/services/5_Year_Preservation_Map_WFL1/FeatureServer/18",
+     "2021 Spring Oil",
+     "esriGeometryPolyline"
+    ],
+    [
+     "https://services1.arcgis.com/tzW2OKwR84ufoH3y/arcgis/rest/services/5_Year_Preservation_Map_WFL1/FeatureServer/19",
+     "2021 Fall Oil",
+     "esriGeometryPolyline"
+    ],
+    [
+     "https://services1.arcgis.com/tzW2OKwR84ufoH3y/arcgis/rest/services/5_Year_Preservation_Map_WFL1/FeatureServer/21",
+     "Fall 2022 Oil",
+     "esriGeometryPolyline"
+    ],
+    [
+     "https://services1.arcgis.com/tzW2OKwR84ufoH3y/arcgis/rest/services/5_Year_Preservation_Map_WFL1/FeatureServer/22",
+     "Spring 22 Oil",
+     "esriGeometryPolyline"
+    ],
+    [
+     "https://services1.arcgis.com/tzW2OKwR84ufoH3y/arcgis/rest/services/HistoricBuildings_AGOL/FeatureServer/0",
+     "HistoricBuildings",
+     "esriGeometryPoint"
+    ],
+    [
+     "https://services1.arcgis.com/tzW2OKwR84ufoH3y/arcgis/rest/services/Natonal_Historic_Landmarks/FeatureServer/0",
+     "HistoricBuildings",
+     "esriGeometryPoint"
+    ]
+   ]
+  },
+  "prescott": {
+   "n": 299,
+   "err": null,
+   "hits": [
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historic_Roads_Service/FeatureServer",
+     "Historic_Roads_Service"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_1999_to_2000/FeatureServer",
+     "Historical_Parcels_1999_to_2000"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_1999_to_2005/FeatureServer",
+     "Historical_Parcels_1999_to_2005"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2001_to_2005/FeatureServer",
+     "Historical_Parcels_2001_to_2005"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2006_to_2010/FeatureServer",
+     "Historical_Parcels_2006_to_2010"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2011__to_2015/FeatureServer",
+     "Historical_Parcels_2011__to_2015"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2016_to_2020/FeatureServer",
+     "Historical_Parcels_2016_to_2020"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2021_to_2023/FeatureServer",
+     "Historical_Parcels_2021_to_2023"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Zoning/FeatureServer",
+     "Historical_Zoning"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/HistoricalSitesIForYavapaiCounty/FeatureServer",
+     "HistoricalSitesIForYavapaiCounty"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Landmark_Points/FeatureServer",
+     "Landmark_Points"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_911_Fire_Districts/FeatureServer",
+     "Historical_911_Fire_Districts"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historic_Lot_Lines/FeatureServer",
+     "Historic_Lot_Lines"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Split_History_Table/FeatureServer",
+     "Split_History_Table"
+    ]
+   ],
+   "expand": [
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historic_Roads_Service/FeatureServer/0",
+     "Scenic Historic Roads",
+     "esriGeometryPolyline"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_1999_to_2000/FeatureServer/0",
+     "Parcels 1999",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_1999_to_2000/FeatureServer/1",
+     "Parcels 2000",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_1999_to_2005/FeatureServer/0",
+     "Parcels 2005",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_1999_to_2005/FeatureServer/1",
+     "Parcels 2004",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_1999_to_2005/FeatureServer/2",
+     "Parcels 2003",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_1999_to_2005/FeatureServer/3",
+     "Parcels 2002",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_1999_to_2005/FeatureServer/4",
+     "Parcels 2001",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_1999_to_2005/FeatureServer/5",
+     "Parcels 2000",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_1999_to_2005/FeatureServer/6",
+     "Parcels 1999",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2001_to_2005/FeatureServer/4",
+     "Parcels 2005",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2001_to_2005/FeatureServer/3",
+     "Parcels 2004",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2001_to_2005/FeatureServer/2",
+     "Parcels 2003",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2001_to_2005/FeatureServer/1",
+     "Parcels 2002",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2001_to_2005/FeatureServer/0",
+     "Parcels 2001",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2006_to_2010/FeatureServer/4",
+     "Parcels 2010",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2006_to_2010/FeatureServer/3",
+     "Parcels 2009",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2006_to_2010/FeatureServer/2",
+     "Parcels 2008",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2006_to_2010/FeatureServer/1",
+     "Parcels 2007",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2006_to_2010/FeatureServer/0",
+     "Parcels 2006",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2011__to_2015/FeatureServer/4",
+     "Parcels 2015",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2011__to_2015/FeatureServer/3",
+     "Parcels 2014",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2011__to_2015/FeatureServer/2",
+     "Parcels 2013",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2011__to_2015/FeatureServer/1",
+     "Parcels 2012",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2011__to_2015/FeatureServer/0",
+     "Parcels 2011",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2016_to_2020/FeatureServer/4",
+     "Parcels 2020",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2016_to_2020/FeatureServer/3",
+     "Parcels 2019",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2016_to_2020/FeatureServer/2",
+     "Parcels 2018",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2016_to_2020/FeatureServer/1",
+     "Parcels 2017",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2016_to_2020/FeatureServer/0",
+     "Parcels 2016",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2021_to_2023/FeatureServer/4",
+     "Parcels 2025",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2021_to_2023/FeatureServer/3",
+     "Parcels 2024",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2021_to_2023/FeatureServer/0",
+     "Parcels 2023",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2021_to_2023/FeatureServer/1",
+     "Parcels 2022",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Parcels_2021_to_2023/FeatureServer/2",
+     "Parcels 2021",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Zoning/FeatureServer/0",
+     "Zoning Yavapai 2000",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Zoning/FeatureServer/1",
+     "Zoning Yavapai 2002",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Zoning/FeatureServer/2",
+     "Zoning Yavapai 2003",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Zoning/FeatureServer/3",
+     "Zoning Yavapai 2004",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Zoning/FeatureServer/4",
+     "Zoning Yavapai 2005",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Zoning/FeatureServer/5",
+     "Zoning Yavapai 2006",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Zoning/FeatureServer/6",
+     "Zoning Yavapai 2007",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Zoning/FeatureServer/7",
+     "Zoning Yavapai 2008",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Zoning/FeatureServer/8",
+     "Zoning Yavapai 2009",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Zoning/FeatureServer/9",
+     "Zoning Yavapai 2010",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Zoning/FeatureServer/10",
+     "Zoning Yavapai 2011",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Historical_Zoning/FeatureServer/11",
+     "Zoning Yavapai 2012",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/HistoricalSitesIForYavapaiCounty/FeatureServer/1",
+     "HMdb Historic Markers",
+     "esriGeometryPoint"
+    ],
+    [
+     "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/HistoricalSitesIForYavapaiCounty/FeatureServer/0",
+     "Historical Sites",
+     "esriGeometryPoint"
+    ]
+   ]
+  },
+  "casagrande": {
+   "n": 0,
+   "err": null,
+   "hits": [
+    [
+     "https://gis.casagrandeaz.gov/arcgis/rest/services/Economic_Development/Economic_Opportunity_Parcels/FeatureServer",
+     "Economic_Development/Economic_Opportunity_Parcels"
+    ],
+    [
+     "https://gis.casagrandeaz.gov/arcgis/rest/services/Economic_Development/Economic_Opportunity_Parcels/MapServer",
+     "Economic_Development/Economic_Opportunity_Parcels"
+    ],
+    [
+     "https://gis.casagrandeaz.gov/arcgis/rest/services/Planning/Evergreen_Historic_District/FeatureServer",
+     "Planning/Evergreen_Historic_District"
+    ],
+    [
+     "https://gis.casagrandeaz.gov/arcgis/rest/services/Planning/Evergreen_Historic_District/MapServer",
+     "Planning/Evergreen_Historic_District"
+    ]
+   ],
+   "expand": [
+    [
+     "https://gis.casagrandeaz.gov/arcgis/rest/services/Economic_Development/Economic_Opportunity_Parcels/FeatureServer/0",
+     "Economic Opportunity Parcels",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://gis.casagrandeaz.gov/arcgis/rest/services/Economic_Development/Economic_Opportunity_Parcels/MapServer/0",
+     "Economic Opportunity Parcels",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://gis.casagrandeaz.gov/arcgis/rest/services/Planning/Evergreen_Historic_District/FeatureServer/0",
+     "Evergreen Historic District",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://gis.casagrandeaz.gov/arcgis/rest/services/Planning/Evergreen_Historic_District/MapServer/0",
+     "Evergreen Historic District",
+     "esriGeometryPolygon"
+    ]
+   ]
+  },
+  "buckeye": {
+   "n": 166,
+   "err": null,
+   "hits": [
+    [
+     "https://services1.arcgis.com/sixrqw8b8BHDvWq2/arcgis/rest/services/Downtown_Specific_Area_Plan_Land_Use/FeatureServer",
+     "Downtown_Specific_Area_Plan_Land_Use"
+    ],
+    [
+     "https://services1.arcgis.com/sixrqw8b8BHDvWq2/arcgis/rest/services/DowntownIncentiveDistrict/FeatureServer",
+     "DowntownIncentiveDistrict"
+    ],
+    [
+     "https://services1.arcgis.com/sixrqw8b8BHDvWq2/arcgis/rest/services/HistoricBuckeyeSubwatershed/FeatureServer",
+     "HistoricBuckeyeSubwatershed"
+    ],
+    [
+     "https://services1.arcgis.com/sixrqw8b8BHDvWq2/arcgis/rest/services/ZoningOverlay/FeatureServer",
+     "ZoningOverlay"
+    ]
+   ],
+   "expand": [
+    [
+     "https://services1.arcgis.com/sixrqw8b8BHDvWq2/arcgis/rest/services/Downtown_Specific_Area_Plan_Land_Use/FeatureServer/0",
+     "Downtown Specific Area Plan Land Use",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/sixrqw8b8BHDvWq2/arcgis/rest/services/DowntownIncentiveDistrict/FeatureServer/0",
+     "DowntownIncentiveDistrict",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/sixrqw8b8BHDvWq2/arcgis/rest/services/HistoricBuckeyeSubwatershed/FeatureServer/0",
+     "Watershed",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services1.arcgis.com/sixrqw8b8BHDvWq2/arcgis/rest/services/ZoningOverlay/FeatureServer/0",
+     "ZoningOverlay",
+     "esriGeometryPolygon"
+    ]
+   ]
+  },
+  "surprise": {
+   "n": 131,
+   "err": null,
+   "hits": [
+    [
+     "https://services.arcgis.com/rAkRDX3xCHZjZTGW/arcgis/rest/services/GP2035_Character_Areas/FeatureServer",
+     "GP2035_Character_Areas"
+    ],
+    [
+     "https://services.arcgis.com/rAkRDX3xCHZjZTGW/arcgis/rest/services/GP2035_Sub_Character_Areas/FeatureServer",
+     "GP2035_Sub_Character_Areas"
+    ],
+    [
+     "https://services.arcgis.com/rAkRDX3xCHZjZTGW/arcgis/rest/services/LandmarkFacilities_public_92b9b3a8d70f42b1b81ed57b84d78fdd/FeatureServer",
+     "LandmarkFacilities_public_92b9b3a8d70f42b1b81ed57b84d78fdd"
+    ],
+    [
+     "https://services.arcgis.com/rAkRDX3xCHZjZTGW/arcgis/rest/services/Pavement_Preservation_Plan_view/FeatureServer",
+     "Pavement_Preservation_Plan_view"
+    ],
+    [
+     "https://services.arcgis.com/rAkRDX3xCHZjZTGW/arcgis/rest/services/Rural_Residential_Overlay/FeatureServer",
+     "Rural_Residential_Overlay"
+    ]
+   ],
+   "expand": [
+    [
+     "https://services.arcgis.com/rAkRDX3xCHZjZTGW/arcgis/rest/services/GP2035_Character_Areas/FeatureServer/0",
+     "GP2035_Character_Areas",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services.arcgis.com/rAkRDX3xCHZjZTGW/arcgis/rest/services/GP2035_Sub_Character_Areas/FeatureServer/0",
+     "GP2035_Sub_Character_Areas",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services.arcgis.com/rAkRDX3xCHZjZTGW/arcgis/rest/services/LandmarkFacilities_public_92b9b3a8d70f42b1b81ed57b84d78fdd/FeatureServer/0",
+     "Landmark Facilities",
+     "esriGeometryPoint"
+    ],
+    [
+     "https://services.arcgis.com/rAkRDX3xCHZjZTGW/arcgis/rest/services/LandmarkFacilities_public_92b9b3a8d70f42b1b81ed57b84d78fdd/FeatureServer/1",
+     "Landmark Sites",
+     "esriGeometryPolygon"
+    ],
+    [
+     "https://services.arcgis.com/rAkRDX3xCHZjZTGW/arcgis/rest/services/Pavement_Preservation_Plan_view/FeatureServer/0",
+     "Pavement_Preservation_Plan",
+     "esriGeometryPolyline"
+    ],
+    [
+     "https://services.arcgis.com/rAkRDX3xCHZjZTGW/arcgis/rest/services/Rural_Residential_Overlay/FeatureServer/0",
+     "Rural_Overlay",
+     "esriGeometryPolygon"
+    ]
+   ]
+  },
+  "avondale": {
+   "n": 30,
+   "err": null,
+   "hits": [],
+   "expand": []
+  }
+ },
+ "search": {},
+ "permit": {
+  "count_month": {
+   "count": 686
+  },
+  "count_new": {
+   "count": 45
+  },
+  "extract": {
+   "displayFieldName": "",
+   "fieldAliases": {
+    "EXPR1": "EXPR1",
+    "N": "N"
+   },
+   "fields": [
+    {
+     "name": "EXPR1",
+     "type": "esriFieldTypeDouble",
+     "alias": "EXPR1"
+    },
+    {
+     "name": "N",
+     "type": "esriFieldTypeBigInteger",
+     "alias": "N"
+    }
+   ],
+   "features": [
+    {
+     "attributes": {
+      "EXPR1": 6.0,
+      "N": 1322
+     }
+    },
+    {
+     "attributes": {
+      "EXPR1": 7.0,
+      "N": 1104
+     }
+    },
+    {
+     "attributes": {
+      "EXPR1": 1.0,
+      "N": 1891
+     }
+    },
+    {
+     "attributes": {
+      "EXPR1": 12.0,
+      "N": 2759
+     }
+    },
+    {
+     "attributes": {
+      "EXPR1": 11.0,
+      "N": 686
+     }
+    },
+    {
+     "attributes": {
+      "EXPR1": 2.0,
+      "N": 1802
+     }
+    },
+    {
+     "attributes": {
+      "EXPR1": 8.0,
+      "N": 882
+     }
+    },
+    {
+     "attributes": {
+      "EXPR1": 10.0,
+      "N": 1017
+     }
+    },
+    {
+     "attributes": {
+      "EXPR1": 4.0,
+      "N": 2014
+     }
+    },
+    {
+     "attributes": {
+      "EXPR1": 5.0,
+      "N": 1346
+     }
+    },
+    {
+     "attributes": {
+      "EXPR1": 9.0,
+      "N": 874
+     }
+    },
+    {
+     "attributes": {
+      "EXPR1": 3.0,
+      "N": 1953
+     }
+    }
+   ]
+  },
+  "scope_stats": [
+   [
+    "COMMERCIAL MISCELLANEOUS",
+    null
+   ],
+   [
+    "SOLAR PHOTOVOLTAIC/BATTERY SYSTEM OTC",
+    null
+   ],
+   [
+    "COMMERCIAL NEW",
+    null
+   ],
+   [
+    "PHOTOVOLTAIC SYSTEM",
+    null
+   ],
+   [
+    "COMMERCIAL SIGN APPLICATON REVIEW",
+    null
+   ],
+   [
+    "COMMERCIAL REMODEL",
+    null
+   ],
+   [
+    "FPGI FP GENERAL INSPECTION",
+    null
+   ],
+   [
+    "AUTO SPRINKLER INSTALL/MOD-RESIDENTIAL",
+    null
+   ],
+   [
+    "OTC BATTERY SYSTEM",
+    null
+   ],
+   [
+    "WATER SERVICES FIRE FLOW TEST <3000 GPM",
+    null
+   ],
+   [
+    "SOLAR PHOTOVOLTAIC SYSTEM OTC",
+    null
+   ],
+   [
+    "TEMPORARY CERTIFICATE OF OCCUPANCY",
+    null
+   ],
+   [
+    "CIVIL PAVEMENT RESTORATION",
+    null
+   ],
+   [
+    "SITE CIVIL",
+    null
+   ],
+   [
+    "GRADING & DRAINAGE",
+    null
+   ],
+   [
+    "AUTO SPRINKLER INSTALLATION",
+    null
+   ],
+   [
+    "FIRE ALARM MODIFICATION",
+    null
+   ],
+   [
+    "HAZARDOUS MATERIAL TANK INSTALLATION",
+    null
+   ],
+   [
+    "FIRE ALARM SYSTEM DIALER (ONLINE)",
+    null
+   ],
+   [
+    "RESIDENTIAL GRADING & DRAINAGE",
+    null
+   ],
+   [
+    "FLAMM/COMBUST LIQS CLASS I,II,III OP PER",
+    null
+   ],
+   [
+    "CONCRETE IN RIGHT OF WAY",
+    null
+   ],
+   [
+    "WATER SERVICES HYDRANT METER",
+    null
+   ],
+   [
+    "COMPRESSED GAS SYSTEM INSTALLATION",
+    null
+   ],
+   [
+    "PUBLIC ASSEMBLY - OUTDOOR EVENT",
+    null
+   ],
+   [
+    "AUTO SPRINKLER MOD - NEW PIPE OR OVER 50",
+    null
+   ],
+   [
+    "WATER SERVICES SHUTDOWN",
+    null
+   ],
+   [
+    "FIRE ALARM INSTALLATION",
+    null
+   ],
+   [
+    "OTC AUTO SPRINKLER SYS",
+    null
+   ],
+   [
+    "ENVIRONMENTALLY SENSITIVE",
+    null
+   ],
+   [
+    "FP FIRE PROTECTION EQUIP COMPANIES",
+    null
+   ],
+   [
+    "LANDSCAPE IN RIGHT OF WAY",
+    null
+   ],
+   [
+    "ASSEMBLY PERMIT REQUEST",
+    null
+   ],
+   [
+    "HAZARDOUS MATERIALS STORE/USE/HNDL",
+    null
+   ],
+   [
+    "UNDERGROUND FIRELINE & HYDRANT INSTALL",
+    null
+   ],
+   [
+    "AUTOMATIC HOOD SYSTEM INSTALLATION",
+    null
+   ],
+   [
+    "STORM WATER MANAGEMENT",
+    null
+   ],
+   [
+    "WATER SERVICES FIRE FLOW TEST >3000 GPM",
+    null
+   ],
+   [
+    "UTILITY TRENCHING IN ROW",
+    null
+   ],
+   [
+    "FIRE ALARM MOD W/ OR W/O PWR BSTR - OTC",
+    null
+   ],
+   [
+    "COMPRESSED GAS SYSTEM OP PERMIT",
+    null
+   ],
+   [
+    "LP GAS CONTAINER LESS THAN 125 GAL",
+    null
+   ],
+   [
+    "SPECIAL EGRESS CONTROL DEVICE-OTC",
+    null
+   ],
+   [
+    "ELECTRICAL WORK AS DESCRIBED",
+    null
+   ],
+   [
+    "PRIVATE FIRELINE WITH BACKFLOW IN ROW",
+    null
+   ],
+   [
+    "FIRE ALARM SYS. MODIFICATION (ONLINE)",
+    null
+   ],
+   [
+    "SEWER MAIN IN ROW",
+    null
+   ],
+   [
+    "FLAMM/COMBUST LIQ TANK A/G INSTALL",
+    null
+   ],
+   [
+    "TENTS, CANOPIES OR MEMBRANE STRUCTURE",
+    null
+   ],
+   [
+    "WATER MAIN IN ROW",
+    null
+   ],
+   [
+    "FIREWORKS INDOOR RETAIL SALES AND DISP",
+    null
+   ],
+   [
+    "CIVIL POTHOLING",
+    null
+   ],
+   [
+    "PUBLIC ASSEMBLY - INDOOR EVENT OPERATION",
+    null
+   ],
+   [
+    "WATER SERVICES FIRE FLOW SPRINKLER DSGN",
+    null
+   ],
+   [
+    "LANDSCAPE ON SITE",
+    null
+   ],
+   [
+    "HOT WORK PROGRAM PERMIT",
+    null
+   ],
+   [
+    "TRADES SHOWS/EXHIBITS",
+    null
+   ],
+   [
+    "PAVING IN RIGHT OF WAY",
+    null
+   ],
+   [
+    "COMMERCIAL TI",
+    null
+   ],
+   [
+    "FP ANNUAL INSPECTION",
+    null
+   ],
+   [
+    "EMERGENCY ACCESS SIGNAGE & STRIPING",
+    null
+   ],
+   [
+    "AUTO SPRINK SYS MOD. NO HL/FH (ONLINE)",
+    null
+   ],
+   [
+    "HIGH PILED STORAGE",
+    null
+   ],
+   [
+    "DEMO PERMIT ONLY",
+    null
+   ],
+   [
+    "FIREWORKS OUTDOOR RETAIL SALES AND DISP",
+    null
+   ],
+   [
+    "AUTO SPRINK SYS MOD. H.LID/FH (ONLINE)",
+    null
+   ],
+   [
+    "BACKFLOW INSPECTION/EVALUATION",
+    null
+   ],
+   [
+    "DRIVEWAY-OVER THE COUNTER",
+    null
+   ],
+   [
+    "PRIVATE FIRE HYDRANT FLOW TEST >3000 GPM",
+    null
+   ],
+   [
+    "MOTOR VEHICLE FUEL DISPENSING STATION",
+    null
+   ],
+   [
+    "ACCESS CONTROL DEVICE",
+    null
+   ],
+   [
+    "WATER SERVICE DUST CONTROL HYDRANT METER",
+    null
+   ],
+   [
+    "TEMPORARY POWER/POWER POLE",
+    null
+   ],
+   [
+    "DRAINAGE FACILITY",
+    null
+   ],
+   [
+    "AMMUNITION RELOAD MILITARY/SPEC/CUSTOM",
+    null
+   ],
+   [
+    "FIRE ALARM SYSTEM DIALER - OTC",
+    null
+   ],
+   [
+    "STREET LIGHT INSTALLATION",
+    null
+   ],
+   [
+    "SOLAR PHOTOVOLTAIC SYSTEM",
+    null
+   ],
+   [
+    "INSTALLATION OF A/C UNIT",
+    null
+   ],
+   [
+    "ELEVATOR",
+    null
+   ]
+  ],
+  "env": {
+   "count": 1140
+  }
+ },
+ "hist": {
+  "displayFieldName": "NAME",
+  "fieldAliases": {
+   "NAME": "Name",
+   "NAME2": "Name 2",
+   "NAME3": "Name 3",
+   "TYPE": "Type",
+   "STATUS": "Status",
+   "ADDRESS": "Address"
+  },
+  "fields": [
+   {
+    "name": "NAME",
+    "type": "esriFieldTypeString",
+    "alias": "Name",
+    "length": 50
+   },
+   {
+    "name": "NAME2",
+    "type": "esriFieldTypeString",
+    "alias": "Name 2",
+    "length": 50
+   },
+   {
+    "name": "NAME3",
+    "type": "esriFieldTypeString",
+    "alias": "Name 3",
+    "length": 50
+   },
+   {
+    "name": "TYPE",
+    "type": "esriFieldTypeString",
+    "alias": "Type",
+    "length": 25
+   },
+   {
+    "name": "STATUS",
+    "type": "esriFieldTypeString",
+    "alias": "Status",
+    "length": 50
+   },
+   {
+    "name": "ADDRESS",
+    "type": "esriFieldTypeString",
+    "alias": "Address",
+    "length": 50
+   }
+  ],
+  "features": [
+   {
+    "attributes": {
+     "NAME": "First Church of Christ Scientist",
+     "NAME2": "Roosevelt Community Church",
+     "NAME3": " ",
+     "TYPE": "Individual",
+     "STATUS": "Listed - Phoenix and National Registers",
+     "ADDRESS": "924 N. 1st St."
+    }
+   },
+   {
+    "attributes": {
+     "NAME": "Roosevelt Park Historic District",
+     "NAME2": " ",
+     "NAME3": " ",
+     "TYPE": "District - Residential",
+     "STATUS": "Listed - Phoenix Register",
+     "ADDRESS": "E of 7th St along N and S sides of Southern Ave."
+    }
+   },
+   {
+    "attributes": {
+     "NAME": "Roosevelt Historic District",
+     "NAME2": "Roosevelt Multiple Resource Area",
+     "NAME3": " ",
+     "TYPE": "District - Residential",
+     "STATUS": "Listed - Phoenix Register",
+     "ADDRESS": "McDowell / Fillmore / Central / 7th Ave."
+    }
+   },
+   {
+    "attributes": {
+     "NAME": "Roosevelt Park Grocery",
+     "NAME2": "Brooks (Harry) Grocery",
+     "NAME3": "Valley Spot Market No. 2",
+     "TYPE": "Individual",
+     "STATUS": "Listed - Phoenix Register",
+     "ADDRESS": "945 E. Southern Ave."
+    }
+   }
+  ]
+ },
+ "council": {
+  "currentVersion": 11.5,
+  "cimVersion": "3.5.0",
+  "serviceDescription": "PURPOSE - Phoenix council district boundaries, council members and council district outlines are shown for use either individually or together in any combination to provide the best readability when used with different basemaps or aerial photos. SOURCE - Phoenix city ordinances, dedications, surveys.",
+  "mapName": "Council_Districts",
+  "description": "PURPOSE - Phoenix council district boundaries, council members and council district outlines are shown for use either individually or together in any combination to provide the best readability when used with different basemaps or aerial photos. SOURCE - Phoenix city ordinances, dedications, surveys.",
+  "copyrightText": "mapservices@phoenix.gov",
+  "supportsDynamicLayers": true,
+  "layers": [
+   {
+    "id": 0,
+    "name": "Council Districts and Members",
+    "parentLayerId": -1,
+    "defaultVisibility": true,
+    "subLayerIds": null,
+    "minScale": 0,
+    "maxScale": 70000,
+    "type": "Feature Layer",
+    "geometryType": "esriGeometryPolygon",
+    "supportsDynamicLegends": true
+   },
+   {
+    "id": 1,
+    "name": "Council Districts and Members Hash",
+    "parentLayerId": -1,
+    "defaultVisibility": true,
+    "subLayerIds": null,
+    "minScale": 70001,
+    "maxScale": 0,
+    "type": "Feature Layer",
+    "geometryType": "esriGeometryPolygon",
+    "supportsDynamicLegends": true
+   }
+  ],
+  "tables": [],
+  "spatialReference": {
+   "wkid": 2868,
+   "latestWkid": 2868,
+   "xyTolerance": 0.0032808398950131233,
+   "zTolerance": 0.001,
+   "mTolerance": 0.001,
+   "falseX": -17746700,
+   "falseY": -44067300,
+   "xyUnits": 3048,
+   "falseZ": -100000,
+   "zUnits": 10000,
+   "falseM": -100000,
+   "mUnits": 10000
+  },
+  "singleFusedMapCache": false,
+  "initialExtent": {
+   "xmin": 523662.5278185874,
+   "ymin": 855622.1044130108,
+   "xmax": 762514.8595800544,
+   "ymax": 1019366.2988123173,
+   "spatialReference": {
+    "wkid": 2868,
+    "latestWkid": 2868,
+    "xyTolerance": 0.0032808398950131233,
+    "zTolerance": 0.001,
+    "mTolerance": 0.001,
+    "falseX": -17746700,
+    "falseY": -44067300,
+    "xyUnits": 3048,
+    "falseZ": -100000,
+    "zUnits": 10000,
+    "falseM": -100000,
+    "mUnits": 10000
+   }
+  },
+  "fullExtent": {
+   "xmin": 230000,
+   "ymin": 525000,
+   "xmax": 995000,
+   "ymax": 1150000,
+   "spatialReference": {
+    "wkid": 2868,
+    "latestWkid": 2868,
+    "xyTolerance": 0.0032808398950131233,
+    "zTolerance": 0.001,
+    "mTolerance": 0.001,
+    "falseX": -17746700,
+    "falseY": -44067300,
+    "xyUnits": 3048,
+    "falseZ": -100000,
+    "zUnits": 10000,
+    "falseM": -100000,
+    "mUnits": 10000
+   }
+  },
+  "datesInUnknownTimezone": false,
+  "minScale": 0,
+  "maxScale": 0,
+  "units": "esriFeet",
+  "supportedImageFormatTypes": "PNG32,PNG24,PNG,JPG,DIB,TIFF,EMF,PS,PDF,GIF,SVG,SVGZ,BMP",
+  "documentInfo": {
+   "Title": "Phoenix Council Districts",
+   "Author": "",
+   "Comments": "PURPOSE - Phoenix council district boundaries, council members and council district outlines are shown for use either individually or together in any combination to provide the best readability when used with different basemaps or aerial photos. SOURCE - Phoenix city ordinances, dedications, surveys.",
+   "Subject": "This map provides City of Phoenix boundaries, boundary outlines and council member information.",
+   "Category": "",
+   "Version": "3.3.0",
+   "AntialiasingMode": "Fast",
+   "TextAntialiasingMode": "Force",
+   "Keywords": "Phoenix,council district,boundaries,council members"
+  },
+  "supportsQueryDomains": true,
+  "capabilities": "Map,Query,Data",
+  "supportedQueryFormats": "JSON, geoJSON, PBF",
+  "hasVersionedData": true,
+  "exportTilesAllowed": false,
+  "referenceScale": 0.0,
+  "datumTransformations": [
+   {
+    "geoTransforms": [
+     {
+      "wkid": 108001,
+      "latestWkid": 1241,
+      "transformForward": true,
+      "name": "NAD_1927_To_NAD_1983_NADCON"
+     }
+    ]
+   },
+   {
+    "geoTransforms": [
+     {
+      "wkid": 108001,
+      "latestWkid": 1241,
+      "transformForward": false,
+      "name": "NAD_1927_To_NAD_1983_NADCON"
+     }
+    ]
+   }
+  ],
+  "supportsDatumTransformation": true,
+  "archivingInfo": {
+   "supportsHistoricMoment": false
+  },
+  "supportsClipping": true,
+  "supportsSpatialFilter": true,
+  "supportsTimeRelation": true,
+  "supportsQueryDataElements": true,
+  "mapUnits": {
+   "uwkid": 9002
+  },
+  "maxSelectionCount": 2000,
+  "maxRecordCount": 2000,
+  "maxImageHeight": 4096,
+  "maxImageWidth": 4096,
+  "supportedExtensions": "",
+  "resampling": false
+ }
+}
