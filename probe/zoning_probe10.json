@@ -1,0 +1,1575 @@
+{
+ "mesa_hd": {
+  "fields": [
+   [
+    "OBJECTID",
+    "OID"
+   ],
+   [
+    "Name",
+    "String"
+   ],
+   [
+    "Type",
+    "String"
+   ],
+   [
+    "Desc1",
+    "String"
+   ],
+   [
+    "Image_URL",
+    "String"
+   ],
+   [
+    "Shape__Area",
+    "Double"
+   ],
+   [
+    "Shape__Length",
+    "Double"
+   ]
+  ],
+  "geom": "esriGeometryPolygon",
+  "oid": "OBJECTID",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "Name": "Temple Historic District",
+    "Type": "Historic District",
+    "Desc1": "The Temple Historic District is found immediately east of the original townsite and is composed primarily of two residential subdivisions, the Arizona Temple addition opened in 1922 and the Stapley addition opened in 1924.",
+    "Image_URL": "http://mesaaz.gov/Home/ShowImage?id=632",
+    "Shape__Area": 2.0116768155276077e-05,
+    "Shape__Length": 0.024794786683447197
+   },
+   {
+    "OBJECTID": 2,
+    "Name": "Evergreen Historic District",
+    "Type": "Historic District",
+    "Desc1": "The Evergreen Historic District is notable for its association with the development of a cohesive neighborhood of middle and upper class families in Mesa from 1910 to 1948.",
+    "Image_URL": "http://mesaaz.gov/Home/ShowImage?id=576",
+    "Shape__Area": 2.9967152386234375e-05,
+    "Shape__Length": 0.02769537373970887
+   },
+   {
+    "OBJECTID": 3,
+    "Name": "Glenwood Wilbur Historic District",
+    "Type": "Historic District",
+    "Desc1": "The Wilbur Street Historic District is found within the original Mesa town site limits and is composed of three residential subsdivisions platted between 1919 and 1922.",
+    "Image_URL": "http://mesaaz.gov/Home/ShowImage?id=640",
+    "Shape__Area": 5.9042479279014515e-06,
+    "Shape__Length": 0.011989401805683
+   }
+  ],
+  "count": 7,
+  "geojson_ok": true,
+  "pt": [
+   -111.8228435,
+   33.4078335
+  ],
+  "cors": "*"
+ },
+ "mesa_hp": {
+  "fields": [
+   [
+    "Number",
+    "Integer"
+   ],
+   [
+    "Title",
+    "String"
+   ],
+   [
+    "Short_Desc",
+    "String"
+   ],
+   [
+    "Address",
+    "String"
+   ],
+   [
+    "Hours",
+    "String"
+   ],
+   [
+    "Desc1",
+    "String"
+   ],
+   [
+    "Desc2",
+    "String"
+   ],
+   [
+    "Desc3",
+    "String"
+   ],
+   [
+    "Desc4",
+    "String"
+   ],
+   [
+    "Desc5",
+    "String"
+   ],
+   [
+    "Website",
+    "String"
+   ],
+   [
+    "Image_URL",
+    "String"
+   ],
+   [
+    "FID",
+    "OID"
+   ]
+  ],
+  "geom": "esriGeometryPoint",
+  "oid": "FID",
+  "sample": [
+   {
+    "Number": 1,
+    "Title": "Alhambra Hotel",
+    "Short_Desc": "aka Pioneer Hotel",
+    "Address": "43 South Macdonald Street, Mesa, AZ  ",
+    "Hours": null,
+    "Desc1": "The current Alhambra Hotel is a 1922 commercial building designed in the Spanish Mission Revival Style, located in the original downtown area of Mesa. The building exhibits three important stages in its existence; the remnants of the original 1893 Alhambra that burned down in 1921, the reconstructed Alhambra of 1922, and a large addition of rooms on the rest of the property which were constructed in 1951. The Alhambra Hotel was listed on the National Register on July 31, 1991.",
+    "Desc2": null,
+    "Desc3": null,
+    "Desc4": null,
+    "Desc5": null,
+    "Website": null,
+    "Image_URL": "http://www.mesaaz.gov/Home/ShowImage?id=558",
+    "FID": 1
+   },
+   {
+    "Number": 2,
+    "Title": "Alma Ward Meeting House",
+    "Short_Desc": "aka Landmark Restaurant",
+    "Address": "809 West Main Street, Mesa, AZ",
+    "Hours": null,
+    "Desc1": "This building was first constructed by the Mormon Church in approximately 1910 and was first used as the Alma Ward Meeting House. In later years an extension of Phoenix College (now known as Mesa Community College) chose to locate at this site until they later built their current facility which is located on Southern Avenue and Dobson Road. In the 1960s there were several different occupants of the building until it was purchased by the Landmark Restaurant in 1981.",
+    "Desc2": "A portion of the original building, shown in the upper left photo dated 1911, is located within what is currently the main dining room. The thirteen-foot ceilings still have the original tiles and crown molding and many of the original doorways still exist in various parts of the building.",
+    "Desc3": "This site consists of three buildings which contributed to Mesa's cultural history which is derived from the role that buildings have played in the formation of religious and educational development in Mesa.",
+    "Desc4": null,
+    "Desc5": null,
+    "Website": null,
+    "Image_URL": "http://www.mesaaz.gov/Home/ShowImage?id=600",
+    "FID": 2
+   },
+   {
+    "Number": 3,
+    "Title": "Alston House",
+    "Short_Desc": null,
+    "Address": "453 North Pima Street, Mesa, AZ",
+    "Hours": null,
+    "Desc1": "Dr. Lucius Charles Alston was the first African American doctor in Mesa and was an influential member of Mesa's black community. Dr. Alston and his family moved to Mesa in 1929. For many years he ran his clinic out of this house on N. Pima. The Alston House is an 890 square foot 1920s Late Craftsman Style Bungalow with a latter second-story addition. The house is on a restored concrete foundation with exterior stucco walls that match the original color. The casement windows match the original windows used in the house.",
+    "Desc2": null,
+    "Desc3": null,
+    "Desc4": null,
+    "Desc5": null,
+    "Website": null,
+    "Image_URL": "http://www.mesaaz.gov/Home/ShowImage?id=560",
+    "FID": 3
+   }
+  ],
+  "count": 23,
+  "geojson_ok": true,
+  "pt": [
+   -111.834037669,
+   33.4136901010004
+  ],
+  "cors": "*"
+ },
+ "tempe_hd": {
+  "fields": [
+   [
+    "OBJECTID",
+    "OID"
+   ],
+   [
+    "DistrictName",
+    "String"
+   ],
+   [
+    "YearBuilt",
+    "String"
+   ],
+   [
+    "Classification",
+    "SmallInteger"
+   ],
+   [
+    "DistrictStyle",
+    "SmallInteger"
+   ],
+   [
+    "Material",
+    "SmallInteger"
+   ],
+   [
+    "Acreage",
+    "Single"
+   ],
+   [
+    "DistrictSignificance",
+    "SmallInteger"
+   ],
+   [
+    "DistrictIntegrity",
+    "SmallInteger"
+   ],
+   [
+    "DistrictCondition",
+    "SmallInteger"
+   ],
+   [
+    "Shape__Area",
+    "Double"
+   ],
+   [
+    "Shape__Length",
+    "Double"
+   ]
+  ],
+  "geom": "esriGeometryPolygon",
+  "oid": "OBJECTID",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "DistrictName": "Roosevelt Addition",
+    "YearBuilt": "1946~1950",
+    "Classification": 4,
+    "DistrictStyle": null,
+    "Material": null,
+    "Acreage": null,
+    "DistrictSignificance": null,
+    "DistrictIntegrity": null,
+    "DistrictCondition": null,
+    "Shape__Area": 264451.490234375,
+    "Shape__Length": 2120.965888097461
+   },
+   {
+    "OBJECTID": 2,
+    "DistrictName": "Borden Homes",
+    "YearBuilt": "1947~1957",
+    "Classification": 4,
+    "DistrictStyle": null,
+    "Material": null,
+    "Acreage": null,
+    "DistrictSignificance": null,
+    "DistrictIntegrity": null,
+    "DistrictCondition": null,
+    "Shape__Area": 711463.8142089844,
+    "Shape__Length": 4127.185996767614
+   },
+   {
+    "OBJECTID": 3,
+    "DistrictName": "Tomlinson Estates",
+    "YearBuilt": "1950~1953",
+    "Classification": 1,
+    "DistrictStyle": null,
+    "Material": null,
+    "Acreage": null,
+    "DistrictSignificance": null,
+    "DistrictIntegrity": null,
+    "DistrictCondition": null,
+    "Shape__Area": 619560.2163085938,
+    "Shape__Length": 3718.84448409989
+   }
+  ],
+  "count": 5,
+  "geojson_ok": true,
+  "pt": [
+   -111.949551410819,
+   33.427777735985
+  ],
+  "cors": "*"
+ },
+ "cg_hd": {
+  "fields": [
+   [
+    "OBJECTID",
+    "OID"
+   ],
+   [
+    "Street_Number",
+    "String"
+   ],
+   [
+    "Street_Direction",
+    "String"
+   ],
+   [
+    "Street_Name",
+    "String"
+   ],
+   [
+    "Parcel_Number",
+    "String"
+   ],
+   [
+    "Year",
+    "String"
+   ],
+   [
+    "Style",
+    "String"
+   ],
+   [
+    "Historic_Name",
+    "String"
+   ],
+   [
+    "Structure_Use",
+    "String"
+   ],
+   [
+    "Survey_Number",
+    "String"
+   ],
+   [
+    "Updated_Survey",
+    "String"
+   ],
+   [
+    "Local_Register",
+    "String"
+   ],
+   [
+    "Eligible_For_National_Register",
+    "String"
+   ],
+   [
+    "National_Register",
+    "String"
+   ],
+   [
+    "Status",
+    "String"
+   ],
+   [
+    "Notes",
+    "String"
+   ],
+   [
+    "Shape__Area",
+    "Double"
+   ],
+   [
+    "Shape__Length",
+    "Double"
+   ]
+  ],
+  "geom": "esriGeometryPolygon",
+  "oid": "OBJECTID",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "Street_Number": "1136",
+    "Street_Direction": "N",
+    "Street_Name": "Brown Ave",
+    "Parcel_Number": "50608116A",
+    "Year": "1948",
+    "Style": "Folk Rev. Ranch",
+    "Historic_Name": null,
+    "Structure_Use": "Residence",
+    "Survey_Number": "EA-53",
+    "Updated_Survey": "No",
+    "Local_Register": "Yes",
+    "Eligible_For_National_Register": "No",
+    "National_Register": "No",
+    "Status": "Non-Contributor",
+    "Notes": "Not eligible for Historic District Register - Integrity loss",
+    "Shape__Area": 8676.916649067673,
+    "Shape__Length": 396.14966320839704
+   },
+   {
+    "OBJECTID": 2,
+    "Street_Number": "1137",
+    "Street_Direction": "N",
+    "Street_Name": "Kadota Ave",
+    "Parcel_Number": "506080980",
+    "Year": "1949",
+    "Style": "Folk Rev. Ranch",
+    "Historic_Name": "Jack P. Spillsbury House",
+    "Structure_Use": "Residence",
+    "Survey_Number": "EA-82",
+    "Updated_Survey": "No",
+    "Local_Register": "Yes",
+    "Eligible_For_National_Register": "No",
+    "National_Register": "No",
+    "Status": "District Contributor",
+    "Notes": null,
+    "Shape__Area": 8689.476701085347,
+    "Shape__Length": 397.0425015692543
+   },
+   {
+    "OBJECTID": 3,
+    "Street_Number": "1132",
+    "Street_Direction": "N",
+    "Street_Name": "Brown Ave",
+    "Parcel_Number": "506081150",
+    "Year": "1949",
+    "Style": "Folk Rev. Ranch",
+    "Historic_Name": null,
+    "Structure_Use": "Residence",
+    "Survey_Number": "EA-54",
+    "Updated_Survey": "No",
+    "Local_Register": "Yes",
+    "Eligible_For_National_Register": "No",
+    "National_Register": "No",
+    "Status": "District Contributor",
+    "Notes": null,
+    "Shape__Area": 8160,
+    "Shape__Length": 392
+   }
+  ],
+  "count": 201,
+  "geojson_ok": true,
+  "pt": [
+   -111.74529223519468,
+   32.886771585684464
+  ],
+  "cors": "https://mochimunching.github.io"
+ },
+ "peo_7": {
+  "fields": [
+   [
+    "EFDATE",
+    "Integer"
+   ],
+   [
+    "RETDATE",
+    "Integer"
+   ],
+   [
+    "Shape.STArea()",
+    "Double"
+   ],
+   [
+    "Shape.STLength()",
+    "Double"
+   ],
+   [
+    "OBJECTID",
+    "OID"
+   ],
+   [
+    "Name",
+    "String"
+   ],
+   [
+    "Resolution",
+    "String"
+   ],
+   [
+    "GisModDate",
+    "Date"
+   ],
+   [
+    "GenPlanMap",
+    "String"
+   ],
+   [
+    "DOCLINK",
+    "String"
+   ],
+   [
+    "Shape",
+    "Geometry"
+   ]
+  ],
+  "geom": "esriGeometryPolygon",
+  "oid": null,
+  "sample": [
+   {
+    "EFDATE": 20060124,
+    "RETDATE": null,
+    "Shape.STArea()": 124866950.15446743,
+    "Shape.STLength()": 44131.77372230579,
+    "OBJECTID": 21,
+    "Name": "Central Peoria Specific Plan",
+    "Resolution": null,
+    "GisModDate": 1138060800000,
+    "GenPlanMap": "N",
+    "DOCLINK": null
+   }
+  ],
+  "count": 1,
+  "geojson_ok": true,
+  "pt": [
+   -112.26000456435203,
+   33.589295514719474
+  ],
+  "cors": "https://mochimunching.github.io"
+ },
+ "peo_8": {
+  "fields": [
+   [
+    "EFDATE",
+    "Integer"
+   ],
+   [
+    "RETDATE",
+    "Integer"
+   ],
+   [
+    "Shape.STArea()",
+    "Double"
+   ],
+   [
+    "Shape.STLength()",
+    "Double"
+   ],
+   [
+    "OBJECTID",
+    "OID"
+   ],
+   [
+    "Name",
+    "String"
+   ],
+   [
+    "Resolution",
+    "String"
+   ],
+   [
+    "GisModDate",
+    "Date"
+   ],
+   [
+    "GenPlanMap",
+    "String"
+   ],
+   [
+    "DOCLINK",
+    "String"
+   ],
+   [
+    "Shape",
+    "Geometry"
+   ]
+  ],
+  "geom": "esriGeometryPolygon",
+  "oid": null,
+  "sample": [
+   {
+    "EFDATE": 20060206,
+    "RETDATE": null,
+    "Shape.STArea()": 6542975.526920503,
+    "Shape.STLength()": 18829.23231462966,
+    "OBJECTID": 16,
+    "Name": "Downtown Redevelopment Plan",
+    "Resolution": null,
+    "GisModDate": 1139184000000,
+    "GenPlanMap": "Y",
+    "DOCLINK": ""
+   }
+  ],
+  "count": 1,
+  "geojson_ok": true,
+  "pt": [
+   -112.24368486095945,
+   33.57839328573463
+  ],
+  "cors": "https://mochimunching.github.io"
+ },
+ "peo_13": {
+  "fields": [
+   [
+    "EFDATE",
+    "Integer"
+   ],
+   [
+    "RETDATE",
+    "Integer"
+   ],
+   [
+    "Shape.STArea()",
+    "Double"
+   ],
+   [
+    "Shape.STLength()",
+    "Double"
+   ],
+   [
+    "OBJECTID",
+    "OID"
+   ],
+   [
+    "Name",
+    "String"
+   ],
+   [
+    "Resolution",
+    "String"
+   ],
+   [
+    "GisModDate",
+    "Date"
+   ],
+   [
+    "GenPlanMap",
+    "String"
+   ],
+   [
+    "DOCLINK",
+    "String"
+   ],
+   [
+    "Shape",
+    "Geometry"
+   ]
+  ],
+  "geom": "esriGeometryPolygon",
+  "oid": null,
+  "sample": [
+   {
+    "EFDATE": 20060206,
+    "RETDATE": null,
+    "Shape.STArea()": 92332026.66400667,
+    "Shape.STLength()": 59193.029372743054,
+    "OBJECTID": 17,
+    "Name": "North Peoria Redevelopment Plan",
+    "Resolution": "04-241",
+    "GisModDate": 1139184000000,
+    "GenPlanMap": "Y",
+    "DOCLINK": "https://gis.peoriaaz.gov/webdocs/Departments/Community_Development/Planning_and_Zoning/General_Plan/NorthPeoriaRedev_withEXHIBITS.pdf"
+   }
+  ],
+  "count": 1,
+  "geojson_ok": true,
+  "pt": [
+   -112.23867512742882,
+   33.64181950331063
+  ],
+  "cors": "https://mochimunching.github.io"
+ },
+ "peo_14": {
+  "fields": [
+   [
+    "EFDATE",
+    "Integer"
+   ],
+   [
+    "RETDATE",
+    "Integer"
+   ],
+   [
+    "Shape.STArea()",
+    "Double"
+   ],
+   [
+    "Shape.STLength()",
+    "Double"
+   ],
+   [
+    "OBJECTID",
+    "OID"
+   ],
+   [
+    "Name",
+    "String"
+   ],
+   [
+    "Resolution",
+    "String"
+   ],
+   [
+    "GisModDate",
+    "Date"
+   ],
+   [
+    "GenPlanMap",
+    "String"
+   ],
+   [
+    "DOCLINK",
+    "String"
+   ],
+   [
+    "Shape",
+    "Geometry"
+   ]
+  ],
+  "geom": "esriGeometryPolygon",
+  "oid": null,
+  "sample": [
+   {
+    "EFDATE": 20060206,
+    "RETDATE": null,
+    "Shape.STArea()": 68578606.89067316,
+    "Shape.STLength()": 34612.7031148937,
+    "OBJECTID": 18,
+    "Name": "North Valley Specific Plan",
+    "Resolution": "04-242",
+    "GisModDate": 1139184000000,
+    "GenPlanMap": "Y",
+    "DOCLINK": ""
+   }
+  ],
+  "count": 1,
+  "geojson_ok": true,
+  "pt": [
+   -112.23867512742882,
+   33.64181950331063
+  ],
+  "cors": "https://mochimunching.github.io"
+ },
+ "peo_15": {
+  "fields": [
+   [
+    "EFDATE",
+    "Integer"
+   ],
+   [
+    "RETDATE",
+    "Integer"
+   ],
+   [
+    "Shape.STArea()",
+    "Double"
+   ],
+   [
+    "Shape.STLength()",
+    "Double"
+   ],
+   [
+    "OBJECTID",
+    "OID"
+   ],
+   [
+    "Name",
+    "String"
+   ],
+   [
+    "Resolution",
+    "String"
+   ],
+   [
+    "GisModDate",
+    "Date"
+   ],
+   [
+    "GenPlanMap",
+    "String"
+   ],
+   [
+    "DOCLINK",
+    "String"
+   ],
+   [
+    "Shape",
+    "Geometry"
+   ]
+  ],
+  "geom": "esriGeometryPolygon",
+  "oid": null,
+  "sample": [
+   {
+    "EFDATE": 20111211,
+    "RETDATE": null,
+    "Shape.STArea()": 119838829.67994496,
+    "Shape.STLength()": 44817.4961198552,
+    "OBJECTID": 26,
+    "Name": "Old Town Specific Plan",
+    "Resolution": null,
+    "GisModDate": 1353369600000,
+    "GenPlanMap": "Y",
+    "DOCLINK": "https://gis.peoriaaz.gov/webdocs/Departments/Community_Development/Planning_and_Zoning/General_Plan/OldTownSAP2011.pdf"
+   }
+  ],
+  "count": 1,
+  "geojson_ok": true,
+  "pt": [
+   -112.22026646743093,
+   33.58394419338115
+  ],
+  "cors": "https://mochimunching.github.io"
+ },
+ "buck_ov": {
+  "fields": [
+   [
+    "OBJECTID",
+    "OID"
+   ],
+   [
+    "ZoningOverlayPK",
+    "String"
+   ],
+   [
+    "ZoningOverlayDistrict",
+    "String"
+   ],
+   [
+    "OrdinanceNumber",
+    "String"
+   ],
+   [
+    "TrackingNumber",
+    "String"
+   ],
+   [
+    "CaseNumber",
+    "String"
+   ],
+   [
+    "ApprovalDate",
+    "Date"
+   ],
+   [
+    "Notes",
+    "String"
+   ],
+   [
+    "CreatedBy",
+    "String"
+   ],
+   [
+    "CreatedDate",
+    "Date"
+   ],
+   [
+    "EditedBy",
+    "String"
+   ],
+   [
+    "EditedDate",
+    "Date"
+   ],
+   [
+    "GlobalID",
+    "GlobalID"
+   ],
+   [
+    "Shape__Area",
+    "Double"
+   ],
+   [
+    "Shape__Length",
+    "Double"
+   ]
+  ],
+  "geom": "esriGeometryPolygon",
+  "oid": "OBJECTID",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "ZoningOverlayPK": "ZO_1",
+    "ZoningOverlayDistrict": "Downtown Area I",
+    "OrdinanceNumber": "19-12",
+    "TrackingNumber": null,
+    "CaseNumber": null,
+    "ApprovalDate": 1350388800000,
+    "Notes": null,
+    "CreatedBy": "CityofBuckeye",
+    "CreatedDate": 1621918717255,
+    "EditedBy": "CityofBuckeye",
+    "EditedDate": 1621918717255,
+    "GlobalID": "0a58014e-6380-4d34-9c29-3c181b5e26ff",
+    "Shape__Area": 25182343.271881104,
+    "Shape__Length": 22182.045240592484
+   },
+   {
+    "OBJECTID": 2,
+    "ZoningOverlayPK": "ZO_2",
+    "ZoningOverlayDistrict": "Downtown Area II",
+    "OrdinanceNumber": "19-12",
+    "TrackingNumber": null,
+    "CaseNumber": null,
+    "ApprovalDate": 1350388800000,
+    "Notes": null,
+    "CreatedBy": "CityofBuckeye",
+    "CreatedDate": 1621918717255,
+    "EditedBy": "CityofBuckeye",
+    "EditedDate": 1621918717255,
+    "GlobalID": "6c0a2a5d-26eb-4bf3-91fa-d3e01cd1590a",
+    "Shape__Area": 41489772.3142395,
+    "Shape__Length": 53412.16522569903
+   },
+   {
+    "OBJECTID": 3,
+    "ZoningOverlayPK": "ZO_3",
+    "ZoningOverlayDistrict": "Apache Rainbow Employment Overlay District",
+    "OrdinanceNumber": "12-16",
+    "TrackingNumber": "PLZ-16-00064",
+    "CaseNumber": null,
+    "ApprovalDate": 1465300800000,
+    "Notes": null,
+    "CreatedBy": "CityofBuckeye",
+    "CreatedDate": 1621918717255,
+    "EditedBy": "CityofBuckeye",
+    "EditedDate": 1621918717255,
+    "GlobalID": "0aa01a18-eff0-4132-b003-1c43fd59a9b2",
+    "Shape__Area": 32554409.406463623,
+    "Shape__Length": 27722.215722401004
+   }
+  ],
+  "count": 3,
+  "geojson_ok": true,
+  "pt": [
+   -112.590253225777,
+   33.3790173805883
+  ],
+  "cors": "*"
+ },
+ "buck_di": {
+  "fields": [
+   [
+    "OBJECTID",
+    "OID"
+   ],
+   [
+    "DowntownIncentiveDistrictPK",
+    "String"
+   ],
+   [
+    "AreaName",
+    "String"
+   ],
+   [
+    "ResolutionNumber",
+    "String"
+   ],
+   [
+    "EffectiveDate",
+    "Date"
+   ],
+   [
+    "FeeReduction",
+    "Double"
+   ],
+   [
+    "Notes",
+    "String"
+   ],
+   [
+    "CreatedBy",
+    "String"
+   ],
+   [
+    "CreatedDate",
+    "Date"
+   ],
+   [
+    "EditedBy",
+    "String"
+   ],
+   [
+    "EditedDate",
+    "Date"
+   ],
+   [
+    "GlobalID",
+    "GlobalID"
+   ],
+   [
+    "Shape__Area",
+    "Double"
+   ],
+   [
+    "Shape__Length",
+    "Double"
+   ]
+  ],
+  "geom": "esriGeometryPolygon",
+  "oid": "OBJECTID",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "DowntownIncentiveDistrictPK": "DID_01",
+    "AreaName": "Downtown Incentive District A",
+    "ResolutionNumber": "64-17",
+    "EffectiveDate": 1522584000000,
+    "FeeReduction": -0.75,
+    "Notes": null,
+    "CreatedBy": "CityofBuckeye",
+    "CreatedDate": 1723652310387,
+    "EditedBy": "CityofBuckeye",
+    "EditedDate": 1723652310387,
+    "GlobalID": "82a3e94f-7c48-412f-9064-1b01aa565741",
+    "Shape__Area": 36542270.31885622,
+    "Shape__Length": 96013.41105358428
+   },
+   {
+    "OBJECTID": 2,
+    "DowntownIncentiveDistrictPK": "DID_02",
+    "AreaName": "Downtown Incentive District B",
+    "ResolutionNumber": "94-21",
+    "EffectiveDate": 1642766400000,
+    "FeeReduction": null,
+    "Notes": "Expires on 1/21/2025 unless extended. See ordinance for applicaple work class permit types. ",
+    "CreatedBy": "CityofBuckeye",
+    "CreatedDate": 1723652310387,
+    "EditedBy": "CityofBuckeye",
+    "EditedDate": 1723652310387,
+    "GlobalID": "d226b6ee-8039-4502-8f99-44681d21cf20",
+    "Shape__Area": 145916347.08633423,
+    "Shape__Length": 108508.80713599031
+   },
+   {
+    "OBJECTID": 624,
+    "DowntownIncentiveDistrictPK": "DID_01",
+    "AreaName": "Monroe Incentive Corridor",
+    "ResolutionNumber": "37-23",
+    "EffectiveDate": 1693483200000,
+    "FeeReduction": -1,
+    "Notes": null,
+    "CreatedBy": "CityofBuckeye",
+    "CreatedDate": 1723652310387,
+    "EditedBy": "CityofBuckeye",
+    "EditedDate": 1723652310387,
+    "GlobalID": "6d6b6af6-849e-40d6-926f-4310a4d553ff",
+    "Shape__Area": 5603461.6521606445,
+    "Shape__Length": 64849.00167006997
+   }
+  ],
+  "count": 3,
+  "geojson_ok": true,
+  "pt": [
+   -112.572116900071,
+   33.3740462692693
+  ],
+  "cors": "*"
+ },
+ "sur_rr": {
+  "fields": [
+   [
+    "OBJECTID",
+    "OID"
+   ],
+   [
+    "FID_1",
+    "SmallInteger"
+   ],
+   [
+    "LAYER",
+    "String"
+   ],
+   [
+    "SqMi",
+    "Double"
+   ],
+   [
+    "Ac",
+    "Double"
+   ],
+   [
+    "Shape_STAr",
+    "Double"
+   ],
+   [
+    "Shape_STLe",
+    "Double"
+   ],
+   [
+    "Shape__Are",
+    "Double"
+   ],
+   [
+    "Shape__Len",
+    "Double"
+   ],
+   [
+    "Shape__Area",
+    "Double"
+   ],
+   [
+    "Shape__Length",
+    "Double"
+   ]
+  ],
+  "geom": "esriGeometryPolygon",
+  "oid": "OBJECTID",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "FID_1": null,
+    "LAYER": "Rural Residential Overlay",
+    "SqMi": null,
+    "Ac": null,
+    "Shape_STAr": null,
+    "Shape_STLe": null,
+    "Shape__Are": null,
+    "Shape__Len": null,
+    "Shape__Area": 203662681.6081848,
+    "Shape__Length": 124005.24483431055
+   },
+   {
+    "OBJECTID": 2,
+    "FID_1": null,
+    "LAYER": "Rural Residential Overlay",
+    "SqMi": null,
+    "Ac": null,
+    "Shape_STAr": null,
+    "Shape_STLe": null,
+    "Shape__Are": null,
+    "Shape__Len": null,
+    "Shape__Area": 15872668.270843506,
+    "Shape__Length": 18290.985222286552
+   },
+   {
+    "OBJECTID": 3,
+    "FID_1": null,
+    "LAYER": "Rural Residential Overlay",
+    "SqMi": null,
+    "Ac": null,
+    "Shape_STAr": null,
+    "Shape_STLe": null,
+    "Shape__Are": null,
+    "Shape__Len": null,
+    "Shape__Area": 31545820.74432373,
+    "Shape__Length": 27726.93566135708
+   }
+  ],
+  "count": 6,
+  "geojson_ok": true,
+  "pt": [
+   -112.429645025347,
+   33.7531646034896
+  ],
+  "cors": "*"
+ },
+ "flag_hp": {
+  "fields": [
+   [
+    "Documents_available_",
+    "String"
+   ],
+   [
+    "On_GIS_",
+    "String"
+   ],
+   [
+    "On_Inventory_sheet_",
+    "String"
+   ],
+   [
+    "APN",
+    "String"
+   ],
+   [
+    "F__of_structures_on_parcels",
+    "String"
+   ],
+   [
+    "Address",
+    "String"
+   ],
+   [
+    "Address_for_GIS",
+    "String"
+   ],
+   [
+    "City",
+    "String"
+   ],
+   [
+    "State",
+    "String"
+   ],
+   [
+    "ZIp_Code",
+    "String"
+   ],
+   [
+    "Historic_Name",
+    "String"
+   ],
+   [
+    "INV__",
+    "String"
+   ],
+   [
+    "Notes_of_documents_available_",
+    "String"
+   ],
+   [
+    "Residential_Property_Record_Car",
+    "String"
+   ],
+   [
+    "Transfer_Sheet",
+    "String"
+   ],
+   [
+    "Field_Data_Collection_Sketch_Fo",
+    "String"
+   ],
+   [
+    "Affidavit_of_Property_Value",
+    "String"
+   ],
+   [
+    "Sketch_Area_Table_Addendum",
+    "String"
+   ],
+   [
+    "Notification_of_Arizona_Residen",
+    "String"
+   ],
+   [
+    "Notes_",
+    "String"
+   ],
+   [
+    "column20",
+    "String"
+   ],
+   [
+    "column21",
+    "String"
+   ],
+   [
+    "column22",
+    "String"
+   ],
+   [
+    "column23",
+    "String"
+   ],
+   [
+    "column24",
+    "String"
+   ],
+   [
+    "column25",
+    "String"
+   ],
+   [
+    "column26",
+    "String"
+   ],
+   [
+    "column27",
+    "String"
+   ],
+   [
+    "column28",
+    "String"
+   ],
+   [
+    "column29",
+    "String"
+   ],
+   [
+    "column30",
+    "String"
+   ],
+   [
+    "column31",
+    "String"
+   ],
+   [
+    "column32",
+    "String"
+   ],
+   [
+    "column33",
+    "String"
+   ],
+   [
+    "FID",
+    "OID"
+   ]
+  ],
+  "geom": "esriGeometryPoint",
+  "oid": "FID",
+  "sample": [
+   {
+    "Documents_available_": "X",
+    "On_GIS_": "X",
+    "On_Inventory_sheet_": "X",
+    "APN": "104-01-076",
+    "F__of_structures_on_parcels": "3",
+    "Address": "8 S Agassiz St (previously 10 S Agassiz St)",
+    "Address_for_GIS": "8 S WC Riles St",
+    "City": "Flagstaff",
+    "State": "Arizona",
+    "ZIp_Code": null,
+    "Historic_Name": "Charles F Kathrens/David Lewis House",
+    "INV__": "1",
+    "Notes_of_documents_available_": "Contributing",
+    "Residential_Property_Record_Car": "X",
+    "Transfer_Sheet": "X",
+    "Field_Data_Collection_Sketch_Fo": null,
+    "Affidavit_of_Property_Value": null,
+    "Sketch_Area_Table_Addendum": null,
+    "Notification_of_Arizona_Residen": null,
+    "Notes_": "Two accessory residential",
+    "column20": null,
+    "column21": null,
+    "column22": null,
+    "column23": null,
+    "column24": null,
+    "column25": null,
+    "column26": null,
+    "column27": null,
+    "column28": null,
+    "column29": null,
+    "column30": null,
+    "column31": null,
+    "column32": null,
+    "column33": null,
+    "FID": 1
+   },
+   {
+    "Documents_available_": "X",
+    "On_GIS_": "X",
+    "On_Inventory_sheet_": "X",
+    "APN": "104-01-077A",
+    "F__of_structures_on_parcels": "2",
+    "Address": "14 S Agassiz St",
+    "Address_for_GIS": "14 S WC Riles St",
+    "City": "Flagstaff",
+    "State": "Arizona",
+    "ZIp_Code": null,
+    "Historic_Name": "House",
+    "INV__": "2",
+    "Notes_of_documents_available_": "Non-Contributing",
+    "Residential_Property_Record_Car": null,
+    "Transfer_Sheet": null,
+    "Field_Data_Collection_Sketch_Fo": "X",
+    "Affidavit_of_Property_Value": null,
+    "Sketch_Area_Table_Addendum": null,
+    "Notification_of_Arizona_Residen": null,
+    "Notes_": "There is a shed on thsi property, noted as a single structure on GIS",
+    "column20": null,
+    "column21": null,
+    "column22": null,
+    "column23": null,
+    "column24": null,
+    "column25": null,
+    "column26": null,
+    "column27": null,
+    "column28": null,
+    "column29": null,
+    "column30": null,
+    "column31": null,
+    "column32": null,
+    "column33": null,
+    "FID": 2
+   },
+   {
+    "Documents_available_": "X",
+    "On_GIS_": null,
+    "On_Inventory_sheet_": "X",
+    "APN": "104-01-082D",
+    "F__of_structures_on_parcels": "2",
+    "Address": "17 S Agassiz St",
+    "Address_for_GIS": "17 S WC Riles St",
+    "City": "Flagstaff",
+    "State": "Arizona",
+    "ZIp_Code": null,
+    "Historic_Name": "Wong June House",
+    "INV__": "3(b)",
+    "Notes_of_documents_available_": "Contributing",
+    "Residential_Property_Record_Car": null,
+    "Transfer_Sheet": null,
+    "Field_Data_Collection_Sketch_Fo": null,
+    "Affidavit_of_Property_Value": "X",
+    "Sketch_Area_Table_Addendum": null,
+    "Notification_of_Arizona_Residen": null,
+    "Notes_": null,
+    "column20": null,
+    "column21": null,
+    "column22": null,
+    "column23": null,
+    "column24": null,
+    "column25": null,
+    "column26": null,
+    "column27": null,
+    "column28": null,
+    "column29": null,
+    "column30": null,
+    "column31": null,
+    "column32": null,
+    "column33": null,
+    "FID": 3
+   }
+  ],
+  "count": 493,
+  "geojson_ok": true,
+  "pt": [
+   -111.651299999937,
+   35.1981999997061
+  ],
+  "cors": "*"
+ },
+ "yuma_hb": {
+  "fields": [
+   [
+    "OBJECTID",
+    "OID"
+   ],
+   [
+    "GPF177_ID",
+    "String"
+   ],
+   [
+    "Structure_Name",
+    "String"
+   ],
+   [
+    "Address",
+    "String"
+   ],
+   [
+    "HistoricDistrict",
+    "String"
+   ],
+   [
+    "BuidingType",
+    "String"
+   ],
+   [
+    "NewID",
+    "String"
+   ],
+   [
+    "Year_Built",
+    "String"
+   ],
+   [
+    "Notes",
+    "String"
+   ],
+   [
+    "GlobalID",
+    "GlobalID"
+   ],
+   [
+    "Sources",
+    "String"
+   ]
+  ],
+  "geom": "esriGeometryPoint",
+  "oid": "OBJECTID",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "GPF177_ID": "21",
+    "Structure_Name": "Bill Neahr House",
+    "Address": "124 S Madison Avenue",
+    "HistoricDistrict": "Brinley Avenue Historic District",
+    "BuidingType": "Residential",
+    "NewID": "21B",
+    "Year_Built": "1896-1901",
+    "Notes": null,
+    "GlobalID": "3925729a-26cd-44db-b609-9db1d75927b6",
+    "Sources": "City of Yuma, Yuma County Historical Society"
+   },
+   {
+    "OBJECTID": 2,
+    "GPF177_ID": "13",
+    "Structure_Name": "Bucholz Building",
+    "Address": "77 W 2nd Street",
+    "HistoricDistrict": "Brinley Avenue Historic District",
+    "BuidingType": "Commercial",
+    "NewID": "13B",
+    "Year_Built": "1944",
+    "Notes": null,
+    "GlobalID": "78b7017c-8930-4f9a-b95b-ffe3b1aa56a5",
+    "Sources": "Yuma County Historical Society"
+   },
+   {
+    "OBJECTID": 3,
+    "GPF177_ID": "25",
+    "Structure_Name": "Captain Jack Mellon House",
+    "Address": "248 S Madison Avenue",
+    "HistoricDistrict": "Brinley Avenue Historic District",
+    "BuidingType": "Residential",
+    "NewID": "25B",
+    "Year_Built": "1873",
+    "Notes": null,
+    "GlobalID": "f2a79db1-8502-4df5-8e9b-1138d11a13ad",
+    "Sources": "Yuma County Historical Society"
+   }
+  ],
+  "count": 68,
+  "geojson_ok": true,
+  "pt": [
+   -114.619752903583,
+   32.724714328602
+  ],
+  "cors": "*"
+ },
+ "yuma_nhl": {
+  "fields": [
+   [
+    "OBJECTID",
+    "OID"
+   ],
+   [
+    "Structure_Name",
+    "String"
+   ],
+   [
+    "Address",
+    "String"
+   ],
+   [
+    "BuidingType",
+    "String"
+   ],
+   [
+    "Year_Built",
+    "String"
+   ],
+   [
+    "Notes",
+    "String"
+   ],
+   [
+    "GlobalID",
+    "GlobalID"
+   ],
+   [
+    "Sources",
+    "String"
+   ]
+  ],
+  "geom": "esriGeometryPoint",
+  "oid": "OBJECTID",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "Structure_Name": "Blaisdell Slow Sand Filter Washing Machine",
+    "Address": "Yuma Crossing National Heritage Area (Under I-8 near Main Street Water Treatment Plant)",
+    "BuidingType": null,
+    "Year_Built": "1892",
+    "Notes": null,
+    "GlobalID": "8bee9bd7-d159-407a-87ef-57b16f00fecd",
+    "Sources": "https://npgallery.nps.gov/, City of Yuma"
+   },
+   {
+    "OBJECTID": 2,
+    "Structure_Name": "Ocean to Ocean Bridge",
+    "Address": "Yuma Crossing National Heritage Area (Colorado River overlooking Yuma Territorial Prison)",
+    "BuidingType": null,
+    "Year_Built": "1914",
+    "Notes": null,
+    "GlobalID": "d4e10b1e-265a-4f70-a931-4b9369ebff95",
+    "Sources": "NPGallery (https://npgallery.nps.gov/); Historic photos courtesy Yuma Crossing National Heritage Area; Other photos courtesy City of Yuma"
+   },
+   {
+    "OBJECTID": 3,
+    "Structure_Name": "Yuma Territorial Prison",
+    "Address": "Yuma Crossing National Heritage Area (220 N Prison Hill Rd)",
+    "BuidingType": null,
+    "Year_Built": "1876",
+    "Notes": null,
+    "GlobalID": "3fa9b926-a486-4991-9f56-77b6730eb8cb",
+    "Sources": "Photos courtesy Yuma Crossing National Heritage Area"
+   }
+  ],
+  "count": 6,
+  "geojson_ok": true,
+  "pt": [
+   -114.616284906732,
+   32.7267198462653
+  ],
+  "cors": "*"
+ }
+}
