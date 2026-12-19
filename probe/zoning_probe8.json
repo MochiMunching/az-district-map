@@ -1,0 +1,6532 @@
+{
+ "layers": {
+  "https://maps.phoenix.gov/pub/rest/services/Public/AllZoning/MapServer/4": {
+   "name": "Zoning Overlays",
+   "geom": "esriGeometryPolygon",
+   "count": 191,
+   "fields": [
+    [
+     "OBJECTID",
+     "esriFieldTypeOID"
+    ],
+    [
+     "NAME",
+     "esriFieldTypeString"
+    ],
+    [
+     "CASEYEAR",
+     "esriFieldTypeString"
+    ],
+    [
+     "REGULATORY",
+     "esriFieldTypeString"
+    ],
+    [
+     "SHAPE",
+     "esriFieldTypeGeometry"
+    ],
+    [
+     "INSERT_DATE",
+     "esriFieldTypeDate"
+    ],
+    [
+     "UPDATE_DATE",
+     "esriFieldTypeDate"
+    ]
+   ],
+   "sample": [
+    {
+     "OBJECTID": 6146,
+     "NAME": "Development Parcel 1.S.2",
+     "CASEYEAR": null,
+     "REGULATORY": "No",
+     "INSERT_DATE": 1769799592000,
+     "UPDATE_DATE": 1769799592000
+    },
+    {
+     "OBJECTID": 6145,
+     "NAME": "Development Parcel 1.R",
+     "CASEYEAR": null,
+     "REGULATORY": "No",
+     "INSERT_DATE": 1769799592000,
+     "UPDATE_DATE": 1769799592000
+    }
+   ],
+   "stats": {
+    "CASEYEAR": [
+     [
+      "03",
+      null
+     ],
+     [
+      "85",
+      null
+     ],
+     [
+      "01",
+      null
+     ],
+     [
+      "08",
+      null
+     ],
+     [
+      "98",
+      null
+     ],
+     [
+      "16",
+      null
+     ],
+     [
+      "99",
+      null
+     ],
+     [
+      "86",
+      null
+     ],
+     [
+      "05",
+      null
+     ],
+     [
+      "94",
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "87",
+      null
+     ],
+     [
+      "00",
+      null
+     ],
+     [
+      "06",
+      null
+     ],
+     [
+      "15",
+      null
+     ],
+     [
+      "25",
+      null
+     ],
+     [
+      "02",
+      null
+     ],
+     [
+      "04",
+      null
+     ],
+     [
+      "89",
+      null
+     ],
+     [
+      "21",
+      null
+     ],
+     [
+      "19",
+      null
+     ],
+     [
+      "11",
+      null
+     ]
+    ],
+    "REGULATORY": [
+     [
+      "No",
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      "Yes",
+      null
+     ]
+    ]
+   },
+   "dates": {
+    "INSERT_DATE": [
+     {
+      "attributes": {
+       "MX": 1769774392000,
+       "MN": 1462421440000
+      }
+     }
+    ],
+    "UPDATE_DATE": [
+     {
+      "attributes": {
+       "MX": 1793115815000,
+       "MN": 1702630905000
+      }
+     }
+    ]
+   },
+   "ext": {
+    "xmin": -112.23933521630725,
+    "ymin": 33.2931918769164,
+    "xmax": -111.9253258136522,
+    "ymax": 33.813128780479325,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "max": 2000
+  },
+  "https://maps.phoenix.gov/pub/rest/services/Public/Planning_Permit/MapServer/8": {
+   "name": "Planning Overlays",
+   "geom": "esriGeometryPolygon",
+   "count": 191,
+   "fields": [
+    [
+     "OBJECTID",
+     "esriFieldTypeOID"
+    ],
+    [
+     "CASE_YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "NAME",
+     "esriFieldTypeString"
+    ],
+    [
+     "REGULATORY",
+     "esriFieldTypeString"
+    ],
+    [
+     "YEAR_ADOPTED",
+     "esriFieldTypeSmallInteger"
+    ],
+    [
+     "SHAPE",
+     "esriFieldTypeGeometry"
+    ]
+   ],
+   "sample": [
+    {
+     "OBJECTID": 6146,
+     "CASE_YR": null,
+     "NAME": "Development Parcel 1.S.2",
+     "REGULATORY": "No",
+     "YEAR_ADOPTED": null
+    },
+    {
+     "OBJECTID": 6145,
+     "CASE_YR": null,
+     "NAME": "Development Parcel 1.R",
+     "REGULATORY": "No",
+     "YEAR_ADOPTED": null
+    }
+   ],
+   "stats": {
+    "CASE_YR": [
+     [
+      "76-98",
+      null
+     ],
+     [
+      "55-04",
+      null
+     ],
+     [
+      "47-05",
+      null
+     ],
+     [
+      "57-01",
+      null
+     ],
+     [
+      "24-00",
+      null
+     ],
+     [
+      "1-25",
+      null
+     ],
+     [
+      "142-05",
+      null
+     ],
+     [
+      "124-87",
+      null
+     ],
+     [
+      "80-00",
+      null
+     ],
+     [
+      "53-04",
+      null
+     ],
+     [
+      "1-05",
+      null
+     ],
+     [
+      "99-89",
+      null
+     ],
+     [
+      "107-01",
+      null
+     ],
+     [
+      "17-02",
+      null
+     ],
+     [
+      "58-01",
+      null
+     ],
+     [
+      "76-02",
+      null
+     ],
+     [
+      "19-87",
+      null
+     ],
+     [
+      "60-99",
+      null
+     ],
+     [
+      "392-85",
+      null
+     ],
+     [
+      "173-86",
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "29-08",
+      null
+     ],
+     [
+      "56-03",
+      null
+     ],
+     [
+      "138-06",
+      null
+     ],
+     [
+      "149-02",
+      null
+     ],
+     [
+      "N-A",
+      null
+     ],
+     [
+      "70-86",
+      null
+     ],
+     [
+      "21-87",
+      null
+     ],
+     [
+      "57-03",
+      null
+     ],
+     [
+      "396-85",
+      null
+     ],
+     [
+      "1994",
+      null
+     ]
+    ],
+    "REGULATORY": [
+     [
+      "No",
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      "Yes",
+      null
+     ]
+    ]
+   },
+   "dates": {},
+   "ext": {
+    "xmin": -112.23934610236418,
+    "ymin": 33.29319705569733,
+    "xmax": -111.92533660233042,
+    "ymax": 33.813134046632065,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "max": 2000
+  },
+  "https://maps.phoenix.gov/pub/rest/services/Public/Planning_Permit/MapServer/1": {
+   "name": "Permits",
+   "geom": "esriGeometryPoint",
+   "count": 61083,
+   "fields": [
+    [
+     "OBJECTID",
+     "esriFieldTypeOID"
+    ],
+    [
+     "PER_TYPE",
+     "esriFieldTypeString"
+    ],
+    [
+     "PER_NUM",
+     "esriFieldTypeString"
+    ],
+    [
+     "PROJECT",
+     "esriFieldTypeString"
+    ],
+    [
+     "SHAPE",
+     "esriFieldTypeGeometry"
+    ],
+    [
+     "PERMIT_NAME",
+     "esriFieldTypeString"
+    ],
+    [
+     "PERMIT_STAT",
+     "esriFieldTypeString"
+    ],
+    [
+     "PER_ENT_DATE",
+     "esriFieldTypeDate"
+    ],
+    [
+     "PER_ISSUE_DATE",
+     "esriFieldTypeDate"
+    ],
+    [
+     "PER_EXPIRE_DATE",
+     "esriFieldTypeDate"
+    ],
+    [
+     "STREET_FULL_NAME",
+     "esriFieldTypeString"
+    ],
+    [
+     "PROFESS_NAME",
+     "esriFieldTypeString"
+    ],
+    [
+     "PERMIT_LEAD",
+     "esriFieldTypeString"
+    ],
+    [
+     "PER_COMPL_DATE",
+     "esriFieldTypeDate"
+    ],
+    [
+     "PID",
+     "esriFieldTypeString"
+    ],
+    [
+     "PER_TYPE_DESC",
+     "esriFieldTypeString"
+    ],
+    [
+     "MOD_DESC",
+     "esriFieldTypeString"
+    ],
+    [
+     "SCOPE_CODE",
+     "esriFieldTypeString"
+    ],
+    [
+     "SCOPE_DESC",
+     "esriFieldTypeString"
+    ]
+   ],
+   "sample": [
+    {
+     "OBJECTID": 1249529,
+     "PER_TYPE": "PLMB",
+     "PER_NUM": "T972693",
+     "PROJECT": "20-4636",
+     "PERMIT_NAME": "CONFIDENTIAL:GO2 SITE CSA011",
+     "PERMIT_STAT": "OPEN",
+     "PER_ENT_DATE": 1797633321000,
+     "PER_ISSUE_DATE": null,
+     "PER_EXPIRE_DATE": 1860649200000,
+     "STREET_FULL_NAME": "5088 W INNOVATION CIR",
+     "PROFESS_NAME": "OKLAND CONSTRUCTION COMPANY",
+     "PERMIT_LEAD": "SBU",
+     "PER_COMPL_DATE": null,
+     "PID": "3460772",
+     "PER_TYPE_DESC": "PLUMBING",
+     "MOD_DESC": "Building",
+     "SCOPE_CODE": "COM MISC",
+     "SCOPE_DESC": "COMMERCIAL MISCELLANEOUS"
+    },
+    {
+     "OBJECTID": 1249528,
+     "PER_TYPE": "F227",
+     "PER_NUM": "T166475",
+     "PROJECT": "00-2689",
+     "PERMIT_NAME": "27.00 KWH BESS",
+     "PERMIT_STAT": "OPEN",
+     "PER_ENT_DATE": 1797632358000,
+     "PER_ISSUE_DATE": null,
+     "PER_EXPIRE_DATE": 1860649200000,
+     "STREET_FULL_NAME": "2925 E WILLETTA ST",
+     "PROFESS_NAME": "ICON POWER LLC",
+     "PERMIT_LEAD": null,
+     "PER_COMPL_DATE": null,
+     "PID": "3460771",
+     "PER_TYPE_DESC": "OTC BATTERY SYSTEM",
+     "MOD_DESC": "Building",
+     "SCOPE_CODE": "F227",
+     "SCOPE_DESC": "OTC BATTERY SYSTEM"
+    }
+   ],
+   "stats": {
+    "PER_TYPE": [
+     [
+      "F132",
+      null
+     ],
+     [
+      "F177",
+      null
+     ],
+     [
+      "F162",
+      null
+     ],
+     [
+      "S",
+      null
+     ],
+     [
+      "F171",
+      null
+     ],
+     [
+      "F312",
+      null
+     ],
+     [
+      "OM",
+      null
+     ],
+     [
+      "F203",
+      null
+     ],
+     [
+      "F810",
+      null
+     ],
+     [
+      "F217",
+      null
+     ],
+     [
+      "SP",
+      null
+     ],
+     [
+      "BLDS",
+      null
+     ],
+     [
+      "F109",
+      null
+     ],
+     [
+      "F706",
+      null
+     ],
+     [
+      "FPLS",
+      null
+     ],
+     [
+      "SGNV",
+      null
+     ],
+     [
+      "OBLD",
+      null
+     ],
+     [
+      "F122",
+      null
+     ],
+     [
+      "CUT",
+      null
+     ],
+     [
+      "WSSD",
+      null
+     ],
+     [
+      "ERES",
+      null
+     ],
+     [
+      "FBB",
+      null
+     ],
+     [
+      "WSIC",
+      null
+     ],
+     [
+      "WSDC",
+      null
+     ],
+     [
+      "SGNT",
+      null
+     ],
+     [
+      "F276",
+      null
+     ],
+     [
+      "F218",
+      null
+     ],
+     [
+      "F228",
+      null
+     ],
+     [
+      "F231",
+      null
+     ],
+     [
+      "F201",
+      null
+     ],
+     [
+      "CGD",
+      null
+     ],
+     [
+      "F213",
+      null
+     ],
+     [
+      "F238",
+      null
+     ],
+     [
+      "TCO",
+      null
+     ],
+     [
+      "BLD",
+      null
+     ],
+     [
+      "CSE",
+      null
+     ],
+     [
+      "FITM",
+      null
+     ],
+     [
+      "F189",
+      null
+     ],
+     [
+      "F159",
+      null
+     ],
+     [
+      "F142",
+      null
+     ]
+    ],
+    "PERMIT_STAT": [
+     [
+      "OPEN",
+      null
+     ],
+     [
+      "EXPR",
+      null
+     ],
+     [
+      "VOID",
+      null
+     ],
+     [
+      "DONE",
+      null
+     ]
+    ],
+    "PER_TYPE_DESC": [
+     [
+      "FP SPECIAL EXTINGUISHING-NON-WATER BASED",
+      null
+     ],
+     [
+      "SOLAR PHOTOVOLTAIC SYSTEM OTC",
+      null
+     ],
+     [
+      "SOLAR PHOTOVOLTAIC/BATTERY SYSTEM",
+      null
+     ],
+     [
+      "ELECTRICAL",
+      null
+     ],
+     [
+      "FP WELDING & CUTTING OPERATION/HOTWORK",
+      null
+     ],
+     [
+      "COMMERCIAL STREET LIGHT",
+      null
+     ],
+     [
+      "DRAINAGE FACILITY CIVIL PERMIT",
+      null
+     ],
+     [
+      "FP FIRE PROTECTION EQUIP COMPANIES",
+      null
+     ],
+     [
+      "FP F/C LIQ TANK PUMP OUT (UG OR AG)",
+      null
+     ],
+     [
+      "FP FIRE ALARM MOD-OTC-W/ OR W/O PWR BSTR",
+      null
+     ],
+     [
+      "HAUL CIVIL PERMIT",
+      null
+     ],
+     [
+      "COMBUST DUST OR FIBER PRODUCING OP",
+      null
+     ],
+     [
+      "FP MOTOR VEHICLE FUEL DISPENSING STATION",
+      null
+     ],
+     [
+      "OUTSIDE COMBUSTIBLE MATS STORAGE & USE",
+      null
+     ],
+     [
+      "FP PUBLIC ASSMBLY-VEH/CANDLES/OPEN FLAME",
+      null
+     ],
+     [
+      "SPRAYING DIPPING & POWDER COATING OPS",
+      null
+     ],
+     [
+      "FP CRYOGENIC FLUID STORAGE/HANDLING",
+      null
+     ],
+     [
+      "EMERGENCY RESPONDER RADIO SYS INSTALL",
+      null
+     ],
+     [
+      "RES DEMOLITION",
+      null
+     ],
+     [
+      "SIGN VIOLATION",
+      null
+     ],
+     [
+      "FP FIRE ALARM INSTALLATION",
+      null
+     ],
+     [
+      "RES STRUC",
+      null
+     ],
+     [
+      "FENCE - ZONING ONLY",
+      null
+     ],
+     [
+      "LATERAL TAP CIVIL PERMIT",
+      null
+     ],
+     [
+      "REFRIGERATION EQUIPMENT",
+      null
+     ],
+     [
+      "RES PHOTOVOLTAIC SYSTEM",
+      null
+     ],
+     [
+      "SIGN TEMPORARY PERMIT",
+      null
+     ],
+     [
+      "PLANT EXTRACTION INSTALL",
+      null
+     ],
+     [
+      "MEDICAL GAS INSTALL",
+      null
+     ],
+     [
+      "FP HIGH PRESSURE CO2 PR",
+      null
+     ],
+     [
+      "COMBUST DUST OR FIBER PRODUCING INSTALL",
+      null
+     ],
+     [
+      "FP AUTO SPRINKLER MOD (NO CHG OF HEADS)",
+      null
+     ],
+     [
+      "AVIATION FACILITY",
+      null
+     ],
+     [
+      "FIRE PREVENTION SERVICE REQUEST",
+      null
+     ],
+     [
+      "GRADING/DRAINAGE CIVIL PERMIT",
+      null
+     ],
+     [
+      "FP HAZARDOUS MATERIAL STORAGE/HANDLING",
+      null
+     ],
+     [
+      "CO2 LIQUID BEV SYS STORE/USE/HANDLE",
+      null
+     ],
+     [
+      "HIGH PILE COMBUSTIBLE STORAGE",
+      null
+     ],
+     [
+      "FP INDUSTRIAL OVENS",
+      null
+     ],
+     [
+      "FP COMPRESSED GAS SYSTEM INSTALL/MODIFY",
+      null
+     ]
+    ],
+    "MOD_DESC": [
+     [
+      "Building",
+      null
+     ]
+    ],
+    "SCOPE_CODE": [
+     [
+      "F132",
+      null
+     ],
+     [
+      "COM NEW",
+      null
+     ],
+     [
+      "WSFTSD",
+      null
+     ],
+     [
+      "F177",
+      null
+     ],
+     [
+      "F162",
+      null
+     ],
+     [
+      "F171",
+      null
+     ],
+     [
+      "F122",
+      null
+     ],
+     [
+      "CHG-R",
+      null
+     ],
+     [
+      "F312",
+      null
+     ],
+     [
+      "F203",
+      null
+     ],
+     [
+      "F217",
+      null
+     ],
+     [
+      "COM SHELL",
+      null
+     ],
+     [
+      "PREV PROJ",
+      null
+     ],
+     [
+      "F109",
+      null
+     ],
+     [
+      "F706",
+      null
+     ],
+     [
+      "FPSR-CINS",
+      null
+     ],
+     [
+      "F810",
+      null
+     ],
+     [
+      "F810RES",
+      null
+     ],
+     [
+      "FPLS",
+      null
+     ],
+     [
+      "SGNV",
+      null
+     ],
+     [
+      "CUT",
+      null
+     ],
+     [
+      "WSSD",
+      null
+     ],
+     [
+      "ERES",
+      null
+     ],
+     [
+      "SHORING",
+      null
+     ],
+     [
+      "CCPH",
+      null
+     ],
+     [
+      "ELECTRICAL",
+      null
+     ],
+     [
+      "COM ADD",
+      null
+     ],
+     [
+      "DAMAGE",
+      null
+     ],
+     [
+      "WSIC",
+      null
+     ],
+     [
+      "RES MISC",
+      null
+     ],
+     [
+      "WSDC",
+      null
+     ],
+     [
+      "FITM-FA",
+      null
+     ],
+     [
+      "WTR METER",
+      null
+     ],
+     [
+      "F276",
+      null
+     ],
+     [
+      "GAS LINE",
+      null
+     ],
+     [
+      "F218",
+      null
+     ],
+     [
+      "COFO 2",
+      null
+     ],
+     [
+      "F228",
+      null
+     ],
+     [
+      "F231",
+      null
+     ],
+     [
+      "REPIPE",
+      null
+     ]
+    ],
+    "SCOPE_DESC": [
+     [
+      "SOLAR PHOTOVOLTAIC SYSTEM OTC",
+      null
+     ],
+     [
+      "WATER MAIN IN ROW",
+      null
+     ],
+     [
+      "FP FIRE PROTECTION EQUIP COMPANIES",
+      null
+     ],
+     [
+      "COMMERCIAL REMODEL",
+      null
+     ],
+     [
+      "FIRE ALARM MOD W/ OR W/O PWR BSTR - OTC",
+      null
+     ],
+     [
+      "COMBUST DUST OR FIBER PRODUCING OP",
+      null
+     ],
+     [
+      "STATIONARY LEAD-ACID BATTERY SYSTEM",
+      null
+     ],
+     [
+      "FLAMM/COMBUST LIQ TANK UG INSTALLATION",
+      null
+     ],
+     [
+      "AMUSE BLDGS/HAUNTED HOUSES/OUTDOOR MAZE",
+      null
+     ],
+     [
+      "OUTSIDE COMBUSTIBLE MATS STORAGE & USE",
+      null
+     ],
+     [
+      "FIRE ALARM SYSTEM DIALER - OTC",
+      null
+     ],
+     [
+      "UNDERGROUND FIRELINE & HYDRANT INSTALL",
+      null
+     ],
+     [
+      "PUB ASSEMBLY- ANNUAL OPEN FLAME / CANDLE",
+      null
+     ],
+     [
+      "SPRAYING DIPPING & POWDER COATING OPS",
+      null
+     ],
+     [
+      "FP CRYOGENIC FLUID STORAGE/HANDLING",
+      null
+     ],
+     [
+      "FLAMM/COMBUST LIQ TANK INSTALL W/FXD",
+      null
+     ],
+     [
+      "FP COMPLIANCE INSPECTION",
+      null
+     ],
+     [
+      "SHORING",
+      null
+     ],
+     [
+      "EMERGENCY RESPONDER RADIO SYS INSTALL",
+      null
+     ],
+     [
+      "REFRIGERATION EQUIPMENT",
+      null
+     ],
+     [
+      "SLURRY FILL UNDERGROUND TANK",
+      null
+     ],
+     [
+      "AT RISK GRADING",
+      null
+     ],
+     [
+      "CRYOGENIC FLUID SYSTEM INSTALLATION",
+      null
+     ],
+     [
+      "PLANT EXTRACTION INSTALL",
+      null
+     ],
+     [
+      "MISCELLANEOUS",
+      null
+     ],
+     [
+      "MEDICAL GAS INSTALL",
+      null
+     ],
+     [
+      "ELECTRIC VEHICLE CHARGER SYSTEMS",
+      null
+     ],
+     [
+      "COMBUST DUST OR FIBER PRODUCING INSTALL",
+      null
+     ],
+     [
+      "AVIATION FACILITY",
+      null
+     ],
+     [
+      "RESIDENTIAL SINGLE LOT",
+      null
+     ],
+     [
+      "DEDICATED FUNCTION MONITORING MOD",
+      null
+     ],
+     [
+      "COMPRESSED GAS SYSTEM OP PERMIT",
+      null
+     ],
+     [
+      "CO2 LIQUID BEV SYS STORE/USE/HANDLE",
+      null
+     ],
+     [
+      "TENTS, CANOPIES OR MEMBRANE STRUCTURE",
+      null
+     ],
+     [
+      "HIGH PILE COMBUSTIBLE STORAGE",
+      null
+     ],
+     [
+      "STREET LIGHT INSTALLATION",
+      null
+     ],
+     [
+      "FIRE ALARM INSTALLATION",
+      null
+     ],
+     [
+      "INSTALLATION OF A/C UNIT",
+      null
+     ],
+     [
+      "FIRE PREVENTION ITM CORRECTIONS",
+      null
+     ],
+     [
+      "AUTOMATIC HOOD SYSTEM INSTALLATION",
+      null
+     ]
+    ]
+   },
+   "dates": {
+    "PER_ENT_DATE": [
+     {
+      "attributes": {
+       "MX": 1797608121000,
+       "MN": 1420528633000
+      }
+     }
+    ],
+    "PER_ISSUE_DATE": [
+     {
+      "attributes": {
+       "MX": 1797610760000,
+       "MN": 1420528633000
+      }
+     }
+    ],
+    "PER_EXPIRE_DATE": [
+     {
+      "attributes": {
+       "MX": 2384121600000,
+       "MN": -55686960000000
+      }
+     }
+    ],
+    "PER_COMPL_DATE": [
+     {
+      "attributes": {
+       "MX": 6459177600000,
+       "MN": 1422489600000
+      }
+     }
+    ]
+   },
+   "ext": {
+    "xmin": -112.3714401238337,
+    "ymin": 33.28998848299137,
+    "xmax": -111.75892681484986,
+    "ymax": 33.89180990547416,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "max": 2000
+  },
+  "https://maps.phoenix.gov/pub/rest/services/Public/AllZoning/MapServer/6": {
+   "name": "Infill Incentive",
+   "geom": "esriGeometryPolygon",
+   "count": 1,
+   "fields": [
+    [
+     "OBJECTID",
+     "esriFieldTypeOID"
+    ],
+    [
+     "INFILL",
+     "esriFieldTypeString"
+    ],
+    [
+     "SHAPE",
+     "esriFieldTypeGeometry"
+    ]
+   ],
+   "sample": [
+    {
+     "OBJECTID": 1,
+     "INFILL": "YES"
+    }
+   ],
+   "stats": {
+    "INFILL": [
+     [
+      "YES",
+      null
+     ]
+    ]
+   },
+   "dates": {},
+   "ext": {
+    "xmin": -112.10633362197765,
+    "ymin": 33.403853482716215,
+    "xmax": -111.98158373671613,
+    "ymax": 33.52614898337578,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "max": 2000
+  },
+  "https://maps.phoenix.gov/pub/rest/services/Public/AllZoning/MapServer/7": {
+   "name": "Historic Properties",
+   "geom": "esriGeometryPolygon",
+   "count": 1143,
+   "fields": [
+    [
+     "OBJECTID",
+     "esriFieldTypeOID"
+    ],
+    [
+     "NAME",
+     "esriFieldTypeString"
+    ],
+    [
+     "NAME2",
+     "esriFieldTypeString"
+    ],
+    [
+     "NAME3",
+     "esriFieldTypeString"
+    ],
+    [
+     "TYPE",
+     "esriFieldTypeString"
+    ],
+    [
+     "ADDRESS",
+     "esriFieldTypeString"
+    ],
+    [
+     "ADDRESS2",
+     "esriFieldTypeString"
+    ],
+    [
+     "ADDRESS3",
+     "esriFieldTypeString"
+    ],
+    [
+     "SURVEY",
+     "esriFieldTypeString"
+    ],
+    [
+     "SURVEY2",
+     "esriFieldTypeString"
+    ],
+    [
+     "SURVEY3",
+     "esriFieldTypeString"
+    ],
+    [
+     "STATUS",
+     "esriFieldTypeString"
+    ],
+    [
+     "LANDMARK",
+     "esriFieldTypeString"
+    ],
+    [
+     "SHAPE",
+     "esriFieldTypeGeometry"
+    ],
+    [
+     "CIRCA",
+     "esriFieldTypeString"
+    ],
+    [
+     "CONST_DATE",
+     "esriFieldTypeSmallInteger"
+    ],
+    [
+     "PERIOD_SIG",
+     "esriFieldTypeString"
+    ],
+    [
+     "PHPR_DATE",
+     "esriFieldTypeDate"
+    ],
+    [
+     "NRHP_DATE",
+     "esriFieldTypeDate"
+    ],
+    [
+     "ANID",
+     "esriFieldTypeInteger"
+    ]
+   ],
+   "sample": [
+    {
+     "OBJECTID": 45031,
+     "NAME": "Conservation Easement",
+     "NAME2": null,
+     "NAME3": null,
+     "TYPE": null,
+     "ADDRESS": "3034 N. 17th Ave.",
+     "ADDRESS2": null,
+     "ADDRESS3": null,
+     "SURVEY": null,
+     "SURVEY2": null,
+     "SURVEY3": null,
+     "STATUS": "Conservation Easement",
+     "LANDMARK": null,
+     "CIRCA": null,
+     "CONST_DATE": null,
+     "PERIOD_SIG": null,
+     "PHPR_DATE": null,
+     "NRHP_DATE": null,
+     "ANID": 2326
+    },
+    {
+     "OBJECTID": 45030,
+     "NAME": "Conservation Easement",
+     "NAME2": null,
+     "NAME3": null,
+     "TYPE": null,
+     "ADDRESS": "649 N. 3rd Ave.",
+     "ADDRESS2": null,
+     "ADDRESS3": null,
+     "SURVEY": null,
+     "SURVEY2": null,
+     "SURVEY3": null,
+     "STATUS": "Conservation Easement",
+     "LANDMARK": null,
+     "CIRCA": null,
+     "CONST_DATE": null,
+     "PERIOD_SIG": null,
+     "PHPR_DATE": null,
+     "NRHP_DATE": null,
+     "ANID": 2325
+    }
+   ],
+   "stats": {
+    "NAME3": [
+     [
+      "Multicraft Inc.",
+      null
+     ],
+     [
+      "Johannes House",
+      null
+     ],
+     [
+      "Arizona Public Service",
+      null
+     ],
+     [
+      "Rock Garden",
+      null
+     ],
+     [
+      "Peabody House",
+      null
+     ],
+     [
+      "Cook Christian Training School",
+      null
+     ],
+     [
+      "Willie Itule Produce",
+      null
+     ],
+     [
+      "Phoenix Fire Station #8",
+      null
+     ],
+     [
+      "Grace Court School",
+      null
+     ],
+     [
+      "Palace West Theatre",
+      null
+     ],
+     [
+      "Father Emmett's Mission",
+      null
+     ],
+     [
+      "Stone's (Phil) Building Specialties",
+      null
+     ],
+     [
+      "Stone House",
+      null
+     ],
+     [
+      "Academy of Arizona",
+      null
+     ],
+     [
+      "Wells Fargo Plaza",
+      null
+     ],
+     [
+      "AMF Christown Lanes",
+      null
+     ],
+     [
+      "Civic Building",
+      null
+     ],
+     [
+      "Palmcroft Subdivision",
+      null
+     ],
+     [
+      "Office Building",
+      null
+     ],
+     [
+      "Lucille's Blessing",
+      null
+     ],
+     [
+      "Filter Queen Company of Arizona",
+      null
+     ],
+     [
+      "Mason (Helen K.) Center for the Performing Arts",
+      null
+     ],
+     [
+      "Wilkinson House",
+      null
+     ],
+     [
+      "Montgomery House",
+      null
+     ],
+     [
+      "Carraro Cactus Garden",
+      null
+     ],
+     [
+      "23rd Ave. Wastewater Treatment Plant Control Bldg.",
+      null
+     ],
+     [
+      "Titanium Auto Source, LLC",
+      null
+     ],
+     [
+      "Superior Market",
+      null
+     ],
+     [
+      "Kohl House",
+      null
+     ],
+     [
+      "Ed Pastor Transit Center",
+      null
+     ],
+     [
+      "Pay'n Takit Store #96",
+      null
+     ],
+     [
+      "City Colleges Center",
+      null
+     ],
+     [
+      "HiWay House Convention Center",
+      null
+     ],
+     [
+      "Woodward Place Subdivision",
+      null
+     ],
+     [
+      "Shemer Art Center",
+      null
+     ],
+     [
+      "Lynch House",
+      null
+     ],
+     [
+      "Pierce Building",
+      null
+     ],
+     [
+      "McKinley Club",
+      null
+     ],
+     [
+      "George Washington Carver High School",
+      null
+     ],
+     [
+      "Jones Realty and Insurance",
+      null
+     ]
+    ],
+    "TYPE": [
+     [
+      "101",
+      null
+     ],
+     [
+      "Individual",
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      "District - Residential",
+      null
+     ],
+     [
+      "District - Nonresidential",
+      null
+     ]
+    ],
+    "SURVEY": [
+     [
+      "South Mountain Agricultural Area (1989)",
+      null
+     ],
+     [
+      "Commercial Properties Survey (1984)",
+      null
+     ],
+     [
+      "Willo-Alvarado Area Survey (1989)",
+      null
+     ],
+     [
+      "I-17 Improvement Corridor (2012)",
+      null
+     ],
+     [
+      "Asian American Historic Property Survey (2007)",
+      null
+     ],
+     [
+      "CP-EV Light Rail Survey (2002)",
+      null
+     ],
+     [
+      "Arizona Historic Bridge Inventory",
+      null
+     ],
+     [
+      "Van Buren Tourism-Related Survey (1995)",
+      null
+     ],
+     [
+      "Public & Institutional Architecture (1991)",
+      null
+     ],
+     [
+      "Initial Survey of Historic Resources (1977)",
+      null
+     ],
+     [
+      "Memorandum of Understanding Stipulation 9 (2006)",
+      null
+     ],
+     [
+      "F.Q. Story Historic District Survey (1987)",
+      null
+     ],
+     [
+      "Evans-Churchill Survey",
+      null
+     ],
+     [
+      " VM South Central Light Rail Extension (2016)",
+      null
+     ],
+     [
+      "Hispanic Historic Property Survey (2006)",
+      null
+     ],
+     [
+      "19th Century Architecture (1991)",
+      null
+     ],
+     [
+      " Avenida Rio Salado (2010)",
+      null
+     ],
+     [
+      "Laveen Village Historic Property Survey (2007)",
+      null
+     ],
+     [
+      "Sky Harbor Airport Development Survey (2005)",
+      null
+     ],
+     [
+      "Roosevelt Neighborhood Survey (1982)",
+      null
+     ],
+     [
+      "Grand Avenue Corridor (1986)",
+      null
+     ],
+     [
+      "Encanto Historic Resources Survey (1983)",
+      null
+     ],
+     [
+      "Evans-Churchill Survey (1988)",
+      null
+     ],
+     [
+      "Phoenix Historic Property Survey (1979)",
+      null
+     ],
+     [
+      "Arcadia Historic Building Survey (1993)",
+      null
+     ],
+     [
+      "RSMS Historic Property Survey (2007)",
+      null
+     ],
+     [
+      "Tourism Related Resources of S. 17th Ave. (2014)",
+      null
+     ],
+     [
+      "Centennial Way (2010)",
+      null
+     ],
+     [
+      "FAA/Aviation Sky Harbor Airport CAMP (2021)",
+      null
+     ],
+     [
+      "Miracle Mile Survey (2021)",
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      "Phoenix Historic Building Survey (1979)",
+      null
+     ],
+     [
+      "Midcentury Marvels: Commercial (2010)",
+      null
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "Pre-1950 Residential Reconnaissance Survey (1990)",
+      null
+     ],
+     [
+      "Avenida Rio Salado (2010)",
+      null
+     ],
+     [
+      "City-Owned Historic Property Survey (1986)",
+      null
+     ],
+     [
+      "North Central Corridor Estate Survey (1993)",
+      null
+     ],
+     [
+      "NW Corridor Light Rail Extension Survey (2006)",
+      null
+     ],
+     [
+      "Aviation Non-RSMS Survey (2006)",
+      null
+     ]
+    ],
+    "SURVEY2": [
+     [
+      "Asian American Historic Property Survey (2007)",
+      null
+     ],
+     [
+      "Willo-Alvarado Area Survey (1989)",
+      null
+     ],
+     [
+      "Commercial Properties Survey (1984)",
+      null
+     ],
+     [
+      "Arizona Historic Bridge Inventory",
+      null
+     ],
+     [
+      "Aviation Non-RSMS Survey (2008)",
+      null
+     ],
+     [
+      "Public & Institutional Architecture (1991)",
+      null
+     ],
+     [
+      "F.Q. Story Historic District Survey (1987)",
+      null
+     ],
+     [
+      "Memorandum of Understanding Stipulation 9 (2006)",
+      null
+     ],
+     [
+      "Rural and Estate Architecture (1991)",
+      null
+     ],
+     [
+      "South Mountain Freeway Re-evaluation (2012)",
+      null
+     ],
+     [
+      "19th Century Architecture (1991)",
+      null
+     ],
+     [
+      "Roosevelt Neighborhood Survey (1982)",
+      null
+     ],
+     [
+      "Encanto Historic Resources Survey (1983)",
+      null
+     ],
+     [
+      "Hispanic Historic Property Survey (2006)",
+      null
+     ],
+     [
+      "Grand Avenue Corridor (1986)",
+      null
+     ],
+     [
+      "Sky Harbor Airport Development Survey (2005)",
+      null
+     ],
+     [
+      "Coronado/NHS Historic Survey (1984)",
+      null
+     ],
+     [
+      "FAA/Aviation Sky Harbor Airport CAMP (2021)",
+      null
+     ],
+     [
+      "Centennial Way (2010)",
+      null
+     ],
+     [
+      "Arcadia Historic Building Survey (1993)",
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      "<Null>",
+      null
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "Avenida Rio Salado (2010)",
+      null
+     ],
+     [
+      "Midcentury Marvels: Commercial (2010)",
+      null
+     ],
+     [
+      "Phoenix Historic Building Survey (1979)",
+      null
+     ],
+     [
+      "Garfield Neighborhood Survey (1994)",
+      null
+     ],
+     [
+      "VM South Central Light Rail Extension (2016)",
+      null
+     ],
+     [
+      "North Central Corridor Estate Survey (1993)",
+      null
+     ],
+     [
+      "City-Owned Historic Property Survey (1986)",
+      null
+     ],
+     [
+      "Aviation Non-RSMS Survey (2006)",
+      null
+     ],
+     [
+      "Inner Loop Corridor (1981)",
+      null
+     ],
+     [
+      "South Mountain Freeway First Addendum (2005)",
+      null
+     ],
+     [
+      "Government Mall, Capitol & Longview Survey (1987)",
+      null
+     ],
+     [
+      "African American Historic Property Survey (2004)",
+      null
+     ],
+     [
+      "Aviation Non-RSMS Survey (2008) Per CHPO",
+      null
+     ],
+     [
+      "Rural & Estate Architecture (1991)",
+      null
+     ],
+     [
+      "Seven Phoenix Airport Area Neighborhoods (2005)",
+      null
+     ]
+    ],
+    "SURVEY3": [
+     [
+      "Asian American Historic Property Survey (2007)",
+      null
+     ],
+     [
+      "Commercial Properties Survey (1984)",
+      null
+     ],
+     [
+      "South Mountain Agricultural Area (1989)",
+      null
+     ],
+     [
+      "F.Q. Story Historic District Survey (1987)",
+      null
+     ],
+     [
+      "Public & Institutional Architecture (1991)",
+      null
+     ],
+     [
+      "Initial Survey of Historic Resources (1977)",
+      null
+     ],
+     [
+      "Hispanic Historic Property Survey (2006)",
+      null
+     ],
+     [
+      "Roosevelt Neighborhood Survey (1982)",
+      null
+     ],
+     [
+      " Aviation Non-RSMS Survey (2006)",
+      null
+     ],
+     [
+      "Centennial Way (2010)",
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      "<Null>",
+      null
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "VM South Central Light Rail Extension (2016)",
+      null
+     ],
+     [
+      "Aviation Non-RSMS Survey (2006)",
+      null
+     ],
+     [
+      "City-Owned Historic Property Survey (1986)",
+      null
+     ],
+     [
+      "Garfield Neighborhood Survey (1994)",
+      null
+     ],
+     [
+      "North Central Corridor Estate Survey (1993)",
+      null
+     ],
+     [
+      "African American Historic Property Survey (2004)",
+      null
+     ],
+     [
+      "Government Mall, Capitol & Longview Survey (1987)",
+      null
+     ],
+     [
+      "Rural & Estate Architecture (1991)",
+      null
+     ],
+     [
+      "Seven Phoenix Airport Area Neighborhoods (2005)",
+      null
+     ],
+     [
+      "Evans-Churchill Area Resource Survey",
+      null
+     ]
+    ],
+    "STATUS": [
+     [
+      "Pending - Phoenix Register",
+      null
+     ],
+     [
+      "Listed - Phoenix Register",
+      null
+     ],
+     [
+      "Listed - National Register",
+      null
+     ],
+     [
+      "Conservation Easement",
+      null
+     ],
+     [
+      "Not Listed - Eligible",
+      null
+     ],
+     [
+      "Listed - Phoenix and National Registers",
+      null
+     ]
+    ],
+    "LANDMARK": [
+     [
+      "N",
+      null
+     ],
+     [
+      "Y",
+      null
+     ],
+     [
+      null,
+      null
+     ]
+    ],
+    "CIRCA": [
+     [
+      null,
+      null
+     ]
+    ],
+    "PERIOD_SIG": [
+     [
+      null,
+      null
+     ]
+    ]
+   },
+   "dates": {
+    "PHPR_DATE": [
+     {
+      "attributes": {
+       "MX": null,
+       "MN": null
+      }
+     }
+    ],
+    "NRHP_DATE": [
+     {
+      "attributes": {
+       "MX": null,
+       "MN": null
+      }
+     }
+    ]
+   },
+   "ext": {
+    "xmin": -112.26025291966,
+    "ymin": 33.304614601871165,
+    "xmax": -111.93914483841286,
+    "ymax": 33.6766720336018,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "max": 2000
+  },
+  "https://gis.maricopa.gov/arcgis/rest/services/PND/PlanNet/MapServer/7": {
+   "name": "Zoning Overlay",
+   "geom": "esriGeometryPolygon",
+   "count": 114,
+   "fields": [
+    [
+     "OBJECTID",
+     "esriFieldTypeOID"
+    ],
+    [
+     "ZONE",
+     "esriFieldTypeString"
+    ],
+    [
+     "SPECUSE",
+     "esriFieldTypeString"
+    ],
+    [
+     "CaseStatus",
+     "esriFieldTypeString"
+    ],
+    [
+     "GlobalID",
+     "esriFieldTypeGUID"
+    ],
+    [
+     "SHAPE",
+     "esriFieldTypeGeometry"
+    ],
+    [
+     "PlanNumber",
+     "esriFieldTypeString"
+    ],
+    [
+     "CaseType",
+     "esriFieldTypeString"
+    ],
+    [
+     "CaseTypeClass",
+     "esriFieldTypeString"
+    ],
+    [
+     "ZoneCodeProposed",
+     "esriFieldTypeString"
+    ],
+    [
+     "ZoneSpecialUse",
+     "esriFieldTypeString"
+    ],
+    [
+     "ZoneOverlayProposed",
+     "esriFieldTypeString"
+    ],
+    [
+     "ApplicationDate",
+     "esriFieldTypeDate"
+    ],
+    [
+     "CompletedDate",
+     "esriFieldTypeDate"
+    ],
+    [
+     "ExpiredDate",
+     "esriFieldTypeDate"
+    ],
+    [
+     "ApprovalExpiredDate",
+     "esriFieldTypeDate"
+    ],
+    [
+     "ProjectName",
+     "esriFieldTypeString"
+    ],
+    [
+     "PlanDescription",
+     "esriFieldTypeString"
+    ],
+    [
+     "SupervisorialDistrictNumber",
+     "esriFieldTypeString"
+    ],
+    [
+     "APNDash",
+     "esriFieldTypeString"
+    ],
+    [
+     "TownshipRangeSection",
+     "esriFieldTypeString"
+    ],
+    [
+     "ContactName",
+     "esriFieldTypeString"
+    ],
+    [
+     "ContactPhoneNumber",
+     "esriFieldTypeString"
+    ],
+    [
+     "ContactEmail",
+     "esriFieldTypeString"
+    ],
+    [
+     "AddressLine1",
+     "esriFieldTypeString"
+    ],
+    [
+     "AddressLine2",
+     "esriFieldTypeString"
+    ],
+    [
+     "City",
+     "esriFieldTypeString"
+    ],
+    [
+     "State",
+     "esriFieldTypeString"
+    ],
+    [
+     "ZipCode",
+     "esriFieldTypeString"
+    ],
+    [
+     "SHAPE.STArea()",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "SHAPE.STLength()",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PermitOverlay",
+     "esriFieldTypeString"
+    ]
+   ],
+   "sample": [
+    {
+     "OBJECTID": 114,
+     "ZONE": "IND-2",
+     "SPECUSE": null,
+     "CaseStatus": "In Review",
+     "GlobalID": "{7BD817AE-9191-40FB-8B4F-49420067D2EA}",
+     "PlanNumber": "Z260051",
+     "CaseType": "Zoning Case",
+     "CaseTypeClass": "Zone Change with Overlay",
+     "ZoneCodeProposed": "IND-2",
+     "ZoneSpecialUse": null,
+     "ZoneOverlayProposed": "IUPD",
+     "ApplicationDate": 1791092962000,
+     "CompletedDate": null,
+     "ExpiredDate": null,
+     "ApprovalExpiredDate": null,
+     "ProjectName": "79th Avenue Rezone",
+     "PlanDescription": "This request is to change zoning for approximately 7.94 acres from RU-43 to IND-2.  The APN is 104-84-011M.",
+     "SupervisorialDistrictNumber": "5",
+     "APNDash": "104-84-011M",
+     "TownshipRangeSection": "1N-1E-35",
+     "ContactName": "Brian   Sandstrom",
+     "ContactPhoneNumber": "6027500445",
+     "ContactEmail": "brian.sandstrom@archistructdb.com",
+     "AddressLine1": "6608 S 79TH AVE",
+     "AddressLine2": "LAVEEN, AZ 85339",
+     "City": "LAVEEN",
+     "State": "AZ",
+     "ZipCode": "85339",
+     "SHAPE.STArea()": 343581.47771918983,
+     "SHAPE.STLength()": 3176.6878359241555,
+     "PermitOverlay": null
+    },
+    {
+     "OBJECTID": 113,
+     "ZONE": "C-3",
+     "SPECUSE": null,
+     "CaseStatus": "Requires Customer Attention",
+     "GlobalID": "{5F9FD2CD-CF54-4BFB-B2D1-B91639279D78}",
+     "PlanNumber": "Z260050",
+     "CaseType": "Zoning Case",
+     "CaseTypeClass": "Zone Change with Overlay",
+     "ZoneCodeProposed": "C-3",
+     "ZoneSpecialUse": null,
+     "ZoneOverlayProposed": "CUPD",
+     "ApplicationDate": 1790658595000,
+     "CompletedDate": null,
+     "ExpiredDate": null,
+     "ApprovalExpiredDate": null,
+     "ProjectName": "99th Avenue Commercial",
+     "PlanDescription": "Reuse of existing ADOT facility for commercial business operation",
+     "SupervisorialDistrictNumber": "4",
+     "APNDash": "142-62-002R",
+     "TownshipRangeSection": "3N-1E-29",
+     "ContactName": "Greg  Davis",
+     "ContactPhoneNumber": "(480) 227-9850",
+     "ContactEmail": "greg@iplanconsulting.com",
+     "AddressLine1": "9651 N 99TH AVE",
+     "AddressLine2": "PEORIA, AZ 85345",
+     "City": "PEORIA",
+     "State": "AZ",
+     "ZipCode": "85345",
+     "SHAPE.STArea()": 64535.961448624286,
+     "SHAPE.STLength()": 1121.959569610564,
+     "PermitOverlay": "CUPD"
+    }
+   ],
+   "stats": {
+    "ZONE": [
+     [
+      "IND-2",
+      35
+     ],
+     [
+      "RU-43",
+      34
+     ],
+     [
+      "C-2",
+      10
+     ],
+     [
+      "IND-3",
+      8
+     ],
+     [
+      "C-3",
+      5
+     ],
+     [
+      "RU-190",
+      5
+     ],
+     [
+      "C-1",
+      3
+     ],
+     [
+      "I-2",
+      1
+     ],
+     [
+      "I2UPD",
+      1
+     ],
+     [
+      "R1-10",
+      1
+     ],
+     [
+      "R1-15",
+      1
+     ],
+     [
+      "R1-18",
+      1
+     ],
+     [
+      "R1-6",
+      1
+     ],
+     [
+      "R1-6 and C",
+      1
+     ],
+     [
+      "R-190",
+      1
+     ],
+     [
+      "R-5",
+      1
+     ],
+     [
+      "RI-35",
+      1
+     ],
+     [
+      null,
+      0
+     ]
+    ],
+    "SPECUSE": [
+     [
+      "Allow 80' WCF with antenna aray of 15' 11''",
+      1
+     ],
+     [
+      "Self Outdoor Storage",
+      1
+     ],
+     [
+      null,
+      0
+     ]
+    ],
+    "CaseStatus": [
+     [
+      "Approved",
+      67
+     ],
+     [
+      "In Review",
+      24
+     ],
+     [
+      "Requires Customer Attention",
+      14
+     ],
+     [
+      "Void",
+      4
+     ],
+     [
+      "Withdrawn",
+      4
+     ],
+     [
+      "Review Expired",
+      1
+     ]
+    ],
+    "PlanNumber": [
+     [
+      "Z2019082",
+      1
+     ],
+     [
+      "Z2020085",
+      1
+     ],
+     [
+      "Z2021021",
+      1
+     ],
+     [
+      "Z2022118",
+      1
+     ],
+     [
+      "Z2022152",
+      1
+     ],
+     [
+      "Z2023031",
+      1
+     ],
+     [
+      "Z2023060",
+      1
+     ],
+     [
+      "Z2023107",
+      1
+     ],
+     [
+      "Z2023133",
+      1
+     ],
+     [
+      "Z2023136",
+      1
+     ],
+     [
+      "Z2023155",
+      1
+     ],
+     [
+      "Z2024008",
+      1
+     ],
+     [
+      "Z2024011",
+      1
+     ],
+     [
+      "Z2024019",
+      1
+     ],
+     [
+      "Z2024028",
+      1
+     ],
+     [
+      "Z2024040",
+      1
+     ],
+     [
+      "Z2024044",
+      1
+     ],
+     [
+      "Z2024045",
+      1
+     ],
+     [
+      "Z2024059",
+      1
+     ],
+     [
+      "Z2024060",
+      1
+     ],
+     [
+      "Z2024063",
+      1
+     ],
+     [
+      "Z2024066",
+      1
+     ],
+     [
+      "Z2024072",
+      1
+     ],
+     [
+      "Z240001",
+      1
+     ],
+     [
+      "Z240002",
+      1
+     ],
+     [
+      "Z240006",
+      1
+     ],
+     [
+      "Z240007",
+      1
+     ],
+     [
+      "Z240016",
+      1
+     ],
+     [
+      "Z240018",
+      1
+     ],
+     [
+      "Z240019",
+      1
+     ],
+     [
+      "Z240021",
+      1
+     ],
+     [
+      "Z240022",
+      1
+     ],
+     [
+      "Z240024",
+      1
+     ],
+     [
+      "Z240025",
+      1
+     ],
+     [
+      "Z240026",
+      1
+     ],
+     [
+      "Z240027",
+      1
+     ],
+     [
+      "Z250001",
+      1
+     ],
+     [
+      "Z250002",
+      1
+     ],
+     [
+      "Z250003",
+      1
+     ],
+     [
+      "Z250004",
+      1
+     ]
+    ],
+    "CaseType": [
+     [
+      "Zoning Case",
+      112
+     ],
+     [
+      "Special Use Permit",
+      2
+     ]
+    ],
+    "CaseTypeClass": [
+     [
+      "Zone Change with Overlay",
+      97
+     ],
+     [
+      "Zone Change",
+      13
+     ],
+     [
+      "Zone Change Major Amendment",
+      2
+     ],
+     [
+      "Special Use Permit",
+      1
+     ],
+     [
+      "Special Use Permit Major",
+      1
+     ]
+    ],
+    "ZoneCodeProposed": [
+     [
+      "IND-2",
+      55
+     ],
+     [
+      "C-2",
+      17
+     ],
+     [
+      "C-3",
+      13
+     ],
+     [
+      "IND-3",
+      11
+     ],
+     [
+      "C-1",
+      3
+     ],
+     [
+      "R-5",
+      3
+     ],
+     [
+      "Rural-43",
+      3
+     ],
+     [
+      "R1-18",
+      2
+     ],
+     [
+      "R1-35",
+      2
+     ],
+     [
+      "R1-6",
+      2
+     ],
+     [
+      "C-S",
+      1
+     ],
+     [
+      "R1-10",
+      1
+     ],
+     [
+      "R1-8, R1-6, Rural-190, R-2, R1-7, Rural-70",
+      1
+     ]
+    ],
+    "ZoneSpecialUse": [
+     [
+      null,
+      0
+     ]
+    ],
+    "ZoneOverlayProposed": [
+     [
+      "IUPD",
+      64
+     ],
+     [
+      "CUPD",
+      31
+     ],
+     [
+      "RUPD",
+      10
+     ],
+     [
+      "CUPD, Hwy 74 Scenic Corridor",
+      2
+     ],
+     [
+      "Wickenburg Scenic Corridor, CUPD",
+      2
+     ],
+     [
+      "Wickenburg Scenic Corridor, IUPD",
+      2
+     ],
+     [
+      "Hwy 74 Scenic Corridor",
+      1
+     ],
+     [
+      "SC",
+      1
+     ],
+     [
+      "Wickenburg Scenic Corridor",
+      1
+     ]
+    ],
+    "PlanDescription": [
+     [
+      "A proposed zone change with Overlay from from \u2018RU-43\u2019 (Rural) and IND-2 IUPD (Light Industrial) to IND-2 IUPD (Light Industrial) for the Harquahala Energy Generation & Industrial Campus for 1,023 acre site",
+      1
+     ],
+     [
+      "A ZONE CHANGE WITH OVERLAY TO ALLOW FOR A SINGLE FAMILY RESIDENTIAL SUBDIVISION",
+      1
+     ],
+     [
+      "Adding IUPD to existing IND-2 zone",
+      1
+     ],
+     [
+      "Application for a rezone with overlay to allow for low-intensity industrial use project.",
+      1
+     ],
+     [
+      "Arlington Valley Storage Energy 3, LLC. (Applicant) is proposing to develop an industrial-scale battery energy storage system (BESS) on the parcel.",
+      1
+     ],
+     [
+      "Avilla Meridian - a multifamily community with POD",
+      1
+     ],
+     [
+      "Belmont 1080 Zone Change with Overlay from Rural-43 to IND-3 IUPD for various future commercial and industrial uses. ",
+      1
+     ],
+     [
+      "Belmont Energy Center Zone change with overlay from RU-43 to IND-3 IUPD on Approx +/- 2,806 acre site",
+      1
+     ],
+     [
+      "Buckeye Business Park",
+      1
+     ],
+     [
+      "C-2 CUPD Rezone to allow the development of a new corporate headquarters.",
+      1
+     ],
+     [
+      "Camping World EDR",
+      1
+     ],
+     [
+      "Cave Creek Equine",
+      1
+     ],
+     [
+      "Change zoning of southern portion of site from RU-43 to C-2 CUPD",
+      1
+     ],
+     [
+      "Combine parcels with an IUPD for IND-3 IUPD Zoning. Overlay the existing IND-3 zoning from the North parcel onto the South parcel.",
+      1
+     ],
+     [
+      "Desert Gem Solar & Storage \nREFER TO DRB240006",
+      1
+     ],
+     [
+      "Global Water Hassayampa Utility Company Inc Water Reclamation Facility #2 - PSEIS",
+      1
+     ],
+     [
+      "Greys RV Storage - ZONE CHANGE WITH OVERLAY FROM RURAL-43 SUP TO IND-1 IUPD TO ENTITLE THE EXISTING STORAGE USE AS A PERMANENT USE WITHOUT EXPIRATION DATES",
+      1
+     ],
+     [
+      "Happy Valley Commercial \u2013 East EDR",
+      1
+     ],
+     [
+      "Happy Valley Commercial ZC w/O to C-3 CUPD",
+      1
+     ],
+     [
+      "Happy Valley Industrial Zone Change with Overlay (Without a Plan of Development)",
+      1
+     ],
+     [
+      "Hicken Air Rezone",
+      1
+     ],
+     [
+      "Hyder Energy Center - Zone Change with Overlay to IND-2 IUPD without a precise plan of development for a photovoltaic electric production and battery energy storage system expected to generate 475 Megawatts of electricity.",
+      1
+     ],
+     [
+      "In alignment with its Comprehensive Plan designation of Industrial, this unique Property along the proposed I-11 and near the intersection of I-10 is envisioned to provide a dynamic mix of employment uses that will spur commerce and economic growth. Employment uses such as warehousing, manufacturing, data centers, and energy production are all considered for this Property. In order to allow flexibility as the area develops the applicant is requesting IND-2 IUPD zoning for the entire 5,000 acres ",
+      1
+     ],
+     [
+      "IUPD",
+      1
+     ],
+     [
+      "Marbella Ranch East",
+      1
+     ],
+     [
+      "Maricopa Energy Center",
+      1
+     ],
+     [
+      "Master planned community committed to maintaining the \"old west culture.\"",
+      1
+     ],
+     [
+      "MR Handy Trucking -Zone change with overlay from Rural-43 to C-2 CUPD",
+      1
+     ],
+     [
+      "Patterson 5 EDR",
+      1
+     ],
+     [
+      "Pinyon Solar Project",
+      1
+     ],
+     [
+      "Proposed Zone Change with Overlay to change the existing zoning from RU-43 (Rural) to IND-2 IUPD district (Light Industrial)",
+      1
+     ],
+     [
+      "Request for Zone Change from Rural-43 to C-3 District with CUPD Overlay for Proposed Love's Travel Stop Use",
+      1
+     ],
+     [
+      "Request Rezone from RU-43 to C2\n\nPAPP2020071\n\nFor a Veterinary Clinic",
+      1
+     ],
+     [
+      "Request to change Zone District from RU-43 to R1-35 RUPD for a residential subdivision ",
+      1
+     ],
+     [
+      "Request to rezone to R1-6 RUPD zoning overlay.",
+      1
+     ],
+     [
+      "Request zone change with overlay from Rural-43 to C-3 CUPD",
+      1
+     ],
+     [
+      "Requesting change to C-2 for a plant nursery - current location is partial C-2 - site plan is to make all the 2.5 acre parcel on parcel and all zoned C-2",
+      1
+     ],
+     [
+      "Reuse of existing ADOT facility for commercial business operation",
+      1
+     ],
+     [
+      "Rezone 4.3 acres along the Loop 202 to C-2.",
+      1
+     ],
+     [
+      "Rezone from C-1 to C-2 for GJ Tire Shop",
+      1
+     ]
+    ],
+    "SupervisorialDistrictNumber": [
+     [
+      "4",
+      44
+     ],
+     [
+      "5",
+      41
+     ],
+     [
+      "3",
+      11
+     ],
+     [
+      "1",
+      10
+     ],
+     [
+      "2",
+      7
+     ],
+     [
+      "5, 4",
+      1
+     ]
+    ],
+    "APNDash": [
+     [
+      "201-21-044A",
+      2
+     ],
+     [
+      "506-34-008A",
+      2
+     ],
+     [
+      "101-23-002F",
+      1
+     ],
+     [
+      "102-31-025",
+      1
+     ],
+     [
+      "104-11-004X",
+      1
+     ],
+     [
+      "104-71-007C",
+      1
+     ],
+     [
+      "104-76-007K",
+      1
+     ],
+     [
+      "104-83-014",
+      1
+     ],
+     [
+      "104-84-011M",
+      1
+     ],
+     [
+      "105-69-009N",
+      1
+     ],
+     [
+      "105-69-017Z",
+      1
+     ],
+     [
+      "105-69-019J",
+      1
+     ],
+     [
+      "135-06-003J",
+      1
+     ],
+     [
+      "141-20-004U",
+      1
+     ],
+     [
+      "142-62-002R",
+      1
+     ],
+     [
+      "200-82-729B",
+      1
+     ],
+     [
+      "201-21-041D",
+      1
+     ],
+     [
+      "201-22-021A",
+      1
+     ],
+     [
+      "201-22-025A",
+      1
+     ],
+     [
+      "202-12-015A",
+      1
+     ],
+     [
+      "202-12-086B",
+      1
+     ],
+     [
+      "202-22-015D",
+      1
+     ],
+     [
+      "203-10-935",
+      1
+     ],
+     [
+      "210-08-015B",
+      1
+     ],
+     [
+      "210-08-031C",
+      1
+     ],
+     [
+      "211-24-137B",
+      1
+     ],
+     [
+      "211-52-073E",
+      1
+     ],
+     [
+      "211-52-077",
+      1
+     ],
+     [
+      "211-74-011",
+      1
+     ],
+     [
+      "211-74-016",
+      1
+     ],
+     [
+      "218-41-007",
+      1
+     ],
+     [
+      "219-16-061",
+      1
+     ],
+     [
+      "219-37-586B",
+      1
+     ],
+     [
+      "220-48-011C",
+      1
+     ],
+     [
+      "300-04-003Q",
+      1
+     ],
+     [
+      "300-04-022F",
+      1
+     ],
+     [
+      "300-14-009R",
+      1
+     ],
+     [
+      "300-29-018C",
+      1
+     ],
+     [
+      "303-41-020L",
+      1
+     ],
+     [
+      "304-07-029C",
+      1
+     ]
+    ],
+    "TownshipRangeSection": [
+     [
+      "2N-7W-23",
+      3
+     ],
+     [
+      "1N-2E-28",
+      2
+     ],
+     [
+      "2S-6E-33",
+      2
+     ],
+     [
+      "2S-6E-6",
+      2
+     ],
+     [
+      "4N-1E-6",
+      2
+     ],
+     [
+      "4N-1E-7",
+      2
+     ],
+     [
+      "5N-3E-4,5N-3E-4",
+      2
+     ],
+     [
+      "5N-3W-13",
+      2
+     ],
+     [
+      "1N-1E-11",
+      1
+     ],
+     [
+      "1N-1E-19,1N-1E-19,1N-1E-19,1N-1E-19",
+      1
+     ],
+     [
+      "1N-1E-25",
+      1
+     ],
+     [
+      "1N-1E-35",
+      1
+     ],
+     [
+      "1N-1E-36,1N-1E-36,1N-1E-36,1N-1E-36",
+      1
+     ],
+     [
+      "1N-2E-27",
+      1
+     ],
+     [
+      "1N-2W-20",
+      1
+     ],
+     [
+      "1N-2W-20,1N-2W-20,1N-2W-20,1N-2W-20",
+      1
+     ],
+     [
+      "1N-2W-27",
+      1
+     ],
+     [
+      "1N-2W-31,1N-2W-31",
+      1
+     ],
+     [
+      "1N-2W-4",
+      1
+     ],
+     [
+      "1N-2W-4,1N-2W-4",
+      1
+     ],
+     [
+      "1N-4W-18",
+      1
+     ],
+     [
+      "1N-4W-8",
+      1
+     ],
+     [
+      "1N-5E-8,1N-5E-8,1N-5E-8",
+      1
+     ],
+     [
+      "1N-5W-30,1N-5W-30,1N-5W-30,1N-5W-30,1N-5W-30",
+      1
+     ],
+     [
+      "1N-5W-4",
+      1
+     ],
+     [
+      "1N-5W-5",
+      1
+     ],
+     [
+      "1N-5W-8,1N-5W-8",
+      1
+     ],
+     [
+      "1N-6W-16",
+      1
+     ],
+     [
+      "1N-7E-21",
+      1
+     ],
+     [
+      "1N-9W-29,1N-9W-29,1N-9W-18,1N-9W-19,1S-9W-9,1S-9W-10,1N-9W-36,1N-9W-29,1S-9W-9,1S-9W-9,1N-9W-29,1S-9W-9,1N-9W-29,1N-9W-19,1N-9W-19,1S-9W-9,1S-9W-10,1N",
+      1
+     ],
+     [
+      "1S-2E-2,1S-2E-2,1S-2E-2,1S-2E-2,1S-2E-2,1S-2E-2,1S-2E-2,1S-2E-2,1S-2E-2,1S-2E-2",
+      1
+     ],
+     [
+      "1S-2E-28,1S-2E-28",
+      1
+     ],
+     [
+      "1S-2E-28,1S-2E-28,1S-2E-28",
+      1
+     ],
+     [
+      "1S-4W-5,1S-4W-5,1S-4W-5",
+      1
+     ],
+     [
+      "1S-5W-11,1S-5W-11",
+      1
+     ],
+     [
+      "1S-5W-29",
+      1
+     ],
+     [
+      "1S-5W-3,1S-5W-3,1S-5W-3",
+      1
+     ],
+     [
+      "1S-6E-2,1S-6E-2",
+      1
+     ],
+     [
+      "1S-6W-15",
+      1
+     ],
+     [
+      "1S-6W-21,1S-6W-21,1S-6W-21,1S-6W-21,1S-6W-21,1S-6W-21,1S-6W-21,1S-6W-20",
+      1
+     ]
+    ],
+    "ContactEmail": [
+     [
+      "jessica@upfrontplanning.com",
+      7
+     ],
+     [
+      "rap1948@gmail.com",
+      7
+     ],
+     [
+      "zoning@berryriddell.com",
+      7
+     ],
+     [
+      "bap@tblaw.com",
+      5
+     ],
+     [
+      "keith.nichter@kimley-horn.com",
+      5
+     ],
+     [
+      "cvanwinkle@kpenvironmental.com",
+      3
+     ],
+     [
+      "cwebb@roselawgroup.com",
+      3
+     ],
+     [
+      "greg@iplanconsulting.com",
+      3
+     ],
+     [
+      "WEL@TBLAW.COM",
+      3
+     ],
+     [
+      "bray@raylawaz.com",
+      2
+     ],
+     [
+      "cpowers@savionenergy.com",
+      2
+     ],
+     [
+      "hayes@wmbattorneys.com",
+      2
+     ],
+     [
+      "jacob.zonn@gmail.com",
+      2
+     ],
+     [
+      "jgilmore@getgilmore.com",
+      2
+     ],
+     [
+      "kwaldier@gilbertblilie.com",
+      2
+     ],
+     [
+      "rleporearchitecture@gmail.com",
+      2
+     ],
+     [
+      "sta@tblaw.com",
+      2
+     ],
+     [
+      "tutton@roselawgroup.com",
+      2
+     ],
+     [
+      "apruett@bfsolaw.com",
+      1
+     ],
+     [
+      "ashley.holland@rwe.com",
+      1
+     ],
+     [
+      "bgreathouse@bcattorneys.com",
+      1
+     ],
+     [
+      "bill@vikingdevelopment.com",
+      1
+     ],
+     [
+      "brad@centurybuildersnd.com",
+      1
+     ],
+     [
+      "brian.sandstrom@archistructdb.com",
+      1
+     ],
+     [
+      "clark@hawkeyedevelop.com",
+      1
+     ],
+     [
+      "cmann@avantus.com",
+      1
+     ],
+     [
+      "crissy.jung@quarles.com",
+      1
+     ],
+     [
+      "curtis.karmazin@origisenergy.com",
+      1
+     ],
+     [
+      "cweeks@bfsolaw.com",
+      1
+     ],
+     [
+      "daneastle@gmail.com",
+      1
+     ],
+     [
+      "davey.dobbs@tetratech.com",
+      1
+     ],
+     [
+      "david.hughes@epsgroupinc.com",
+      1
+     ],
+     [
+      "dhadley@tls.land",
+      1
+     ],
+     [
+      "ed@berryriddell.com",
+      1
+     ],
+     [
+      "George@wmbattorneys.com",
+      1
+     ],
+     [
+      "greg.loper@hotmail.com",
+      1
+     ],
+     [
+      "hdukes@dukeslawaz.com",
+      1
+     ],
+     [
+      "hreading@tblaw.com",
+      1
+     ],
+     [
+      "kenneth.hale@smartlinkgroup.com",
+      1
+     ],
+     [
+      "kimberly.comacho@rwe.com",
+      1
+     ]
+    ],
+    "City": [
+     [
+      "TONOPAH",
+      25
+     ],
+     [
+      "BUCKEYE",
+      13
+     ],
+     [
+      "PHOENIX",
+      12
+     ],
+     [
+      "WITTMANN",
+      8
+     ],
+     [
+      "GILBERT",
+      7
+     ],
+     [
+      "LAVEEN",
+      7
+     ],
+     [
+      "GILA BEND",
+      5
+     ],
+     [
+      "PEORIA",
+      5
+     ],
+     [
+      "MESA",
+      4
+     ],
+     [
+      "ARLINGTON",
+      3
+     ],
+     [
+      "Litchfield Park",
+      3
+     ],
+     [
+      "NEW RIVER",
+      3
+     ],
+     [
+      "SUN CITY",
+      3
+     ],
+     [
+      "CHANDLER",
+      2
+     ],
+     [
+      "GOODYEAR",
+      2
+     ],
+     [
+      "APACHE JUNCTION",
+      1
+     ],
+     [
+      "AVONDALE",
+      1
+     ],
+     [
+      "FORT MCDOWELL",
+      1
+     ],
+     [
+      "GLENDALE",
+      1
+     ],
+     [
+      "MORRISTOWN",
+      1
+     ],
+     [
+      "QUEEN CREEK",
+      1
+     ],
+     [
+      "SCOTTSDALE",
+      1
+     ],
+     [
+      "TOLLESON",
+      1
+     ],
+     [
+      "WADDELL",
+      1
+     ],
+     [
+      null,
+      0
+     ]
+    ],
+    "State": [
+     [
+      "AZ",
+      111
+     ],
+     [
+      null,
+      0
+     ]
+    ],
+    "ZipCode": [
+     [
+      "85354",
+      22
+     ],
+     [
+      "85326",
+      13
+     ],
+     [
+      "85361",
+      8
+     ],
+     [
+      "85339",
+      7
+     ],
+     [
+      "85085",
+      5
+     ],
+     [
+      "85337",
+      5
+     ],
+     [
+      "85298",
+      4
+     ],
+     [
+      "85338",
+      4
+     ],
+     [
+      "85041",
+      3
+     ],
+     [
+      "85086",
+      3
+     ],
+     [
+      "85297",
+      3
+     ],
+     [
+      "85322",
+      3
+     ],
+     [
+      "85383",
+      3
+     ],
+     [
+      "85087",
+      2
+     ],
+     [
+      "85249",
+      2
+     ],
+     [
+      "85340",
+      2
+     ],
+     [
+      "85373",
+      2
+     ],
+     [
+      "85043",
+      1
+     ],
+     [
+      "85087-8919",
+      1
+     ],
+     [
+      "85120",
+      1
+     ],
+     [
+      "85201",
+      1
+     ],
+     [
+      "85206-4714",
+      1
+     ],
+     [
+      "85208",
+      1
+     ],
+     [
+      "85213",
+      1
+     ],
+     [
+      "85242",
+      1
+     ],
+     [
+      "85262",
+      1
+     ],
+     [
+      "85264",
+      1
+     ],
+     [
+      "85307",
+      1
+     ],
+     [
+      "85340-9531",
+      1
+     ],
+     [
+      "85342",
+      1
+     ],
+     [
+      "85345",
+      1
+     ],
+     [
+      "85351",
+      1
+     ],
+     [
+      "85353",
+      1
+     ],
+     [
+      "85354-7101",
+      1
+     ],
+     [
+      "85355",
+      1
+     ],
+     [
+      "85385",
+      1
+     ],
+     [
+      "85392",
+      1
+     ],
+     [
+      null,
+      0
+     ]
+    ],
+    "PermitOverlay": [
+     [
+      "IUPD",
+      44
+     ],
+     [
+      "CUPD",
+      13
+     ],
+     [
+      "RUPD",
+      8
+     ],
+     [
+      "CUPD WHSC",
+      1
+     ],
+     [
+      "IND-3 IUPD",
+      1
+     ],
+     [
+      null,
+      0
+     ]
+    ]
+   },
+   "dates": {
+    "ApplicationDate": [
+     {
+      "attributes": {
+       "mx": 1791092962000,
+       "mn": 1565334000000
+      }
+     }
+    ],
+    "CompletedDate": [
+     {
+      "attributes": {
+       "mx": 1796922875000,
+       "mn": 1722582000000
+      }
+     }
+    ],
+    "ExpiredDate": [
+     {
+      "attributes": {
+       "mx": 1742060681000,
+       "mn": 1742060681000
+      }
+     }
+    ],
+    "ApprovalExpiredDate": [
+     {
+      "attributes": {
+       "mx": null,
+       "mn": null
+      }
+     }
+    ]
+   },
+   "ext": {
+    "xmin": -113.3485661878789,
+    "ymin": 32.93672551328285,
+    "xmax": -111.59630381304677,
+    "ymax": 33.92217507625966,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "max": 2000
+  },
+  "https://gis.tucsonaz.gov/public/rest/services/PDSD/pdsdMain_General5/MapServer/6": {
+   "name": "Cert of Occupancy (2005 - current)",
+   "geom": null,
+   "count": null,
+   "fields": [],
+   "sample": [],
+   "stats": {},
+   "dates": {},
+   "ext": null,
+   "max": null
+  },
+  "https://gis.tucsonaz.gov/public/rest/services/PublicMaps/Zoning/MapServer/22": {
+   "name": "PDSD_HDZ",
+   "geom": "esriGeometryPolygon",
+   "count": 40,
+   "fields": [
+    [
+     "OBJECTID",
+     "esriFieldTypeOID"
+    ],
+    [
+     "HDZ_Designation",
+     "esriFieldTypeInteger"
+    ],
+    [
+     "Subdivision_Name",
+     "esriFieldTypeString"
+    ],
+    [
+     "Comments",
+     "esriFieldTypeString"
+    ],
+    [
+     "created_user",
+     "esriFieldTypeString"
+    ],
+    [
+     "created_date",
+     "esriFieldTypeDate"
+    ],
+    [
+     "last_edited_user",
+     "esriFieldTypeString"
+    ],
+    [
+     "last_edited_date",
+     "esriFieldTypeDate"
+    ],
+    [
+     "DATASOURCE",
+     "esriFieldTypeString"
+    ],
+    [
+     "URL",
+     "esriFieldTypeString"
+    ],
+    [
+     "SHAPE",
+     "esriFieldTypeGeometry"
+    ],
+    [
+     "SHAPE.STArea()",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "SHAPE.STLength()",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "MAPTIP",
+     "esriFieldTypeString"
+    ],
+    [
+     "ZONE",
+     "esriFieldTypeString"
+    ],
+    [
+     "DESIGNATION",
+     "esriFieldTypeString"
+    ]
+   ],
+   "sample": [
+    {
+     "OBJECTID": 40,
+     "HDZ_Designation": 3,
+     "Subdivision_Name": "Tucson Park West",
+     "Comments": null,
+     "created_user": "GISDATA",
+     "created_date": 1797652280000,
+     "last_edited_user": "GISDATA",
+     "last_edited_date": 1797652280000,
+     "DATASOURCE": "PDSD_HDZ",
+     "URL": "http://pdsd.tucsonaz.gov/pdsd/hillside-development-zone-maps",
+     "SHAPE.STArea()": 4069527.853982927,
+     "SHAPE.STLength()": 10647.373125357852,
+     "MAPTIP": null,
+     "ZONE": "HDZ",
+     "DESIGNATION": "Subdivisions that have HDZ restrictions but may be developed as approved"
+    },
+    {
+     "OBJECTID": 39,
+     "HDZ_Designation": 3,
+     "Subdivision_Name": "Highland Ridge Estates",
+     "Comments": null,
+     "created_user": "GISDATA",
+     "created_date": 1797652280000,
+     "last_edited_user": "GISDATA",
+     "last_edited_date": 1797652280000,
+     "DATASOURCE": "PDSD_HDZ",
+     "URL": "http://pdsd.tucsonaz.gov/pdsd/hillside-development-zone-maps",
+     "SHAPE.STArea()": 1398083.0817679379,
+     "SHAPE.STLength()": 5518.017188412411,
+     "MAPTIP": null,
+     "ZONE": "HDZ",
+     "DESIGNATION": "Subdivisions that have HDZ restrictions but may be developed as approved"
+    }
+   ],
+   "stats": {
+    "Comments": [
+     [
+      "Annexed in 2001",
+      1
+     ],
+     [
+      "Annexed in 2002",
+      1
+     ],
+     [
+      "Annexed in 2009",
+      1
+     ],
+     [
+      null,
+      0
+     ]
+    ],
+    "created_user": [
+     [
+      "GISDATA",
+      40
+     ]
+    ],
+    "last_edited_user": [
+     [
+      "GISDATA",
+      40
+     ]
+    ],
+    "DATASOURCE": [
+     [
+      "PDSD_HDZ",
+      40
+     ]
+    ],
+    "MAPTIP": [
+     [
+      null,
+      0
+     ]
+    ],
+    "ZONE": [
+     [
+      "HDZ",
+      40
+     ]
+    ],
+    "DESIGNATION": [
+     [
+      "Protected Areas within 300' of peaks and ridges",
+      22
+     ],
+     [
+      "Subdivisions that have HDZ restrictions but may be developed as approved",
+      14
+     ],
+     [
+      "Hillside Development Zone",
+      4
+     ]
+    ]
+   },
+   "dates": {
+    "created_date": [
+     {
+      "attributes": {
+       "mx": 1797652280000,
+       "mn": 1797652280000
+      }
+     }
+    ],
+    "last_edited_date": [
+     {
+      "attributes": {
+       "mx": 1797652280000,
+       "mn": 1797652280000
+      }
+     }
+    ]
+   },
+   "ext": {
+    "xmin": -111.06008872350849,
+    "ymin": 32.06226892573593,
+    "xmax": -110.71215398387812,
+    "ymax": 32.303554068706035,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "max": 2000
+  },
+  "https://gis.tucsonaz.gov/public/rest/services/PublicMaps/Zoning/MapServer/46": {
+   "name": "PDSD_IID_UOD",
+   "geom": "esriGeometryPolygon",
+   "count": 106,
+   "fields": [
+    [
+     "OBJECTID",
+     "esriFieldTypeOID"
+    ],
+    [
+     "PERMIT_NUMBER",
+     "esriFieldTypeString"
+    ],
+    [
+     "DOC_PLANS_URL",
+     "esriFieldTypeString"
+    ],
+    [
+     "Type",
+     "esriFieldTypeString"
+    ],
+    [
+     "Title",
+     "esriFieldTypeString"
+    ],
+    [
+     "ADDRESS",
+     "esriFieldTypeString"
+    ],
+    [
+     "Shape",
+     "esriFieldTypeGeometry"
+    ],
+    [
+     "DATASOURCE",
+     "esriFieldTypeString"
+    ],
+    [
+     "Shape.STArea()",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "Shape.STLength()",
+     "esriFieldTypeDouble"
+    ]
+   ],
+   "sample": [
+    {
+     "OBJECTID": 106,
+     "PERMIT_NUMBER": "SD-1226-00161",
+     "DOC_PLANS_URL": "https://pro.tucsonaz.gov/plandetails/SD-1226-00161/",
+     "Type": "Sunshine Mile District",
+     "Title": "Multi-Family Residential consisting of 8 qty 2-sto",
+     "ADDRESS": "100 N TUCSON BL",
+     "DATASOURCE": "PDSD_IID_UOD",
+     "Shape.STArea()": 169437.95510168452,
+     "Shape.STLength()": 1641.5290644223444
+    },
+    {
+     "OBJECTID": 105,
+     "PERMIT_NUMBER": "SD-1226-00158",
+     "DOC_PLANS_URL": "https://pro.tucsonaz.gov/plandetails/SD-1226-/00158/",
+     "Type": "Infill Incentive District",
+     "Title": "TheHUT, Large Bar addition",
+     "ADDRESS": "305 N 4TH AV",
+     "DATASOURCE": "PDSD_IID_UOD",
+     "Shape.STArea()": 22960.668494163376,
+     "Shape.STLength()": 629.9930404175633
+    }
+   ],
+   "stats": {
+    "PERMIT_NUMBER": [
+     [
+      "T16SA00396",
+      2
+     ],
+     [
+      "SD-0124-00009",
+      1
+     ],
+     [
+      "SD-0126-00007",
+      1
+     ],
+     [
+      "SD-0226-00013",
+      1
+     ],
+     [
+      "SD-0324-00029",
+      1
+     ],
+     [
+      "SD-0523-00045",
+      1
+     ],
+     [
+      "SD-0523-00048",
+      1
+     ],
+     [
+      "SD-0525-00075",
+      1
+     ],
+     [
+      "SD-0525-00076",
+      1
+     ],
+     [
+      "SD-0526-00074",
+      1
+     ],
+     [
+      "SD-0623-00069",
+      1
+     ],
+     [
+      "SD-0624-00061",
+      1
+     ],
+     [
+      "SD-0723-00081",
+      1
+     ],
+     [
+      "SD-0725-00108",
+      1
+     ],
+     [
+      "SD-0726-00104",
+      1
+     ],
+     [
+      "SD-0824-00083",
+      1
+     ],
+     [
+      "SD-0924-00097",
+      1
+     ],
+     [
+      "SD-0926-00129",
+      1
+     ],
+     [
+      "SD-1023-00118",
+      1
+     ],
+     [
+      "SD-1026-00136",
+      1
+     ],
+     [
+      "SD-1026-00144",
+      1
+     ],
+     [
+      "SD-1122-00003",
+      1
+     ],
+     [
+      "SD-1124-00119",
+      1
+     ],
+     [
+      "SD-1125-00170",
+      1
+     ],
+     [
+      "SD-1126-00149",
+      1
+     ],
+     [
+      "SD-1126-00152",
+      1
+     ],
+     [
+      "SD-1222-00009",
+      1
+     ],
+     [
+      "SD-1223-00146",
+      1
+     ],
+     [
+      "SD-1226-00158",
+      1
+     ],
+     [
+      "SD-1226-00161",
+      1
+     ],
+     [
+      "T10SA00423",
+      1
+     ],
+     [
+      "T11SA00129",
+      1
+     ],
+     [
+      "T12SA00062",
+      1
+     ],
+     [
+      "T12SA00233",
+      1
+     ],
+     [
+      "T12SA00296",
+      1
+     ],
+     [
+      "T13SA00082",
+      1
+     ],
+     [
+      "T13SA00101",
+      1
+     ],
+     [
+      "T14SA00169",
+      1
+     ],
+     [
+      "T14SA00313",
+      1
+     ],
+     [
+      "T15SA00051",
+      1
+     ]
+    ],
+    "Type": [
+     [
+      "Infill Incentive District",
+      73
+     ],
+     [
+      "Main Gate District",
+      22
+     ],
+     [
+      "Sunshine Mile District",
+      10
+     ],
+     [
+      "Grant Road Investment District",
+      1
+     ]
+    ],
+    "Title": [
+     [
+      "Gentle Ben's",
+      2
+     ],
+     [
+      "1 E Broadway",
+      1
+     ],
+     [
+      "1 West Broadway",
+      1
+     ],
+     [
+      "128 S 5TH AV",
+      1
+     ],
+     [
+      "18w18",
+      1
+     ],
+     [
+      "375 S. Stone",
+      1
+     ],
+     [
+      "5 Points",
+      1
+     ],
+     [
+      "7th Ave Commons",
+      1
+     ],
+     [
+      "88.19 sq.ft. in UC-1 zone (requires Main Gate ",
+      1
+     ],
+     [
+      "9th Street Wine Bar",
+      1
+     ],
+     [
+      "AC Hotel",
+      1
+     ],
+     [
+      "adaptive reuse for Gem Show space and restaurant.",
+      1
+     ],
+     [
+      "Add parking lot, demolish existing structure",
+      1
+     ],
+     [
+      "Aspire",
+      1
+     ],
+     [
+      "Assembly - Outdoor musical venue",
+      1
+     ],
+     [
+      "Barrio Viniteca",
+      1
+     ],
+     [
+      "Bawker Bawker",
+      1
+     ],
+     [
+      "Blind Tiger",
+      1
+     ],
+     [
+      "Boxyard",
+      1
+     ],
+     [
+      "Caterpillar",
+      1
+     ],
+     [
+      "Change of Use from Food Service (restaurant) to Al",
+      1
+     ],
+     [
+      "Cirrus",
+      1
+     ],
+     [
+      "City Park",
+      1
+     ],
+     [
+      "Congress Apartments",
+      1
+     ],
+     [
+      "Convert existing structure to Wine Bar Cafe",
+      1
+     ],
+     [
+      "Corbett Block",
+      1
+     ],
+     [
+      "Corbett Brewery",
+      1
+     ],
+     [
+      "Crooked Tooth",
+      1
+     ],
+     [
+      "Dillinger Brewery",
+      1
+     ],
+     [
+      "Diocese",
+      1
+     ],
+     [
+      "Downtown Clifton",
+      1
+     ],
+     [
+      "Flash",
+      1
+     ],
+     [
+      "Food Conspiracy Expansion & Edible Gardens",
+      1
+     ],
+     [
+      "Frog and Firkin",
+      1
+     ],
+     [
+      "Gallery on 5th",
+      1
+     ],
+     [
+      "Hampton Inn Dual Brand Hotel",
+      1
+     ],
+     [
+      "Hermosa Coffee Roasters",
+      1
+     ],
+     [
+      "Hotel Euclid",
+      1
+     ],
+     [
+      "Hub I",
+      1
+     ],
+     [
+      "Hub II",
+      1
+     ]
+    ],
+    "DATASOURCE": [
+     [
+      "PDSD_IID_UOD",
+      106
+     ]
+    ]
+   },
+   "dates": {},
+   "ext": {
+    "xmin": -110.98527486271247,
+    "ymin": 32.20933637958103,
+    "xmax": -110.93069290984533,
+    "ymax": 32.25209059985644,
+    "spatialReference": {
+     "wkid": 4326,
+     "latestWkid": 4326
+    }
+   },
+   "max": 2000
+  }
+ },
+ "area": {
+  "phoenix": {
+   "fields": [],
+   "sr": {
+    "wkid": 2868,
+    "latestWkid": 2868,
+    "xyTolerance": 0.0032808398950131233,
+    "zTolerance": 0.001,
+    "mTolerance": 0.001,
+    "falseX": -17746700,
+    "falseY": -44067300,
+    "xyUnits": 3048,
+    "falseZ": -100000,
+    "zUnits": 10000,
+    "falseM": -100000,
+    "mUnits": 10000
+   }
+  },
+  "pima": {
+   "fields": [
+    "Shape.STArea()"
+   ],
+   "Shape.STArea()": [
+    [
+     "RH",
+     169016619025.22867
+    ],
+    [
+     "IR",
+     65889884439.1405
+    ],
+    [
+     "SR",
+     3306248494.007324
+    ],
+    [
+     "SP",
+     2323560338.4378357
+    ],
+    [
+     "CR-1",
+     2077160642.9761963
+    ],
+    [
+     "GR-1",
+     2036808522.9059296
+    ]
+   ],
+   "sr": {
+    "wkid": 2868,
+    "latestWkid": 2868,
+    "xyTolerance": 0.0032808398950131233,
+    "zTolerance": 2,
+    "mTolerance": 0.001,
+    "falseX": -17746700,
+    "falseY": -44067300,
+    "xyUnits": 137254860.72514725,
+    "falseZ": 0,
+    "zUnits": 1,
+    "falseM": -100000,
+    "mUnits": 10000
+   }
+  },
+  "maricopa_co": {
+   "fields": [
+    "Shape.STArea()"
+   ],
+   "Shape.STArea()": [
+    [
+     "RU-190",
+     124835097388.19954
+    ],
+    [
+     "RU-43",
+     52817763129.98436
+    ],
+    [
+     "IND-2",
+     2959848118.1848907
+    ],
+    [
+     "R1-6",
+     803917763.3005676
+    ],
+    [
+     "R1-35",
+     280338085.73553467
+    ],
+    [
+     "IND-3",
+     271301321.22602844
+    ]
+   ],
+   "sr": {
+    "falseM": 0,
+    "xyTolerance": 0.0032808398950131233,
+    "mUnits": 1,
+    "zUnits": 1,
+    "latestWkid": 2868,
+    "zTolerance": 0.001,
+    "wkid": 2868,
+    "xyUnits": 3048,
+    "mTolerance": 0.001,
+    "falseX": -17746700,
+    "falseY": -44067300,
+    "falseZ": 0
+   }
+  },
+  "mesa": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "RS-6",
+     70025650.13284816
+    ],
+    [
+     "LI",
+     63471292.440879405
+    ],
+    [
+     "RS-9",
+     39035815.70127011
+    ],
+    [
+     "RS-7",
+     34197867.260707386
+    ],
+    [
+     "RM-4",
+     25594586.48047289
+    ],
+    [
+     "LC",
+     24705879.851384148
+    ]
+   ],
+   "sr": {
+    "wkid": 102100,
+    "latestWkid": 3857
+   }
+  },
+  "gilbert": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "SF-7",
+     0.003182449477208138
+    ],
+    [
+     "SF-6",
+     0.002522038588494979
+    ],
+    [
+     "PF/I",
+     0.0021081781335396954
+    ],
+    [
+     "SF-D",
+     0.0014482101228168176
+    ],
+    [
+     "SF-43",
+     0.0011407090969441924
+    ],
+    [
+     "SF-10",
+     0.0010344512768369896
+    ]
+   ],
+   "sr": {
+    "wkid": 4326,
+    "latestWkid": 4326
+   }
+  },
+  "tempe": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "R1-6",
+     219004192.00447407
+    ],
+    [
+     "GID",
+     205067557.8896476
+    ],
+    [
+     "AG",
+     83737168.25011349
+    ],
+    [
+     "R1-7",
+     50923660.40589269
+    ],
+    [
+     "R-3",
+     46788103.826293945
+    ],
+    [
+     "PCC-1",
+     25862843.702209473
+    ]
+   ],
+   "sr": {
+    "wkid": 2868,
+    "latestWkid": 2868
+   }
+  },
+  "scottsdale": {
+   "fields": [],
+   "sr": {
+    "wkid": 2868,
+    "latestWkid": 2868
+   }
+  },
+  "glendale": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "R1-6",
+     492016627.1012878
+    ],
+    [
+     "PAD",
+     459362266.55721396
+    ],
+    [
+     "A-1",
+     179246344.5804081
+    ],
+    [
+     "LUKE AFB",
+     100177583.83642578
+    ],
+    [
+     "M-1",
+     84834849.57324219
+    ],
+    [
+     "R-4",
+     83694248.17785645
+    ]
+   ],
+   "sr": {
+    "wkid": 2868,
+    "latestWkid": 2868
+   }
+  },
+  "peoria": {
+   "fields": [
+    "Shape.STArea()"
+   ],
+   "Shape.STArea()": [
+    [
+     "PCD",
+     1298246700.7172852
+    ],
+    [
+     "AG",
+     1235546239.0041199
+    ],
+    [
+     "SR-43",
+     1098773891.8205872
+    ],
+    [
+     "PAD",
+     526185116.1949158
+    ],
+    [
+     "Lake",
+     256244566.63952637
+    ],
+    [
+     "MC",
+     158361202.15698242
+    ]
+   ],
+   "sr": {
+    "wkid": 102100,
+    "latestWkid": 3857,
+    "xyTolerance": 0.001,
+    "zTolerance": 0.0002,
+    "mTolerance": 0.0002,
+    "falseX": -20037700,
+    "falseY": -30241100,
+    "xyUnits": 148923141.92838538,
+    "falseZ": -100000,
+    "zUnits": 10000,
+    "falseM": -100000,
+    "mUnits": 10000
+   }
+  },
+  "surprise": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "PAD",
+     1824476358.3120131
+    ],
+    [
+     "RR",
+     846211768.3788291
+    ],
+    [
+     "LDR",
+     93841879.90539551
+    ],
+    [
+     null,
+     79237036.64447045
+    ],
+    [
+     "RL-5",
+     55575602.426910646
+    ],
+    [
+     "ILM",
+     51921338.60461426
+    ]
+   ],
+   "sr": {
+    "wkid": 2868,
+    "latestWkid": 2868,
+    "vcsWkid": 5703,
+    "latestVcsWkid": 5703
+   }
+  },
+  "buckeye": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "PC",
+     5061001304.848824
+    ],
+    [
+     "RR",
+     3892928117.342932
+    ],
+    [
+     "GC",
+     725901258.2998204
+    ],
+    [
+     "PR",
+     444959751.4060745
+    ],
+    [
+     "AG",
+     391332675.0181885
+    ],
+    [
+     "CMP",
+     98566617.85043335
+    ]
+   ],
+   "sr": {
+    "wkid": 2868,
+    "latestWkid": 2868
+   }
+  },
+  "avondale": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "PAD",
+     448133043.60339653
+    ],
+    [
+     "AG",
+     265519904.21571818
+    ],
+    [
+     "COUNTY",
+     165935401.69287646
+    ],
+    [
+     "A-1",
+     51466264.91119385
+    ],
+    [
+     "R1-6",
+     48137692.22123921
+    ],
+    [
+     "RR-43",
+     28422227.134368896
+    ]
+   ],
+   "sr": {
+    "wkid": 2868,
+    "latestWkid": 2868
+   }
+  },
+  "queencreek": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "SP",
+     180101376.9177246
+    ],
+    [
+     "R1-5",
+     170970337.36588636
+    ],
+    [
+     "R1-43",
+     133764712.88293476
+    ],
+    [
+     "PCD",
+     91134708.95599365
+    ],
+    [
+     "PRC",
+     73337543.31378123
+    ],
+    [
+     "R1-7",
+     52080206.74395752
+    ]
+   ],
+   "sr": {
+    "wkid": 2868,
+    "latestWkid": 2868
+   }
+  },
+  "fountainhills": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "OSR: Open Space Recreational District",
+     76737604.28210449
+    ],
+    [
+     "R1-10/R-10A: Single-Family Residential (10,000 sq.ft. minimum)",
+     74222308.08666992
+    ],
+    [
+     "R1-8/R1-8A: Single-Family Residential (8,000 sq.ft. minimum)",
+     73729316.89703369
+    ],
+    [
+     "R1-35: Single-Family Residential (35,000 sq.ft. minimum)",
+     71544864.99243164
+    ],
+    [
+     "R1-43: Single-Family Residential (1 acre minimum)",
+     52073319.53338623
+    ],
+    [
+     "OSP: Open Space Preservation District",
+     39407458.888793945
+    ]
+   ],
+   "sr": {
+    "wkid": 2868,
+    "latestWkid": 2868
+   }
+  },
+  "guadalupe": {
+   "fields": [
+    "PG_AREA",
+    "Shape__Area"
+   ],
+   "PG_AREA": [
+    [
+     "R1-6",
+     3556500
+    ],
+    [
+     "R-2",
+     3308771
+    ],
+    [
+     "C-2",
+     2452330
+    ],
+    [
+     "R1-9",
+     2227855
+    ],
+    [
+     "C-E",
+     2114601
+    ],
+    [
+     "R-4",
+     1000615
+    ]
+   ],
+   "Shape__Area": [
+    [
+     "R1-6",
+     3574985.303151981
+    ],
+    [
+     "R-2",
+     3307796.3181047672
+    ],
+    [
+     "C-2",
+     2403041.9579364844
+    ],
+    [
+     "R1-9",
+     2243667.9910927666
+    ],
+    [
+     "C-E",
+     2110611.875970577
+    ],
+    [
+     "R-4",
+     1004110.154214432
+    ]
+   ],
+   "sr": {
+    "wkid": 2868,
+    "latestWkid": 2868
+   }
+  },
+  "carefree": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "Rural-190",
+     10682677.5703125
+    ],
+    [
+     "Rural-70",
+     7407568.8046875
+    ],
+    [
+     "R1-35",
+     7136340.89453125
+    ],
+    [
+     "Rural-43",
+     1523250.05078125
+    ],
+    [
+     "",
+     1337881.796875
+    ],
+    [
+     "R1-18",
+     734295.58203125
+    ]
+   ],
+   "sr": {
+    "wkid": 102100,
+    "latestWkid": 3857
+   }
+  },
+  "casagrande": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "PAD",
+     1840568236.1585999
+    ],
+    [
+     "UR",
+     594968012.3919678
+    ],
+    [
+     "I-2",
+     310185267.445343
+    ],
+    [
+     "I-2 / CR",
+     96409406.388031
+    ],
+    [
+     "I-1",
+     91328574.8991394
+    ],
+    [
+     "R-2 / CR",
+     82851986.39920044
+    ]
+   ],
+   "sr": {
+    "wkid": 2223,
+    "latestWkid": 2223,
+    "xyTolerance": 0.0032808398950131233,
+    "zTolerance": 0.001,
+    "mTolerance": 0.001,
+    "falseX": -17746700,
+    "falseY": -44067300,
+    "xyUnits": 3048,
+    "falseZ": -100000,
+    "zUnits": 10000,
+    "falseM": -100000,
+    "mUnits": 10000
+   }
+  },
+  "eloy": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "R1-6",
+     926523866.5008856
+    ],
+    [
+     "R1-43",
+     609781201.1249084
+    ],
+    [
+     "RR-20",
+     370630802.4944458
+    ],
+    [
+     "R1-12",
+     223515192.79684448
+    ],
+    [
+     "RR-5",
+     167175897.71359253
+    ],
+    [
+     "I-1",
+     151067571.61944592
+    ]
+   ],
+   "sr": {
+    "wkid": 2223,
+    "latestWkid": 2223
+   }
+  },
+  "coolidge": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     1,
+     1188604724.8506737
+    ],
+    [
+     12,
+     790521541.0039077
+    ],
+    [
+     11,
+     244411153.34909916
+    ],
+    [
+     2,
+     27961713.32635498
+    ],
+    [
+     4,
+     21239342.2064209
+    ],
+    [
+     9,
+     13981641.333688878
+    ]
+   ],
+   "sr": {
+    "wkt": "PROJCS[\"NAD_1983_StatePlane_Arizona_Central_FIPS_0202_IntlFeet\",GEOGCS[\"GCS_North_American_1983\",DATUM[\"D_North_American_1983\",SPHEROID[\"GRS_1980\",6378137.0,298.257222101]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"False_Easting\",700000.0],PARAMETER[\"False_Northing\",0.0],PARAMETER[\"Central_Meridian\",-111.9166666666667],PARAMETER[\"Scale_Factor\",0.9999],PARAMETER[\"Latitude_Of_Origin\",31.0],UNIT[\"Foot\",0.3048]]",
+    "wkt2": "PROJCS[\"NAD_1983_StatePlane_Arizona_Central_FIPS_0202_IntlFeet\",GEOGCS[\"GCS_North_American_1983\",DATUM[\"D_North_American_1983\",SPHEROID[\"GRS_1980\",6378137.0,298.257222101]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"False_Easting\",700000.0],PARAMETER[\"False_Northing\",0.0],PARAMETER[\"Central_Meridian\",-111.9166666666667],PARAMETER[\"Scale_Factor\",0.9999],PARAMETER[\"Latitude_Of_Origin\",31.0],UNIT[\"Foot\",0.3048]]"
+   }
+  },
+  "flagstaff": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "PLF",
+     580838051.472168
+    ],
+    [
+     "RR",
+     378848210.89341486
+    ],
+    [
+     "R1",
+     170581397.25239667
+    ],
+    [
+     "POS",
+     144689444.28930777
+    ],
+    [
+     "PF",
+     114922485.62925589
+    ],
+    [
+     "ER",
+     77016130.78986451
+    ]
+   ],
+   "sr": {
+    "wkid": 102649,
+    "latestWkid": 102649
+   }
+  },
+  "kingman": {
+   "fields": [
+    "Shape_Area"
+   ],
+   "Shape_Area": [
+    [
+     "RR",
+     43775274.186837465
+    ],
+    [
+     "RO",
+     15222251.97278484
+    ],
+    [
+     "R-1-6",
+     14429090.17854101
+    ],
+    [
+     "R-1-40",
+     9851919.028428527
+    ],
+    [
+     "C-3",
+     8109818.170798666
+    ],
+    [
+     "R-1-20",
+     5575697.42726824
+    ]
+   ],
+   "sr": {
+    "wkid": 102100,
+    "latestWkid": 3857,
+    "xyTolerance": 0.001,
+    "zTolerance": 0.001,
+    "mTolerance": 0.001,
+    "falseX": -20037700,
+    "falseY": -30241100,
+    "xyUnits": 148923141.92838538,
+    "falseZ": -100000,
+    "zUnits": 10000,
+    "falseM": -100000,
+    "mUnits": 10000
+   }
+  },
+  "prescott": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "SF-9",
+     178460392.00787354
+    ],
+    [
+     "SPC",
+     159938103.00927734
+    ],
+    [
+     "RE-2 ACRE",
+     146275234.1576538
+    ],
+    [
+     "SF-18",
+     96844087.37939453
+    ],
+    [
+     "NOS",
+     91907245.81842041
+    ],
+    [
+     "IL",
+     84005197.72821045
+    ]
+   ],
+   "sr": {
+    "wkid": 2223,
+    "latestWkid": 2223
+   }
+  },
+  "prescottvalley": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "RL",
+     422345395.84336233
+    ],
+    [
+     "RU",
+     369992147.0935669
+    ],
+    [
+     "PL",
+     64496341.97158545
+    ],
+    [
+     "CG",
+     49361023.60289176
+    ],
+    [
+     "RM",
+     43567193.442993164
+    ],
+    [
+     "MF",
+     40915150.348517105
+    ]
+   ],
+   "sr": {
+    "wkid": 2223,
+    "latestWkid": 2223
+   }
+  },
+  "cottonwood": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "NF",
+     427790020.76379395
+    ],
+    [
+     "AR-70",
+     69720243.30914307
+    ],
+    [
+     "PAD",
+     62343811.45550537
+    ],
+    [
+     "CF",
+     39504718.28100586
+    ],
+    [
+     "AR-43",
+     22857840.161743164
+    ],
+    [
+     "I-2",
+     21440710.879211426
+    ]
+   ],
+   "sr": {
+    "wkid": 2223,
+    "latestWkid": 2223
+   }
+  },
+  "chinovalley": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "SR-2",
+     700422177.9187012
+    ],
+    [
+     "STATE",
+     212556160.1864624
+    ],
+    [
+     "SR-1",
+     137513115.13562012
+    ],
+    [
+     "AR-5",
+     126219944.65917969
+    ],
+    [
+     "AR-4",
+     121654472.16418457
+    ],
+    [
+     "CL",
+     104087967.08258057
+    ]
+   ],
+   "sr": {
+    "wkid": 2223,
+    "latestWkid": 2223
+   }
+  },
+  "sedona": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "NF",
+     247390086.44801766
+    ],
+    [
+     "RS-70",
+     160997933.8571167
+    ],
+    [
+     "RS-10",
+     58710257.962432146
+    ],
+    [
+     "RS-18",
+     48015325.55039716
+    ],
+    [
+     "RS-35",
+     42117292.35418701
+    ],
+    [
+     "PD",
+     32272243.12261963
+    ]
+   ],
+   "sr": {
+    "wkid": 2223,
+    "latestWkid": 2223
+   }
+  },
+  "campverde": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "RR-2A",
+     685191782.8409181
+    ],
+    [
+     "R1L-35",
+     113033599.89099121
+    ],
+    [
+     "R1L-70",
+     88984362.1260376
+    ],
+    [
+     "YAV_APACHE",
+     73681219.44573975
+    ],
+    [
+     "ROW",
+     63164533.40384508
+    ],
+    [
+     "R1L-175",
+     31328034.457580566
+    ]
+   ],
+   "sr": {
+    "wkid": 2223,
+    "latestWkid": 2223
+   }
+  },
+  "clarkdale": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "RS3",
+     81287316.33197021
+    ],
+    [
+     "PAD",
+     55176161.91876221
+    ],
+    [
+     "R1",
+     53226568.75579834
+    ],
+    [
+     "R1-L",
+     37145672.42462158
+    ],
+    [
+     "I",
+     22740914.404296875
+    ],
+    [
+     "C",
+     12355092.3649292
+    ]
+   ],
+   "sr": {
+    "wkid": 2223,
+    "latestWkid": 2223
+   }
+  },
+  "jerome": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "AR",
+     16200542.619384766
+    ],
+    [
+     "R1-5",
+     1725563.4287719727
+    ],
+    [
+     "ROW",
+     1173297.1530761719
+    ],
+    [
+     "R1-10",
+     1166120.8036499023
+    ],
+    [
+     "C-1",
+     764839.1651611328
+    ],
+    [
+     "CITY",
+     580715.0042114258
+    ]
+   ],
+   "sr": {
+    "wkid": 2223,
+    "latestWkid": 2223
+   }
+  },
+  "dewey": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "R1-70",
+     208154826.95132676
+    ],
+    [
+     "R1L-70",
+     183191208.02464128
+    ],
+    [
+     "R1L-25",
+     24876942.262004882
+    ],
+    [
+     "ROW",
+     23257163.04248169
+    ],
+    [
+     "R1-35",
+     16656440.293959863
+    ],
+    [
+     "M2-1",
+     13583120.096557617
+    ]
+   ],
+   "sr": {
+    "wkid": 2223,
+    "latestWkid": 2223
+   }
+  },
+  "wickenburg": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "R1-35",
+     366308121.7033081
+    ],
+    [
+     "R1-6 PAD",
+     94563876.86141968
+    ],
+    [
+     "R1-87",
+     44791979.291264534
+    ],
+    [
+     "R1-12",
+     27914916.63168335
+    ],
+    [
+     "R1-6",
+     26086997.753439426
+    ],
+    [
+     "R1-5A",
+     24414577.51904297
+    ]
+   ],
+   "sr": {
+    "wkid": 2223,
+    "latestWkid": 2223
+   }
+  },
+  "yavapai_co": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "RCU-2A",
+     204853798478.1485
+    ],
+    [
+     "INC",
+     8387681464.715454
+    ],
+    [
+     "RCU-10A",
+     4269250968.9716187
+    ],
+    [
+     "R1L-175",
+     1851934510.8193252
+    ],
+    [
+     "R1L-70",
+     1540664293.7094088
+    ],
+    [
+     "ROW",
+     1216754636.1792908
+    ]
+   ],
+   "sr": {
+    "wkid": 2223,
+    "latestWkid": 2223
+   }
+  },
+  "coconino_co": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "G",
+     56994510060.22429
+    ],
+    [
+     "OS",
+     2408541430.453045
+    ],
+    [
+     "AR",
+     1026797290.3650556
+    ],
+    [
+     "AR-5",
+     718514954.7490525
+    ],
+    [
+     "AR-2 1/2",
+     473834921.8027703
+    ],
+    [
+     "PRD",
+     119337639.37648581
+    ]
+   ],
+   "sr": {
+    "wkid": 2223,
+    "latestWkid": 2223
+   }
+  },
+  "navajo_co": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     14,
+     0.44363469908027947
+    ],
+    [
+     1,
+     0.2637559280623094
+    ],
+    [
+     2,
+     0.0931540498575032
+    ],
+    [
+     5,
+     0.03362991079688982
+    ],
+    [
+     7,
+     0.005671175618772395
+    ],
+    [
+     13,
+     0.002332581892514933
+    ]
+   ],
+   "sr": {
+    "wkid": 4269,
+    "latestWkid": 4269
+   }
+  },
+  "cochise_co": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "RU-4",
+     160422390432.26437
+    ],
+    [
+     "SIERRA VISTA",
+     4255445911.829143
+    ],
+    [
+     "R-36",
+     2894015162.5771103
+    ],
+    [
+     "BENSON",
+     1153377878.2981005
+    ],
+    [
+     "SR-43",
+     763819072.7899332
+    ],
+    [
+     "RU-10",
+     612188942.4711065
+    ]
+   ],
+   "sr": {
+    "wkt": "PROJCS[\"Cochise County\",GEOGCS[\"GCS_North_American_1983\",DATUM[\"D_North_American_1983\",SPHEROID[\"GRS_1980\",6378137.0,298.257222101]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"False_Easting\",240000.0],PARAMETER[\"False_Northing\",0.0],PARAMETER[\"Central_Meridian\",-109.75],PARAMETER[\"Scale_Factor\",1.000195],PARAMETER[\"Latitude_Of_Origin\",31.31666666666667],UNIT[\"Foot\",0.3048]]",
+    "wkt2": "PROJCS[\"Cochise County\",GEOGCS[\"GCS_North_American_1983\",DATUM[\"D_North_American_1983\",SPHEROID[\"GRS_1980\",6378137.0,298.257222101]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"False_Easting\",240000.0],PARAMETER[\"False_Northing\",0.0],PARAMETER[\"Central_Meridian\",-109.75],PARAMETER[\"Scale_Factor\",1.000195],PARAMETER[\"Latitude_Of_Origin\",31.31666666666667],UNIT[\"Foot\",0.3048]]"
+   }
+  },
+  "nogales": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "R2",
+     20496848.837662697
+    ],
+    [
+     "LI",
+     13898025.09690237
+    ],
+    [
+     "R3",
+     10305550.837757707
+    ],
+    [
+     "R1",
+     8846361.26953125
+    ],
+    [
+     "MFR",
+     6576173.862831131
+    ],
+    [
+     "GC",
+     5604791.958091676
+    ]
+   ],
+   "sr": {
+    "wkid": 102100,
+    "latestWkid": 3857
+   }
+  },
+  "page": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "POS",
+     172710932.77661133
+    ],
+    [
+     "PQP",
+     48024208.95288086
+    ],
+    [
+     "UNDV",
+     45492019.90124512
+    ],
+    [
+     "C-2",
+     25614152.60876465
+    ],
+    [
+     "\"",
+     24265427.39501953
+    ],
+    [
+     "R-2",
+     15068977.865722656
+    ]
+   ],
+   "sr": {
+    "wkid": 2223,
+    "latestWkid": 2223
+   }
+  },
+  "winslow": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "INDUSTRIAL",
+     21142147.84765625
+    ],
+    [
+     "AGRICULTURAL RESIDENTIAL",
+     13285597.1640625
+    ],
+    [
+     "COMMERCIAL",
+     3983398.4140625
+    ],
+    [
+     "SINGLE-FAMILY RESIDENTIAL (7,000 SF MINIMUM)",
+     3300041.76953125
+    ],
+    [
+     "COMMERCIAL- ROUTE 66 OVERLAY",
+     2278239.8984375
+    ],
+    [
+     "MULTI-FAMILY RESIDENTIAL",
+     1298028.9609375
+    ]
+   ],
+   "sr": {
+    "wkid": 102100,
+    "latestWkid": 3857
+   }
+  },
+  "yuma": {
+   "fields": [
+    "Shape__Area"
+   ],
+   "Shape__Area": [
+    [
+     "MR",
+     1794566566.8608248
+    ],
+    [
+     "AG",
+     638675762.5907918
+    ],
+    [
+     "R-1-6",
+     200288181.71775892
+    ],
+    [
+     "L-I",
+     102703564.88654579
+    ],
+    [
+     "B-2",
+     86647500.2348549
+    ],
+    [
+     "H-I",
+     61314706.36990077
+    ]
+   ],
+   "sr": {
+    "wkid": 2224,
+    "latestWkid": 2224
+   }
+  }
+ },
+ "lists": {
+  "https://gis.tucsonaz.gov/public/rest/services/PublicMaps/Zoning/MapServer": [
+   [
+    0,
+    "AEZ"
+   ],
+   [
+    1,
+    "AEZ_HZ"
+   ],
+   [
+    2,
+    "AEZ_LU"
+   ],
+   [
+    3,
+    "AEZ_LANDUSE"
+   ],
+   [
+    4,
+    "AEZ_NOISE"
+   ],
+   [
+    5,
+    "AIRBOUND"
+   ],
+   [
+    6,
+    "AREA_ZONE_VIEW"
+   ],
+   [
+    7,
+    "AVI_ESMT"
+   ],
+   [
+    8,
+    "CITYLIMITS_10101953"
+   ],
+   [
+    9,
+    "CM_ENTERTAINMENTDISTRICT"
+   ],
+   [
+    10,
+    "CM_GEDD"
+   ],
+   [
+    11,
+    "DMADC"
+   ],
+   [
+    12,
+    "DM_AICUZ"
+   ],
+   [
+    13,
+    "DM_NCD"
+   ],
+   [
+    14,
+    "DMAFBVIC"
+   ],
+   [
+    15,
+    "ERZPROP2"
+   ],
+   [
+    16,
+    "HCD_MSRATTRI"
+   ],
+   [
+    17,
+    "HCD_MSRINTER"
+   ],
+   [
+    18,
+    "MAJSTRRTES"
+   ],
+   [
+    20,
+    "PDSD_AEZ_HZ_BND"
+   ],
+   [
+    21,
+    "PDSD_ERZ"
+   ],
+   [
+    22,
+    "PDSD_HDZ"
+   ],
+   [
+    46,
+    "PDSD_IID_UOD"
+   ],
+   [
+    23,
+    "PROP29"
+   ],
+   [
+    24,
+    "STMSSR"
+   ],
+   [
+    25,
+    "WASH_CI"
+   ],
+   [
+    26,
+    "WASH_ERZ"
+   ],
+   [
+    27,
+    "WASH_ERZ_PROPOSED"
+   ],
+   [
+    28,
+    "WASH_ERZ_REGULATORY"
+   ],
+   [
+    29,
+    "WASH_ORD"
+   ],
+   [
+    30,
+    "WASHERZ"
+   ],
+   [
+    31,
+    "ZONE_ALL"
+   ],
+   [
+    32,
+    "ZONE_COT"
+   ],
+   [
+    35,
+    "ZONE_DIM_LINE"
+   ],
+   [
+    36,
+    "ZONE_MAR"
+   ],
+   [
+    37,
+    "ZONE_OCZ"
+   ],
+   [
+    38,
+    "ZONE_OV"
+   ],
+   [
+    39,
+    "ZONE_HPZ"
+   ],
+   [
+    40,
+    "ZONE_NPZ"
+   ],
+   [
+    41,
+    "ZONE_URBAN"
+   ],
+   [
+    42,
+    "ZONE_SAH"
+   ],
+   [
+    43,
+    "ZONECNTY"
+   ],
+   [
+    44,
+    "ZONESTUC"
+   ],
+   [
+    48,
+    "ZONE_OVERLAY"
+   ]
+  ],
+  "https://gis.tucsonaz.gov/public/rest/services/PDSD/pdsdMain_General5/MapServer": [
+   [
+    0,
+    "Addressing"
+   ],
+   [
+    1,
+    "Addresses Numbers"
+   ],
+   [
+    2,
+    "Address Ranges"
+   ],
+   [
+    3,
+    "Development Plans and Subdivision"
+   ],
+   [
+    4,
+    "Development Plans"
+   ],
+   [
+    5,
+    "Subdivisions"
+   ],
+   [
+    6,
+    "Cert of Occupancy (2005 - current)"
+   ],
+   [
+    7,
+    "Cert of Occupancy (2015)"
+   ],
+   [
+    8,
+    "Cert of Occupancy (2014)"
+   ],
+   [
+    9,
+    "Cert of Occupancy (2013)"
+   ],
+   [
+    10,
+    "Cert of Occupancy (2012)"
+   ],
+   [
+    11,
+    "Cert of Occupancy (2011)"
+   ],
+   [
+    12,
+    "Cert of Occupancy (2010)"
+   ],
+   [
+    13,
+    "Cert of Occupancy (2009)"
+   ],
+   [
+    14,
+    "Cert of Occupancy (2008)"
+   ],
+   [
+    15,
+    "Cert of Occupancy (2007)"
+   ],
+   [
+    16,
+    "Cert of Occupancy (2006)"
+   ],
+   [
+    17,
+    "Cert of Occupancy (2005)"
+   ],
+   [
+    18,
+    "Downtown"
+   ],
+   [
+    19,
+    "Central Business District"
+   ],
+   [
+    20,
+    "Downtown Financial Incentive District"
+   ],
+   [
+    21,
+    "Downtown Links - Barraza Aviation"
+   ],
+   [
+    22,
+    "Downtown Parking District"
+   ],
+   [
+    23,
+    "Infill Incentive"
+   ],
+   [
+    24,
+    "Infill Incentive - Core"
+   ],
+   [
+    25,
+    "Infill Incentive - Downtown Links"
+   ],
+   [
+    26,
+    "Infill Incentive - Greater"
+   ],
+   [
+    27,
+    "Rio Nuevo & Downtown Zone"
+   ],
+   [
+    28,
+    "Historic Preservation"
+   ],
+   [
+    29,
+    "Individual Designations"
+   ],
+   [
+    30,
+    "City Individual Designations"
+   ],
+   [
+    31,
+    "County Individual Designations"
+   ],
+   [
+    32,
+    "Historic Properties"
+   ],
+   [
+    33,
+    "Properties"
+   ],
+   [
+    35,
+    "National Register Districts"
+   ],
+   [
+    36,
+    "Districts and Zones"
+   ],
+   [
+    37,
+    "City of Tucson Historic Zones"
+   ],
+   [
+    38,
+    "Historic Preservation Zone - COT"
+   ],
+   [
+    39,
+    "Neighborhood Preservation Zone - COT"
+   ],
+   [
+    40,
+    "County National Register Districts"
+   ],
+   [
+    41,
+    "Archaeological Sensitivity Zones"
+   ],
+   [
+    42,
+    "Hydrants"
+   ],
+   [
+    43,
+    "Incorporated Jursidictions"
+   ],
+   [
+    44,
+    "Liquor Licenses (active & pending)"
+   ],
+   [
+    45,
+    "Liquor Licenses (inactive & terminated)"
+   ],
+   [
+    46,
+    "Neighborhood Associations"
+   ],
+   [
+    47,
+    "Permits (in progress)"
+   ],
+   [
+    48,
+    "Commercial Permits"
+   ],
+   [
+    49,
+    "Residential Permits"
+   ],
+   [
+    50,
+    "Sign Permits"
+   ],
+   [
+    51,
+    "A-Frame"
+   ],
+   [
+    52,
+    "Balloon"
+   ],
+   [
+    53,
+    "Banner"
+   ],
+   [
+    54,
+    "Pennant"
+   ],
+   [
+    55,
+    "SIGN"
+   ],
+   [
+    56,
+    "Peddler Permits"
+   ],
+   [
+    57,
+    "Grading Permits"
+   ],
+   [
+    58,
+    "Demolition Permits"
+   ],
+   [
+    59,
+    "Rio Nuevo Multipurpose Facilities District"
+   ],
+   [
+    60,
+    "Schools"
+   ],
+   [
+    61,
+    "Schools"
+   ],
+   [
+    62,
+    "High School Attendance Areas"
+   ],
+   [
+    63,
+    "Middle School Attendance Areas"
+   ],
+   [
+    64,
+    "Elementary School Attendance Areas"
+   ],
+   [
+    65,
+    "Signs (finaled permits)"
+   ],
+   [
+    66,
+    "A-Frame"
+   ],
+   [
+    67,
+    "In ROW"
+   ],
+   [
+    68,
+    "Not in ROW"
+   ],
+   [
+    69,
+    "Balloon"
+   ],
+   [
+    70,
+    "Banner"
+   ],
+   [
+    71,
+    "Pennant"
+   ],
+   [
+    72,
+    "SIGN"
+   ],
+   [
+    73,
+    "Street Car"
+   ],
+   [
+    74,
+    "Street Car Stops"
+   ],
+   [
+    75,
+    "Street Car Route"
+   ],
+   [
+    76,
+    "Street Center Lines"
+   ],
+   [
+    77,
+    "Street Labels"
+   ],
+   [
+    78,
+    "Street Center Lines"
+   ],
+   [
+    79,
+    "T/R/S"
+   ],
+   [
+    80,
+    "Quarter Section"
+   ],
+   [
+    81,
+    "Township/Range/Section"
+   ],
+   [
+    82,
+    "Township/Range"
+   ],
+   [
+    83,
+    "Transportation"
+   ],
+   [
+    84,
+    "Bike Routes"
+   ],
+   [
+    85,
+    "Bus Stops"
+   ],
+   [
+    86,
+    "Bus Routes"
+   ],
+   [
+    87,
+    "Sun Tran Bus Routes"
+   ],
+   [
+    88,
+    "Express Bus Routes"
+   ],
+   [
+    89,
+    "Sun Shuttle"
+   ],
+   [
+    90,
+    "Railroads"
+   ],
+   [
+    91,
+    "Secondary Emergency Routes"
+   ],
+   [
+    92,
+    "Traffic Signals"
+   ],
+   [
+    93,
+    "Trails"
+   ],
+   [
+    94,
+    "Violations"
+   ],
+   [
+    95,
+    "Ward Boundaries"
+   ],
+   [
+    96,
+    "Washes"
+   ],
+   [
+    97,
+    "Zip Codes"
+   ],
+   [
+    98,
+    "Zoning Related"
+   ],
+   [
+    99,
+    "Annexations"
+   ],
+   [
+    100,
+    "Board of Adjustment"
+   ],
+   [
+    101,
+    "Special Exceptions"
+   ],
+   [
+    102,
+    "CELL TOWER, in progress"
+   ],
+   [
+    103,
+    "CELL TOWER, approved"
+   ],
+   [
+    104,
+    "CELL TOWER, closed"
+   ],
+   [
+    105,
+    "OTHER, in progress"
+   ],
+   [
+    106,
+    "OTHER, approved"
+   ],
+   [
+    107,
+    "OTHER, closed"
+   ],
+   [
+    108,
+    "City Limits - October 10, 1953"
+   ],
+   [
+    109,
+    "Impact Fee Areas"
+   ],
+   [
+    110,
+    "Rezonings (1970 - current)"
+   ],
+   [
+    111,
+    "In Process"
+   ],
+   [
+    112,
+    "Applied"
+   ],
+   [
+    113,
+    "Accepted"
+   ],
+   [
+    114,
+    "Zoning Examiner Recommendation"
+   ],
+   [
+    115,
+    "Authorized"
+   ],
+   [
+    116,
+    "Ordinanced"
+   ],
+   [
+    117,
+    "Effectuated"
+   ],
+   [
+    118,
+    "Closed, not effectuated"
+   ],
+   [
+    119,
+    "Closed"
+   ],
+   [
+    120,
+    "Denied"
+   ],
+   [
+    121,
+    "Expired"
+   ],
+   [
+    122,
+    "Rejected"
+   ],
+   [
+    123,
+    "Withdrawn"
+   ],
+   [
+    124,
+    "TAA Managed Property"
+   ],
+   [
+    125,
+    "Zoning - Overlays"
+   ],
+   [
+    126,
+    "Environmental Resource Zone (ERZ)"
+   ],
+   [
+    127,
+    "Hillside Development Zone (HDZ)"
+   ],
+   [
+    128,
+    "Historic Preservation (H)"
+   ],
+   [
+    129,
+    "Neighborhood Preservation (NP)"
+   ],
+   [
+    130,
+    "Urban Overlay (UOD)"
+   ],
+   [
+    131,
+    "Zoning - City of Tucson"
+   ],
+   [
+    132,
+    "Zoning -  link to static maps"
+   ],
+   [
+    133,
+    "Parcel Labels"
+   ],
+   [
+    134,
+    "Parcels for Aerials"
+   ],
+   [
+    135,
+    "Parcels for Streets"
+   ]
+  ],
+  "https://maps.phoenix.gov/pub/rest/services/Public/Planning_Permit/MapServer": [
+   [
+    0,
+    "Plan Review"
+   ],
+   [
+    1,
+    "Permits"
+   ],
+   [
+    2,
+    "Proposed Zoning"
+   ],
+   [
+    3,
+    "Approved Zoning"
+   ],
+   [
+    4,
+    "Zoning Adjustments"
+   ],
+   [
+    5,
+    "GPA"
+   ],
+   [
+    6,
+    "Historic Properties"
+   ],
+   [
+    7,
+    "General Plan"
+   ],
+   [
+    8,
+    "Planning Overlays"
+   ],
+   [
+    9,
+    "Zoning"
+   ],
+   [
+    10,
+    "Village Boundaries"
+   ]
+  ]
+ }
+}
