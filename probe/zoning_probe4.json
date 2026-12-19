@@ -1,0 +1,829 @@
+{
+ "phoenix": {
+  "pt": [
+   33.50781043890153,
+   -112.05153236952847
+  ],
+  "tile_n": 337,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "https://mochimunching.github.io",
+  "kb": 128,
+  "props": {
+   "ZONING": "C-2",
+   "GEN_ZONE": "Commercial",
+   "LABEL1": "C-2*"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "ZONING": "C-2",
+   "LABEL1": "C-2",
+   "GEN_ZONE": "Commercial"
+  },
+  "pt_cors": "https://mochimunching.github.io"
+ },
+ "pima": {
+  "pt": [
+   32.320832855488106,
+   -111.04259703631143
+  ],
+  "tile_n": 376,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "https://mochimunching.github.io",
+  "kb": 814,
+  "props": {
+   "ZONE": "CR-4",
+   "ZONING": "CR-4 PC"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "ZONE": "",
+   "ZONING": " TUC"
+  },
+  "pt_cors": "https://mochimunching.github.io"
+ },
+ "maricopa_co": {
+  "pt": [
+   33.42205543835971,
+   -111.62440518827474
+  ],
+  "tile_n": 394,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "https://mochimunching.github.io",
+  "kb": 118,
+  "props": {
+   "ZONE": "R1-6"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "ZONE": "C-1"
+  },
+  "pt_cors": "https://mochimunching.github.io"
+ },
+ "mesa": {
+  "pt": [
+   33.34638759100296,
+   -111.59906459680627
+  ],
+  "tile_n": 369,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 129,
+  "props": {
+   "Zoning": "PC",
+   "Description": "PC - Planned Community"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "Zoning": "RS-6",
+   "Description": "RS-6 - Single Residence 6"
+  },
+  "pt_cors": "*"
+ },
+ "gilbert": {
+  "pt": [
+   33.30383968154505,
+   -111.7343592986463
+  ],
+  "tile_n": 164,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 59,
+  "props": {
+   "ZCODE": "SF-8",
+   "Description": "Single Family Residential   (8,000 sq.ft. per D.U.)"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "ZCODE": "MF/L",
+   "Description": "Multi Family/Low Density"
+  },
+  "pt_cors": "*"
+ },
+ "tempe": {
+  "pt": [
+   33.42040583300334,
+   -111.92492935005744
+  ],
+  "tile_n": 682,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 240,
+  "props": {
+   "ZoningCode": "R1-6",
+   "ZoningDescription": "Single-Family Residential"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "ZoningCode": "CSS",
+   "ZoningDescription": "Commercial Shopping and Services"
+  },
+  "pt_cors": "*"
+ },
+ "scottsdale": {
+  "pt": [
+   33.79766899003752,
+   -111.9112945948041
+  ],
+  "tile_n": 0,
+  "tile_err": {
+   "code": 400,
+   "message": "Failed to execute query.",
+   "details": []
+  },
+  "exceeded": null,
+  "cors": "https://mochimunching.github.io",
+  "kb": 0,
+  "props": null,
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "full_zoning": "R1-18 PCD ESL"
+  },
+  "pt_cors": "https://mochimunching.github.io"
+ },
+ "glendale": {
+  "pt": [
+   33.53615971371341,
+   -112.24817433272882
+  ],
+  "tile_n": 99,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 35,
+  "props": {
+   "BASE_ZONE": "R1-7",
+   "ZONING": "R1-7 PRD * Z-01-20, Z-02-18"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "BASE_ZONE": "R1-7",
+   "ZONING": "R1-7 PRD * ZON03-14"
+  },
+  "pt_cors": "*"
+ },
+ "peoria": {
+  "pt": [
+   33.557275243541675,
+   -112.26597240159005
+  ],
+  "tile_n": 123,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "https://mochimunching.github.io",
+  "kb": 36,
+  "props": {
+   "ZONE_CODE": "C-2"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "ZONE_CODE": "R1-8"
+  },
+  "pt_cors": "https://mochimunching.github.io"
+ },
+ "surprise": {
+  "pt": [
+   33.660056981189506,
+   -112.41172620128934
+  ],
+  "tile_n": 34,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 23,
+  "props": {
+   "SUDC_ZONING_DISTRICT": "CR",
+   "LANDUSE_DESCRIP": "Regional Commercial",
+   "UNDERLYING_ZONING": null
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "SUDC_ZONING_DISTRICT": "PAD",
+   "UNDERLYING_ZONING": "R1-5",
+   "LANDUSE_DESCRIP": "Residential Low Density"
+  },
+  "pt_cors": "*"
+ },
+ "buckeye": {
+  "pt": [
+   33.35937240786324,
+   -112.50688158213579
+  ],
+  "tile_n": 111,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 32,
+  "props": {
+   "ZoningDistrictCode": "RR",
+   "ZoningDistrict": "Rural Residential"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "ZoningDistrict": "Rural Residential",
+   "ZoningDistrictCode": "RR"
+  },
+  "pt_cors": "*"
+ },
+ "avondale": {
+  "pt": [
+   33.465664525801785,
+   -112.28279147461367
+  ],
+  "tile_n": 103,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 30,
+  "props": {
+   "ZONETYPE": "PAD",
+   "ZONEDIST": "PAD"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "ZONETYPE": "C-0",
+   "ZONEDIST": "COM"
+  },
+  "pt_cors": "*"
+ },
+ "queencreek": {
+  "pt": [
+   33.255317620502765,
+   -111.63252056675087
+  ],
+  "tile_n": 212,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 162,
+  "props": {
+   "ZONING": "PRC",
+   "ZONEDESC": "Parks, Recreation and Conservation"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "ZONING": "EMP-B",
+   "ZONEDESC": "Employment B"
+  },
+  "pt_cors": "*"
+ },
+ "fountainhills": {
+  "pt": [
+   33.59970752627995,
+   -111.71483905684437
+  ],
+  "tile_n": 26,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 131,
+  "props": {
+   "Label": "TCCD: Town Center Commercial",
+   "citydescri": "TOWN CENTER COMMERCIAL ZONING DISTRICT"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "citydescri": "TOWN CENTER COMMERCIAL ZONING DISTRICT",
+   "Label": "TCCD: Town Center Commercial"
+  },
+  "pt_cors": "*"
+ },
+ "guadalupe": {
+  "pt": [
+   33.36017489347238,
+   -111.96835245807567
+  ],
+  "tile_n": 1505,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 316,
+  "props": {
+   "ZONING": "R1-9"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "ZONING": "C-E"
+  },
+  "pt_cors": "*"
+ },
+ "carefree": {
+  "pt": [
+   33.79933983659196,
+   -111.942140496571
+  ],
+  "tile_n": 7,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 59,
+  "props": {
+   "Zoning": ""
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "Zoning": ""
+  },
+  "pt_cors": "*"
+ },
+ "casagrande": {
+  "pt": [
+   32.88355063814869,
+   -111.70894464205819
+  ],
+  "tile_n": 5,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "https://mochimunching.github.io",
+  "kb": 72,
+  "props": {
+   "Zoning": "CO"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "Zoning": "CO"
+  },
+  "pt_cors": "https://mochimunching.github.io"
+ },
+ "eloy": {
+  "pt": [
+   32.80119492293041,
+   -111.67777885183291
+  ],
+  "tile_n": 77,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 29,
+  "props": {
+   "Zoning": "R1-6",
+   "ShortDescription": "R1-6 Single Family Residential (6,000 sq.ft.)"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "Zoning": "R1-43",
+   "ShortDescription": "R1-43 Estate Residential (43,560 sq. ft.)"
+  },
+  "pt_cors": "*"
+ },
+ "coolidge": {
+  "pt": [
+   32.943343760018486,
+   -111.524344974068
+  ],
+  "tile_n": 21,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 7,
+  "props": {
+   "ZONING": 11
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "ZONING": 11
+  },
+  "pt_cors": "*"
+ },
+ "flagstaff": {
+  "pt": [
+   35.165010857711025,
+   -111.6569433348455
+  ],
+  "tile_n": 92,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 40,
+  "props": {
+   "REGULATIONCLASSIFICATION": "HR",
+   "REGULATIONDESCRIPTION": "High Density Residential"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "REGULATIONCLASSIFICATION": null,
+   "REGULATIONDESCRIPTION": null
+  },
+  "pt_cors": "*"
+ },
+ "kingman": {
+  "pt": [
+   35.22887523385103,
+   -113.99493265304066
+  ],
+  "tile_n": 572,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "https://mochimunching.github.io",
+  "kb": 170,
+  "props": {
+   "ZONECLASS": "I-1-PDZ",
+   "ZONEDESC": "Light Industry: Planned Development Zone"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "ZONECLASS": "I-1-PDZ",
+   "ZONEDESC": "Light Industry: Planned Development Zone"
+  },
+  "pt_cors": "https://mochimunching.github.io"
+ },
+ "prescott": {
+  "pt": [
+   34.55175033347649,
+   -112.42502703040545
+  ],
+  "tile_n": 40,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 21,
+  "props": {
+   "ZONING": "SF-12"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "ZONING": "SF-35"
+  },
+  "pt_cors": "*"
+ },
+ "prescottvalley": {
+  "pt": [
+   34.67112020974379,
+   -112.32755529756832
+  ],
+  "tile_n": 10,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 4,
+  "props": {
+   "ZONING": "RM",
+   "ZONECAT": "Residential (Single Family Mixed Housing)"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "ZONING": "PL",
+   "ZONECAT": "Public Lands"
+  },
+  "pt_cors": "*"
+ },
+ "cottonwood": {
+  "pt": [
+   34.79205685147394,
+   -111.95399442101962
+  ],
+  "tile_n": 1,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 0,
+  "props": {
+   "ZONE": "NF",
+   "ZONE_desc": "Natural Features & Open Space"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "ZONE_desc": "Natural Features & Open Space",
+   "ZONE": "NF"
+  },
+  "pt_cors": "*"
+ },
+ "chinovalley": {
+  "pt": [
+   34.78969271939465,
+   -112.44761307396688
+  ],
+  "tile_n": 440,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 99,
+  "props": {
+   "zoning": "SR-1"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "zoning": "AR-5"
+  },
+  "pt_cors": "*"
+ },
+ "sedona": {
+  "pt": [
+   34.87697199365147,
+   -111.7640644201124
+  ],
+  "tile_n": 163,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 61,
+  "props": {
+   "ZONING": "CF"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "ZONING": "RS-10"
+  },
+  "pt_cors": "*"
+ },
+ "campverde": {
+  "pt": [
+   34.56336000028955,
+   -111.8503447711975
+  ],
+  "tile_n": 129,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 125,
+  "props": {
+   "ZONE_VALUE": "C2"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "ZONE_VALUE": "R1-35"
+  },
+  "pt_cors": "*"
+ },
+ "clarkdale": {
+  "pt": [
+   34.72140593449661,
+   -112.06211976560822
+  ],
+  "tile_n": 3,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 4,
+  "props": {
+   "ZONING": "RS3"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "ZONING": "RS3"
+  },
+  "pt_cors": "*"
+ },
+ "jerome": {
+  "pt": [
+   34.752724471382116,
+   -112.11493757429587
+  ],
+  "tile_n": 76,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 29,
+  "props": {
+   "ZONING": "ROW"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "ZONING": "ROW"
+  },
+  "pt_cors": "*"
+ },
+ "dewey": {
+  "pt": [
+   34.500514715417204,
+   -112.2390465980981
+  ],
+  "tile_n": 86,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 51,
+  "props": {
+   "FULLZONE": "R1-12"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "FULLZONE": "C1-1"
+  },
+  "pt_cors": "*"
+ },
+ "wickenburg": {
+  "pt": [
+   33.96723304200786,
+   -112.79546706958119
+  ],
+  "tile_n": 84,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 43,
+  "props": {
+   "CODE": "RM-1-CU",
+   "Description": "Multiple Family Residential - Conditional Use"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "CODE": "R1-35",
+   "Description": "Single-Family Residential"
+  },
+  "pt_cors": "*"
+ },
+ "yavapai_co": {
+  "pt": [
+   34.06028495955098,
+   -112.1472893960706
+  ],
+  "tile_n": 139,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 144,
+  "props": {
+   "ZONING": "R1L-18"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "ZONING": "C1"
+  },
+  "pt_cors": "*"
+ },
+ "coconino_co": {
+  "pt": [
+   34.50380430508082,
+   -111.18105924101344
+  ],
+  "tile_n": 1,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 0,
+  "props": {
+   "ZONINGCODE": "G",
+   "ZONINGDESCRIPTION": "General-10AC min."
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "ZONINGCODE": "G",
+   "ZONINGDESCRIPTION": "General-10AC min."
+  },
+  "pt_cors": "*"
+ },
+ "navajo_co": {
+  "pt": [
+   34.19367374026524,
+   -110.01026110416393
+  ],
+  "tile_n": 204,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 60,
+  "props": {
+   "Zone": 8
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "Zone": 1
+  },
+  "pt_cors": "*"
+ },
+ "cochise_co": {
+  "pt": [
+   32.41446874895306,
+   -109.93157002385553
+  ],
+  "tile_n": 5,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 57,
+  "props": {
+   "zoning": "R-36",
+   "type_zoning": "RESIDENTIAL"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "zoning": "R-36",
+   "type_zoning": "RESIDENTIAL"
+  },
+  "pt_cors": "*"
+ },
+ "nogales": {
+  "pt": [
+   31.34580910593678,
+   -110.946567220902
+  ],
+  "tile_n": 106,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 50,
+  "props": {
+   "ZoningDistrict": "GC",
+   "ZoningDescription": "General Commerical"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "ZoningDistrict": "GC",
+   "ZoningDescription": "General Commerical"
+  },
+  "pt_cors": "*"
+ },
+ "page": {
+  "pt": [
+   36.923392377961285,
+   -111.44988044339537
+  ],
+  "tile_n": 48,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 49,
+  "props": {
+   "Zoning": "C-2",
+   "ZoningCode": "Community Commercial"
+  },
+  "has_id": false,
+  "pt_n": 0,
+  "pt_attr": {},
+  "pt_cors": "*"
+ },
+ "winslow": {
+  "pt": [
+   35.0305638685808,
+   -110.6987921766744
+  ],
+  "tile_n": 25,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 15,
+  "props": {
+   "ZONING": "TWO-FAMILY RESIDENTIAL"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "ZONING": "TWO-FAMILY RESIDENTIAL"
+  },
+  "pt_cors": "*"
+ },
+ "yuma": {
+  "pt": [
+   32.71333228897503,
+   -114.68272244922984
+  ],
+  "tile_n": 222,
+  "tile_err": null,
+  "exceeded": null,
+  "cors": "*",
+  "kb": 63,
+  "props": {
+   "Zoning_Code": "R-1-12",
+   "Zoning_District": "Low Density Residential (12000 sq. ft. min.)"
+  },
+  "has_id": false,
+  "pt_n": 1,
+  "pt_attr": {
+   "Zoning_Code": "AG",
+   "Zoning_District": "Agriculture District"
+  },
+  "pt_cors": "*"
+ }
+}
