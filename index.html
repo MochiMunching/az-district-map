@@ -283,7 +283,7 @@ body.hcmap .mc,body.hcmap .clbl,body.hcmap .dlbl{font-weight:800!important;text-
 .lgdesc{font-size:12px;margin-top:6px;display:block}
 .colitems{padding-left:22px}.colitem{margin:6px 0}.colitem.off{opacity:.5}.colrow{display:flex;gap:6px;align-items:center}.colname{flex:1;min-width:0}.colitem textarea{width:100%;font:inherit;font-size:13px;margin-top:3px}.pbtn.sm{padding:2px 8px;min-height:0}
 #walkPrint{display:none}@media print{body.printwalk .leaflet-dist-pane,body.printwalk .leaflet-trib-pane{opacity:.25}body.printwalk header,body.printwalk #panel,body.printwalk #dtdock,body.printwalk #legend,body.printwalk .leaflet-control-container,body.printwalk #sheetH,body.printwalk .cmpwrap,body.printwalk #embedCard{display:none!important}body.printwalk main{display:block!important;height:auto!important}body.printwalk .mapwrap{height:13cm!important;width:100%!important}body.printwalk #walkPrint{display:block}.walkt{width:100%;border-collapse:collapse}.walkt td,.walkt th{border:1px solid #999;padding:4px 6px;text-align:left}.walkt td:nth-child(3){width:45%}}
-.zcase{border-top:1px solid var(--line);padding-top:4px;margin-top:4px}.zcase p{font-size:12.5px}
+.zcase{border-top:1px solid var(--line);padding-top:4px;margin-top:4px}.zbars{display:grid;gap:4px}.zbr{display:grid;grid-template-columns:minmax(110px,34%) 1fr auto;gap:8px;align-items:center;font-size:12.5px}.zbt{height:10px;background:var(--line);border-radius:4px;overflow:hidden;display:block}.zbt span{display:block;height:100%;border-radius:0 4px 4px 0}.zbv{font-variant-numeric:tabular-nums;color:var(--mut,inherit)}.zcase p{font-size:12.5px}
 .zhead{display:flex;align-items:center;gap:6px;font-size:14px}.zsw{display:inline-block;width:12px;height:12px;border-radius:3px;flex:none;box-shadow:0 0 0 1px #0003}.zcard p{font-size:12.5px}.zpop{max-width:300px}.zpop p{font-size:12.5px}
 .npbar{position:absolute;z-index:1000;top:10px;left:50%;transform:translateX(-50%);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;box-shadow:0 2px 10px #0003;max-width:calc(100% - 120px)}.npbar select{font:inherit;padding:2px 4px}.nplg{display:flex;gap:8px;flex-wrap:wrap;color:var(--mut)}.nplg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px;border:1px solid #fff}
 .ptbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.ptbar input{flex:1 1 220px;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.ptbar select{font:inherit;padding:5px}
@@ -344,6 +344,7 @@ body.embed header,body.embed #panel,body.embed #dtdock,body.embed #showPanel{dis
       <button data-tool="pcmp">Compare two precincts<small>every 2026 race side by side</small></button>
       <button data-tool="draw">Draw an area<small>add up the precincts inside a shape</small></button>
       <button data-tool="follow">Following<small>hearings for legislators you follow</small></button>
+      <button data-tool="zalerts">Rezoning alerts<small>new cases near saved places and watched cities</small></button>
       <button data-tool="gloss">What does this mean?<small>plain-language explanations</small></button>
       <button data-tool="table">Table view of the map<small>the map's colours as a readable list</small></button>
       <button data-tool="display">Display and accessibility<small>larger text, high contrast, less motion</small></button>
@@ -367,6 +368,10 @@ body.embed header,body.embed #panel,body.embed #dtdock,body.embed #showPanel{dis
   <div class="mleg" style="margin:-2px 0 4px 26px"><span class="mut">Dashed outlines in the zoning colours: what each city's or county's general plan intends for the land. Phoenix area, Tucson, Pima County and more.</span></div>
   <label><input type="checkbox" data-l="zcases"><span class="sw" style="background:transparent;border:2px dashed #d97706"></span>Rezoning cases <span class="mut" id="zcSt" style="margin-left:4px"></span></label>
   <div class="mleg" id="zcLeg" style="margin:-2px 0 4px 26px"></div>
+  <label><input type="checkbox" data-l="overlays"><span class="sw" style="background:transparent;border:2px solid #6a4ce2"></span>Overlay districts <span class="mut" id="ovSt" style="margin-left:4px"></span></label>
+  <div class="mleg" id="ovLeg" style="margin:-2px 0 4px 26px"></div>
+  <label><input type="checkbox" data-l="permits"><span class="sw" style="background:#f2a600;border-radius:50%"></span>Building permits <span class="mut" id="pmSt" style="margin-left:4px"></span></label>
+  <div class="mleg" id="pmLeg" style="margin:-2px 0 4px 26px"></div>
   <label><input type="checkbox" data-l="crashes"><span class="sw" style="width:8px;height:8px;border-radius:50%;background:#c0392b;border:1px solid #fff;box-shadow:0 0 0 1px #c0392b"></span>Fatal crashes<span class="mut" id="crashYr" style="margin-left:4px"></span></label>
   <div class="lh" style="margin-top:6px">Transportation</div>
   <label><input type="checkbox" data-l="airports"><span class="sw" style="width:10px;height:10px;border-radius:50%;background:#1d4f8c;border:2px solid #fff;box-shadow:0 0 0 1px #1d4f8c"></span>Airports <span class="mut" style="margin-left:4px">sized by passengers</span></label>
@@ -741,7 +746,7 @@ function build() {
 const on = l => document.querySelector(`#layers input[data-l=${l}]`).checked;
 // ---------- layer menu in collapsible groups ----------
 const LGROUPS = [["base", "Boundaries & places", ["counties", "cities", "tribal", "supdist", "council", "precincts", "other", "old", "major", "fac", "labels", "tiles"]],
-  ["energy", "Energy & water", ["water", "utilities", "plants", "bigusers"]], ["safety", "Safety & services", ["fires", "schools", "crashes"]], ["land", "Land use & zoning", ["zoning", "genplan", "zcases"]],
+  ["energy", "Energy & water", ["water", "utilities", "plants", "bigusers"]], ["safety", "Safety & services", ["fires", "schools", "crashes"]], ["land", "Land use & zoning", ["zoning", "genplan", "zcases", "overlays", "permits"]],
   ["transport", "Transportation", ["airports", "transit", "busstops", "rail", "traffic"]], ["internet", "Internet", ["broadband"]], ["heat", "Heat", ["cooling", "heatcsa", "heatrisk"]]];
 function groupLayers() {
   const lp = $("layers"); if (!lp || lp.querySelector(".lgrp")) return;
@@ -837,7 +842,7 @@ function applyLayers() {
   transportLayers(); routePicker(); busStopLayer(); broadbandLayer(); heatLayers(); heatRiskLayer();
   if (on("schools")) { needSchools(); const sl = schoolLayer(); if (sl) sl.addTo(map); } else if (S.layers.schools) S.layers.schools.remove();
   if (on("fires")) fireLayer().then(l => { if (on("fires")) l.addTo(map); }); else if (S.layers.fires) S.layers.fires.remove();
-  zoningSync(); gpSync(); casesSync(); if (S.zonDark !== isDark()) { S.zonDark = isDark(); zRestyle(); }
+  zoningSync(); gpSync(); casesSync(); overlaysSync(); permitsSync(); if (S.zonDark !== isDark()) { S.zonDark = isDark(); zRestyle(); }
   if (on("tiles") && !tiles) {
     tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" }).addTo(map);
     let failed = 0; tiles.on("tileerror", () => { if (++failed === 4) { tiles.remove(); tiles = null; const i = document.querySelector("#layers input[data-l=tiles]"); i.checked = false; i.parentElement.lastChild.textContent = "Street basemap (unavailable in this viewer)"; } });
@@ -2641,7 +2646,7 @@ Object.assign(ES_EXACT, { "Tools": "Herramientas", "My 2026 ballot": "Mi boleta 
   "Display and accessibility": "Pantalla y accesibilidad", "larger text, high contrast, less motion": "texto más grande, alto contraste, menos movimiento", "Embed this view": "Insertar esta vista", "code for another website": "código para otro sitio web",
   "Compare with another precinct": "Comparar con otro precinto", "✉ Write or call": "✉ Escribir o llamar", "☆ Follow": "☆ Seguir", "★ Following": "★ Siguiendo", "Larger text": "Texto más grande", "High contrast": "Alto contraste", "Less motion": "Menos movimiento",
   "Panel, header and cards at 115%": "Panel, encabezado y tarjetas al 115%", "Darker text, stronger lines and outlines": "Texto más oscuro, líneas y contornos más marcados", "Jump instead of animated zooms": "Saltar en lugar de acercamientos animados",
-  "Copy code": "Copiar código", "Zoning": "Zonificación", "Land use & zoning": "Uso del suelo y zonificación", "codes, casitas & the zoning map": "códigos, casitas y el mapa de zonificación", "Zoning here": "Zonificación aquí", "Future land use (general plans)": "Uso futuro del suelo (planes generales)", "Rezoning cases": "Casos de rezonificación", "Dashed outlines in the zoning colours: what each city's or county's general plan intends for the land. Phoenix area, Tucson, Pima County and more.": "Contornos discontinuos en los colores de zonificación: lo que el plan general de cada ciudad o condado prevé para el terreno.", "My notes on the map": "Mis notas en el mapa", "a pin for each noted place, district and precinct": "un marcador por cada lugar, distrito y precinto con nota", "All precincts table": "Tabla de todos los precintos", "search, sort and download every precinct": "buscar, ordenar y descargar cada precinto", "What's new in the app": "Novedades de la aplicación", "recently added features": "funciones añadidas hace poco", "1 team": "1 equipo", "2 teams": "2 equipos", "3 teams": "3 equipos", "Walk sheet teams": "Equipos de la hoja de recorrido", "Turnout vs. the state": "Participación frente al estado", "QR code for this view": "Código QR de esta vista", "for flyers, slides and meetings": "para volantes, presentaciones y reuniones", "President 2016 (today's lines)": "Presidente 2016 (líneas actuales)", "What changed in the data": "Qué cambió en los datos", "a log of each daily update": "un registro de cada actualización diaria", "Walk sheet (print)": "Hoja de recorrido (imprimir)", "Describe the map": "Describir el mapa", "Who won the old districts": "Quién ganó los distritos anteriores", "Turnout, 2018–2026": "Participación, 2018–2026", "Simpler wording": "Lenguaje más sencillo", "Shorter sentences and rounded numbers in summaries and explanations": "Oraciones más cortas y números redondeados en resúmenes y explicaciones", "High-contrast map": "Mapa de alto contraste", "Thicker, darker district outlines and bolder map labels": "Contornos de distritos más gruesos y oscuros y etiquetas más marcadas",
+  "Copy code": "Copiar código", "Overlay districts": "Distritos superpuestos", "Building permits": "Permisos de construcción", "Rezoning alerts": "Alertas de rezonificación", "new cases near saved places and watched cities": "casos nuevos cerca de lugares guardados y ciudades vigiladas", "Zoning": "Zonificación", "Land use & zoning": "Uso del suelo y zonificación", "codes, casitas & the zoning map": "códigos, casitas y el mapa de zonificación", "Zoning here": "Zonificación aquí", "Future land use (general plans)": "Uso futuro del suelo (planes generales)", "Rezoning cases": "Casos de rezonificación", "Dashed outlines in the zoning colours: what each city's or county's general plan intends for the land. Phoenix area, Tucson, Pima County and more.": "Contornos discontinuos en los colores de zonificación: lo que el plan general de cada ciudad o condado prevé para el terreno.", "My notes on the map": "Mis notas en el mapa", "a pin for each noted place, district and precinct": "un marcador por cada lugar, distrito y precinto con nota", "All precincts table": "Tabla de todos los precintos", "search, sort and download every precinct": "buscar, ordenar y descargar cada precinto", "What's new in the app": "Novedades de la aplicación", "recently added features": "funciones añadidas hace poco", "1 team": "1 equipo", "2 teams": "2 equipos", "3 teams": "3 equipos", "Walk sheet teams": "Equipos de la hoja de recorrido", "Turnout vs. the state": "Participación frente al estado", "QR code for this view": "Código QR de esta vista", "for flyers, slides and meetings": "para volantes, presentaciones y reuniones", "President 2016 (today's lines)": "Presidente 2016 (líneas actuales)", "What changed in the data": "Qué cambió en los datos", "a log of each daily update": "un registro de cada actualización diaria", "Walk sheet (print)": "Hoja de recorrido (imprimir)", "Describe the map": "Describir el mapa", "Who won the old districts": "Quién ganó los distritos anteriores", "Turnout, 2018–2026": "Participación, 2018–2026", "Simpler wording": "Lenguaje más sencillo", "Shorter sentences and rounded numbers in summaries and explanations": "Oraciones más cortas y números redondeados en resúmenes y explicaciones", "High-contrast map": "Mapa de alto contraste", "Thicker, darker district outlines and bolder map labels": "Contornos de distritos más gruesos y oscuros y etiquetas más marcadas",
   "This week": "Esta semana", "hearings, dates and changes for you": "audiencias, fechas y cambios para usted", "Compare my places": "Comparar mis lugares", "saved addresses side by side": "direcciones guardadas lado a lado", "Data freshness": "Actualidad de los datos", "when each dataset was last updated": "cuándo se actualizó cada conjunto de datos",
   "Legislative districts and legislators": "Distritos legislativos y legisladores", "Election results by district": "Resultados electorales por distrito", "Capitol hearings": "Audiencias en el Capitolio", "Local news": "Noticias locales", "City council meetings": "Reuniones de concejos municipales", "Population estimates": "Estimaciones de población", "Voter registration": "Registro de votantes", "Precinct results": "Resultados por precinto", "Transit schedules": "Horarios de transporte", "Transportation": "Transporte", "Campaign money": "Dinero de campaña", "Voting locations": "Lugares de votación", "Taxes": "Impuestos", "Schools": "Escuelas", "Heat": "Calor", "Broadband": "Banda ancha", "Housing": "Vivienda", "Water": "Agua", "City economies": "Economías municipales", "Energy": "Energía",
   "Before the 2022 redistricting": "Antes de la redistribución de 2022", "President 2020 (old lines)": "Presidente 2020 (líneas anteriores)", "Governor 2018 (old lines)": "Gobernador 2018 (líneas anteriores)", "Share a collection": "Compartir una colección", "places, districts and notes in one link": "lugares, distritos y notas en un enlace", "Annotate the map": "Anotar el mapa", "labels, arrows and highlights": "etiquetas, flechas y resaltados",
@@ -4525,6 +4530,7 @@ function followBadge() {
   const b = $("toolsNew"); if (!b) return;
   const seen = new Set(JSON.parse(store("azmap-seenh") || "[]")), n = followedHearings().filter(x => !seen.has(x.k)).length;
   b.textContent = n || ""; b.hidden = !n;
+  if (typeof zAlertCount === "function" && (zWatch().length || savedPlaces().length) && store("azmap-zccache")) zAlertCount().then(k => { if (k) { b.textContent = String((+b.textContent || 0) + k); b.hidden = false; } }).catch(() => {});
   if (typeof dataBadge === "function") dataBadge().then(k => { if (k) { b.textContent = String((+b.textContent || 0) + k); b.hidden = false; } }).catch(() => {});
 }
 function openFollowing() {
@@ -5978,8 +5984,9 @@ async function openPctTable() {
 }
 
 // ---------- what's new in the app, on the Home page until dismissed ----------
-const WN_VER = "r11";
+const WN_VER = "r12";
 const WHATS_NEW = () => [
+  [T2("More zoning: overlay districts (historic, hillside, infill), Phoenix building permits, a zoning breakdown table for each city, and rezoning alerts near your saved places", "Más zonificación: distritos superpuestos, permisos de construcción de Phoenix, una tabla de zonificación por ciudad y alertas de rezonificación"), "zalerts"],
   [T2("Zoning add-ons: future land use from general plans, rezoning cases, a homes-allowed colouring and a weekly check of every zoning map", "Más zonificación: uso futuro del suelo, casos de rezonificación, colores por viviendas permitidas y revisión semanal de los mapas"), "zoningmap"],
   [T2("Zoning: a zoning map layer for 40 cities, towns and counties, the zoning at any searched address, links to every zoning code, and the state casita and duplex rules", "Zonificación: capa de mapa de zonificación para 40 ciudades, pueblos y condados, la zonificación de cualquier dirección, enlaces a los códigos y las reglas estatales de casitas y dúplex"), "zoningmap"],
   [T2("Ask more: “Who ran for state senate in Tempe?”, “When is the next election?”, “Where do I vote near…?”", "Pregunte más: «¿Quiénes se postularon en Tempe?», «¿Cuándo es la próxima elección?»"), null],
@@ -6221,8 +6228,9 @@ function cityZoning(name) {
   const sv = zSvcs(name).length;
   return `<h3>${T2("Zoning", "Zonificación")}</h3><p class="meta" style="margin:4px 0">${zCodeLink(name)}</p>
     ${sv ? `<p class="meta" style="margin:4px 0">🗺 ${T2(`${esc(name)} publishes its zoning map; turn it on and zoom in to a street to see each property's district.`, `${esc(name)} publica su mapa de zonificación; actívelo y acérquese a una calle para ver el distrito de cada propiedad.`)}</p><button class="pbtn" data-tabl="zoning" aria-pressed="${on("zoning")}">${T2("Show zoning on the map", "Mostrar zonificación en el mapa")}</button>`
-      : `<p class="meta" style="margin:4px 0">${T2(`${esc(name)} doesn't publish a zoning map service this map can read; ask its planning department for a property's zoning.`, `${esc(name)} no publica un servicio de mapa de zonificación que este mapa pueda leer.`)}</p>`}${zRules(name)}`;
+      : `<p class="meta" style="margin:4px 0">${T2(`${esc(name)} doesn't publish a zoning map service this map can read; ask its planning department for a property's zoning.`, `${esc(name)} no publica un servicio de mapa de zonificación que este mapa pueda leer.`)}</p>`}${sv ? `<p style="margin:6px 0;display:flex;gap:10px;flex-wrap:wrap"><button class="lnk" data-zbreak="${esc(name)}">${T2("Zoning breakdown (table)", "Desglose de zonificación (tabla)")}</button>${(S.data.zoning.cases || []).length ? zWatchBtn(name) : ""}</p>` : ""}${zRules(name)}`;
 }
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-zbreak]"); if (b) openZoningBreakdown(b.dataset.zbreak); });
 
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-tabl]"); if (!b || b.onclick) return;
   const ls = TABLAYERS[b.dataset.tabl]; if (!ls) return; const anyOn = ls.some(on); setTabLayers(ls, !anyOn); applyLayers(); });
@@ -6304,7 +6312,7 @@ async function casesSync() {
     n += F.length;
     L.geoJSON({ type: "FeatureCollection", features: F }, { pane: "zcp",
       pointToLayer: (f, ll) => L.circleMarker(ll, { pane: "zcp", radius: 7, weight: 2, color: "#fff", fillColor: CASE_ST()[f.properties._r.st][1], fillOpacity: 1 }),
-      style: f => { const k = f.properties._r.st, col = CASE_ST()[k][1]; return { color: col, weight: 2.5, dashArray: k === "pending" ? "6 4" : null, fillColor: col, fillOpacity: .12 }; },
+      style: f => { const k = f.properties._r.st, col = CASE_ST()[k][1]; if (f.geometry.type === "Point") return { color: "#fff", weight: 2, fillColor: col, fillOpacity: .95 }; return { color: col, weight: 2.5, dashArray: k === "pending" ? "6 4" : null, fillColor: col, fillOpacity: .12 }; },
       onEachFeature: (f, l) => { const r = f.properties._r; l.bindTooltip(`<b>${esc(r.id || "")}</b> ${CASE_ST()[r.st][2]} ${esc(CASE_ST()[r.st][0])}${r.to ? ` · → ${esc(r.to)}` : ""}${r.title ? `<br>${esc(r.title)}` : ""}`, { sticky: true });
         l.on("click", e => { L.DomEvent.stopPropagation(e); L.popup({ maxWidth: 320, className: "icpop" }).setLatLng(e.latlng).setContent(`<div class="ic zpop">${caseHTML(r)}</div>`).openOn(map); }); } }).addTo(S.layers.zcases);
   }));
@@ -6339,6 +6347,134 @@ async function answerZoning(raw) {
   speakBox(say, null); return true;
 }
 
+// ---------- overlay districts: historic, neighborhood preservation, hillside, infill incentive and special planning districts ----------
+const OVK = () => ({ historic: [T2("Historic preservation", "Preservación histórica"), "#6a4ce2", T2("Exterior changes, demolition and new buildings usually need a historic design review first.", "Los cambios exteriores, demoliciones y edificios nuevos suelen requerir una revisión de diseño histórico.")],
+  neighborhood: [T2("Neighborhood preservation", "Preservación de vecindario"), "#ee7fac", T2("New buildings and additions must fit the neighborhood's design standards (height, setbacks, style).", "Los edificios nuevos y ampliaciones deben ajustarse a las normas de diseño del vecindario.")],
+  hillside: [T2("Hillside protection", "Protección de laderas"), "#c0622b", T2("Limits grading and building on steep slopes, peaks and ridges.", "Limita la nivelación y la construcción en pendientes, cimas y crestas.")],
+  infill: [T2("Infill incentive district", "Distrito de incentivo de relleno"), "#00b894", T2("Optional relaxed standards (parking, setbacks, height) to encourage building on vacant or underused lots.", "Normas opcionales más flexibles (estacionamiento, retiros, altura) para fomentar construir en lotes vacíos.")],
+  special: [T2("Special planning district or overlay", "Distrito de planificación especial o superposición"), "#257de0", T2("An area plan, specific plan or overlay that adds its own rules on top of the base zoning.", "Un plan de área, plan específico o superposición con reglas propias además de la zonificación base.")] });
+function ovLabel(o, a) {
+  const pick = (o.label || []).map(f => a[f]).filter(v => v != null && String(v).trim()).map(String);
+  if (pick.length) return pick.join(" · ");
+  const k = Object.keys(a).find(k => /name|desig|title|type|zone|dist/i.test(k) && typeof a[k] === "string" && a[k].trim() && !/^(shape|globalid)/i.test(k));
+  return k ? a[k] : "";
+}
+async function overlaysSync() {
+  if (!on("overlays")) { if (S.layers.overlays) S.layers.overlays.remove(); const el = $("ovSt"); if (el) el.textContent = ""; return; }
+  const st = t => { const el = $("ovSt"); if (el) el.textContent = t; };
+  if (!S.layers.overlays) { S.layers.overlays = L.layerGroup(); if (!map.getPane("ovp")) map.createPane("ovp").style.zIndex = 420; }
+  S.layers.overlays.addTo(map); const lg = $("ovLeg"); if (lg) lg.innerHTML = Object.values(OVK()).map(([l, c]) => `<span><i style="background:${c}"></i>${esc(l)}</span>`).join("") + `<span class="mut" style="display:block">${T2("Phoenix and Tucson publish these.", "Phoenix y Tucson los publican.")}</span>`;
+  if (S.ovLoaded) return; S.ovLoaded = true; st(T2("loading…", "cargando…"));
+  const Z = await needAsync("zoning"); let n = 0; const fail = [];
+  await Promise.all((Z.overlays || []).map(async o => {
+    let fc; try { fc = await zFetch(`${o.url}/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&geometryPrecision=6&maxAllowableOffset=0.00003&f=geojson`, 30000); } catch (e) { fail.push(o.id); return; }
+    const F = (fc.features || []).filter(f => f.geometry); n += F.length; const K = OVK()[o.kind];
+    L.geoJSON({ type: "FeatureCollection", features: F }, { pane: "ovp", style: () => ({ color: K[1], weight: 2, fillColor: K[1], fillOpacity: .14, dashArray: o.kind === "special" ? "2 4" : null }),
+      onEachFeature: (f, l) => { const a = f.properties || {}, lab = ovLabel(o, a), link = o.link && a[o.link] && /^https?:/.test(String(a[o.link]).trim()) ? String(a[o.link]).trim() : "";
+        const reg = o.flag ? String(a[o.flag] || "") : "";
+        l.bindTooltip(`<b>${esc(K[0])}</b>${lab ? `<br>${esc(lab)}` : ""}`, { sticky: true });
+        l.on("click", e => { L.DomEvent.stopPropagation(e); L.popup({ maxWidth: 320, className: "icpop" }).setLatLng(e.latlng).setContent(`<div class="ic zpop"><div class="zhead"><span class="zsw" style="background:${K[1]}"></span><b>${esc(K[0])}</b></div>${lab ? `<div class="meta">${esc(lab)} · ${esc(o.name)}</div>` : `<div class="meta">${esc(o.name)}</div>`}<p style="margin:4px 0">${esc(K[2])}</p>${reg ? `<p class="meta" style="margin:4px 0">${/^y/i.test(reg) ? T2("Regulatory: its rules are binding.", "Normativo: sus reglas son obligatorias.") : T2("Policy guide: its rules guide decisions but aren't binding on their own.", "Guía de políticas: orienta las decisiones pero no es obligatoria por sí sola.")}</p>` : ""}${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${T2("Details", "Detalles")} ↗</a>` : ""}</div>`).openOn(map); }); } }).addTo(S.layers.overlays);
+  }));
+  st(T2(`${fmt(n)} areas${fail.length ? ` (${fail.length} sources not answering)` : ""}`, `${fmt(n)} áreas`));
+}
+
+// ---------- building permits (Phoenix publishes them): the last 12 months, as dots by kind of work ----------
+const PMK = () => ({ home: [T2("New homes", "Viviendas nuevas"), "#f2a600"], build: [T2("New commercial & industrial buildings", "Edificios comerciales e industriales nuevos"), "#ec4647"], remodel: [T2("Additions & remodels", "Ampliaciones y remodelaciones"), "#257de0"], solar: [T2("Solar & batteries", "Solar y baterías"), "#00b894"], other: [T2("Other work (signs, fire, utilities…)", "Otras obras (letreros, incendios, servicios…)"), "#8a8f94"] });
+function pmKind(a) { const d = `${a.PER_TYPE_DESC || ""} ${a.SCOPE_DESC || ""}`.toUpperCase();
+  if (/SOLAR|PHOTOVOLTAIC|BATTER/.test(d)) return "solar";
+  if (/NEW/.test(d) && /RES|SFR|SINGLE|DWELL|DUPLEX|TOWNH|MULTI|APART|MF\b|HOME/.test(d)) return "home";
+  if (/NEW|SHELL/.test(d) && !/SIGN|FENCE|POOL|WALL/.test(d)) return "build";
+  if (/REMODEL|ADDITION|ALTER|TENANT IMP|\bTI\b|RENOV|CHG-R|CONVERS/.test(d)) return "remodel";
+  return "other"; }
+S.pm = { got: new Set(), ids: new Set(), busy: 0, q: [] };
+function permitsSync() {
+  if (!on("permits")) { if (S.layers.permits) S.layers.permits.remove(); const el = $("pmSt"); if (el) el.textContent = ""; return; }
+  const st = t => { const el = $("pmSt"); if (el) el.textContent = t; };
+  if (!S.data.zoning) { needAsync("zoning").then(permitsSync); return; }
+  const P = S.data.zoning.permits; if (!P) return;
+  if (!S.layers.permits) { if (!map.getPane("pmp")) map.createPane("pmp").style.zIndex = 630; S.pmR = L.canvas({ pane: "pmp" }); S.layers.permits = L.layerGroup(); }
+  S.layers.permits.addTo(map); const lg = $("pmLeg"); if (lg) lg.innerHTML = Object.values(PMK()).map(([l, c]) => `<span><i style="background:${c}"></i>${esc(l)}</span>`).join("") + `<span class="mut" style="display:block">${T2("Issued in the last 12 months · City of Phoenix", "Emitidos en los últimos 12 meses · Ciudad de Phoenix")}</span>`;
+  if (!S.pmMove) { S.pmMove = true; map.on("moveend", () => { clearTimeout(S.pmT); S.pmT = setTimeout(() => on("permits") && permitsSync(), 300); }); }
+  const z = map.getZoom(), B = map.getBounds();
+  if (z < 14) { S.layers.permits.remove(); st(T2("zoom in to street level to see them", "acérquese a nivel de calle para verlos")); return; }
+  if (P.ext[0] > B.getEast() || P.ext[2] < B.getWest() || P.ext[1] > B.getNorth() || P.ext[3] < B.getSouth()) { st(T2("only Phoenix publishes permits", "solo Phoenix publica permisos")); return; }
+  const zz = 14, t2x = lo => Math.floor((lo + 180) / 360 * 2 ** zz), t2y = la => Math.floor((1 - Math.log(Math.tan(la * Math.PI / 180) + 1 / Math.cos(la * Math.PI / 180)) / Math.PI) / 2 * 2 ** zz);
+  const x2lo = x => x / 2 ** zz * 360 - 180, y2la = y => { const n = Math.PI - 2 * Math.PI * y / 2 ** zz; return 180 / Math.PI * Math.atan(.5 * (Math.exp(n) - Math.exp(-n))); };
+  for (let x = t2x(B.getWest()); x <= t2x(B.getEast()); x++) for (let y = t2y(B.getNorth()); y <= t2y(B.getSouth()); y++) { const k = `${x}/${y}`; if (!S.pm.got.has(k)) { S.pm.got.add(k); S.pm.q.push({ k, bb: [x2lo(x), y2la(y + 1), x2lo(x + 1), y2la(y)] }); } }
+  const since = new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10);
+  const pump = () => { while (S.pm.busy < 4 && S.pm.q.length) { const t = S.pm.q.shift(); S.pm.busy++; st(T2("loading…", "cargando…"));
+    zFetch(`${P.url}/query?where=${encodeURIComponent(`${P.date} >= DATE '${since}'`)}&geometry=${t.bb.map(v => v.toFixed(6)).join(",")}&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=${P.fields.join(",")}&returnGeometry=true&outSR=4326&f=json`, 25000)
+      .then(j => { const K = PMK();
+        (j.features || []).forEach(f => { const a = f.attributes || {}, g = f.geometry; if (!g || S.pm.ids.has(a.PER_NUM)) return; S.pm.ids.add(a.PER_NUM); const k = pmKind(a);
+          L.circleMarker([g.y, g.x], { renderer: S.pmR, pane: "pmp", radius: k === "other" ? 3.5 : 5, weight: 1, color: "#fff", fillColor: K[k][1], fillOpacity: .9 })
+            .bindTooltip(`<b>${esc(K[k][0])}</b><br>${esc(a.SCOPE_DESC || a.PER_TYPE_DESC || "")}<br>${esc(a.STREET_FULL_NAME || "")}${a.PER_ISSUE_DATE ? ` · ${T2("issued", "emitido")} ${new Date(a.PER_ISSUE_DATE).toLocaleDateString()}` : ""}${a.PROFESS_NAME ? `<br><span style="opacity:.8">${esc(a.PROFESS_NAME)}</span>` : ""}<br><span style="opacity:.7">${esc(a.PER_NUM || "")}</span>`, { direction: "top", offset: [0, -4] })
+            .addTo(S.layers.permits); }); })
+      .catch(() => S.pm.got.delete(t.k)).finally(() => { S.pm.busy--; if (S.pm.q.length) pump(); else if (!S.pm.busy) st(T2(`${fmt(S.pm.ids.size)} permits`, `${fmt(S.pm.ids.size)} permisos`)); }); } };
+  pump(); if (!S.pm.q.length && !S.pm.busy) st(T2(`${fmt(S.pm.ids.size)} permits`, `${fmt(S.pm.ids.size)} permisos`));
+}
+
+// ---------- zoning breakdown of a city or county: share of land in each kind of district ----------
+async function zoningBreakdown(key) {
+  const Z = await needAsync("zoning"), svcs = (Z.services || []).filter(s => s.juris.includes(key) && s.afield && !zDown(s));
+  if (!svcs.length) return null;
+  const rows = new Map(); let unit = null;
+  for (const s of svcs) {
+    const gb = [...new Set([s.code, s.desc, s.under, s.jfield, s.gen].filter(Boolean))], j = await zFetch(`${s.url}/query?where=${encodeURIComponent(s.where || "1=1")}&groupByFieldsForStatistics=${encodeURIComponent(gb.join(","))}&outStatistics=${encodeURIComponent(JSON.stringify([{ statisticType: "sum", onStatisticField: s.afield, outStatisticFieldName: "a" }]))}&f=json`, 30000);
+    unit = s.aunit;
+    for (const f of j.features || []) { const a = f.attributes, r = zRead(s, a); if (s.jfield && (r.jur || "") !== key) continue;
+      const k = r.code || "–", row = rows.get(k) || { code: k, desc: r.desc, cls: r.cls, a: 0 }; row.a += +a.a || 0; rows.set(k, row); }
+  }
+  const all = [...rows.values()].filter(r => r.a > 0), tot = all.reduce((t, r) => t + r.a, 0); if (!tot) return null;
+  const lat = map.getCenter().lat;
+  const acres = a => unit === "ft2" ? a / 43560 : unit === "m2merc" ? a * Math.cos(lat * Math.PI / 180) ** 2 / 4046.86 : null;
+  const kinds = {}; all.forEach(r => { kinds[r.cls] = (kinds[r.cls] || 0) + r.a; });
+  return { key, tot, acres: acres(tot), kinds: Object.entries(kinds).sort((a, b) => b[1] - a[1]).map(([k, a]) => ({ k, a, pct: 100 * a / tot, ac: acres(a) })), codes: all.sort((a, b) => b.a - a.a).map(r => ({ ...r, pct: 100 * r.a / tot, ac: acres(r.a) })), src: svcs.map(s => s.name).join(", ") };
+}
+async function openZoningBreakdown(key) {
+  const nm = key.startsWith("co:") ? key.slice(3) + T2(" County (unincorporated)", " (condado, no incorporado)") : key;
+  const box = dlg("zbreak", dtop(T2(`Zoning in ${nm}`, `Zonificación en ${nm}`), `<button class="pbtn" id="zbCsv" disabled>${T2("Download (CSV)", "Descargar (CSV)")}</button>`) + `<div class="cmp-scroll" id="zbBody"><p class="meta">${T2("Adding up every zoning district…", "Sumando todos los distritos…")}</p></div>`, 640);
+  let B; try { B = await zoningBreakdown(key); } catch (e) { B = null; }
+  const body = $("zbBody"); if (!body) return;
+  if (!B) { body.innerHTML = `<p class="meta">${T2("This place's zoning map doesn't report district areas, so a breakdown isn't available.", "El mapa de zonificación de este lugar no informa áreas, así que no hay desglose.")}</p>`; return; }
+  const C = ZCLS(), ac = v => v == null ? "" : fmt(Math.round(v)) + T2(" acres", " acres");
+  body.innerHTML = `<p class="meta" style="margin:0 0 8px">${T2(`Share of zoned land in each kind of district${B.acres ? `, ${ac(B.acres)} in all` : ""}.`, `Parte del terreno zonificado en cada tipo de distrito${B.acres ? `, ${ac(B.acres)} en total` : ""}.`)}</p>
+    <div class="zbars" role="img" aria-label="${esc(B.kinds.map(r => `${C[r.k][0]} ${r.pct.toFixed(1)}%`).join(", "))}">${B.kinds.map(r => `<div class="zbr"><span class="zbl">${esc((C[r.k] || C.other)[0])}</span><span class="zbt"><span style="width:${Math.max(.5, r.pct).toFixed(1)}%;background:${(C[r.k] || C.other)[1]}"></span></span><span class="zbv">${r.pct.toFixed(1)}%${r.ac != null ? ` · ${ac(r.ac)}` : ""}</span></div>`).join("")}</div>
+    <div style="font-weight:600;font-size:14px;margin-top:12px">${T2("Largest districts", "Distritos más grandes")}</div>
+    <table class="cmp-t"><thead><tr><th>${T2("Code", "Código")}</th><th>${T2("Kind", "Tipo")}</th><th style="text-align:right">${T2("Share", "Parte")}</th>${B.acres ? `<th style="text-align:right">${T2("Acres", "Acres")}</th>` : ""}</tr></thead><tbody>${B.codes.slice(0, 25).map(r => `<tr><td><b>${esc(r.code)}</b>${r.desc ? ` <span class="meta">${esc(r.desc)}</span>` : ""}</td><td>${esc((C[r.cls] || C.other)[0])}</td><td style="text-align:right">${r.pct.toFixed(1)}%</td>${B.acres ? `<td style="text-align:right">${r.ac != null ? fmt(Math.round(r.ac)) : ""}</td>` : ""}</tr>`).join("")}</tbody></table>
+    <p class="note">${T2(`Summed from ${esc(B.src)}'s public zoning map. Areas include streets where the map zones them; "kind" is this map's grouping of the city's codes.`, `Sumado del mapa público de zonificación de ${esc(B.src)}.`)}</p>`;
+  const b = $("zbCsv"); b.disabled = false; b.onclick = () => csvDownload([["Code", "Description", "Kind", "Share %", "Acres"], ...B.codes.map(r => [r.code, r.desc || "", (C[r.cls] || C.other)[0], r.pct.toFixed(2), r.ac != null ? Math.round(r.ac) : ""])], `zoning-${nm.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.csv`);
+}
+
+// ---------- rezoning alerts: new cases within a mile of saved places, or in cities you watch ----------
+const zWatch = () => { try { return JSON.parse(store("azmap-zwatch") || "[]"); } catch (e) { return []; } };
+function toggleZWatch(city) { let w = zWatch(); w = w.includes(city) ? w.filter(x => x !== city) : [...w, city]; store("azmap-zwatch", JSON.stringify(w)); store("azmap-zccache", ""); 
+  toast(w.includes(city) ? T2(`Watching rezonings in ${city}: new cases show under Tools`, `Vigilando rezonificaciones en ${city}`) : T2(`Stopped watching ${city}`, `Dejó de vigilar ${city}`));
+  document.querySelectorAll("[data-zwatch]").forEach(b => { b.textContent = zWatch().includes(b.dataset.zwatch) ? T2("🔔 Watching rezonings", "🔔 Vigilando rezonificaciones") : T2("🔕 Watch rezonings here", "🔕 Vigilar rezonificaciones"); b.setAttribute("aria-pressed", zWatch().includes(b.dataset.zwatch)); }); followBadge(); }
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-zwatch]"); if (b) toggleZWatch(b.dataset.zwatch); });
+const zWatchBtn = city => `<button class="lnk" data-zwatch="${esc(city)}" aria-pressed="${zWatch().includes(city)}">${zWatch().includes(city) ? T2("🔔 Watching rezonings", "🔔 Vigilando rezonificaciones") : T2("🔕 Watch rezonings here", "🔕 Vigilar rezonificaciones")}</button>`;
+async function zAlerts(force) {   // cached for 12 hours: fetches every published case, keeps the recent ones near what you watch
+  const P = savedPlaces(), W = zWatch(); if (!P.length && !W.length) return [];
+  let c = null; try { c = JSON.parse(store("azmap-zccache") || "null"); } catch (e) {}
+  if (c && !force && Date.now() - c.t < 12 * 36e5) return c.list;
+  const Z = await needAsync("zoning"), cut = Date.now() - 120 * 864e5, list = [];
+  await Promise.all((Z.cases || []).map(async k => { let fc; try { fc = await zFetch(`${k.url}/query?where=${encodeURIComponent(k.where || "1=1")}&outFields=*&returnGeometry=true&outSR=4326&geometryPrecision=5&maxAllowableOffset=0.0005&f=geojson`, 30000); } catch (e) { return; }
+    for (const f of fc.features || []) { if (!f.geometry) continue; const r = caseRead(k, f.properties || {}); if (r.date && r.date.getTime() < cut && r.st !== "pending") continue;
+      let c0 = f.geometry.coordinates; while (Array.isArray(c0[0])) c0 = c0[0]; const [lo, la] = c0;
+      const near = P.find(p => miAway(p.lat, p.lon, la, lo) <= 1), w = whereIs(la, lo), city = w.city && w.city.properties.name;
+      if (near || (city && W.includes(city))) list.push({ id: `${k.id}:${r.id || r.title}`, la, lo, why: near ? T2(`within a mile of ${near.label || "a saved place"}`, `a menos de una milla de ${near.label || "un lugar guardado"}`) : T2(`in ${city}`, `en ${city}`), r: { ...r, date: r.date ? r.date.getTime() : null } }); } }));
+  store("azmap-zccache", JSON.stringify({ t: Date.now(), list })); return list;
+}
+async function zAlertCount() { const seen = new Set(JSON.parse(store("azmap-zcseen") || "[]")); return (await zAlerts()).filter(x => !seen.has(x.id)).length; }
+async function openZAlerts() {
+  closeTools(); const box = dlg("zalerts", dtop(T2("Rezoning alerts", "Alertas de rezonificación")) + `<div class="cmp-scroll" id="zaBody"><p class="meta">${T2("Checking the cities' and county's zoning cases…", "Revisando los casos de zonificación…")}</p></div>`, 600);
+  const L0 = await zAlerts(true), seen = new Set(JSON.parse(store("azmap-zcseen") || "[]")), W = zWatch(), body = $("zaBody"); if (!body) return;
+  body.innerHTML = `<p class="meta">${T2("Zoning cases filed or decided in the last four months, or still in review, within a mile of your saved places or in the cities you watch. Phoenix, Tucson, Gilbert and unincorporated Maricopa County publish their cases.", "Casos de zonificación de los últimos cuatro meses, o aún en revisión, a menos de una milla de sus lugares guardados o en las ciudades que vigila.")}</p>
+    <p class="meta">${T2("Watching", "Vigilando")}: ${W.length ? W.map(c => `${esc(c)} ${zWatchBtn(c)}`).join(" · ") : T2("no cities yet (use “Watch rezonings here” in a city's Zoning section)", "ninguna ciudad todavía")} · ${savedPlaces().length} ${T2("saved places", "lugares guardados")}</p>
+    ${L0.length ? L0.sort((a, b) => (b.r.date || 0) - (a.r.date || 0)).map(x => `<div class="zcase">${seen.has(x.id) ? "" : `<span class="tag" style="border-color:#c0622b;color:#c0622b">${T2("new", "nuevo")}</span> `}${caseHTML({ ...x.r, date: x.r.date ? new Date(x.r.date) : null })}<div class="meta">${esc(x.why)} · <button class="lnk" data-zago="${x.la},${x.lo}">${T2("Show on map", "Ver en el mapa")}</button></div></div>`).join("") : `<p class="meta">${T2("No recent cases near what you watch.", "No hay casos recientes cerca de lo que vigila.")}</p>`}`;
+  body.querySelectorAll("[data-zago]").forEach(b => b.onclick = () => { const [la, lo] = b.dataset.zago.split(",").map(Number); box.hidden = true; const i = document.querySelector("#layers input[data-l=zcases]"); if (!i.checked) { i.checked = true; applyLayers(); } map.setView([la, lo], 16); });
+  store("azmap-zcseen", JSON.stringify([...new Set([...seen, ...L0.map(x => x.id)])].slice(-2000))); followBadge();
+}
+
 // ---------- the Tools menu ----------
 function closeTools() { const d = $("toolsMenu"); if (d) d.open = false; }
 $("toolsMenu").querySelector("div").addEventListener("click", e => { const b = e.target.closest("[data-tool]"); if (b) runTool(b.dataset.tool); });
@@ -6351,6 +6487,8 @@ function runTool(t) { closeTools(); if (t === "pcttable") return openPctTable();
   if (t === "timeline") { if (!TL.some(x => x[0] === S.mode)) { S.mode = "gov22"; $("mode").value = "gov22"; restyle(); panel(); } playTL(); }
   if (t === "pcmp") openPctCompare();
   if (t === "follow") openFollowing();
+  if (t === "zalerts") openZAlerts();
+  if (t === "zbreak") { const c = S.city || (savedPlaces()[0] && whereIs(savedPlaces()[0].lat, savedPlaces()[0].lon).city?.properties.name); if (c) openZoningBreakdown(c); else toast(T2("Open a city first", "Abra primero una ciudad")); }
   if (t === "display") openDisplay();
   if (t === "table") openTableView();
   if (t === "draw") startDraw();
