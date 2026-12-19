@@ -1,0 +1,1239 @@
+{
+ "pn48": {
+  "name": "Water Provider",
+  "geom": "esriGeometryPolygon",
+  "fields": [
+   "OBJECTID",
+   "LABEL",
+   "ACC_DOCKET",
+   "Shape"
+  ],
+  "err": null,
+  "cors": "https://mochimunching.github.io",
+  "sample": [
+   {
+    "LABEL": "West Village Water Company",
+    "ACC_DOCKET": "W-3211"
+   },
+   {
+    "LABEL": "Mountain Dell Water, Inc.",
+    "ACC_DOCKET": "W-1877"
+   },
+   {
+    "LABEL": "EPCOR Water Arizona, Inc. (Camp Mohave)",
+    "ACC_DOCKET": "WS1303"
+   }
+  ],
+  "count": 821,
+  "pt": []
+ },
+ "pn49": {
+  "name": "ADWR Municipal Service Area",
+  "geom": "esriGeometryPolygon",
+  "fields": [
+   "OBJECTID",
+   "WATERCO",
+   "Shape"
+  ],
+  "err": null,
+  "cors": "https://mochimunching.github.io",
+  "sample": [
+   {
+    "WATERCO": "CHAPARRAL WATER COMPANY"
+   },
+   {
+    "WATERCO": "CITY OF PHOENIX"
+   },
+   {
+    "WATERCO": "SUN CITY WEST UTILITIES COMPAN"
+   }
+  ],
+  "count": 3576,
+  "pt": [
+   {
+    "OBJECTID": 2107,
+    "WATERCO": "CITY OF PHOENIX"
+   }
+  ]
+ },
+ "pn63": {
+  "name": "Fissure",
+  "geom": "esriGeometryPolyline",
+  "fields": [
+   "OBJECTID",
+   "fisstype",
+   "Shape"
+  ],
+  "err": null,
+  "cors": "https://mochimunching.github.io",
+  "sample": [
+   {
+    "fisstype": "Discontinuous Earth Fissure"
+   },
+   {
+    "fisstype": "Continuous Earth Fissure"
+   },
+   {
+    "fisstype": "Discontinuous Earth Fissure"
+   }
+  ],
+  "count": 7091,
+  "pt": []
+ },
+ "pn64": {
+  "name": "Active Management Area",
+  "geom": "esriGeometryPolygon",
+  "fields": [
+   "OBJECTID",
+   "Shape",
+   "BASIN_NAME",
+   "PLANNING_A"
+  ],
+  "err": null,
+  "cors": "https://mochimunching.github.io",
+  "sample": [
+   {
+    "BASIN_NAME": "SANTA CRUZ AMA",
+    "PLANNING_A": "SANTA CRUZ AMA"
+   },
+   {
+    "BASIN_NAME": "SAN BERNARDINO VALLEY",
+    "PLANNING_A": "SOUTH EASTERN"
+   },
+   {
+    "BASIN_NAME": "SAN RAFAEL",
+    "PLANNING_A": "SOUTH EASTERN"
+   }
+  ],
+  "count": 53,
+  "pt": [
+   {
+    "OBJECTID": 31,
+    "BASIN_NAME": "PHOENIX AMA",
+    "PLANNING_A": "PHOENIX AMA"
+   }
+  ]
+ },
+ "pn65": {
+  "name": "15% Slope",
+  "geom": "esriGeometryPolygon",
+  "fields": [
+   "OBJECTID",
+   "PERCENTSLO",
+   "Shape"
+  ],
+  "err": null,
+  "cors": "https://mochimunching.github.io",
+  "sample": [
+   {
+    "PERCENTSLO": "15% and greater"
+   },
+   {
+    "PERCENTSLO": "15% and greater"
+   },
+   {
+    "PERCENTSLO": "15% and greater"
+   }
+  ],
+  "count": 34142,
+  "pt": []
+ },
+ "pn66": {
+  "name": "Land Subsidence",
+  "geom": "esriGeometryPolygon",
+  "fields": [
+   "OBJECTID",
+   "Shape",
+   "Id",
+   "Comments"
+  ],
+  "err": null,
+  "cors": "https://mochimunching.github.io",
+  "sample": [
+   {
+    "Id": 0,
+    "Comments": "West Valley Feature 05/08/2010 To 04/15/2019"
+   },
+   {
+    "Id": 20,
+    "Comments": "Tucson Feature 05/15/2010 To 03/29/2019"
+   },
+   {
+    "Id": 21,
+    "Comments": "Tucson Feature 05/15/2010 To 03/29/2019"
+   }
+  ],
+  "count": 27,
+  "pt": [
+   {
+    "OBJECTID": 1,
+    "Id": 0,
+    "Comments": "West Valley Feature 05/08/2010 To 04/15/2019"
+   }
+  ]
+ },
+ "pinal_all": [
+  "Administrative_Floodplains/MapServer",
+  "Adopt_A_Highway/MapServer",
+  "AgreementsManagement/MapServer",
+  "AirQuality/MapServer",
+  "Alluvial_Basins/MapServer",
+  "AMA/MapServer",
+  "Animal_Control_Boundaries/MapServer",
+  "Anno_Twn_Rg/MapServer",
+  "Arizona_Active_Land_Subsidence_Areas/MapServer",
+  "AZ_Counties/MapServer",
+  "AZ_Major_HWY/MapServer",
+  "Board_of_Adjustment/MapServer",
+  "Build_Inspect_Area/MapServer",
+  "CAG_MetropolitanPlanningOrganization_Boundary/MapServer",
+  "Canal/MapServer",
+  "Census_Urbanized_Areas/MapServer",
+  "Centerlines/MapServer",
+  "CFD/MapServer",
+  "CHAA_Pinal/MapServer",
+  "CIDS/MapServer",
+  "Closed_Range/MapServer",
+  "Code_Inspect_Area/MapServer",
+  "CommunityCollegeDistricts/MapServer",
+  "ComPlan2009/MapServer",
+  "CompPlan2019/MapServer",
+  "Congress_Dist/MapServer",
+  "Culvert/MapServer",
+  "DelinquentTaxes/MapServer",
+  "Development_Agreements/MapServer",
+  "DWID/MapServer",
+  "Earth_Fissures/MapServer",
+  "Electric_Dist/MapServer",
+  "ESN/MapServer",
+  "FCD/MapServer",
+  "FieldOfficeDistricts/MapServer",
+  "Fire_Department/MapServer",
+  "Fire_Dist/MapServer",
+  "FLOW_HAZARDS/MapServer",
+  "Foreman_Areas/MapServer",
+  "FUDS/MapServer",
+  "Group_Home/MapServer",
+  "HUC12_Watersheds/MapServer",
+  "HUC8_Watersheds/MapServer",
+  "HURF/MapServer",
+  "HWY/MapServer",
+  "IFA_2010/MapServer",
+  "IFA_2016/MapServer",
+  "Impact_Fee_CIP_Roads/MapServer",
+  "Inc_Cities/MapServer",
+  "Industrial_Use_Permits/MapServer",
+  "Institutes_of_Technology/MapServer",
+  "Irrigation_Dist/MapServer",
+  "IWDD/MapServer",
+  "Justice_Precincts/MapServer",
+  "Leg_Dist/MapServer",
+  "LotLines/MapServer",
+  "MAG_MetropolitanPlanningOrganization_Boundary/MapServer",
+  "MAJOR_RIVERS/MapServer",
+  "Mile_Posts/MapServer",
+  "Municipal_Plan_Areas/MapServer",
+  "OpenSpace/MapServer",
+  "OpportunityZones/MapServer",
+  "OSTParks/MapServer",
+  "ParcelFabricAnnotation/MapServer",
+  "ParkTrails/MapServer",
+  "Pinal_Boundary_2/MapServer",
+  "PINAL_ZIPCODES/MapServer",
+  "PinalGeocode/GeocodeServer",
+  "POI/MapServer",
+  "PollingPlaces/MapServer",
+  "PONDING/MapServer",
+  "Pools/MapServer",
+  "PublicTransit/MapServer",
+  "Recycling_DropOff_Sites/MapServer",
+  "ReDevelopment_Districts/MapServer",
+  "Regions/MapServer",
+  "RSR2020/MapServer",
+  "RSRSM/MapServer",
+  "RTA2020/MapServer",
+  "S_BFE_MAINT/MapServer",
+  "S_FIRM_PAN_MAINT/MapServer",
+  "S_FLD_HAZ_AR_MAINT/MapServer",
+  "Sanitary_Districts/MapServer",
+  "School_Dist/MapServer",
+  "Sections/MapServer",
+  "Sewer_Providers/MapServer",
+  "SiteAddressPoint/MapServer",
+  "SLD/MapServer",
+  "Special_Density_Permits/MapServer",
+  "Special_Use_Permits/MapServer",
+  "StructureFootprints/MapServer",
+  "SubPoly/MapServer",
+  "SunCorridor_MetropolitanPlanningOrganization_Boundary/MapServer",
+  "Supervisor_Dist/MapServer",
+  "Surface_Mgmt/MapServer",
+  "Survey_Ln/MapServer",
+  "Surveys/MapServer",
+  "TaxParcels/FeatureServer",
+  "TaxParcels/MapServer",
+  "Townships/MapServer",
+  "Trailheads/MapServer",
+  "Trails/MapServer",
+  "TransportationPOI/MapServer",
+  "Union_School_Dist/MapServer",
+  "Voter_Precincts/MapServer",
+  "Water_Management/MapServer",
+  "Water_Providers/MapServer",
+  "Watershed_Boundary/MapServer",
+  "Wilderness_Area/MapServer",
+  "Zoning_2010/MapServer"
+ ],
+ "pinal_Earth_Fissures": [
+  "MapServer",
+  [
+   [
+    0,
+    "Earth_Fissures",
+    "esriGeometryPolyline"
+   ]
+  ]
+ ],
+ "pinal_Earth_Fissures_0": {
+  "name": "Earth_Fissures",
+  "geom": "esriGeometryPolyline",
+  "fields": [
+   "Shape",
+   "GlobalID",
+   "OBJECTID",
+   "Shape.len",
+   "Type",
+   "Symbol",
+   "Label",
+   "Length_mil",
+   "SymbolType"
+  ],
+  "err": null,
+  "cors": "https://mochimunching.github.io",
+  "sample": [
+   {
+    "Type": "earth fissure",
+    "Symbol": "321",
+    "Label": "Continuous earth fissure",
+    "Length_mil": 0.13794854,
+    "SymbolType": "Continuous"
+   },
+   {
+    "Type": "earth fissure",
+    "Symbol": "322",
+    "Label": "Discontinuous earth fissure",
+    "Length_mil": 0.01388164,
+    "SymbolType": "Discontinuous"
+   },
+   {
+    "Type": "earth fissure",
+    "Symbol": "321",
+    "Label": "Continuous earth fissure",
+    "Length_mil": 0.01762377,
+    "SymbolType": "Continuous"
+   }
+  ],
+  "count": 5608,
+  "pt": []
+ },
+ "pinal_Arizona_Active_Land_Subsidence_Areas": [
+  "MapServer",
+  [
+   [
+    0,
+    "Arizona_Active_Land_Subsidence_Areas",
+    "esriGeometryPolygon"
+   ]
+  ]
+ ],
+ "pinal_Arizona_Active_Land_Subsidence_Areas_0": {
+  "name": "Arizona_Active_Land_Subsidence_Areas",
+  "geom": "esriGeometryPolygon",
+  "fields": [
+   "OBJECTID",
+   "Id",
+   "Comments",
+   "SHAPE",
+   "GlobalID",
+   "SHAPE.area",
+   "SHAPE.len"
+  ],
+  "err": null,
+  "cors": "https://mochimunching.github.io",
+  "sample": [
+   {
+    "Id": 0,
+    "Comments": "Cochise County 05/20/2008 To 10/07/2008"
+   },
+   {
+    "Id": 0,
+    "Comments": "Cochise County 05/20/2008 To 10/07/2008"
+   },
+   {
+    "Id": 0,
+    "Comments": "Cochise County 05/20/2008 To 10/07/2008"
+   }
+  ],
+  "count": 23,
+  "pt": []
+ },
+ "pinal_AMA": [
+  "MapServer",
+  [
+   [
+    0,
+    "AMA",
+    "esriGeometryPolygon"
+   ]
+  ]
+ ],
+ "pinal_AMA_0": {
+  "name": "AMA",
+  "geom": "esriGeometryPolygon",
+  "fields": [
+   "OBJECTID",
+   "AMAINA_",
+   "AMAINA_ID",
+   "AMA_CODE",
+   "MAP_LABEL",
+   "SHAPE",
+   "GlobalID",
+   "SHAPE.area",
+   "SHAPE.len"
+  ],
+  "err": null,
+  "cors": "https://mochimunching.github.io",
+  "sample": [
+   {
+    "AMAINA_": 4.0,
+    "AMAINA_ID": 3.0,
+    "AMA_CODE": "C",
+    "MAP_LABEL": "PHOENIX AMA"
+   },
+   {
+    "AMAINA_": 6.0,
+    "AMAINA_ID": 5.0,
+    "AMA_CODE": "D",
+    "MAP_LABEL": "PINAL AMA"
+   },
+   {
+    "AMAINA_": 7.0,
+    "AMAINA_ID": 6.0,
+    "AMA_CODE": "E",
+    "MAP_LABEL": "TUCSON AMA"
+   }
+  ],
+  "count": 3,
+  "pt": [
+   {
+    "OBJECTID": 9,
+    "AMAINA_": 6.0,
+    "AMAINA_ID": 5.0,
+    "AMA_CODE": "D",
+    "MAP_LABEL": "PINAL AMA",
+    "GlobalID": "{E2D3EB65-FE43-487D-90B2-32E2C5930506}",
+    "SHAPE.area": 114228830862.10666,
+    "SHAPE.len": 2194601.9170100214
+   }
+  ]
+ },
+ "pinal_CompPlan2019": [
+  "MapServer",
+  [
+   [
+    0,
+    "sde.PCGIS.LU_POI_2019",
+    "esriGeometryPoint"
+   ],
+   [
+    1,
+    "sde.PCGIS.LU_TRANSIT_CENTERS_2019",
+    "esriGeometryPoint"
+   ],
+   [
+    2,
+    "sde.PCGIS.LU_BUTTERFIELD_STAGE_CORRIDOR_2019",
+    "esriGeometryPolyline"
+   ],
+   [
+    3,
+    "sde.PCGIS.LU_COPPER_CORRIDOR_2019",
+    "esriGeometryPolyline"
+   ],
+   [
+    4,
+    "sde.PCGIS.LU_HIGH_CAPACITY_CORRIDORS_2019",
+    "esriGeometryPolyline"
+   ],
+   [
+    5,
+    "sde.PCGIS.LU_INTERSTATE_2019",
+    "esriGeometryPolyline"
+   ],
+   [
+    6,
+    "sde.PCGIS.LU_POTENTIAL_FUTURE_HIGH_CAPACITY_CORRIDOR_2019",
+    "esriGeometryPolyline"
+   ],
+   [
+    7,
+    "sde.PCGIS.LU_RIVERS_2019",
+    "esriGeometryPolyline"
+   ],
+   [
+    8,
+    "sde.PCGIS.LU_ROADWAYS_2019",
+    "esriGeometryPolyline"
+   ],
+   [
+    9,
+    "sde.PCGIS.LU_TOPOGRAPHY_2019",
+    "esriGeometryPolyline"
+   ],
+   [
+    10,
+    "sde.PCGIS.LU_TRAILS_2019",
+    "esriGeometryPolyline"
+   ],
+   [
+    11,
+    "sde.PCGIS.LU_TRANSIT_2019",
+    "esriGeometryPolyline"
+   ],
+   [
+    12,
+    "sde.PCGIS.PotentialPassengerRail_2019",
+    "esriGeometryPolyline"
+   ],
+   [
+    13,
+    "sde.PCGIS.LU_Categories_2019",
+    "esriGeometryPolygon"
+   ],
+   [
+    14,
+    "sde.PCGIS.LU_CSS_CORRIDOR_2019",
+    "esriGeometryPolygon"
+   ],
+   [
+    15,
+    "sde.PCGIS.LU_GROWTH_AREAS_2019",
+    "esriGeometryPolygon"
+   ],
+   [
+    16,
+    "sde.PCGIS.LU_OPEN_SPACE_2019",
+    "esriGeometryPolygon"
+   ],
+   [
+    17,
+    "sde.PCGIS.LU_SUPERSTITION_VISTAS_PLANNING_AREA_2019",
+    "esriGeometryPolygon"
+   ],
+   [
+    18,
+    "sde.PCGIS.SanTanValley_SAP_2019",
+    "esriGeometryPolygon"
+   ]
+  ]
+ ],
+ "pinal_CompPlan2019_0": {
+  "name": "sde.PCGIS.LU_POI_2019",
+  "geom": "esriGeometryPoint",
+  "fields": [
+   "OBJECTID",
+   "LU_POI_TYPE",
+   "LU_AIRPORT_TYPE",
+   "LU_AIRPORT_NAME",
+   "GlobalID",
+   "SHAPE"
+  ],
+  "err": null,
+  "cors": "https://mochimunching.github.io",
+  "sample": [
+   {
+    "LU_POI_TYPE": "AIRPORT",
+    "LU_AIRPORT_TYPE": "PRIMARY",
+    "LU_AIRPORT_NAME": "ESTRELLA SAILPORT"
+   },
+   {
+    "LU_POI_TYPE": "AIRPORT",
+    "LU_AIRPORT_TYPE": "PRIMARY",
+    "LU_AIRPORT_NAME": "CASA GRANDE MUNICIPAL AIRPORT"
+   },
+   {
+    "LU_POI_TYPE": "AIRPORT",
+    "LU_AIRPORT_TYPE": "PRIMARY",
+    "LU_AIRPORT_NAME": "COOLIDGE MUNICIPAL AIRPORT"
+   }
+  ],
+  "count": 16,
+  "pt": []
+ },
+ "pinal_CompPlan2019_1": {
+  "name": "sde.PCGIS.LU_TRANSIT_CENTERS_2019",
+  "geom": "esriGeometryPoint",
+  "fields": [
+   "OBJECTID",
+   "Id",
+   "GlobalID",
+   "Shape"
+  ],
+  "err": null,
+  "cors": "https://mochimunching.github.io",
+  "sample": [
+   {
+    "Id": 0
+   },
+   {
+    "Id": 0
+   },
+   {
+    "Id": 0
+   }
+  ],
+  "count": 10,
+  "pt": []
+ },
+ "pinal_CompPlan2019_2": {
+  "name": "sde.PCGIS.LU_BUTTERFIELD_STAGE_CORRIDOR_2019",
+  "geom": "esriGeometryPolyline",
+  "fields": [
+   "OBJECTID",
+   "Id",
+   "GlobalID",
+   "SHAPE",
+   "SHAPE.STLength()"
+  ],
+  "err": null,
+  "cors": "https://mochimunching.github.io",
+  "sample": [
+   {
+    "Id": 0
+   },
+   {
+    "Id": 0
+   },
+   {
+    "Id": 0
+   }
+  ],
+  "count": 4,
+  "pt": []
+ },
+ "pinal_CompPlan2019_3": {
+  "name": "sde.PCGIS.LU_COPPER_CORRIDOR_2019",
+  "geom": "esriGeometryPolyline",
+  "fields": [
+   "OBJECTID",
+   "COPPER_CORRIDOR_AREA",
+   "GlobalID",
+   "Shape",
+   "Shape.STLength()"
+  ],
+  "err": null,
+  "cors": "https://mochimunching.github.io",
+  "sample": [
+   {},
+   {},
+   {}
+  ],
+  "count": 3,
+  "pt": []
+ },
+ "pinal_Water_Providers": [
+  "MapServer",
+  [
+   [
+    0,
+    "Water Providers",
+    "esriGeometryPolygon"
+   ]
+  ]
+ ],
+ "pinal_Water_Providers_0": {
+  "name": "Water Providers",
+  "geom": "esriGeometryPolygon",
+  "fields": [
+   "OBJECTID",
+   "SDE.PCGIS.Water_Providers.AREA",
+   "PERIMETER",
+   "CCN06_",
+   "CCN06_ID",
+   "CCN_CODE",
+   "LABEL",
+   "ACC_DOCKET",
+   "PROGRAM",
+   "CERTIFICAT",
+   "CONVEYANCE",
+   "RIGHT_",
+   "DOCKET_NO",
+   "Shape_Leng",
+   "NAME",
+   "SHAPE",
+   "GlobalID",
+   "created_user",
+   "created_date",
+   "last_edited_user",
+   "last_edited_date",
+   "SHAPE.STArea()",
+   "SHAPE.STLength()"
+  ],
+  "err": null,
+  "cors": "https://mochimunching.github.io",
+  "sample": [
+   {
+    "SDE.PCGIS.Water_Providers.AREA": 0.0,
+    "PERIMETER": 83520.796875,
+    "CCN06_": 537,
+    "CCN06_ID": 182,
+    "CCN_CODE": 442,
+    "LABEL": "Johnson Utilities, LLC",
+    "ACC_DOCKET": "WS2987",
+    "PROGRAM": " ",
+    "CERTIFICAT": " ",
+    "CONVEYANCE": " ",
+    "RIGHT_": " ",
+    "DOCKET_NO": "WS-02987A",
+    "NAME": "Johnson Utilities, LLC"
+   },
+   {
+    "SDE.PCGIS.Water_Providers.AREA": 0.0,
+    "PERIMETER": 6558.66015625,
+    "CCN06_": 542,
+    "CCN06_ID": 495,
+    "CCN_CODE": 442,
+    "LABEL": "Johnson Utilities, LLC",
+    "ACC_DOCKET": "WS2987",
+    "PROGRAM": " ",
+    "CERTIFICAT": " ",
+    "CONVEYANCE": " ",
+    "RIGHT_": " ",
+    "DOCKET_NO": "WS-02987A",
+    "NAME": "Johnson Utilities, LLC"
+   },
+   {
+    "SDE.PCGIS.Water_Providers.AREA": 0.0,
+    "PERIMETER": 9695.76953125,
+    "CCN06_": 543,
+    "CCN06_ID": 320,
+    "CCN_CODE": 442,
+    "LABEL": "Johnson Utilities, LLC",
+    "ACC_DOCKET": "WS2987",
+    "PROGRAM": " ",
+    "CERTIFICAT": " ",
+    "CONVEYANCE": " ",
+    "RIGHT_": " ",
+    "DOCKET_NO": "WS-02987A",
+    "NAME": "Johnson Utilities, LLC"
+   }
+  ],
+  "count": 95,
+  "pt": [
+   {
+    "OBJECTID": 66,
+    "SDE.PCGIS.Water_Providers.AREA": 0.0,
+    "PERIMETER": 156663.0,
+    "CCN06_": 578,
+    "CCN06_ID": 33,
+    "CCN_CODE": 20,
+    "LABEL": "Arizona Water Company (Casa Grande)",
+    "ACC_DOCKET": "W-1445",
+    "PROGRAM": "56",
+    "CERTIFICAT": "001307",
+    "CONVEYANCE": "0000",
+    "RIGHT_": " ",
+    "DOCKET_NO": "W-01445A",
+    "Shape_Leng": 192966.408349,
+    "NAME": "Arizona Water Company (Casa Grande)",
+    "GlobalID": "{01C922CC-1F70-473A-89E6-37B49AE4717B}",
+    "SHAPE.STArea()": 4323217927.264581,
+    "SHAPE.STLength()": 633248.4100048759
+   }
+  ]
+ },
+ "moh_LHC_Zoning": [
+  [
+   0,
+   "LHC_zoning_districts",
+   "esriGeometryPolygon"
+  ]
+ ],
+ "moh_LHC_Zoning_0": {
+  "name": "LHC_zoning_districts",
+  "geom": "esriGeometryPolygon",
+  "fields": [
+   "OBJECTID_1",
+   "Shape",
+   "OBJECTID",
+   "ZONECLASS",
+   "ZONEDESC",
+   "BASEELEV",
+   "HEIGHT",
+   "LASTUPDATE",
+   "GlobalID",
+   "Shape_STAr",
+   "Shape_STLe",
+   "NewZoneDis",
+   "GlobalID_1",
+   "Shape_Length",
+   "Shape_Area"
+  ],
+  "err": null,
+  "cors": "https://mochimunching.github.io",
+  "sample": [
+   {
+    "ZONECLASS": "P-1",
+    "ZONEDESC": " ",
+    "BASEELEV": 0,
+    "HEIGHT": 0,
+    "NewZoneDis": "P-1 Public Lands and Facilities"
+   },
+   {
+    "ZONECLASS": "I-B/PD",
+    "ZONEDESC": " ",
+    "BASEELEV": 0,
+    "HEIGHT": 0,
+    "NewZoneDis": "I-B Island Beach PD"
+   },
+   {
+    "ZONECLASS": "P-1",
+    "ZONEDESC": " ",
+    "BASEELEV": 0,
+    "HEIGHT": 0,
+    "NewZoneDis": "P-1 Public Lands and Facilities"
+   }
+  ],
+  "count": 545,
+  "pt": [
+   {
+    "OBJECTID_1": 417,
+    "OBJECTID": 0,
+    "ZONECLASS": "R-UMS",
+    "ZONEDESC": " ",
+    "BASEELEV": 0,
+    "HEIGHT": 0,
+    "LASTUPDATE": -2209161600000,
+    "GlobalID": " ",
+    "Shape_STAr": 0,
+    "Shape_STLe": 0,
+    "NewZoneDis": "R-UMS",
+    "GlobalID_1": "{D0AA6E3B-344E-4796-B5E9-8859DD09458F}",
+    "Shape_Length": 349.1474366121191,
+    "Shape_Area": 6910.763100991632
+   }
+  ]
+ },
+ "moh_BHC_Zoning_Parcels": [
+  [
+   0,
+   "BHC_Zoning_Parcels",
+   "esriGeometryPolygon"
+  ]
+ ],
+ "moh_BHC_Zoning_Parcels_0": {
+  "name": "BHC_Zoning_Parcels",
+  "geom": "esriGeometryPolygon",
+  "fields": [
+   "OBJECTID",
+   "Shape",
+   "ADDRESS",
+   "APN",
+   "BOOK",
+   "CITY",
+   "CITY_ADD",
+   "COUNTY",
+   "DESCRIP",
+   "DIR",
+   "LOT",
+   "MAP",
+   "NAME",
+   "NAMETYPE",
+   "ORDER_",
+   "PARCEL",
+   "STATE",
+   "ST_NUMBER",
+   "SUBDIV",
+   "SUITE",
+   "TRACT",
+   "TYPE",
+   "ZIP",
+   "ZONING",
+   "Shape_Length",
+   "Shape_Area"
+  ],
+  "err": null,
+  "cors": "https://mochimunching.github.io",
+  "sample": [
+   {
+    "ADDRESS": "201-19 RIVERFRONT DR",
+    "APN": "219-21-019",
+    "BOOK": 0,
+    "CITY": "BULLHEAD CITY",
+    "CITY_ADD": "201-19 RIVERFRONT DR, BULLHEAD CITY",
+    "COUNTY": 0,
+    "DESCRIP": " ",
+    "DIR": " ",
+    "LOT": 0,
+    "MAP": 0,
+    "NAME": "RIVERFRONT",
+    "NAMETYPE": "RIVERFRONT DR",
+    "ORDER_": 0,
+    "PARCEL": "219-21-019",
+    "STATE": "AZ",
+    "ST_NUMBER": "201",
+    "SUBDIV": " ",
+    "SUITE": "19",
+    "TRACT": " ",
+    "TYPE": "DR",
+    "ZIP": 86426,
+    "ZONING": "R2MF"
+   },
+   {
+    "ADDRESS": "201-17 RIVERFRONT DR",
+    "APN": "219-21-017",
+    "BOOK": 0,
+    "CITY": "BULLHEAD CITY",
+    "CITY_ADD": "201-17 RIVERFRONT DR, BULLHEAD CITY",
+    "COUNTY": 0,
+    "DESCRIP": " ",
+    "DIR": " ",
+    "LOT": 0,
+    "MAP": 0,
+    "NAME": "RIVERFRONT",
+    "NAMETYPE": "RIVERFRONT DR",
+    "ORDER_": 0,
+    "PARCEL": "219-21-017",
+    "STATE": "AZ",
+    "ST_NUMBER": "201",
+    "SUBDIV": " ",
+    "SUITE": "17",
+    "TRACT": " ",
+    "TYPE": "DR",
+    "ZIP": 86442,
+    "ZONING": "R2MF"
+   },
+   {
+    "ADDRESS": "201-12 RIVERFRONT DR",
+    "APN": "219-21-012",
+    "BOOK": 0,
+    "CITY": "BULLHEAD CITY",
+    "CITY_ADD": "201-12 RIVERFRONT DR, BULLHEAD CITY",
+    "COUNTY": 0,
+    "DESCRIP": " ",
+    "DIR": " ",
+    "LOT": 0,
+    "MAP": 0,
+    "NAME": "RIVERFRONT",
+    "NAMETYPE": "RIVERFRONT DR",
+    "ORDER_": 0,
+    "PARCEL": "219-21-012",
+    "STATE": "AZ",
+    "ST_NUMBER": "201",
+    "SUBDIV": " ",
+    "SUITE": "12",
+    "TRACT": " ",
+    "TYPE": "DR",
+    "ZIP": 86442,
+    "ZONING": "R2MF"
+   }
+  ],
+  "count": 28556,
+  "pt": []
+ },
+ "moh_PZ_GeneralPlan": [
+  [
+   0,
+   "Land Use General Plan Labels",
+   "esriGeometryPolygon"
+  ],
+  [
+   1,
+   "Land Use General Plan Grouped",
+   "esriGeometryPolygon"
+  ]
+ ],
+ "moh_PZ_GeneralPlan_0": {
+  "name": "Land Use General Plan Labels",
+  "geom": "esriGeometryPolygon",
+  "fields": [
+   "Shape",
+   "OBJECTID",
+   "AreaName",
+   "MainSource",
+   "Reso1",
+   "URL1",
+   "URL2",
+   "URL3",
+   "URL4",
+   "Reso2",
+   "Reso3",
+   "Reso4",
+   "APNs",
+   "SubArea",
+   "LandUse",
+   "Notes",
+   "Shape_Length",
+   "Shape_Area",
+   "LandUse_Abbr",
+   "LandUse_Verbatim",
+   "URL_Launching",
+   "Reso_Launching",
+   "last_edited_date",
+   "TAXPIN",
+   "GlobalID",
+   "created_date"
+  ],
+  "err": null,
+  "cors": "https://mochimunching.github.io",
+  "sample": [
+   {
+    "LandUse": "Suburban Development Area",
+    "LandUse_Abbr": "SDA",
+    "TAXPIN": "402-15-077"
+   },
+   {
+    "LandUse": "Suburban Development Area",
+    "LandUse_Abbr": "SDA",
+    "TAXPIN": "402-15-078"
+   },
+   {
+    "LandUse": "Suburban Development Area",
+    "LandUse_Abbr": "SDA",
+    "TAXPIN": "402-15-079"
+   }
+  ],
+  "count": 174397,
+  "pt": [
+   {
+    "OBJECTID": 43774,
+    "AreaName": "Planning Area Types",
+    "MainSource": "1995-024",
+    "Reso1": "1995-024",
+    "URL1": "https://lfp.mohave.gov/bos/0/doc/17333/Page1.aspx",
+    "SubArea": "5",
+    "LandUse": "Rural Development Area",
+    "Notes": " ",
+    "Shape_Length": 43101.98980592183,
+    "Shape_Area": 57749716.92373458,
+    "LandUse_Abbr": "RDA",
+    "LandUse_Verbatim": "Rural Development Area",
+    "URL_Launching": "https://lfp.mohave.gov/bos/0/doc/17333/Page1.aspx",
+    "last_edited_date": 1712936902000,
+    "TAXPIN": "217-01-032",
+    "GlobalID": "{C9F2D63D-5B81-4108-825B-2C83F5047B14}"
+   }
+  ]
+ },
+ "moh_PZ_GeneralPlan_1": {
+  "name": "Land Use General Plan Grouped",
+  "geom": "esriGeometryPolygon",
+  "fields": [
+   "OBJECTID",
+   "Shape",
+   "AreaName",
+   "MainSource",
+   "Reso1",
+   "URL1",
+   "URL2",
+   "URL3",
+   "URL4",
+   "Reso2",
+   "Reso3",
+   "Reso4",
+   "APNs",
+   "SubArea",
+   "LandUse",
+   "LandUse_Abbr",
+   "LandUse_Verbatim",
+   "Notes",
+   "URL_Launching",
+   "Reso_Launching",
+   "TAXPIN",
+   "last_edited_user",
+   "last_edited_date",
+   "GlobalID",
+   "created_user",
+   "created_date",
+   "Shape_Length",
+   "Shape_Area"
+  ],
+  "err": null,
+  "cors": "https://mochimunching.github.io",
+  "sample": [
+   {
+    "LandUse": "Suburban Development Area",
+    "LandUse_Abbr": "SDA",
+    "TAXPIN": "402-15-077"
+   },
+   {
+    "LandUse": "Suburban Development Area",
+    "LandUse_Abbr": "SDA",
+    "TAXPIN": "402-15-078"
+   },
+   {
+    "LandUse": "Suburban Development Area",
+    "LandUse_Abbr": "SDA",
+    "TAXPIN": "402-15-079"
+   }
+  ],
+  "count": 174397,
+  "pt": [
+   {
+    "OBJECTID": 43774,
+    "AreaName": "Planning Area Types",
+    "MainSource": "1995-024",
+    "Reso1": "1995-024",
+    "URL1": "https://lfp.mohave.gov/bos/0/doc/17333/Page1.aspx",
+    "SubArea": "5",
+    "LandUse": "Rural Development Area",
+    "LandUse_Abbr": "RDA",
+    "LandUse_Verbatim": "Rural Development Area",
+    "Notes": " ",
+    "URL_Launching": "https://lfp.mohave.gov/bos/0/doc/17333/Page1.aspx",
+    "TAXPIN": "217-01-032",
+    "last_edited_user": "MCIT",
+    "last_edited_date": 1712936902000,
+    "GlobalID": "{C9F2D63D-5B81-4108-825B-2C83F5047B14}",
+    "Shape_Length": 43101.98980592183,
+    "Shape_Area": 57749716.92373458
+   }
+  ]
+ },
+ "fema_loma": {
+  "name": "LOMAs",
+  "geom": "esriGeometryPoint",
+  "fields": [
+   "OBJECTID",
+   "CASENUMBER",
+   "STATUS",
+   "PROJECTNAME",
+   "PROJECTCATEGORY",
+   "DATEENDED",
+   "DATEENDEDSTR",
+   "CID",
+   "COMMUNITYNAME",
+   "DETERMINATIONTYPE",
+   "LAT",
+   "LON",
+   "PDFHYPERLINKID",
+   "REVAL_STAT",
+   "LOTTYPE",
+   "OUTCOME",
+   "SHAPE",
+   "GlobalID"
+  ],
+  "err": null,
+  "cors": "https://mochimunching.github.io",
+  "sample": [
+   {
+    "CASENUMBER": "00-01-0480A",
+    "STATUS": "Completed",
+    "PROJECTNAME": "7 SANDBAR LANE",
+    "PROJECTCATEGORY": "LOMA",
+    "DATEENDED": 955584000000,
+    "CID": "230189",
+    "COMMUNITYNAME": "WINDHAM, TOWN OF",
+    "DETERMINATIONTYPE": "DetermLetter",
+    "LAT": 43.858,
+    "LON": -70.424,
+    "PDFHYPERLINKID": "00-01-0480A-230189",
+    "REVAL_STAT": "Not incorporated",
+    "LOTTYPE": "Single lot",
+    "OUTCOME": "Structure removed-Property partially inundated"
+   },
+   {
+    "CASENUMBER": "00-01-0484A",
+    "STATUS": "Completed",
+    "PROJECTNAME": "ROUTE 172",
+    "PROJECTCATEGORY": "LOMA",
+    "DATEENDED": 955584000000,
+    "CID": "230274",
+    "COMMUNITYNAME": "BLUE HILL, TOWN OF",
+    "DETERMINATIONTYPE": "DetermLetter",
+    "LAT": 44.354,
+    "LON": -68.578,
+    "PDFHYPERLINKID": "00-01-0484A-230274",
+    "REVAL_STAT": "Not incorporated",
+    "LOTTYPE": "Single lot",
+    "OUTCOME": "Portion of property removed"
+   },
+   {
+    "CASENUMBER": "00-01-0498A",
+    "STATUS": "Completed",
+    "PROJECTNAME": "197 SEAL POINT ROAD",
+    "PROJECTCATEGORY": "LOMA",
+    "DATEENDED": 959040000000,
+    "CID": "230285",
+    "COMMUNITYNAME": "LAMOINE, TOWN OF",
+    "DETERMINATIONTYPE": "DetermLetter",
+    "LAT": 44.494,
+    "LON": -68.27,
+    "PDFHYPERLINKID": "00-01-0498A-230285",
+    "REVAL_STAT": "Not incorporated",
+    "LOTTYPE": "Single lot",
+    "OUTCOME": "Portion of property removed"
+   }
+  ],
+  "count": 544390
+ },
+ "mca_fields": [
+  "OBJECTID",
+  "Shape",
+  "APN",
+  "FLOOR",
+  "BOOK",
+  "MAP",
+  "ITEM",
+  "OWNER_NAME",
+  "MAIL_ADDR1",
+  "MAIL_ADDR2",
+  "MAIL_CITY",
+  "MAIL_STATE",
+  "MAIL_ZIP",
+  "PHYSICAL_STREET_NUM",
+  "PHYSICAL_STREET_DIR",
+  "PHYSICAL_STREET_NAME",
+  "PHYSICAL_STREET_TYPE",
+  "PHYSICAL_SUITE",
+  "PHYSICAL_CITY",
+  "PHYSICAL_ZIP",
+  "Shape_Length",
+  "Shape_Area",
+  "APN_DASH",
+  "LONGITUDE",
+  "LATITUDE",
+  "PHYSICAL_ADDRESS",
+  "MAIL_ADDRESS",
+  "MAIL_CNTRY",
+  "PHYSICAL_STREET_SUFFIX",
+  "PHYSICAL_STREET_POSTDIR",
+  "DEED_NUMBER",
+  "DEED_DATE",
+  "SALE_DATE",
+  "SALE_PRICE",
+  "MCRNUM",
+  "SUBNAME",
+  "LAND_SIZE",
+  "LOT_NUM",
+  "STR",
+  "CONST_YEAR",
+  "LIVING_SPACE",
+  "INCAREOF",
+  "TAX_YR_CUR",
+  "FCV_CUR",
+  "LPV_CUR",
+  "TAX_YR_PREV",
+  "FCV_PREV",
+  "LPV_PREV",
+  "PUC",
+  "MCR_BOOK",
+  "MCR_PAGE",
+  "CITY_ZONING",
+  "JURISDICTION",
+  "LC_CUR",
+  "LC_PREV",
+  "BLOCK",
+  "TRACT"
+ ]
+}
