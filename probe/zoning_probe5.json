@@ -1,0 +1,151 @@
+{
+ "cgis/rest/services/OpenData/MapServer/24 full": [
+  0,
+  {
+   "code": 400,
+   "message": "Failed to execute query.",
+   "details": []
+  }
+ ],
+ "cgis/rest/services/OpenData/MapServer/24 noOff": [
+  0,
+  {
+   "code": 400,
+   "message": "Failed to execute query.",
+   "details": []
+  }
+ ],
+ "cgis/rest/services/OpenData/MapServer/24 noPrec": [
+  0,
+  {
+   "code": 400,
+   "message": "Failed to execute query.",
+   "details": []
+  }
+ ],
+ "cgis/rest/services/OpenData/MapServer/24 plain": [
+  0,
+  {
+   "code": 400,
+   "message": "Failed to execute query.",
+   "details": []
+  }
+ ],
+ "cgis/rest/services/OpenData/MapServer/24 json": [
+  117,
+  null
+ ],
+ "services/Parcel_Information/MapServer/28 full": [
+  0,
+  {
+   "code": 400,
+   "message": "Failed to execute query.",
+   "details": []
+  }
+ ],
+ "services/Parcel_Information/MapServer/28 noOff": [
+  0,
+  {
+   "code": 400,
+   "message": "Failed to execute query.",
+   "details": []
+  }
+ ],
+ "services/Parcel_Information/MapServer/28 noPrec": [
+  0,
+  {
+   "code": 400,
+   "message": "Failed to execute query.",
+   "details": []
+  }
+ ],
+ "services/Parcel_Information/MapServer/28 plain": [
+  0,
+  {
+   "code": 400,
+   "message": "Failed to execute query.",
+   "details": []
+  }
+ ],
+ "services/Parcel_Information/MapServer/28 json": [
+  117,
+  null
+ ],
+ "rvices/Economic_Development/MapServer/17 full": [
+  0,
+  {
+   "code": 400,
+   "message": "Failed to execute query.",
+   "details": []
+  }
+ ],
+ "rvices/Economic_Development/MapServer/17 noOff": [
+  0,
+  {
+   "code": 400,
+   "message": "Failed to execute query.",
+   "details": []
+  }
+ ],
+ "rvices/Economic_Development/MapServer/17 noPrec": [
+  0,
+  {
+   "code": 400,
+   "message": "Failed to execute query.",
+   "details": []
+  }
+ ],
+ "rvices/Economic_Development/MapServer/17 plain": [
+  0,
+  {
+   "code": 400,
+   "message": "Failed to execute query.",
+   "details": []
+  }
+ ],
+ "rvices/Economic_Development/MapServer/17 json": [
+  117,
+  null
+ ],
+ "oid": {
+  "phoenix": "OBJECTID",
+  "pima": "OBJECTID",
+  "maricopa_co": "OBJECTID",
+  "mesa": "OBJECTID",
+  "gilbert": "OBJECTID1",
+  "tempe": "OBJECTID",
+  "scottsdale": "OBJECTID",
+  "glendale": "OBJECTID",
+  "peoria": "OBJECTID",
+  "surprise": "OBJECTID",
+  "buckeye": "OBJECTID",
+  "avondale": "OBJECTID_1",
+  "queencreek": "OBJECTID",
+  "fountainhills": "OBJECTID",
+  "guadalupe": "OBJECTID",
+  "carefree": "OBJECTID",
+  "casagrande": "OBJECTID",
+  "eloy": "OBJECTID",
+  "coolidge": "OBJECTID",
+  "flagstaff": "OBJECTID",
+  "kingman": "OBJECTID",
+  "prescott": "OBJECTID",
+  "prescottvalley": "OBJECTID",
+  "cottonwood": "OBJECTID",
+  "chinovalley": "OBJECTID",
+  "sedona": "OBJECTID",
+  "campverde": "OBJECTID",
+  "clarkdale": "OBJECTID",
+  "jerome": "OBJECTID",
+  "dewey": "OBJECTID",
+  "wickenburg": "OBJECTID",
+  "yavapai_co": "OBJECTID",
+  "coconino_co": "OBJECTID",
+  "navajo_co": "OBJECTID",
+  "cochise_co": "objectid",
+  "nogales": "OBJECTID",
+  "page": "OBJECTID",
+  "winslow": "FID",
+  "yuma": "OBJECTID"
+ }
+}
