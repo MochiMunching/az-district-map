@@ -1,0 +1,658 @@
+{
+ "pn26": {
+  "name": "Gateway Airport Planning Area",
+  "fields": [
+   "OBJECTID",
+   "Name",
+   "Shape",
+   "GIS.gatewayAPA.Area"
+  ],
+  "geom": "esriGeometryPolygon",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "Name": "Airport Overflight Area III - Airport Planning Area",
+    "GIS.gatewayAPA.Area": 143.61199951
+   }
+  ],
+  "count": 1,
+  "gj": true,
+  "gjsize": 1651,
+  "cors": "https://mochimunching.github.io"
+ },
+ "pn27": {
+  "name": "Gateway Airport Noise Contour",
+  "fields": [
+   "OBJECTID",
+   "Contour",
+   "Shape",
+   "GIS.gatewaynoisecountour.Area"
+  ],
+  "geom": "esriGeometryPolygon",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "Contour": "60",
+    "GIS.gatewaynoisecountour.Area": 8.1
+   },
+   {
+    "OBJECTID": 2,
+    "Contour": "65",
+    "GIS.gatewaynoisecountour.Area": 3.8
+   }
+  ],
+  "count": 2,
+  "gj": true,
+  "gjsize": 4229,
+  "cors": "https://mochimunching.github.io"
+ },
+ "pn73": {
+  "name": "Luke AFB Vicinity",
+  "fields": [
+   "OBJECTID",
+   "NAME",
+   "Shape"
+  ],
+  "geom": "esriGeometryPolygon",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "NAME": "Luke Air Force Base Vicinity"
+   }
+  ],
+  "count": 1,
+  "gj": true,
+  "gjsize": 290,
+  "cors": "https://mochimunching.github.io"
+ },
+ "pn74": {
+  "name": "Luke AFB Noise Contour",
+  "fields": [
+   "OBJECTID",
+   "LDN",
+   "Shape"
+  ],
+  "geom": "esriGeometryPolygon",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "LDN": "65"
+   },
+   {
+    "OBJECTID": 2,
+    "LDN": "70"
+   },
+   {
+    "OBJECTID": 3,
+    "LDN": "75"
+   },
+   {
+    "OBJECTID": 4,
+    "LDN": "80"
+   }
+  ],
+  "count": 4,
+  "gj": true,
+  "gjsize": 5615,
+  "cors": "https://mochimunching.github.io"
+ },
+ "pn75": {
+  "name": "Luke AFB APZ",
+  "fields": [
+   "OBJECTID",
+   "ZONE",
+   "Shape"
+  ],
+  "geom": "esriGeometryPolygon",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "ZONE": "CLEAR ZONE"
+   },
+   {
+    "OBJECTID": 2,
+    "ZONE": "APZ 1"
+   },
+   {
+    "OBJECTID": 3,
+    "ZONE": "APZ 2"
+   },
+   {
+    "OBJECTID": 4,
+    "ZONE": "APZ 2"
+   }
+  ],
+  "count": 7,
+  "gj": true,
+  "gjsize": 430,
+  "cors": "https://mochimunching.github.io"
+ },
+ "pn76": {
+  "name": "Luke AFB Aux1 Vicinity",
+  "fields": [
+   "OBJECTID",
+   "WEBSITE",
+   "Shape"
+  ],
+  "geom": "esriGeometryPolygon",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "WEBSITE": "http://www.luke.af.mil/"
+   }
+  ],
+  "count": 1,
+  "gj": true,
+  "gjsize": 401,
+  "cors": "https://mochimunching.github.io"
+ },
+ "pn77": {
+  "name": "Luke AFB Aux1 Noise Contour",
+  "fields": [
+   "OBJECTID",
+   "LDN",
+   "Shape"
+  ],
+  "geom": "esriGeometryPolygon",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "LDN": "85"
+   },
+   {
+    "OBJECTID": 2,
+    "LDN": "80"
+   },
+   {
+    "OBJECTID": 3,
+    "LDN": "75"
+   },
+   {
+    "OBJECTID": 4,
+    "LDN": "70"
+   }
+  ],
+  "count": 5,
+  "gj": true,
+  "gjsize": 424,
+  "cors": "https://mochimunching.github.io"
+ },
+ "pn78": {
+  "name": "Luke AFB Aux1 APZ",
+  "fields": [
+   "OBJECTID",
+   "ZONE",
+   "Shape"
+  ],
+  "geom": "esriGeometryPolygon",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "ZONE": "APZ 1"
+   },
+   {
+    "OBJECTID": 2,
+    "ZONE": "CLEAR ZONE"
+   },
+   {
+    "OBJECTID": 3,
+    "ZONE": "CLEAR ZONE"
+   },
+   {
+    "OBJECTID": 4,
+    "ZONE": "APZ 1"
+   }
+  ],
+  "count": 9,
+  "gj": true,
+  "gjsize": 340,
+  "cors": "https://mochimunching.github.io"
+ },
+ "pn79": {
+  "name": "Gila Bend Noise Contour",
+  "fields": [
+   "OBJECTID",
+   "Shape",
+   "LDN"
+  ],
+  "geom": "esriGeometryPolygon",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "LDN": "65"
+   },
+   {
+    "OBJECTID": 2,
+    "LDN": "65"
+   },
+   {
+    "OBJECTID": 3,
+    "LDN": "65"
+   },
+   {
+    "OBJECTID": 4,
+    "LDN": "65"
+   }
+  ],
+  "count": 9,
+  "gj": true,
+  "gjsize": 401,
+  "cors": "https://mochimunching.github.io"
+ },
+ "pn80": {
+  "name": "Gila Bend APZ",
+  "fields": [
+   "OBJECTID",
+   "ZONE",
+   "Shape"
+  ],
+  "geom": "esriGeometryPolygon",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "ZONE": "CLEAR ZONE"
+   },
+   {
+    "OBJECTID": 2,
+    "ZONE": "APZ 1"
+   },
+   {
+    "OBJECTID": 3,
+    "ZONE": "APZ 2"
+   },
+   {
+    "OBJECTID": 4,
+    "ZONE": "APZ 2"
+   }
+  ],
+  "count": 10,
+  "gj": true,
+  "gjsize": 346,
+  "cors": "https://mochimunching.github.io"
+ },
+ "tz0": {
+  "name": "AEZ",
+  "fields": [
+   "OBJECTID",
+   "SURFACE",
+   "PSYM",
+   "NAME",
+   "URL",
+   "Shape",
+   "DATASOURCE",
+   "Height_Zone",
+   "Shape.STArea()",
+   "Shape.STLength()"
+  ],
+  "geom": "esriGeometryPolygon",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "SURFACE": "C - INSTRUMENT APPROACH SURFACE",
+    "PSYM": 0,
+    "NAME": "DMAFB Height Zones",
+    "DATASOURCE": "AEZ",
+    "Height_Zone": 250
+   },
+   {
+    "OBJECTID": 2,
+    "SURFACE": "C - INSTRUMENT APPROACH SURFACE",
+    "PSYM": 0,
+    "NAME": "DMAFB Height Zones",
+    "DATASOURCE": "AEZ",
+    "Height_Zone": 233
+   },
+   {
+    "OBJECTID": 3,
+    "SURFACE": "C - INSTRUMENT APPROACH SURFACE",
+    "PSYM": 0,
+    "NAME": "DMAFB Height Zones",
+    "DATASOURCE": "AEZ",
+    "Height_Zone": 217
+   },
+   {
+    "OBJECTID": 4,
+    "SURFACE": "C - INSTRUMENT APPROACH SURFACE",
+    "PSYM": 0,
+    "NAME": "DMAFB Height Zones",
+    "DATASOURCE": "AEZ",
+    "Height_Zone": 200
+   }
+  ],
+  "count": 312,
+  "gj": true,
+  "gjsize": 527,
+  "cors": "https://mochimunching.github.io"
+ },
+ "tz4": {
+  "name": "AEZ_NOISE",
+  "fields": [
+   "OBJECTID",
+   "AIRPORT",
+   "LU_ZONE2",
+   "LDN_AREA",
+   "LU_NAME2",
+   "LU_ZONE1",
+   "LU_NAME1",
+   "AEZ_MAP",
+   "LU_ZNALL",
+   "DATASOURCE",
+   "Shape_STArea_1",
+   "Shape_STLength_1",
+   "Shape",
+   "Shape.STArea()",
+   "Shape.STLength()",
+   "Shape_STArea_12",
+   "Shape_STLength_12"
+  ],
+  "geom": "esriGeometryPolygon",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "AIRPORT": "DAVIS-MONTHAN AIR FORCE BASE",
+    "LU_ZONE2": "NCZ-A",
+    "LDN_AREA": "65-70 LDN",
+    "LU_NAME2": "NOISE CONTROL ZONE A",
+    "LU_ZONE1": "NONE",
+    "LU_NAME1": "NONE",
+    "AEZ_MAP": "AIRPORT LAND USE OVERLAY ZONE 3",
+    "LU_ZNALL": "NCZ-A",
+    "DATASOURCE": "AEZ_NOISE"
+   },
+   {
+    "OBJECTID": 2,
+    "AIRPORT": "DAVIS-MONTHAN AIR FORCE BASE",
+    "LU_ZONE2": "NCZ-A",
+    "LDN_AREA": "65-70 LDN",
+    "LU_NAME2": "NOISE CONTROL ZONE A",
+    "LU_ZONE1": "ADC-1",
+    "LU_NAME1": "APPROACH-DEPARTURE CORRIDOR 1",
+    "AEZ_MAP": "AIRPORT LAND USE OVERLAY ZONE 3",
+    "LU_ZNALL": "ADC-1, NZC-A",
+    "DATASOURCE": "AEZ_NOISE"
+   },
+   {
+    "OBJECTID": 3,
+    "AIRPORT": "DAVIS-MONTHAN AIR FORCE BASE",
+    "LU_ZONE2": "NCZ-A",
+    "LDN_AREA": "65-70 LDN",
+    "LU_NAME2": "NOISE CONTROL ZONE A",
+    "LU_ZONE1": "NONE",
+    "LU_NAME1": "NONE",
+    "AEZ_MAP": "AIRPORT LAND USE OVERLAY ZONE 3",
+    "LU_ZNALL": "NCZ-A",
+    "DATASOURCE": "AEZ_NOISE"
+   },
+   {
+    "OBJECTID": 4,
+    "AIRPORT": "DAVIS-MONTHAN AIR FORCE BASE",
+    "LU_ZONE2": "NCZ-A",
+    "LDN_AREA": "65-70 LDN",
+    "LU_NAME2": "NOISE CONTROL ZONE A",
+    "LU_ZONE1": "NONE",
+    "LU_NAME1": "NONE",
+    "AEZ_MAP": "AIRPORT LAND USE OVERLAY ZONE 3",
+    "LU_ZNALL": "NCZ-A",
+    "DATASOURCE": "AEZ_NOISE"
+   }
+  ],
+  "count": 27,
+  "gj": true,
+  "gjsize": 796,
+  "cors": "https://mochimunching.github.io"
+ },
+ "tz12": {
+  "name": "DM_AICUZ",
+  "fields": [
+   "OBJECTID",
+   "AICUZ_ZN",
+   "AICUZ_NM",
+   "AIRPORT",
+   "Shape",
+   "URL",
+   "DATASOURCE",
+   "AREA_",
+   "PERIMETER",
+   "DM_AICUZ_",
+   "DM_AICUZ_I",
+   "Shape.STArea()",
+   "Shape.STLength()"
+  ],
+  "geom": "esriGeometryPolygon",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "AICUZ_ZN": "APZ-2",
+    "AICUZ_NM": "ACCIDENT POTENTIAL ZONE 2",
+    "AIRPORT": "DAVIS-MONTHAN AIR FORCE BASE",
+    "DATASOURCE": "DM_AICUZ",
+    "AREA_": 20832300.0,
+    "PERIMETER": 19930.0,
+    "DM_AICUZ_": 2,
+    "DM_AICUZ_I": 1
+   },
+   {
+    "OBJECTID": 2,
+    "AICUZ_ZN": "APZ-1",
+    "AICUZ_NM": "ACCIDENT POTENTIAL ZONE 1",
+    "AIRPORT": "DAVIS-MONTHAN AIR FORCE BASE",
+    "DATASOURCE": "DM_AICUZ",
+    "AREA_": 15038800.0,
+    "PERIMETER": 16077.09960937,
+    "DM_AICUZ_": 3,
+    "DM_AICUZ_I": 2
+   },
+   {
+    "OBJECTID": 3,
+    "AICUZ_ZN": "CZ",
+    "AICUZ_NM": "CLEAR ZONE",
+    "AIRPORT": "DAVIS-MONTHAN AIR FORCE BASE",
+    "DATASOURCE": "DM_AICUZ",
+    "AREA_": 8977600.0,
+    "PERIMETER": 11986.79980468,
+    "DM_AICUZ_": 4,
+    "DM_AICUZ_I": 3
+   },
+   {
+    "OBJECTID": 4,
+    "AICUZ_ZN": "CZ",
+    "AICUZ_NM": "CLEAR ZONE",
+    "AIRPORT": "DAVIS-MONTHAN AIR FORCE BASE",
+    "DATASOURCE": "DM_AICUZ",
+    "AREA_": 9000370.0,
+    "PERIMETER": 12000.20019531,
+    "DM_AICUZ_": 5,
+    "DM_AICUZ_I": 4
+   }
+  ],
+  "count": 6,
+  "gj": true,
+  "gjsize": 619,
+  "cors": "https://mochimunching.github.io"
+ },
+ "tz14": {
+  "name": "DMAFBVIC",
+  "fields": [
+   "OBJECTID",
+   "AREA_",
+   "PERIMETER",
+   "DMAFBVIC_",
+   "DMAFBVIC_I",
+   "URL",
+   "DATASOURCE",
+   "Shape",
+   "Shape.STArea()",
+   "Shape.STLength()"
+  ],
+  "geom": "esriGeometryPolygon",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "AREA_": 4006393757.07,
+    "PERIMETER": 274176.578583,
+    "DMAFBVIC_": 2,
+    "DMAFBVIC_I": 0,
+    "DATASOURCE": "DMAFBVIC"
+   }
+  ],
+  "count": 1,
+  "gj": true,
+  "gjsize": 449,
+  "cors": "https://mochimunching.github.io"
+ },
+ "tempe_ca": {
+  "name": "Character Area Boundaries",
+  "fields": [
+   "OBJECTID",
+   "area_number",
+   "area_name",
+   "square_mileage",
+   "acreage",
+   "Shape__Area",
+   "Shape__Length"
+  ],
+  "geom": "esriGeometryPolygon",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "area_number": 1,
+    "area_name": "Papago/North Tempe",
+    "square_mileage": 3.35348419,
+    "acreage": 2146.22988473
+   },
+   {
+    "OBJECTID": 2,
+    "area_number": 7,
+    "area_name": "Kiwanis/The Lakes",
+    "square_mileage": 5.35995597,
+    "acreage": 3430.37181917
+   },
+   {
+    "OBJECTID": 3,
+    "area_number": 6,
+    "area_name": "Southwest Tempe",
+    "square_mileage": 6.22459129,
+    "acreage": 3983.73842491
+   },
+   {
+    "OBJECTID": 4,
+    "area_number": 8,
+    "area_name": "Corona/South Tempe",
+    "square_mileage": 6.29669573,
+    "acreage": 4029.88526554
+   }
+  ],
+  "count": 8,
+  "gj": true,
+  "gjsize": 1242,
+  "cors": "*"
+ },
+ "gilbert_ca": {
+  "name": "Character Areas",
+  "fields": [
+   "OBJECTID",
+   "NAME",
+   "OBJECTID1",
+   "Shape__Area",
+   "Shape__Length"
+  ],
+  "geom": "esriGeometryPolygon",
+  "sample": [
+   {
+    "OBJECTID": 5,
+    "NAME": "Unknown",
+    "OBJECTID1": 1
+   },
+   {
+    "OBJECTID": 9,
+    "NAME": "Santan",
+    "OBJECTID1": 2
+   },
+   {
+    "OBJECTID": 12,
+    "NAME": "Morrison Ranch",
+    "OBJECTID1": 3
+   },
+   {
+    "OBJECTID": 14,
+    "NAME": "Gateway",
+    "OBJECTID1": 4
+   }
+  ],
+  "count": 7,
+  "gj": true,
+  "gjsize": 4080,
+  "cors": "*"
+ },
+ "surprise_ca": {
+  "name": "GP2035_Character_Areas",
+  "fields": [
+   "FID",
+   "LAYER",
+   "ac",
+   "SqMi",
+   "Shape__Area",
+   "Shape__Length"
+  ],
+  "geom": "esriGeometryPolygon",
+  "sample": [
+   {
+    "FID": 1,
+    "LAYER": "Neighborhood",
+    "ac": 399.87495752,
+    "SqMi": 0.62480462
+   },
+   {
+    "FID": 2,
+    "LAYER": "Neighborhood",
+    "ac": 18.03949412,
+    "SqMi": 0.02818671
+   },
+   {
+    "FID": 3,
+    "LAYER": "Floodway_Offset",
+    "ac": 40586.7984299,
+    "SqMi": 63.41687255
+   },
+   {
+    "FID": 4,
+    "LAYER": "Neighborhood",
+    "ac": 3063.7121746,
+    "SqMi": 4.78705027
+   }
+  ],
+  "count": 93,
+  "gj": true,
+  "gjsize": 1228,
+  "cors": "*"
+ },
+ "pima_dm": {
+  "name": "Davis Monthan AFB Approach-Departure Corridors",
+  "fields": [
+   "OBJECTID",
+   "ADCZONE",
+   "Shape",
+   "Shape.STArea()",
+   "Shape.STLength()"
+  ],
+  "geom": "esriGeometryPolygon",
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "ADCZONE": "ADC-1"
+   },
+   {
+    "OBJECTID": 2,
+    "ADCZONE": "ADC-2"
+   },
+   {
+    "OBJECTID": 3,
+    "ADCZONE": "ADC-3"
+   }
+  ],
+  "count": 3,
+  "gj": true,
+  "gjsize": 415,
+  "cors": "https://mochimunching.github.io"
+ }
+}
