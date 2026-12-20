@@ -423,6 +423,15 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - Chandler, Goodyear, Lake Havasu City, Bullhead City, Apache Junction, Maricopa (city), Pinal County and others don't
   publish a zoning map service this map can read; they get code links only.
 
+### Tools menu in sections
+- The 37 tools are grouped into six collapsible sections: **Elections & voting**, **Follow & stay informed**,
+  **My places & notes**, **Zoning & land**, **Maps & sharing**, and **Help, data & settings**, each with a count.
+  Elections & voting and My places & notes start open; whichever sections you open or close are remembered on this
+  device.
+- A **Find a tool** box at the top filters every section as you type (Enter opens the first match, Escape clears it).
+- The menu scrolls within the screen on desktop; on phones it stays a bottom sheet. Section names follow the
+  English/Spanish switch. A tool added later without a section lands in a "More" section automatically.
+
 ### Round 21: recent searches, rain, heat-and-air days, air days by county, haptics
 - **Recent searches:** the search box lists the last five addresses you looked up (kept on this device), with a
   "Clear recent searches" item.
