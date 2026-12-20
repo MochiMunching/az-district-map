@@ -423,6 +423,17 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - Chandler, Goodyear, Lake Havasu City, Bullhead City, Apache Junction, Maricopa (city), Pinal County and others don't
   publish a zoning map service this map can read; they get code links only.
 
+### Mobile layout pass
+- **Compact header on phones:** the title shares a row with icon-only Home, theme and Share buttons; ES/EN, Tools and
+  Layers sit on the next row; the district level, colour and search follow. About 234 px tall on a 390 px phone
+  (was about 600 px). Phones held sideways get a two-row header (about 110 px).
+- **Map layers and Tools open as bottom sheets** that fit the screen instead of dropdowns running off the right edge.
+- **Dialogs are full screen on phones**, with a fixed ✕ in the corner and the action buttons in one swipeable row;
+  wide tables scroll sideways instead of breaking words; card text is a consistent 14 px.
+- **Panel buttons** (note, compare, print, hide) fit on one row; search and form fields use 16 px text so iPhones
+  don't zoom in when you tap them; the zoom buttons are hidden on touch screens (pinch to zoom).
+- Desktop and tablet layouts are unchanged.
+
 ### Round 19: air history, pollen on the map, places export
 - **Air quality, last 90 days (Environment tab):** a strip of each day's worst hour on the EPA scale, the number of days
   at 101+ (unhealthy for sensitive groups or worse) and 151+, moderate days, the worst day, and heavy-dust days. Modeled
