@@ -1,0 +1,9 @@
+{
+ "rain": "91 cities \u00b7 Open-Meteo",
+ "rain tip": "",
+ "air ld": "30 districts \u00b7 Copernicus via Open-Meteo",
+ "air co": "15 counties \u00b7 Copernicus via Open-Meteo",
+ "recent": "Use my current locationor type an address\n\ud83d\udd58 Roosevelt testrecent search\nClear recent searcheskept only on this device\nImport saved placesfrom a downloaded file",
+ "heatair": "\ud83d\udd25 Heat and unhealthy air on the same day\n\nSunday: up to 113\u00b0F and an air quality index up to 130.\n\nOzone peaks on hot afternoons. People with asthma or heart or lung disease, older adults and children should keep outdoor effort for early morning and stay in cool, filtered air.",
+ "errors": []
+}
