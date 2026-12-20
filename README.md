@@ -423,6 +423,16 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - Chandler, Goodyear, Lake Havasu City, Bullhead City, Apache Junction, Maricopa (city), Pinal County and others don't
   publish a zoning map service this map can read; they get code links only.
 
+### Round 19: air history, pollen on the map, places export
+- **Air quality, last 90 days (Environment tab):** a strip of each day's worst hour on the EPA scale, the number of days
+  at 101+ (unhealthy for sensitive groups or worse) and 151+, moderate days, the worst day, and heavy-dust days. Modeled
+  (Copernicus via Open-Meteo), with a pointer to ADEQ and AirNow for official counts.
+- **Pollen today (map layer, Safety & services):** each city and county center colored by today's highest pollen level,
+  with tree, grass and weed levels and the top plants on hover. Shows once the Pollen workflow has run with its key.
+- **My places check:** a pollen column (⚠ at high or very high) and a CSV download.
+- **Pima County shallow groundwater areas** in "What can I build here?".
+- Repeated airport zones from the city and county maps are merged in "What can I build here?".
+
 ### Round 18: pollen, my places check, fissure distance, Pima airport and conservation lands
 - **Pollen (Environment tab):** a 3-day tree, grass and weed pollen forecast (Universal Pollen Index, 0 none to 5 very
   high) and the plants in season, for the nearest city or county center. The new **Pollen** workflow
