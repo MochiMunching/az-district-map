@@ -423,6 +423,18 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - Chandler, Goodyear, Lake Havasu City, Bullhead City, Apache Junction, Maricopa (city), Pinal County and others don't
   publish a zoning map service this map can read; they get code links only.
 
+### Round 21: recent searches, rain, heat-and-air days, air days by county, haptics
+- **Recent searches:** the search box lists the last five addresses you looked up (kept on this device), with a
+  "Clear recent searches" item.
+- **Rain, last 30 days** (Map layers › Safety & services): total rain for 91 cities, with wet days and the wettest day
+  on hover. One Open-Meteo request.
+- **Heat and unhealthy air on the same day:** the Environment tab warns when the next two days bring 105°F or more and an
+  air quality index over 100 together, with advice for people at higher risk.
+- **Unhealthy air days follow the level:** the layer shows legislative districts, congressional districts or counties,
+  whichever is selected; tapping one opens its Environment tab.
+- **A light vibration** on Android phones when you save a place, use the bottom bar or swipe tabs (off with Less motion).
+- The phone share sheet for links already existed, so no change there.
+
 ### Round 20: phone tab bar, swipes, locate, UV and air-days layers, dust warnings, pollen history
 - **Bottom tab bar on phones:** Map (lowers the panel), Search, Layers, Tools and My places. Tools and Layers leave the
   header on phones, so the header is about 195 px on a 390 px phone.
