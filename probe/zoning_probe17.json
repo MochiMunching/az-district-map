@@ -1,0 +1,256 @@
+{
+ "b0": {
+  "name": "Airport Environs Height Overlay Zone",
+  "fields": [
+   "OBJECTID",
+   "SURFACE",
+   "HEIGHT",
+   "AIRPORT",
+   "AEZ_MAP",
+   "Shape",
+   "Shape.STArea()",
+   "Shape.STLength()"
+  ],
+  "cors": "https://mochimunching.github.io",
+  "count": 222,
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "SURFACE": " ",
+    "HEIGHT": "280-300",
+    "AIRPORT": "PINAL AIRPARK",
+    "AEZ_MAP": "AIRPORT HEIGHT OVERLAY ZONE 4"
+   },
+   {
+    "OBJECTID": 2,
+    "SURFACE": " ",
+    "HEIGHT": "260-280",
+    "AIRPORT": "PINAL AIRPARK",
+    "AEZ_MAP": "AIRPORT HEIGHT OVERLAY ZONE 4"
+   },
+   {
+    "OBJECTID": 3,
+    "SURFACE": " ",
+    "HEIGHT": "240-260",
+    "AIRPORT": "PINAL AIRPARK",
+    "AEZ_MAP": "AIRPORT HEIGHT OVERLAY ZONE 4"
+   }
+  ],
+  "pt": [
+   {
+    "OBJECTID": 131,
+    "SURFACE": " ",
+    "HEIGHT": "50",
+    "AIRPORT": "TUCSON INTERNATIONAL AIRPORT",
+    "AEZ_MAP": "AIRPORT HEIGHT OVERLAY ZONE 1"
+   }
+  ]
+ },
+ "b1": {
+  "name": "Airport Environs Land Use Overlay Zone",
+  "fields": [
+   "OBJECTID",
+   "AIRPORT",
+   "LU_ZONE2",
+   "LDN_AREA",
+   "LU_NAME2",
+   "LU_ZONE1",
+   "LU_NAME1",
+   "AEZ_MAP",
+   "LU_ZNALL",
+   "Shape",
+   "Shape.STArea()",
+   "Shape.STLength()"
+  ],
+  "cors": "https://mochimunching.github.io",
+  "count": 39,
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "AIRPORT": "PINAL AIRPARK",
+    "LU_ZONE2": "NONE",
+    "LDN_AREA": "NONE",
+    "LU_NAME2": "NONE",
+    "LU_ZONE1": "RSZ",
+    "LU_NAME1": "RUNWAY SAFETY ZONE",
+    "AEZ_MAP": "AIRPORT LAND USE OVERLAY ZONE 4",
+    "LU_ZNALL": "RSZ"
+   },
+   {
+    "OBJECTID": 2,
+    "AIRPORT": "PINAL AIRPARK",
+    "LU_ZONE2": "NONE",
+    "LDN_AREA": "NONE",
+    "LU_NAME2": "NONE",
+    "LU_ZONE1": "CUZ-2",
+    "LU_NAME1": "COMPATIBLE USE ZONE 2",
+    "AEZ_MAP": "AIRPORT LAND USE OVERLAY ZONE 4",
+    "LU_ZNALL": "CUZ-2"
+   },
+   {
+    "OBJECTID": 3,
+    "AIRPORT": "DAVIS-MONTHAN AIR FORCE BASE",
+    "LU_ZONE2": "NCZ-A",
+    "LDN_AREA": "65-70 LDN",
+    "LU_NAME2": "NOISE CONTROL ZONE A",
+    "LU_ZONE1": "NONE",
+    "LU_NAME1": "NONE",
+    "AEZ_MAP": "AIRPORT LAND USE OVERLAY ZONE 3",
+    "LU_ZNALL": "NCZ-A"
+   }
+  ],
+  "pt": [
+   {
+    "OBJECTID": 25,
+    "AIRPORT": "TUCSON INTERNATIONAL AIRPORT",
+    "LU_ZONE2": "NONE",
+    "LDN_AREA": "70-PLUS LDN",
+    "LU_NAME2": "NONE",
+    "LU_ZONE1": "CUZ-3",
+    "LU_NAME1": "COMPATIBLE USE ZONE 3",
+    "AEZ_MAP": "AIRPORT LAND USE OVERLAY ZONE 1",
+    "LU_ZNALL": "CUZ-3"
+   }
+  ]
+ },
+ "b2": {
+  "name": "Airport Environs Noise Overlay Zone",
+  "fields": [
+   "OBJECTID",
+   "AIRPORT",
+   "LDN_RANGE",
+   "Shape",
+   "Shape.STArea()",
+   "Shape.STLength()"
+  ],
+  "cors": "https://mochimunching.github.io",
+  "count": 6,
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "AIRPORT": "DAVIS-MONTHAN AIR FORCE BASE",
+    "LDN_RANGE": "65-70 LDN"
+   },
+   {
+    "OBJECTID": 2,
+    "AIRPORT": "DAVIS-MONTHAN AIR FORCE BASE",
+    "LDN_RANGE": "70-75 LDN"
+   },
+   {
+    "OBJECTID": 3,
+    "AIRPORT": "DAVIS-MONTHAN AIR FORCE BASE",
+    "LDN_RANGE": "75-80 LDN"
+   }
+  ],
+  "pt": [
+   {
+    "OBJECTID": 6,
+    "AIRPORT": "TUCSON INTERNATIONAL",
+    "LDN_RANGE": "70-PLUS LDN"
+   }
+  ]
+ },
+ "e0": {
+  "name": "Conservation Lands System Categories",
+  "fields": [
+   "OBJECTID",
+   "DESC_",
+   "DESC_FULL",
+   "PSYM",
+   "ACRES",
+   "Shape",
+   "Shape.STArea()",
+   "Shape.STLength()"
+  ],
+  "cors": "https://mochimunching.github.io",
+  "count": 2073,
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "DESC_": "MULT_USE",
+    "DESC_FULL": "MULTIPLE USE MANAGEMENT AREAS",
+    "PSYM": 776,
+    "ACRES": 4684.42641633
+   },
+   {
+    "OBJECTID": 2,
+    "DESC_": "BIO_CORE",
+    "DESC_FULL": "BIOLOGICAL CORE MANAGEMENT AREAS",
+    "PSYM": 883,
+    "ACRES": 3696.23125547
+   },
+   {
+    "OBJECTID": 3,
+    "DESC_": "RIPARIAN",
+    "DESC_FULL": "IMPORTANT RIPARIAN AREAS",
+    "PSYM": 5,
+    "ACRES": 4039.61058077
+   }
+  ],
+  "pt": [
+   {
+    "OBJECTID": 567,
+    "DESC_": "RIPARIAN",
+    "DESC_FULL": "IMPORTANT RIPARIAN AREAS",
+    "PSYM": 5,
+    "ACRES": 16028.8633212
+   }
+  ]
+ },
+ "e5": {
+  "name": "Water Provider Service Areas Except Tucson Water",
+  "fields": [
+   "OBJECTID",
+   "WATERCO",
+   "PROGRAM",
+   "CERTIFICAT",
+   "CONVEYANCE",
+   "WRF_ID",
+   "RIGHT_",
+   "YEAR_",
+   "DESIGNATED",
+   "Shape",
+   "Shape.STArea()",
+   "Shape.STLength()",
+   "Shape_Leng"
+  ],
+  "cors": "https://mochimunching.github.io",
+  "count": 61,
+  "sample": [
+   {
+    "OBJECTID": 1,
+    "WATERCO": "LAGO DEL ORO WATER CO",
+    "PROGRAM": "56",
+    "CERTIFICAT": "000245",
+    "CONVEYANCE": "0000",
+    "WRF_ID": 144.0,
+    "RIGHT_": "560002450000",
+    "YEAR_": "2005",
+    "DESIGNATED": " "
+   },
+   {
+    "OBJECTID": 2,
+    "WATERCO": "ORCHID VALLEY MWP",
+    "PROGRAM": "56",
+    "CERTIFICAT": "000154",
+    "CONVEYANCE": "0000",
+    "WRF_ID": 95.0,
+    "RIGHT_": "560001540000",
+    "YEAR_": "2005",
+    "DESIGNATED": " "
+   },
+   {
+    "OBJECTID": 3,
+    "WATERCO": "LOS CERROS WATER CO",
+    "PROGRAM": "56",
+    "CERTIFICAT": "000138",
+    "CONVEYANCE": "0000",
+    "WRF_ID": 87.0,
+    "RIGHT_": "560001380000",
+    "YEAR_": "2005",
+    "DESIGNATED": " "
+   }
+  ],
+  "pt": []
+ }
+}
