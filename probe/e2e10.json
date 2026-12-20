@@ -1,0 +1,19 @@
+{
+ "fissure_vertex": [
+  33.205308993355715,
+  -111.66470301740544
+ ],
+ "near fissure": {
+  "ground": "3. Flood, ground and water Moderate risk (0.2% a year) \u00b7 FEMA zone X. Outside the high-risk area; flood insurance is optional but often inexpensive. From FEMA's National Flood Hazard Layer. County flood control districts may map more washes. \u26a0 Earth fissure about 520 ft away (Reported, unconfirmed earth fissure). The nearest mapped fissure (searched out to about 800 ft). Fissures form where groundwater pumping makes the ground sink; they can open under foundations, roads and pipes. A geotechnical report is wise before building. \u26a0 Earth fissure about 180 ft away (Continuous Earth Fissure). The nearest mapped fissure (searched out to about 800 ft). Fissures form where groundwater pumping makes the ground sink; they can open under foundations, roads and pipes. A geotechnical report is wise before building. ",
+  "overlays": "4. Overlay districts None found here (only some cities publish overlays). "
+ },
+ "Tucson airport": {
+  "ground": "3. Flood, ground and water Minimal risk \u00b7 FEMA zone X. Outside the mapped flood areas. Desert storms can still flood streets and washes. From FEMA's National Flood Hazard Layer. County flood control districts may map more washes. No mapped earth fissures, steep slopes or land subsidence here (fissures and slopes are mapped for Maricopa and Pinal counties). ",
+  "overlays": "4. Overlay districts \u26a0 Military or airport area: the state casita laws let cities and counties restrict casitas near military airports and some other airports, so check with the planning desk before planning one. Military base or airport area: Airport height zone: Tucson International Airport \u00b7 50; Airport land use zone: Tucson International Airport \u00b7 Compatible Use Zone 3; Airport noise zone: Tucson International \u00b7 70-Plus Ldn; Tucson International Airport \u00b7 70-Plus Ldn. Near a military base or airport: new homes can be limited or need noise-reducing construction and a buyer disclosure, and the state casita rules have exceptions here. "
+ },
+ "Tucson U": {
+  "ground": "3. Flood, ground and water Minimal risk \u00b7 FEMA zone X. Outside the mapped flood areas. Desert storms can still flood streets and washes. From FEMA's National Flood Hazard Layer. County flood control districts may map more washes. \u26a0 Mapped land subsidence area (Tucson Feature, measured 2010 to 2019). The Arizona Department of Water Resources measured the ground sinking across this area by satellite, usually an inch or less a year, from groundwater pumping. It matters most for long pipes, canals and large slabs. ",
+  "overlays": "4. Overlay districts \u26a0 Military or airport area: the state casita laws let cities and counties restrict casitas near military airports and some other airports, so check with the planning desk before planning one. Military base or airport area: Davis-Monthan AFB vicinity. Near a military base or airport: new homes can be limited or need noise-reducing construction and a buyer disclosure, and the state casita rules have exceptions here. "
+ },
+ "errors": []
+}
