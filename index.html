@@ -369,7 +369,7 @@ body.sheet #panel{bottom:calc(56px + env(safe-area-inset-bottom))!important}body
 #layers:not([hidden]),.pmenu>div{bottom:calc(62px + env(safe-area-inset-bottom))!important;max-height:min(72dvh,600px)!important}
 #toast,.toast{bottom:calc(70px + env(safe-area-inset-bottom))!important}
 }
-.locbtn a{display:flex!important;align-items:center;justify-content:center;width:30px;height:30px;color:var(--ink)}
+.adn span{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;border:1.5px solid #fff;font:700 12px/1 system-ui,sans-serif;box-shadow:0 1px 3px #0004}.locbtn a{display:flex!important;align-items:center;justify-content:center;width:30px;height:30px;color:var(--ink)}
 .dustb{border:1px solid #c0622b;background:#fff4ea;color:#5a2a0a;border-radius:10px;padding:8px 12px;margin:0 0 10px}.dustb p{margin:4px 0 0;font-size:13px}:root[data-theme=dark] .dustb{background:#3a2414;color:#ffd9bd}
 @media(max-width:600px){#toolsMenu>summary,#layersBtn{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);padding:0!important;border:0!important;min-height:0!important}#langBtn{order:1}header h1{flex-basis:calc(100% - 200px)}}
 </style>
@@ -7107,7 +7107,7 @@ async function airDaysSync() {
   S.layers.airdays = L.layerGroup(D.map((d, i) => { const H = (A[i] || {}).hourly; if (!H || !H.time) return null; const days = {};
     H.time.forEach((t, k) => { const v = H.us_aqi[k]; if (v == null || t.slice(0, 10) >= today) return; days[t.slice(0, 10)] = Math.max(days[t.slice(0, 10)] || 0, v); });
     const vals = Object.values(days).slice(-90), n = vals.filter(v => v > 100).length, worst = Math.round(Math.max(0, ...vals));
-    return L.circleMarker([d.la, d.lo], { pane: "adp", radius: 10, weight: 1.5, color: isDark() ? "#1b2228" : "#fff", fillColor: col(n), fillOpacity: .95 })
+    return L.marker([d.la, d.lo], { pane: "adp", keyboard: false, icon: L.divIcon({ className: "adn", html: `<span style="background:${col(n)};color:${n > 5 ? "#fff" : "#1b2228"}">${n}</span>`, iconSize: [26, 26], iconAnchor: [13, 13] }) })
       .bindTooltip(`<b>LD ${esc(d.n)}</b> · <b>${n}</b> ${T2(n === 1 ? "unhealthy air day" : "unhealthy air days", "días de aire insalubre")}<br>${T2("worst hour", "peor hora")}: ${worst} · ${T2("last 90 days, modeled", "últimos 90 días, modelado")}`, { direction: "top", permanent: false })
       .on("click", () => { location.hash = `#ld-${d.n}~env`; }); }).filter(Boolean)).addTo(map);
   st(T2("30 districts · Copernicus via Open-Meteo", "30 distritos"));

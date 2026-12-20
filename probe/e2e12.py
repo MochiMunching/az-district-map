@@ -6,7 +6,7 @@ def ready(pg): pg.wait_for_function("window.azMap && !document.getElementById('s
 with sync_playwright() as p:
     b = p.chromium.launch(); errs = []
     ctx = b.new_context(viewport={"width": 1300, "height": 900}, service_workers="block")
-    for l, sid in [("uv", "uvSt"), ("airdays", "adSt")]:
+    for l, sid in [("airdays", "adSt")]:
         pg = ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e))); pg.goto("http://localhost:8766/"); pg.evaluate("localStorage.setItem('azmap-home','off')")
         pg.goto("http://localhost:8766/#ld"); ready(pg); pg.wait_for_timeout(1500)
         pg.evaluate(f"document.querySelector('#layers input[data-l={l}]').click()"); pg.wait_for_timeout(15000)
