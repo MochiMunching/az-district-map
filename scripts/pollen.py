@@ -62,6 +62,14 @@ def main():
     OUT.write_text(json.dumps({"updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes"),
                                "source": "Google Pollen API", "points": out}, separators=(",", ":")))
     print(f"Pollen forecast for {ok} places written to {OUT}")
+    # keep a rolling year of each place's levels for today (tree, grass, weed) so the app can show history
+    hist_path = ROOT / "data" / "pollen_history.json"
+    try: hist = json.loads(hist_path.read_text())
+    except Exception: hist = {"days": {}}
+    day = out[0]["days"][0]["d"] if out and out[0]["days"] else datetime.date.today().isoformat()
+    hist["days"][day] = {p["name"]: [((p["days"][0]["types"].get(k) or {}).get("v")) for k in ("TREE", "GRASS", "WEED")] for p in out if p["days"]}
+    hist["days"] = dict(sorted(hist["days"].items())[-400:])
+    hist_path.write_text(json.dumps(hist, separators=(",", ":")))
     return 0
 
 if __name__ == "__main__":

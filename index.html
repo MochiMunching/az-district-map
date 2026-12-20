@@ -359,6 +359,19 @@ header>.seg,header .seg[aria-label="District level"]{order:5;flex:1 1 100%}heade
 }
 @media(max-height:500px) and (min-width:601px) and (max-width:1000px){header h1{flex:0 1 auto;font-size:16px}header .ctl>.seg{flex:0 0 auto}header .ctl>#mode{flex:0 1 190px}header .ctl>.sbox{flex:1 1 220px}#layers:not([hidden]),.pmenu>div{left:auto!important;width:min(420px,96vw);max-height:92dvh!important}}
 @media(max-width:380px){.ctl .pbtn{padding:6px 7px}}
+
+#tabbar{display:none}
+@media(max-width:600px){
+#tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:2050;background:var(--bg);border-top:1px solid var(--line);padding:4px 2px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -2px 10px #0001}
+#tabbar button{all:unset;flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:600;color:var(--mut);padding:4px 0;cursor:pointer;min-height:44px;justify-content:center;-webkit-tap-highlight-color:transparent}
+#tabbar button:active{color:var(--ink)}#tabbar svg{width:21px;height:21px}
+body.sheet #panel{bottom:calc(56px + env(safe-area-inset-bottom))!important}body.sheet .mapwrap{height:calc(100dvh - var(--hh,120px) - 56px)!important}body.sheet #sheetH{bottom:calc(var(--sh,38dvh) + 38px)}
+#layers:not([hidden]),.pmenu>div{bottom:calc(62px + env(safe-area-inset-bottom))!important;max-height:min(72dvh,600px)!important}
+#toast,.toast{bottom:calc(70px + env(safe-area-inset-bottom))!important}
+}
+.adn span{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;border:1.5px solid #fff;font:700 12px/1 system-ui,sans-serif;box-shadow:0 1px 3px #0004}.locbtn a{display:flex!important;align-items:center;justify-content:center;width:30px;height:30px;color:var(--ink)}
+.dustb{border:1px solid #c0622b;background:#fff4ea;color:#5a2a0a;border-radius:10px;padding:8px 12px;margin:0 0 10px}.dustb p{margin:4px 0 0;font-size:13px}:root[data-theme=dark] .dustb{background:#3a2414;color:#ffd9bd}
+@media(max-width:600px){#toolsMenu>summary,#layersBtn{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);padding:0!important;border:0!important;min-height:0!important}#langBtn{order:1}header h1{flex-basis:calc(100% - 200px)}}
 </style>
 </head>
 <body>
@@ -421,6 +434,10 @@ header>.seg,header .seg[aria-label="District level"]{order:5;flex:1 1 100%}heade
   <label><input type="checkbox" data-l="fires"><span class="sw" style="width:9px;height:9px;border-radius:50%;background:#e25822;border:1px solid #fff;box-shadow:0 0 0 1px #e25822"></span>Active wildfires <span class="mut" id="fireCnt" style="margin-left:4px">live</span></label>
   <label><input type="checkbox" data-l="pollen"><span class="sw" style="width:9px;height:9px;border-radius:50%;background:#f2a600;border:1px solid #fff;box-shadow:0 0 0 1px #d97706"></span>Pollen today <span class="mut" id="polSt" style="margin-left:4px"></span></label>
   <div class="mleg" id="polLeg" style="margin:-2px 0 4px 26px"></div>
+  <label><input type="checkbox" data-l="uv"><span class="sw" style="width:9px;height:9px;border-radius:50%;background:#f47a00;border:1px solid #fff;box-shadow:0 0 0 1px #d7262e"></span>UV index today <span class="mut" id="uvSt" style="margin-left:4px"></span></label>
+  <div class="mleg" id="uvLeg" style="margin:-2px 0 4px 26px"></div>
+  <label><input type="checkbox" data-l="airdays"><span class="sw" style="width:9px;height:9px;border-radius:50%;background:#d97706;border:1px solid #fff;box-shadow:0 0 0 1px #9a3412"></span>Unhealthy air days (90 days) <span class="mut" id="adSt" style="margin-left:4px"></span></label>
+  <div class="mleg" id="adLeg" style="margin:-2px 0 4px 26px"></div>
   <label><input type="checkbox" data-l="schools"><span class="sw" style="width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid #1f5f8b"></span>Schools</label>
   <label><input type="checkbox" data-l="zoning"><span class="sw" style="background:linear-gradient(90deg,#f2a600 25%,#f47230 25% 50%,#ec4647 50% 75%,#6a4ce2 75%);border:1px solid #888"></span>Zoning <span class="mut" id="zonSt" style="margin-left:4px"></span></label>
   <div class="mleg" id="zonLeg" style="margin:-2px 0 4px 26px"></div>
@@ -497,6 +514,7 @@ const sname = (lv, p) => lv === "co" ? p.name : SHORT[lv] + " " + p.district;   
 const unit = lv => lv === "co" ? "county" : "district";
 const CO_MODES = ["district", "pres16", "gov18", "pres20", "tgap", "turn26", "shift26", "reg26", "prop141", "prop142", "prop144", "prop316", "prop317", "prop318", "prop319", "prop320", "gov26", "pres24", "gov22", "density", "broadband", "heatrisk", "commute", "agi", "taxrate", "eitc"];  // grows when Census estimates are loaded                                // colour modes with county data
 
+{ const _cv = L.canvas, coarse = matchMedia("(pointer:coarse)").matches; L.canvas = o => _cv(Object.assign({ tolerance: coarse ? 8 : 0 }, o)); }
 const map = L.map("map", { preferCanvas: true, minZoom: 3, maxZoom: 15, maxBoundsViscosity: 1, attributionControl: true, zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 140, wheelDebounceTime: 25, zoomAnimationThreshold: 8, inertiaDeceleration: 2500 }).setView([34.2, -111.7], 7);
 map.attributionControl.setPrefix(false).addAttribution("Boundaries: AZ IRC 2022 · Cities: AZ State Land Dept · States &amp; counties: Natural Earth");
 // ---------- theme (light / dark) and side panel ----------
@@ -810,7 +828,7 @@ function build() {
 const on = l => document.querySelector(`#layers input[data-l=${l}]`).checked;
 // ---------- layer menu in collapsible groups ----------
 const LGROUPS = [["base", "Boundaries & places", ["counties", "cities", "tribal", "supdist", "council", "precincts", "other", "old", "major", "fac", "labels", "tiles"]],
-  ["energy", "Energy & water", ["water", "utilities", "plants", "bigusers"]], ["safety", "Safety & services", ["fires", "pollen", "schools", "crashes"]], ["land", "Land use & zoning", ["zoning", "genplan", "zcases", "overlays", "permits", "flood", "fissures", "parcels"]],
+  ["energy", "Energy & water", ["water", "utilities", "plants", "bigusers"]], ["safety", "Safety & services", ["fires", "pollen", "uv", "airdays", "schools", "crashes"]], ["land", "Land use & zoning", ["zoning", "genplan", "zcases", "overlays", "permits", "flood", "fissures", "parcels"]],
   ["transport", "Transportation", ["airports", "transit", "busstops", "rail", "traffic"]], ["internet", "Internet", ["broadband"]], ["heat", "Heat", ["cooling", "heatcsa", "heatrisk"]]];
 function groupLayers() {
   const lp = $("layers"); if (!lp || lp.querySelector(".lgrp")) return;
@@ -906,7 +924,7 @@ function applyLayers() {
   transportLayers(); routePicker(); busStopLayer(); broadbandLayer(); heatLayers(); heatRiskLayer();
   if (on("schools")) { needSchools(); const sl = schoolLayer(); if (sl) sl.addTo(map); } else if (S.layers.schools) S.layers.schools.remove();
   if (on("fires")) fireLayer().then(l => { if (on("fires")) l.addTo(map); }); else if (S.layers.fires) S.layers.fires.remove();
-  zoningSync(); gpSync(); casesSync(); overlaysSync(); permitsSync(); floodSync(); fissuresSync(); parcelsSync(); pollenSync(); if (S.zonDark !== isDark()) { S.zonDark = isDark(); zRestyle(); }
+  zoningSync(); gpSync(); casesSync(); overlaysSync(); permitsSync(); floodSync(); fissuresSync(); parcelsSync(); pollenSync(); uvSync(); airDaysSync(); if (S.zonDark !== isDark()) { S.zonDark = isDark(); zRestyle(); }
   if (on("tiles") && !tiles) {
     tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" }).addTo(map);
     let failed = 0; tiles.on("tileerror", () => { if (++failed === 4) { tiles.remove(); tiles = null; const i = document.querySelector("#layers input[data-l=tiles]"); i.checked = false; i.parentElement.lastChild.textContent = "Street basemap (unavailable in this viewer)"; } });
@@ -1442,6 +1460,13 @@ function featGeoms(lv, key) { const f = lv === "cities" ? (cityData(key) || {}).
 const inPlace = (polys, lo, la) => polys.some(poly => inPoly(lo, la, poly));
 // ---------- pollen: Google Pollen API forecast saved daily by the Pollen workflow (data/pollen.json) ----------
 const POLC = ["#e9edf0", "#fbe7b0", "#f6cc63", "#f2a600", "#d97706", "#a14b00"];
+async function pollenHistHTML(name) {   // the last 30 days of saved levels, once a week of history exists
+  if (S.polHist === undefined) S.polHist = await fetch("data/pollen_history.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
+  const H = S.polHist && S.polHist.days; if (!H) return "";
+  const D = Object.entries(H).slice(-30).map(([d, m]) => [d, m[name] ? Math.max(...m[name].map(v => v || 0)) : null]).filter(x => x[1] != null); if (D.length < 7) return "";
+  const W = 300, bw = W / 30, off = (30 - D.length) * bw;
+  return `<p class="meta" style="margin:6px 0 2px">${T2(`Last ${D.length} days (highest of trees, grass and weeds)`, `Últimos ${D.length} días (el más alto)`)}</p><svg viewBox="0 0 ${W} 26" width="100%" height="26" preserveAspectRatio="none" role="img" aria-label="${esc(D.map(([d, v]) => `${d} ${v}`).join(", "))}" style="display:block">${D.map(([d, v], i) => { const h = 4 + v * 4.4; return `<rect x="${(off + i * bw + .5).toFixed(1)}" y="${(26 - h).toFixed(1)}" width="${(bw - 1).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5" fill="${POLC[Math.min(5, v)]}" stroke="rgba(0,0,0,.12)" stroke-width=".5"><title>${d}: ${v}</title></rect>`; }).join("")}</svg>`;
+}
 async function pollenHTML(pt) {
   if (S.pollen === undefined) S.pollen = await fetch("data/pollen.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
   const P = S.pollen; if (!P || !(P.points || []).length) return "";
@@ -1455,6 +1480,7 @@ async function pollenHTML(pt) {
     <p class="meta" style="margin:2px 0 6px">${T2(`Forecast for ${esc(near.name)}`, `Pronóstico para ${esc(near.name)}`)} · ${T2("today's highest", "lo más alto hoy")}: <b style="color:var(--ink)">${esc(cat(top))}</b></p>
     <table class="cmp-t poln" aria-label="${esc(T2("Pollen index by type and day, 0 none to 5 very high", "Índice de polen por tipo y día"))}"><thead><tr><th></th>${D.map((x, j) => `<th>${esc(day(x, j))}</th>`).join("")}</tr></thead><tbody>
     ${TY.map(([k, nm]) => `<tr><td>${esc(nm)}</td>${D.map(x => { const t = x.types[k]; if (!t || t.v == null) return `<td class="meta">–</td>`; return `<td title="${esc(T2(`Index ${t.v} of 5`, `Índice ${t.v} de 5`))}"><span class="polsw" style="background:${POLC[Math.min(5, t.v)]}"></span>${esc(cat(t.v))}</td>`; }).join("")}</tr>`).join("")}</tbody></table>
+    ${await pollenHistHTML(near.name)}
     ${D[0] && D[0].plants.length ? `<p style="margin:6px 0 2px;font-size:13px">${T2("In season today", "En temporada hoy")}: ${D[0].plants.map(p => `${esc(p.n)} (${esc(cat(p.v).toLowerCase())})`).join(", ")}</p>` : ""}
     ${D[0] && D[0].rec && top >= 3 ? `<p class="meta" style="margin:2px 0">${esc(D[0].rec)}</p>` : ""}
     <p class="note" style="margin:4px 0 0">${T2(`Universal Pollen Index, 0 (none) to 5 (very high), from the Google Pollen API, updated ${new Date(P.updated).toLocaleDateString("en-US", { month: "short", day: "numeric" })}. It's a model forecast for the nearest city or county center, not a pollen count.`, `Índice universal de polen, de 0 (nada) a 5 (muy alto), de la API de polen de Google. Es un pronóstico de modelo, no un conteo.`)}</p>`;
@@ -1471,6 +1497,7 @@ async function fillEnv(box, o) {   // o: { lv, key, pt:[lat,lon], counties:[name
     const A = (al.value.features || []).map(f => f.properties).filter(p => (p.geocode && p.geocode.SAME || []).some(c => fips.includes(c)))
       .sort((a, b) => ["Extreme", "Severe", "Moderate", "Minor", "Unknown"].indexOf(a.severity) - ["Extreme", "Severe", "Moderate", "Minor", "Unknown"].indexOf(b.severity));
     const seen = new Set(), U = A.filter(p => !seen.has(p.event + p.ends) && seen.add(p.event + p.ends));
+    h += dustBanner(U);
     h += U.length ? `<div class="alerts">${U.map(p => `<details class="alert sev-${esc((p.severity || "").toLowerCase())}"><summary><b>${esc(p.event)}</b><span>${p.ends || p.expires ? "until " + esc(new Date(p.ends || p.expires).toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "America/Phoenix" })) : ""}</span></summary>
       <div class="meta" style="margin:4px 0">${esc(p.areaDesc || "")}</div><p style="white-space:pre-line;margin:4px 0;font-size:13px">${esc((p.description || "").slice(0, 900))}</p>${p.instruction ? `<p style="white-space:pre-line;margin:4px 0;font-size:13px"><b>What to do:</b> ${esc(p.instruction.slice(0, 500))}</p>` : ""}</details>`).join("")}</div>`
       : `<p class="ok-line">No National Weather Service alerts for ${o.counties.length > 1 ? "these counties" : esc(o.counties[0] || "this area") + " County"} right now.</p>`;
@@ -2732,7 +2759,7 @@ Object.assign(ES_EXACT, { "Tools": "Herramientas", "My 2026 ballot": "Mi boleta 
   "Display and accessibility": "Pantalla y accesibilidad", "larger text, high contrast, less motion": "texto más grande, alto contraste, menos movimiento", "Embed this view": "Insertar esta vista", "code for another website": "código para otro sitio web",
   "Compare with another precinct": "Comparar con otro precinto", "✉ Write or call": "✉ Escribir o llamar", "☆ Follow": "☆ Seguir", "★ Following": "★ Siguiendo", "Larger text": "Texto más grande", "High contrast": "Alto contraste", "Less motion": "Menos movimiento",
   "Panel, header and cards at 115%": "Panel, encabezado y tarjetas al 115%", "Darker text, stronger lines and outlines": "Texto más oscuro, líneas y contornos más marcados", "Jump instead of animated zooms": "Saltar en lugar de acercamientos animados",
-  "Copy code": "Copiar código", "Overlay districts": "Distritos superpuestos", "Flood zones (FEMA)": "Zonas de inundación (FEMA)", "Lot lines": "Líneas de lotes", "Earth fissures": "Fisuras de tierra", "Pollen today": "Polen hoy", "My places check": "Revisión de mis lugares", "zoning, flood risk and new cases for saved places": "zonificación, inundación y casos nuevos de lugares guardados", "Historic places": "Lugares históricos", "search historic districts and buildings": "buscar distritos y edificios históricos", "Permit trends": "Tendencias de permisos", "Phoenix building permits by month": "permisos de construcción de Phoenix por mes", "Compare zoning": "Comparar zonificación", "two or three cities side by side": "dos o tres ciudades lado a lado", "Building permits": "Permisos de construcción", "Rezoning alerts": "Alertas de rezonificación", "new cases near saved places and watched cities": "casos nuevos cerca de lugares guardados y ciudades vigiladas", "Zoning": "Zonificación", "Land use & zoning": "Uso del suelo y zonificación", "codes, casitas & the zoning map": "códigos, casitas y el mapa de zonificación", "Zoning here": "Zonificación aquí", "Future land use (general plans)": "Uso futuro del suelo (planes generales)", "Rezoning cases": "Casos de rezonificación", "Dashed outlines in the zoning colours: what each city's or county's general plan intends for the land. Phoenix area, Tucson, Pima County and more.": "Contornos discontinuos en los colores de zonificación: lo que el plan general de cada ciudad o condado prevé para el terreno.", "My notes on the map": "Mis notas en el mapa", "a pin for each noted place, district and precinct": "un marcador por cada lugar, distrito y precinto con nota", "All precincts table": "Tabla de todos los precintos", "search, sort and download every precinct": "buscar, ordenar y descargar cada precinto", "What's new in the app": "Novedades de la aplicación", "recently added features": "funciones añadidas hace poco", "1 team": "1 equipo", "2 teams": "2 equipos", "3 teams": "3 equipos", "Walk sheet teams": "Equipos de la hoja de recorrido", "Turnout vs. the state": "Participación frente al estado", "QR code for this view": "Código QR de esta vista", "for flyers, slides and meetings": "para volantes, presentaciones y reuniones", "President 2016 (today's lines)": "Presidente 2016 (líneas actuales)", "What changed in the data": "Qué cambió en los datos", "a log of each daily update": "un registro de cada actualización diaria", "Walk sheet (print)": "Hoja de recorrido (imprimir)", "Describe the map": "Describir el mapa", "Who won the old districts": "Quién ganó los distritos anteriores", "Turnout, 2018–2026": "Participación, 2018–2026", "Simpler wording": "Lenguaje más sencillo", "Shorter sentences and rounded numbers in summaries and explanations": "Oraciones más cortas y números redondeados en resúmenes y explicaciones", "High-contrast map": "Mapa de alto contraste", "Thicker, darker district outlines and bolder map labels": "Contornos de distritos más gruesos y oscuros y etiquetas más marcadas",
+  "Copy code": "Copiar código", "Overlay districts": "Distritos superpuestos", "Flood zones (FEMA)": "Zonas de inundación (FEMA)", "Lot lines": "Líneas de lotes", "Earth fissures": "Fisuras de tierra", "Pollen today": "Polen hoy", "UV index today": "Índice UV hoy", "Unhealthy air days (90 days)": "Días de aire insalubre (90 días)", "My places check": "Revisión de mis lugares", "zoning, flood risk and new cases for saved places": "zonificación, inundación y casos nuevos de lugares guardados", "Historic places": "Lugares históricos", "search historic districts and buildings": "buscar distritos y edificios históricos", "Permit trends": "Tendencias de permisos", "Phoenix building permits by month": "permisos de construcción de Phoenix por mes", "Compare zoning": "Comparar zonificación", "two or three cities side by side": "dos o tres ciudades lado a lado", "Building permits": "Permisos de construcción", "Rezoning alerts": "Alertas de rezonificación", "new cases near saved places and watched cities": "casos nuevos cerca de lugares guardados y ciudades vigiladas", "Zoning": "Zonificación", "Land use & zoning": "Uso del suelo y zonificación", "codes, casitas & the zoning map": "códigos, casitas y el mapa de zonificación", "Zoning here": "Zonificación aquí", "Future land use (general plans)": "Uso futuro del suelo (planes generales)", "Rezoning cases": "Casos de rezonificación", "Dashed outlines in the zoning colours: what each city's or county's general plan intends for the land. Phoenix area, Tucson, Pima County and more.": "Contornos discontinuos en los colores de zonificación: lo que el plan general de cada ciudad o condado prevé para el terreno.", "My notes on the map": "Mis notas en el mapa", "a pin for each noted place, district and precinct": "un marcador por cada lugar, distrito y precinto con nota", "All precincts table": "Tabla de todos los precintos", "search, sort and download every precinct": "buscar, ordenar y descargar cada precinto", "What's new in the app": "Novedades de la aplicación", "recently added features": "funciones añadidas hace poco", "1 team": "1 equipo", "2 teams": "2 equipos", "3 teams": "3 equipos", "Walk sheet teams": "Equipos de la hoja de recorrido", "Turnout vs. the state": "Participación frente al estado", "QR code for this view": "Código QR de esta vista", "for flyers, slides and meetings": "para volantes, presentaciones y reuniones", "President 2016 (today's lines)": "Presidente 2016 (líneas actuales)", "What changed in the data": "Qué cambió en los datos", "a log of each daily update": "un registro de cada actualización diaria", "Walk sheet (print)": "Hoja de recorrido (imprimir)", "Describe the map": "Describir el mapa", "Who won the old districts": "Quién ganó los distritos anteriores", "Turnout, 2018–2026": "Participación, 2018–2026", "Simpler wording": "Lenguaje más sencillo", "Shorter sentences and rounded numbers in summaries and explanations": "Oraciones más cortas y números redondeados en resúmenes y explicaciones", "High-contrast map": "Mapa de alto contraste", "Thicker, darker district outlines and bolder map labels": "Contornos de distritos más gruesos y oscuros y etiquetas más marcadas",
   "This week": "Esta semana", "hearings, dates and changes for you": "audiencias, fechas y cambios para usted", "Compare my places": "Comparar mis lugares", "saved addresses side by side": "direcciones guardadas lado a lado", "Data freshness": "Actualidad de los datos", "when each dataset was last updated": "cuándo se actualizó cada conjunto de datos",
   "Legislative districts and legislators": "Distritos legislativos y legisladores", "Election results by district": "Resultados electorales por distrito", "Capitol hearings": "Audiencias en el Capitolio", "Local news": "Noticias locales", "City council meetings": "Reuniones de concejos municipales", "Population estimates": "Estimaciones de población", "Voter registration": "Registro de votantes", "Precinct results": "Resultados por precinto", "Transit schedules": "Horarios de transporte", "Transportation": "Transporte", "Campaign money": "Dinero de campaña", "Voting locations": "Lugares de votación", "Taxes": "Impuestos", "Schools": "Escuelas", "Heat": "Calor", "Broadband": "Banda ancha", "Housing": "Vivienda", "Water": "Agua", "City economies": "Economías municipales", "Energy": "Energía",
   "Before the 2022 redistricting": "Antes de la redistribución de 2022", "President 2020 (old lines)": "Presidente 2020 (líneas anteriores)", "Governor 2018 (old lines)": "Gobernador 2018 (líneas anteriores)", "Share a collection": "Compartir una colección", "places, districts and notes in one link": "lugares, distritos y notas en un enlace", "Annotate the map": "Anotar el mapa", "labels, arrows and highlights": "etiquetas, flechas y resaltados",
@@ -6072,8 +6099,9 @@ async function openPctTable() {
 }
 
 // ---------- what's new in the app, on the Home page until dismissed ----------
-const WN_VER = "r19";
+const WN_VER = "r20";
 const WHATS_NEW = () => [
+  [T2("Phones: a bottom tab bar, swipe between profile tabs and a locate-me button; easier tapping on map shapes; UV index and unhealthy-air-days map layers; dust storm warnings with driving advice", "Teléfonos: barra inferior, deslizar entre pestañas y botón de ubicación; capas de índice UV y días de aire insalubre; avisos de tormentas de polvo"), "whatsnew"],
   [T2("Unhealthy air days over the last 90 days in the Environment tab, a Pollen today map layer, pollen and a CSV download in My places check, and Pima County shallow groundwater areas", "Días de aire insalubre de los últimos 90 días, capa de polen, polen y CSV en Mis lugares, y agua subterránea poco profunda en Pima"), "placescheck"],
   [T2("Pollen forecast in the Environment tab, My places check, distance to the nearest earth fissure, Phoenix building activity nearby, Pima County airport zones and conservation lands, and printing a two-place comparison", "Pronóstico de polen en Medio ambiente, revisión de mis lugares, distancia a la fisura más cercana, actividad de construcción cercana, zonas de aeropuerto y tierras de conservación de Pima, e imprimir una comparación"), "placescheck"],
   [T2("Earth fissure lines on the map; “What can I build here?” adds Phoenix permits on the lot, zoning cases within half a mile, Pima County water providers, Mohave County’s general plan, and comparing two saved places side by side", "Líneas de fisuras en el mapa; «¿Qué puedo construir aquí?» agrega permisos de Phoenix, casos cercanos, proveedores de agua de Pima, el plan general de Mohave y comparar dos lugares"), "zoningmap"],
@@ -7000,6 +7028,96 @@ async function airHistoryHTML(pt) {
     <svg viewBox="0 0 ${W} 14" width="100%" height="14" preserveAspectRatio="none" role="img" aria-label="${esc(T2(`Daily worst air quality index for the last ${D.length} days`, `Peor índice diario de los últimos ${D.length} días`))}" style="display:block;margin:4px 0;border-radius:3px">${bar}</svg>
     <p style="margin:4px 0;font-size:13px">${T2(`<b>${n101}</b> day${n101 === 1 ? "" : "s"} reached 101 or more (unhealthy for sensitive groups or worse)${n151 ? `, ${n151} of them 151 or more` : ""}; ${n51} more were moderate. Worst: ${Math.round(worst[1].a)} on ${wd}.${dust ? ` ${dust} day${dust === 1 ? "" : "s"} had heavy dust.` : ""}`, `<b>${n101}</b> días llegaron a 101 o más; ${n51} más fueron moderados. Peor: ${Math.round(worst[1].a)} el ${wd}.${dust ? ` ${dust} días con mucho polvo.` : ""}`)}</p>
     <p class="note" style="margin:2px 0 0">${T2("Each bar is one day's worst hour, colored on the EPA scale. Modeled (Copernicus via Open-Meteo), not monitor readings; ADEQ and AirNow have official counts.", "Cada barra es la peor hora del día, en la escala de la EPA. Modelado, no lecturas de monitores.")}</p>`;
+}
+
+// ====================== Round 20: phone tab bar, tab swipes, locate button, UV and air-history layers, dust warnings ======================
+
+// ---------- phones: a bottom tab bar (Map, Search, Layers, Tools, My places) ----------
+function tabBarInit() {
+  const bar = document.createElement("nav"); bar.id = "tabbar"; bar.setAttribute("aria-label", T2("Quick actions", "Acciones rápidas"));
+  const I = { map: '<path d="M1.5 3.5 6 2l4 1.5 4.5-1.5v10.5L10 14l-4-1.5L1.5 14z"/><path d="M6 2v10.5M10 3.5V14"/>', search: '<circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/>',
+    layers: '<path d="M8 2 1.5 5.5 8 9l6.5-3.5L8 2Z"/><path d="m1.5 8.5 6.5 3.5 6.5-3.5"/>', tools: '<path d="M2 4h12M2 8h12M2 12h12"/>', places: '<path d="M8 14.5s-5-4.6-5-8.2a5 5 0 0 1 10 0c0 3.6-5 8.2-5 8.2Z"/><circle cx="8" cy="6.3" r="1.8"/>' };
+  const B = [["map", T2("Map", "Mapa")], ["search", T2("Search", "Buscar")], ["layers", T2("Layers", "Capas")], ["tools", T2("Tools", "Herram.")], ["places", T2("My places", "Mis lugares")]];
+  bar.innerHTML = B.map(([k, l]) => `<button data-tb="${k}" data-noes><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${I[k]}</svg><span>${esc(l)}</span></button>`).join("");
+  document.body.append(bar);
+  bar.addEventListener("click", e => { const b = e.target.closest("[data-tb]"); if (!b) return; const k = b.dataset.tb;
+    document.querySelectorAll(".cmpwrap:not([hidden])").forEach(x => { x.hidden = true; });
+    if (k !== "tools") { const tm = $("toolsMenu"); if (tm) tm.open = false; } if (k !== "layers" && !$("layers").hidden) $("layersBtn").click();
+    if (k === "map") { setSheet("peek"); $("panel").scrollTop = 0; scrollTo(0, 0); }
+    if (k === "search") { scrollTo(0, 0); const q = $("q"); q.focus(); q.select(); }
+    if (k === "layers") { const was = !$("layers").hidden; setTimeout(() => { if (!$("layers").hidden !== was) return; $("layersBtn").click(); }, 0); }
+    if (k === "tools") { const tm = $("toolsMenu"), was = tm.open; setTimeout(() => { tm.open = !was; }, 0); }
+    if (k === "places") { if (savedPlaces().length) openPlacesCheck(); else toast(T2("Search an address and press ★ to save it; your saved places show here.", "Busque una dirección y pulse ★ para guardarla.")); } });
+  const relabel = () => bar.querySelectorAll("[data-tb] span").forEach((s, i) => { s.textContent = [T2("Map", "Mapa"), T2("Search", "Buscar"), T2("Layers", "Capas"), T2("Tools", "Herram."), T2("My places", "Mis lugares")][i]; });
+  new MutationObserver(relabel).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+}
+tabBarInit();
+
+// ---------- phones: swipe left or right on a profile to move between its tabs ----------
+(function tabSwipe() {
+  let x0 = null, y0 = 0, t0 = 0;
+  const panel = $("panel"), skip = el => el.closest("table, .cmp-act, .dtabs-in, .leaflet-container, input, select, textarea, .days, .ptop, svg, .hscroll, [data-noswipe]");
+  panel.addEventListener("touchstart", e => { if (innerWidth > 860 || e.touches.length !== 1 || skip(e.target)) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); }, { passive: true });
+  panel.addEventListener("touchend", e => { if (x0 == null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+    if (Math.abs(dx) < 80 || Math.abs(dy) > 45 || Date.now() - t0 > 700) return;
+    const tabs = [...document.querySelectorAll(".dtabs-in .dtab")]; if (tabs.length < 2) return;
+    const i = tabs.findIndex(b => b.getAttribute("aria-selected") === "true"), j = i + (dx < 0 ? 1 : -1); if (j < 0 || j >= tabs.length) return;
+    tabs[j].click(); tabs[j].scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); toast(tabs[j].innerText.trim().split("\n")[0]); }, { passive: true });
+})();
+
+// ---------- a locate-me button on the map ----------
+(function locateControl() {
+  const c = L.control({ position: "topleft" });
+  c.onAdd = () => { const d = L.DomUtil.create("div", "leaflet-bar locbtn"); d.innerHTML = `<a href="#" role="button" title="${esc(T2("Find my location and my districts", "Encontrar mi ubicación y mis distritos"))}" aria-label="${esc(T2("Find my location", "Encontrar mi ubicación"))}"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v2.5M8 12.5V15M1 8h2.5M12.5 8H15"/></svg></a>`;
+    L.DomEvent.disableClickPropagation(d); d.firstChild.onclick = e => { e.preventDefault(); scrollTo(0, 0); locateMe(); }; return d; };
+  c.addTo(map);
+})();
+
+// ---------- UV index today, by city (Open-Meteo forecast, many places in one request) ----------
+const UVC = v => v < 3 ? ["#3ea72d", T2("Low", "Bajo")] : v < 6 ? ["#f2c500", T2("Moderate", "Moderado")] : v < 8 ? ["#f47a00", T2("High", "Alto")] : v < 11 ? ["#d7262e", T2("Very high", "Muy alto")] : ["#8f3f97", T2("Extreme", "Extremo")];
+async function uvSync() {
+  if (!on("uv")) { if (S.layers.uv) S.layers.uv.remove(); const el = $("uvSt"); if (el) el.textContent = ""; return; }
+  const st = t => { const el = $("uvSt"); if (el) el.textContent = t; };
+  const lg = $("uvLeg"); if (lg) lg.innerHTML = [1, 4, 7, 9, 11].map(v => `<span><i style="background:${UVC(v)[0]}"></i>${esc(UVC(v)[1])}</span>`).join("") + `<span class="mut" style="display:block">${T2("Today's peak, World Health Organization scale", "Pico de hoy, escala de la OMS")}</span>`;
+  if (S.layers.uv && S.uvDay === new Date().toDateString()) { S.layers.uv.addTo(map); return; }
+  if (S.layers.uv) S.layers.uv.remove();
+  st(T2("loading…", "cargando…"));
+  const C = S.data.cities.features.map(f => ({ n: f.properties.name, la: +f.properties.lbl[0], lo: +f.properties.lbl[1] }));
+  let J; try { J = await liveGet(`https://api.open-meteo.com/v1/forecast?latitude=${C.map(c => c.la.toFixed(3)).join(",")}&longitude=${C.map(c => c.lo.toFixed(3)).join(",")}&daily=uv_index_max,temperature_2m_max&forecast_days=1&timezone=America%2FPhoenix`); } catch (e) { st(T2("couldn't load right now", "no se pudo cargar")); return; }
+  const A = Array.isArray(J) ? J : [J]; if (!on("uv")) return;
+  if (!map.getPane("uvp")) map.createPane("uvp").style.zIndex = 641;
+  S.layers.uv = L.layerGroup(C.map((c, i) => { const d = (A[i] || {}).daily || {}, v = (d.uv_index_max || [])[0]; if (v == null) return null; const [col, lab] = UVC(v);
+    return L.circleMarker([c.la, c.lo], { pane: "uvp", radius: 8, weight: 1.5, color: isDark() ? "#1b2228" : "#fff", fillColor: col, fillOpacity: .95 })
+      .bindTooltip(`<b>${esc(c.n)}</b> · UV ${T2("index", "índice")} <b>${Math.round(v)}</b> (${esc(lab)})${(d.temperature_2m_max || [])[0] != null ? ` · ${T2("high", "máx.")} ${Math.round(d.temperature_2m_max[0] * 9 / 5 + 32)}°F` : ""}${v >= 8 ? `<br><span style="opacity:.85">${T2("Shade, a hat and sunscreen; skin can burn in about 15 minutes.", "Sombra, sombrero y protector solar.")}</span>` : ""}`, { direction: "top" }); }).filter(Boolean)).addTo(map);
+  S.uvDay = new Date().toDateString(); st(T2(`${S.layers.uv.getLayers().length} cities · Open-Meteo`, `${S.layers.uv.getLayers().length} ciudades`));
+}
+
+// ---------- unhealthy air days in the last 90 days, by legislative district (modeled) ----------
+async function airDaysSync() {
+  if (!on("airdays")) { if (S.layers.airdays) S.layers.airdays.remove(); const el = $("adSt"); if (el) el.textContent = ""; return; }
+  const st = t => { const el = $("adSt"); if (el) el.textContent = t; };
+  const lg = $("adLeg"); if (lg) lg.innerHTML = [["0", "#e9edf0"], ["1–2", "#fbd38a"], ["3–5", "#f2a600"], ["6–10", "#d97706"], ["11+", "#9a3412"]].map(([l, c]) => `<span><i style="background:${c}"></i>${l}</span>`).join("") + `<span class="mut" style="display:block">${T2("Days with any hour at 101+ on the EPA scale, last 90 days, at each district's center (modeled)", "Días con alguna hora en 101+, últimos 90 días, en el centro de cada distrito (modelado)")}</span>`;
+  if (S.layers.airdays) { S.layers.airdays.addTo(map); return; }
+  st(T2("loading…", "cargando…"));
+  const D = S.data.ld.features.map(f => ({ n: f.properties.district, la: +f.properties.lbl[0], lo: +f.properties.lbl[1] }));
+  let J; try { J = await liveGet(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${D.map(c => c.la.toFixed(3)).join(",")}&longitude=${D.map(c => c.lo.toFixed(3)).join(",")}&hourly=us_aqi&past_days=92&forecast_days=1&timezone=America%2FPhoenix`); } catch (e) { st(T2("couldn't load right now", "no se pudo cargar")); return; }
+  const A = Array.isArray(J) ? J : [J], today = new Date().toISOString().slice(0, 10); if (!on("airdays")) return;
+  const col = n => n === 0 ? "#e9edf0" : n <= 2 ? "#fbd38a" : n <= 5 ? "#f2a600" : n <= 10 ? "#d97706" : "#9a3412";
+  if (!map.getPane("adp")) map.createPane("adp").style.zIndex = 641;
+  S.layers.airdays = L.layerGroup(D.map((d, i) => { const H = (A[i] || {}).hourly; if (!H || !H.time) return null; const days = {};
+    H.time.forEach((t, k) => { const v = H.us_aqi[k]; if (v == null || t.slice(0, 10) >= today) return; days[t.slice(0, 10)] = Math.max(days[t.slice(0, 10)] || 0, v); });
+    const vals = Object.values(days).slice(-90), n = vals.filter(v => v > 100).length, worst = Math.round(Math.max(0, ...vals));
+    return L.marker([d.la, d.lo], { pane: "adp", keyboard: false, icon: L.divIcon({ className: "adn", html: `<span style="background:${col(n)};color:${n > 5 ? "#fff" : "#1b2228"}">${n}</span>`, iconSize: [26, 26], iconAnchor: [13, 13] }) })
+      .bindTooltip(`<b>LD ${esc(d.n)}</b> · <b>${n}</b> ${T2(n === 1 ? "unhealthy air day" : "unhealthy air days", "días de aire insalubre")}<br>${T2("worst hour", "peor hora")}: ${worst} · ${T2("last 90 days, modeled", "últimos 90 días, modelado")}`, { direction: "top", permanent: false })
+      .on("click", () => { location.hash = `#ld-${d.n}~env`; }); }).filter(Boolean)).addTo(map);
+  st(T2("30 districts · Copernicus via Open-Meteo", "30 distritos"));
+}
+
+// ---------- dust storms: put blowing-dust warnings first, with the ADOT driving advice ----------
+function dustBanner(alerts) {
+  const d = alerts.find(p => /dust/i.test(p.event || "")); if (!d) return "";
+  return `<div class="dustb" role="alert"><b>🌪 ${esc(d.event)}</b>${d.ends || d.expires ? ` · ${T2("until", "hasta")} ${esc(new Date(d.ends || d.expires).toLocaleString(LANG() === "es" ? "es-US" : "en-US", { weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "America/Phoenix" }))}` : ""}
+    <p>${T2("If you're driving into dust: pull off the road as far as you can, turn off all lights, set the parking brake, take your foot off the brake and wait it out with your seatbelt on (ADOT's “Pull Aside, Stay Alive”).", "Si maneja hacia el polvo: salga del camino lo más que pueda, apague todas las luces, ponga el freno de mano, quite el pie del freno y espere con el cinturón puesto (ADOT, “Pull Aside, Stay Alive”).")}</p></div>`;
 }
 
 // ---------- the Tools menu ----------

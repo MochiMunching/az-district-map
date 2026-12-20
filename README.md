@@ -423,6 +423,20 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - Chandler, Goodyear, Lake Havasu City, Bullhead City, Apache Junction, Maricopa (city), Pinal County and others don't
   publish a zoning map service this map can read; they get code links only.
 
+### Round 20: phone tab bar, swipes, locate, UV and air-days layers, dust warnings, pollen history
+- **Bottom tab bar on phones:** Map (lowers the panel), Search, Layers, Tools and My places. Tools and Layers leave the
+  header on phones, so the header is about 195 px on a 390 px phone.
+- **Swipe between profile tabs** left and right on phones (tables, charts and the tab row itself still scroll normally).
+- **Locate button** on the map (all screens): finds you and opens your districts.
+- **Easier tapping:** on touch screens, district shapes, lines and dots accept taps up to 8 px away.
+- **UV index today** (Map layers › Safety & services): today's peak UV for 91 cities, colored on the World Health
+  Organization scale, with sun advice at 8+. One Open-Meteo request.
+- **Unhealthy air days (90 days)** (same group): each legislative district's count of days with any hour at 101+ on the
+  EPA scale, modeled; tap a district to open its Environment tab.
+- **Dust storm warnings** in the Environment tab come first, with ADOT's “Pull Aside, Stay Alive” driving steps.
+- **Pollen history:** the Pollen workflow also keeps a rolling year in `data/pollen_history.json`; once a week of
+  history exists, the Environment tab shows a 30-day strip.
+
 ### Mobile layout pass
 - **Compact header on phones:** the title shares a row with icon-only Home, theme and Share buttons; ES/EN, Tools and
   Layers sit on the next row; the district level, colour and search follow. About 234 px tall on a 390 px phone

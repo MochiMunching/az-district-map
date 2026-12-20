@@ -32,7 +32,7 @@ jobs:
         run: |
           git config user.name "MochiMunching"
           git config user.email "96800094+MochiMunching@users.noreply.github.com"
-          git add -A data/pollen.json 2>/dev/null || true
+          git add -A data/pollen.json data/pollen_history.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Update pollen forecast $(date -u +%F)"
           git pull --rebase --quiet || true
           git push
