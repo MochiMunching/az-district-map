@@ -1,0 +1,38 @@
+name: Pollen
+
+# Daily 3-day pollen forecast (Google Pollen API) for Arizona's cities and county centers -> data/pollen.json.
+# Needs a GOOGLE_POLLEN_KEY repository secret; without it the run does nothing. Runs at 4:37 AM Arizona time (11:37 UTC).
+on:
+  schedule:
+    - cron: "37 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-updates
+  cancel-in-progress: false
+
+jobs:
+  pollen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Download the pollen forecast
+        env:
+          GOOGLE_POLLEN_KEY: ${{ secrets.GOOGLE_POLLEN_KEY }}
+        run: python scripts/pollen.py
+      - name: Commit if anything changed
+        run: |
+          git config user.name "MochiMunching"
+          git config user.email "96800094+MochiMunching@users.noreply.github.com"
+          git add -A data/pollen.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Update pollen forecast $(date -u +%F)"
+          git pull --rebase --quiet || true
+          git push

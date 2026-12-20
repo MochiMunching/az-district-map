@@ -423,6 +423,21 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - Chandler, Goodyear, Lake Havasu City, Bullhead City, Apache Junction, Maricopa (city), Pinal County and others don't
   publish a zoning map service this map can read; they get code links only.
 
+### Round 18: pollen, my places check, fissure distance, Pima airport and conservation lands
+- **Pollen (Environment tab):** a 3-day tree, grass and weed pollen forecast (Universal Pollen Index, 0 none to 5 very
+  high) and the plants in season, for the nearest city or county center. The new **Pollen** workflow
+  (`scripts/pollen.py`, daily at 4:37 AM Arizona time) fetches Google's Pollen API for 91 cities and 15 county centers
+  into `data/pollen.json`. It needs a `GOOGLE_POLLEN_KEY` repository secret (a Google Cloud API key with the Pollen API
+  enabled); without one it does nothing and the tab leaves pollen out. Open-Meteo, used for air quality, only forecasts
+  pollen for Europe.
+- **My places check:** Tools › My places check lists every saved place's zoning, flood risk, ground hazards and zoning
+  cases within a mile, with a link to each full card.
+- **Earth fissure distance:** "What can I build here?" gives the distance to the nearest mapped fissure.
+- **Building activity nearby:** for Phoenix addresses, permits issued within a quarter mile in the last year, by kind.
+- **Pima County:** airport height, land use and noise zones as overlays, and the Conservation Lands System categories
+  (Sonoran Desert Conservation Plan) in "What can I build here?".
+- **Print a comparison:** the two-place comparison has a Print button.
+
 ### Round 17: fissure lines, permits on the lot, nearby cases, comparing two places
 - **Earth fissures:** Map layers › Land use & zoning › Earth fissures draws continuous (solid) and discontinuous (dashed)
   fissures from the Maricopa County and Pinal County maps at city zoom.
