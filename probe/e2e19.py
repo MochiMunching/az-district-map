@@ -29,7 +29,7 @@ with sync_playwright() as p:
         if l in ("drought", "reservoirs"): pg.evaluate(f"document.querySelector('#layers input[data-l={l}]').click()")
     pg.goto("http://localhost:8766/#ld"); ready(pg); pg.wait_for_timeout(1000)
     pg.evaluate("document.querySelectorAll('dialog[open]').forEach(d=>d.close())")
-    pg.click("#toolsMenu > summary"); pg.evaluate("document.querySelectorAll('#toolsMenu .tgrp').forEach(d=>d.open=true)"); pg.click("[data-tool=placescheck]"); pg.wait_for_timeout(25000)
+    pg.wait_for_timeout(3000); pg.evaluate("document.querySelectorAll('dialog[open]').forEach(d=>d.close())"); pg.evaluate("document.querySelector('#toolsMenu').open=true; document.querySelectorAll('#toolsMenu .tgrp').forEach(d=>d.open=true); document.querySelector('[data-tool=placescheck]').click()"); pg.wait_for_timeout(25000)
     pg.evaluate("document.querySelectorAll('.dayl').forEach(d=>d.open=true)"); out["sun table"] = txt(pg, "#pcBody")[-700:]
     out["dot select"] = pg.evaluate("document.getElementById('pcDotLv') && document.getElementById('pcDotLv').value")
     out["errors"] = errs; b.close()
