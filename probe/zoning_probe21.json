@@ -1,0 +1,94 @@
+{
+ "m05m": [
+  200,
+  "image/png",
+  2070
+ ],
+ "m25m": [
+  200,
+  "image/png",
+  2150
+ ],
+ "m50m": [
+  200,
+  "image/png",
+  1264
+ ],
+ "nws": [
+  200,
+  "*",
+  30,
+  [
+   [
+    "Wind Advisory",
+    false,
+    [
+     "https://api.weather.gov/zones/forecast/AZZ001",
+     "https://api.weather.gov/zones/forecast/AZZ570"
+    ]
+   ],
+   [
+    "Freeze Watch",
+    false,
+    [
+     "https://api.weather.gov/zones/forecast/AZZ533"
+    ]
+   ],
+   [
+    "Freeze Watch",
+    false,
+    [
+     "https://api.weather.gov/zones/forecast/AZZ530",
+     "https://api.weather.gov/zones/forecast/CAZ569"
+    ]
+   ],
+   [
+    "Freeze Watch",
+    false,
+    [
+     "https://api.weather.gov/zones/forecast/AZZ535",
+     "https://api.weather.gov/zones/forecast/AZZ536"
+    ]
+   ],
+   [
+    "Freeze Watch",
+    false,
+    [
+     "https://api.weather.gov/zones/forecast/AZZ534"
+    ]
+   ],
+   [
+    "Freeze Watch",
+    false,
+    [
+     "https://api.weather.gov/zones/forecast/AZZ560",
+     "https://api.weather.gov/zones/forecast/AZZ562"
+    ]
+   ],
+   [
+    "Freeze Watch",
+    false,
+    [
+     "https://api.weather.gov/zones/forecast/AZZ553"
+    ]
+   ],
+   [
+    "Freeze Watch",
+    false,
+    [
+     "https://api.weather.gov/zones/forecast/AZZ531"
+    ]
+   ]
+  ]
+ ],
+ "zone": [
+  200,
+  "*",
+  "Polygon",
+  13690
+ ],
+ "cpc": [
+  200,
+  true
+ ]
+}
