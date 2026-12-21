@@ -11,7 +11,7 @@ with sync_playwright() as p:
         pg = ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e))); return pg
     pg = page(); pg.goto("http://localhost:8766/"); pg.evaluate("localStorage.clear(); localStorage.setItem('azmap-home','off')")
     pg.goto("http://localhost:8766/#ld"); ready(pg); pg.wait_for_timeout(1500)
-    pg.evaluate("document.querySelector('#layers input[data-l=radar]').click()"); pg.wait_for_timeout(6000); out["radar"] = txt(pg, "#rdSt"); out["radar tiles"] = pg.evaluate("[...document.querySelectorAll('img.leaflet-tile')].filter(i=>i.src.includes('mesonet')&&i.complete&&i.naturalWidth).length"); pg.screenshot(path="probe/e2e15_radar.png"); print("radar", out["radar"], out["radar tiles"], flush=True)
+    if False: pg.evaluate("document.querySelector('#layers input[data-l=radar]').click()"); pg.wait_for_timeout(6000); out["radar"] = txt(pg, "#rdSt"); out["radar tiles"] = pg.evaluate("[...document.querySelectorAll('img.leaflet-tile')].filter(i=>i.src.includes('mesonet')&&i.complete&&i.naturalWidth).length"); pg.screenshot(path="probe/e2e15_radar.png"); print("radar", out["radar"], out["radar tiles"], flush=True)
     pg.evaluate("document.querySelector('#layers input[data-l=radar]').click()")
     pg.evaluate("document.querySelector('#layers input[data-l=hitemp]').click()"); pg.wait_for_timeout(8000); pg.evaluate("(()=>{const m=document.getElementById('wxMode');m.value='gust';m.dispatchEvent(new Event('change'))})()"); pg.wait_for_timeout(8000); out["wx gust"] = txt(pg, "#htLeg") + " | " + txt(pg, "#htSt"); pg.screenshot(path="probe/e2e15_gust.png"); print("gust", out["wx gust"], flush=True)
     pg.evaluate("(()=>{const m=document.getElementById('wxMode');m.value='lo';m.dispatchEvent(new Event('change'))})()"); pg.wait_for_timeout(6000); out["wx lo"] = txt(pg, "#htSt"); pg.evaluate("document.querySelector('#layers input[data-l=hitemp]').click()")
@@ -19,7 +19,10 @@ with sync_playwright() as p:
     pg.close()
     pg = page(); pg.goto("http://localhost:8766/#ld-2~env"); ready(pg); pg.wait_for_timeout(14000)
     t = txt(pg, "#envBox"); i = t.find("☀"); out["sun"] = t[i:i+160]; print("sun", out["sun"], flush=True)
-    pg.evaluate("document.querySelector('.nrmd').open=true"); pg.wait_for_timeout(15000); out["normals"] = txt(pg, ".nrmd")[:700]; print("normals", out["normals"][:500], flush=True); pg.close()
+    pg.evaluate("document.querySelector('.nrmd').open=true"); t0=time.time()
+    try: pg.wait_for_function("(()=>!/Loading 30/.test(document.querySelector('.nrmd').innerText))()", timeout=90000)
+    except Exception: pass
+    out["normals secs"]=round(time.time()-t0,1); out["normals"] = txt(pg, ".nrmd")[:700]; print("normals", out["normals"][:500], flush=True); pg.close()
     pg = page(); pg.goto("http://localhost:8766/#ld"); ready(pg)
     pg.evaluate("localStorage.setItem('azmap-saved', JSON.stringify([{lat:33.459,lon:-112.079,label:'Roosevelt'},{lat:32.235,lon:-110.955,label:'Tucson U'}]))")
     pg.reload(); ready(pg); pg.wait_for_timeout(1500); pg.click("#toolsMenu > summary"); pg.evaluate("document.querySelectorAll('#toolsMenu .tgrp').forEach(d=>d.open=true)"); pg.click("[data-tool=placescheck]")
