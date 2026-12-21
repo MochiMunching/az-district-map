@@ -7412,7 +7412,7 @@ async function normalsFill(el, pt) {
     <p class="note">${T2("Averages for 1991–2020 at the district's center from ERA5 reanalysis (Open-Meteo), about 9 km across; official station normals (NOAA) can differ, especially in the mountains.", "Promedios de 1991–2020 en el centro del distrito (ERA5, Open-Meteo); las normales oficiales de NOAA pueden diferir.")} <a href="https://www.cpc.ncep.noaa.gov/products/predictions/long_range/seasonal.php?lead=1" target="_blank" rel="noopener">${T2("NOAA's 3-month outlook", "Perspectiva de 3 meses de NOAA")} ↗</a></p>`;
 }
 function normalsHTML(pt) { return `<details class="nrmd" data-pt="${pt.join(",")}"><summary>${T2("Climate normals, 1991–2020 (month by month)", "Normales climáticas, 1991–2020 (por mes)")}</summary><div class="nrmb"><p class="meta">${T2("Loading 30 years of daily weather (about 10 seconds)…", "Cargando 30 años de clima diario (unos 10 segundos)…")}</p></div></details>`; }
-document.addEventListener("toggle", e => { const d = e.target; if (!d.classList || !d.classList.contains("nrmd") || !d.open || d.dataset.done) return; d.dataset.done = 1; normalsFill(d.querySelector(".nrmb"), d.dataset.pt.split(",").map(Number)); }, true);
+document.addEventListener("toggle", e => { const d = e.target; if (!d.classList || !d.classList.contains("nrmd") || d.classList.contains("dayl") || !d.open || d.dataset.done) return; d.dataset.done = 1; normalsFill(d.querySelector(".nrmb"), d.dataset.pt.split(",").map(Number)); }, true);
 
 // ---------- sunrise, sunset and day length ----------
 function sunHTML(d) {
@@ -7614,7 +7614,7 @@ function daylightHTML(lat) {
   const now = new Date(), doy = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5), V = Array.from({ length: 365 }, (_, k) => dayLenH(lat, k + 1));
   const mx = Math.max(...V), mn = Math.min(...V), W = 320, H = 70, x = k => 6 + k * (W - 12) / 364, y = v => 54 - (v - mn) / (mx - mn) * 40;
   const hm = v => `${Math.floor(v)} h ${Math.round(v % 1 * 60)} min`, mo = k => new Date(2001, k, 1).toLocaleDateString(LANG() === "es" ? "es-US" : "en-US", { month: "narrow" });
-  return `<details class="nrmd"><summary>${T2("Daylight through the year", "Luz del día a lo largo del año")}</summary><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(T2(`Day length from ${hm(mn)} in December to ${hm(mx)} in June; today ${hm(V[doy - 1])}`, `Duración del día de ${hm(mn)} en diciembre a ${hm(mx)} en junio; hoy ${hm(V[doy - 1])}`))}" style="display:block;max-width:520px;margin-top:6px">
+  return `<details class="nrmd dayl"><summary>${T2("Daylight through the year", "Luz del día a lo largo del año")}</summary><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(T2(`Day length from ${hm(mn)} in December to ${hm(mx)} in June; today ${hm(V[doy - 1])}`, `Duración del día de ${hm(mn)} en diciembre a ${hm(mx)} en junio; hoy ${hm(V[doy - 1])}`))}" style="display:block;max-width:520px;margin-top:6px">
     <polyline points="${V.map((v, k) => `${x(k).toFixed(1)},${y(v).toFixed(1)}`).join(" ")}" fill="none" stroke="#f2a600" stroke-width="2"/>
     <circle cx="${x(doy - 1).toFixed(1)}" cy="${y(V[doy - 1]).toFixed(1)}" r="4" fill="#e86a17" stroke="#fff" stroke-width="1.5"/>
     ${Array.from({ length: 12 }, (_, m) => `<text x="${x(Math.round(m * 30.4 + 15)).toFixed(1)}" y="${H - 3}" font-size="9.5" text-anchor="middle" fill="currentColor" opacity=".6">${mo(m)}</text>`).join("")}</svg>
