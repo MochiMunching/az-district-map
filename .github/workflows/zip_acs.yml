@@ -1,0 +1,38 @@
+name: ZIP census figures
+
+# American Community Survey 5-year figures for Arizona ZIP codes -> data/zip_acs.json. Needs a CENSUS_API_KEY secret.
+# Runs monthly (the survey is released once a year, in December); run it by hand after adding the key.
+on:
+  schedule:
+    - cron: "23 13 3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-updates
+  cancel-in-progress: false
+
+jobs:
+  zipacs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Download ZIP code figures
+        env:
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+        run: python scripts/zip_acs.py
+      - name: Commit if anything changed
+        run: |
+          git config user.name "MochiMunching"
+          git config user.email "96800094+MochiMunching@users.noreply.github.com"
+          git add -A data/zip_acs.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Update ZIP census figures $(date -u +%F)"
+          git pull --rebase --quiet || true
+          git push

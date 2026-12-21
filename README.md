@@ -423,6 +423,20 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - Chandler, Goodyear, Lake Havasu City, Bullhead City, Apache Junction, Maricopa (city), Pinal County and others don't
   publish a zoning map service this map can read; they get code links only.
 
+### Round 24: radar, weather by high/low/gusts, ZIP outlines, sunrise, climate normals
+- **Weather & air** is a new layer group (radar, today's weather, air quality forecast, unhealthy air days, UV, pollen,
+  rain); Safety & services keeps fires, schools and crashes.
+- **Weather radar:** NEXRAD composite tiles from the Iowa Environmental Mesonet, refreshed every five minutes.
+- **Today's weather** (was Today's high temperature) has a picker: high today, low tonight, or strongest wind gust.
+- **ZIP codes** (Boundaries & places): Census ZIP code outlines and numbers at city zoom; click one for its districts.
+- **Environment tab:** sunrise, sunset and day length; and a "Climate normals, 1991–2020" table (high, low, rain,
+  100°+ days and frost nights by month, ERA5 via Open-Meteo), loaded when opened.
+- **My places check** adds tomorrow's worst forecast air quality hour for each place (also in the CSV).
+- **ZIP census figures:** the new **ZIP census figures** workflow (`scripts/zip_acs.py`, monthly) saves American
+  Community Survey 5-year income, age, home ownership, home value, rent and poverty for every Arizona ZIP code into
+  `data/zip_acs.json`; the ZIP card shows them beside Arizona's. It needs the `CENSUS_API_KEY` secret (the Census API
+  now refuses requests without a key).
+
 ### Round 23: ZIP codes, recent tools, freezes, monsoon, high temperatures, air forecast, fire perimeters
 - **ZIP codes:** type an Arizona ZIP code in search for "ZIP code 85004": its 2020 population and homes, and the
   legislative and congressional districts, county and cities it covers with each one's share of the area (Census ZIP
