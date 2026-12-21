@@ -1,0 +1,37 @@
+{
+ "nwis_iv": [
+  200,
+  "*",
+  "application/json",
+  309693,
+  "{\"name\":\"ns1:timeSeriesResponseType\",\"declaredType\":\"org.cuahsi.waterml.TimeSeriesResponseType\",\"scope\":\"javax.xml.bind.JAXBElement$GlobalScope\",\"value\":{\"queryInfo\":{\"queryURL\":\"http://waterservices.usgs.gov/nwis/iv/format=json&stateCd=az&parameterCd=00060&siteStatus=active\",\"criteria\":{\"locationPa"
+ ],
+ "ogc_latest": [
+  200,
+  "*",
+  "application/json; charset=utf-8",
+  3903,
+  "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"properties\":{\"time_series_id\":\"2954b737b4a746fb80c098b9c35922f8\",\"monitoring_location_id\":\"USGS-09514100\",\"parameter_code\":\"00060\",\"statistic_id\":\"00011\",\"time\":\"2026-12-21T06:00:00+00:00\",\"value\":\"55.1\",\"unit_of_measure\":\"ft^3/s\",\"approval_"
+ ],
+ "ogc_latest2": [
+  200,
+  "*",
+  "application/json; charset=utf-8",
+  3933,
+  "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"properties\":{\"time_series_id\":\"2954b737b4a746fb80c098b9c35922f8\",\"monitoring_location_id\":\"USGS-09514100\",\"parameter_code\":\"00060\",\"statistic_id\":\"00011\",\"time\":\"2026-12-21T06:00:00+00:00\",\"value\":\"55.1\",\"unit_of_measure\":\"ft^3/s\",\"approval_"
+ ],
+ "awdb_stations": [
+  200,
+  "*",
+  "application/json",
+  10041,
+  "[{\"stationTriplet\":\"308:AZ:SNTL\",\"stationId\":\"308\",\"stateCode\":\"AZ\",\"networkCode\":\"SNTL\",\"name\":\"Baker Butte\",\"dcoCode\":\"CO\",\"countyName\":\"Coconino\",\"huc\":\"150602030206\",\"elevation\":7360.00,\"latitude\":34.45654,\"longitude\":-111.40651,\"dataTimeZone\":-8.0,\"shefId\":\"BKBA3\",\"operator\":\"NRCS\",\"beginDate\":"
+ ],
+ "awdb_data": [
+  200,
+  "*",
+  "application/json",
+  10221,
+  "[{\"stationTriplet\":\"308:AZ:SNTL\",\"data\":[{\"stationElement\":{\"elementCode\":\"WTEQ\",\"ordinal\":1,\"durationName\":\"DAILY\",\"dataPrecision\":1,\"storedUnitCode\":\"in\",\"originalUnitCode\":\"in\",\"beginDate\":\"1978-10-01 00:00\",\"endDate\":\"2100-01-01 00:00\",\"derivedData\":false},\"values\":[{\"date\":\"2026-12-15\",\"value\":"
+ ]
+}
