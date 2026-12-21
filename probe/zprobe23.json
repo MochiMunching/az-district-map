@@ -1,0 +1,68 @@
+{
+ "nwps_gauges": {
+  "status": 200,
+  "cors": "*",
+  "len": 145438,
+  "head": "{\n  \"gauges\": [\n    {\n      \"lid\": \"AFHA3\",\n      \"name\": \"Agua Fria River near Humboldt\",\n      \"rfc\": {\n        \"abbreviation\": \"CBRFC\",\n        \"name\": \"Colorado Basin River Forecast Center\"\n      },\n      \"wfo\": {\n        \"abbreviation\": \"FGZ\",\n        \"name\": \"Bellemont\"\n      },\n      \"state\": {\n        \"abbreviation\": \"AZ\",\n        \"name\": \"Arizona\"\n      },\n      \"latitude\": 34.485277777778,\n      \"longitude\": -112.2375,\n      \"pedts\": {\n        \"observed\": \"HGIRG\",\n        \"forecast\": \"HGIFE\"\n      },\n      \"status\": {\n        \"observed\": {\n          \"primary\": 12.14,\n          \"primaryUnit\": \"ft\",\n          \"secondary\": 0.0181,\n          \"secondaryUnit\": \"kcfs\",\n          \"floodCategory\": \"not_defined\",\n          \"validTime\": \"2026-12-21T04:00:00Z\"\n        },\n        \"forecast\": {\n          \"primary\": 12.01,\n          \"primaryUnit\": \"ft\",\n          \"secondary\": 0.0134,\n        "
+ },
+ "usdm_json": {
+  "status": 200,
+  "cors": "*",
+  "len": 13897889,
+  "head": "{\n  \"type\" : \"FeatureCollection\",\n  \"features\" : [\n    {\n      \"type\" : \"Feature\",\n      \"id\" : 1,\n      \"geometry\" : {\n        \"type\" : \"MultiPolygon\",\n        \"coordinates\" : [\n          [\n            [\n              [\n                -65.47193716299995,\n                18.086937852000062\n              ],\n              [\n                -65.471464140999956,\n                18.088368363000029\n              ],\n              [\n                -65.471921903999942,\n                18.089325854000037\n              ],\n              [\n                -65.472379667999974,\n                18.090758274000052\n              ],\n              [\n                -65.473768217999975,\n                18.089333482000029\n              ],\n              [\n                -65.473775847999946,\n                18.087902971000062\n              ],\n              [\n                -65.472860319999938,\n             "
+ },
+ "usdm_shp_geojson": {
+  "status": 400,
+  "cors": null,
+  "len": 0,
+  "head": ""
+ },
+ "hms_smoke": {
+  "status": 200,
+  "cors": null,
+  "len": 64362,
+  "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<kml xmlns=\"http://www.opengis.net/kml/2.2\" xmlns:gx=\"http://www.google.com/kml/ext/2.2\" xmlns:kml=\"http://www.opengis.net/kml/2.2\" xmlns:atom=\"http://www.w3.org/2005/Atom\">\n<Document>\n<name>HMS Smoke Mapping-20261220</name>\n<description><![CDATA[NOAA Hazard Mapping System multisatellite smoke mapping data.<br>  For product information please visit: <a href=\"https://www.ospo.noaa.gov/Products/land/hms.html#about\">https://www.ospo.noaa.gov/Products/land/hms.html#about</a> ]]></description>\n <Style id=\"Smoke_Light_hl\">\n   <IconStyle>\n     <scale>1.3</scale>\n     <Icon>\n       <href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>\n     </Icon>\n     <hotSpot x=\"20\" y=\"2\" xunits=\"pixels\" yunits=\"pixels\"/>\n   </IconStyle>\n   <LineStyle>\n     <color>FFFFFFFF</color>\n     <width>1</width>\n   </LineStyle>\n   <PolyStyle>\n     <color>4400FF00"
+ },
+ "hms_smoke_arcgis": {
+  "status": 400,
+  "cors": "*",
+  "len": 11,
+  "head": "Bad Request"
+ },
+ "nwis_dv": {
+  "status": 200,
+  "cors": "*",
+  "len": 4462,
+  "head": "{\"name\":\"ns1:timeSeriesResponseType\",\"declaredType\":\"org.cuahsi.waterml.TimeSeriesResponseType\",\"scope\":\"javax.xml.bind.JAXBElement$GlobalScope\",\"value\":{\"queryInfo\":{\"queryURL\":\"http://waterservices.usgs.gov/nwis/dv/format=json&sites=09498500&parameterCd=00060&period=P30D\",\"criteria\":{\"locationParam\":\"[ALL:09498500]\",\"variableParam\":\"[00060]\",\"parameter\":[]},\"note\":[{\"value\":\"[ALL:09498500]\",\"title\":\"filter:sites\"},{\"value\":\"[mode=PERIOD, period=P30D, modifiedSince=null]\",\"title\":\"filter:timeRange\"},{\"value\":\"methodIds=[ALL]\",\"title\":\"filter:methodId\"},{\"value\":\"2026-12-21T08:30:06.220Z\",\"title\":\"requestDT\"},{\"value\":\"b9b9a5b0-fd18-11f1-9958-2cea7f5e5ede\",\"title\":\"requestId\"},{\"value\":\"Provisional data are subject to revision. Go to http://waterdata.usgs.gov/nwis/help/?provisional for more information.\",\"title\":\"disclaimer\"},{\"value\":\"sdas01\",\"title\":\"server\"}]},\"timeSeries\":[{\"sourceIn"
+ },
+ "awdb_bor_stations": {
+  "status": 200,
+  "cors": "*",
+  "len": 3419,
+  "head": "[{\"stationTriplet\":\"09398300:AZ:BOR\",\"stationId\":\"09398300\",\"stateCode\":\"AZ\",\"networkCode\":\"BOR\",\"name\":\"Cragin Dam Reservoir\",\"dcoCode\":\"CO\",\"countyName\":\"Coconino\",\"huc\":\"150200080303\",\"elevation\":6740.00,\"latitude\":34.55531,\"longitude\":-111.18402,\"beginDate\":\"1964-12-20 00:00\",\"endDate\":\"2100-01-01 00:00\",\"reservoirMetadata\":{\"capacity\":15000.00,\"elevationAtCapacity\":6720.00,\"usableCapacity\":15000.00}},{\"stationTriplet\":\"09427500:AZ:BOR\",\"stationId\":\"09427500\",\"stateCode\":\"AZ\",\"networkCode\":\"BOR\",\"name\":\"Lake Havasu\",\"dcoCode\":\"CO\",\"countyName\":\"UNKNOWN\",\"huc\":\"150301010713\",\"elevation\":450.00,\"latitude\":34.31613,\"longitude\":-114.15717,\"beginDate\":\"1938-06-01 00:00\",\"endDate\":\"2100-01-01 00:00\",\"reservoirMetadata\":{\"capacity\":619000.00,\"usableCapacity\":619000.00}},{\"stationTriplet\":\"09421000:AZ:BOR\",\"stationId\":\"09421000\",\"stateCode\":\"AZ\",\"networkCode\":\"BOR\",\"name\":\"Lake Mead\",\"dcoCod"
+ },
+ "awdb_bor_data": {
+  "status": 200,
+  "cors": "*",
+  "len": 2815,
+  "head": "[{\"stationTriplet\":\"09398300:AZ:BOR\",\"data\":[{\"stationElement\":{\"elementCode\":\"RESC\",\"ordinal\":1,\"durationName\":\"DAILY\",\"dataPrecision\":0,\"storedUnitCode\":\"ac_ft\",\"originalUnitCode\":\"ac_ft\",\"beginDate\":\"1964-12-20 00:00\",\"endDate\":\"2100-01-01 00:00\",\"derivedData\":false},\"values\":[{\"date\":\"2026-12-15\",\"value\":15100},{\"date\":\"2026-12-16\",\"value\":15100},{\"date\":\"2026-12-17\",\"value\":15090},{\"date\":\"2026-12-18\",\"value\":15070},{\"date\":\"2026-12-19\",\"value\":15060}]}]},{\"stationTriplet\":\"09427500:AZ:BOR\",\"data\":[{\"stationElement\":{\"elementCode\":\"RESC\",\"ordinal\":1,\"durationName\":\"DAILY\",\"dataPrecision\":0,\"storedUnitCode\":\"ac_ft\",\"originalUnitCode\":\"ac_ft\",\"beginDate\":\"1938-07-01 00:00\",\"endDate\":\"2100-01-01 00:00\",\"derivedData\":false},\"values\":[{\"date\":\"2026-12-15\",\"value\":549400},{\"date\":\"2026-12-16\",\"value\":547200},{\"date\":\"2026-12-17\",\"value\":550800},{\"date\":\"2026-12-18\",\"value\":550300},{\"date\""
+ },
+ "awdb_sntl_huc": {
+  "status": 200,
+  "cors": "*",
+  "len": 10041,
+  "head": "[{\"stationTriplet\":\"308:AZ:SNTL\",\"stationId\":\"308\",\"stateCode\":\"AZ\",\"networkCode\":\"SNTL\",\"name\":\"Baker Butte\",\"dcoCode\":\"CO\",\"countyName\":\"Coconino\",\"huc\":\"150602030206\",\"elevation\":7360.00,\"latitude\":34.45654,\"longitude\":-111.40651,\"dataTimeZone\":-8.0,\"shefId\":\"BKBA3\",\"operator\":\"NRCS\",\"beginDate\":\"1965-10-01 00:00\",\"endDate\":\"2100-01-01 00:00\",\"associatedHucs\":[\"150200080303\",\"150602030103\",\"150602030104\",\"150602030107\",\"150602030203\",\"150602030305\",\"150602030306\"]},{\"stationTriplet\":\"1140:AZ:SNTL\",\"stationId\":\"1140\",\"stateCode\":\"AZ\",\"networkCode\":\"SNTL\",\"name\":\"Baker Butte Smt\",\"dcoCode\":\"CO\",\"countyName\":\"Coconino\",\"huc\":\"150602030103\",\"elevation\":7730.00,\"latitude\":34.45552,\"longitude\":-111.38262,\"dataTimeZone\":-8.0,\"shefId\":\"BBSA3\",\"operator\":\"NRCS\",\"beginDate\":\"2009-05-18 00:00\",\"endDate\":\"2100-01-01 00:00\",\"associatedHucs\":[\"150200080303\",\"150602030104\",\"150602030203\",\"1506020302"
+ },
+ "fdsn_year": {
+  "status": 200,
+  "cors": "*",
+  "len": 9834,
+  "head": "{\"type\":\"FeatureCollection\",\"metadata\":{\"generated\":1797841810000,\"url\":\"https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2025-12-21&minlatitude=31.3&maxlatitude=37&minlongitude=-114.8&maxlongitude=-109&minmagnitude=2.5&orderby=time\",\"title\":\"USGS Earthquakes\",\"status\":200,\"api\":\"2.9.0\",\"count\":13},\"features\":[{\"type\":\"Feature\",\"properties\":{\"mag\":3,\"place\":\"23 km ENE of Golfo de Santa Clara, Mexico\",\"time\":1797337122029,\"updated\":1797612925869,\"tz\":null,\"url\":\"https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6bi\",\"detail\":\"https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us7000u6bi&format=geojson\",\"felt\":null,\"cdi\":null,\"mmi\":null,\"alert\":null,\"status\":\"reviewed\",\"tsunami\":0,\"sig\":138,\"net\":\"us\",\"code\":\"7000u6bi\",\"ids\":\",ci41590472,us7000u6bi,\",\"sources\":\",ci,us,\",\"types\":\",nearby-cities,origin,phase-data,scitech-link,\",\"nst\":22,\"dmin\":0.811,\"rms"
+ },
+ "usdm_arcgis": {
+  "status": 400,
+  "cors": "*",
+  "len": 11,
+  "head": "Bad Request"
+ }
+}
