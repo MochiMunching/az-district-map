@@ -423,6 +423,17 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - Chandler, Goodyear, Lake Havasu City, Bullhead City, Apache Junction, Maricopa (city), Pinal County and others don't
   publish a zoning map service this map can read; they get code links only.
 
+### Round 25: alert areas, radar loop, weather rankings, saved-place weather
+- **Weather alerts** (Weather & air): every active National Weather Service alert for Arizona drawn as its forecast
+  zones (warnings solid, watches dashed, advisories purple), with the headline and instructions on click and a legend
+  counting each kind. Refreshes every 15 minutes while on.
+- **Radar loop:** "Play last 50 minutes" in the radar legend animates eleven 5-minute frames; "Stop" goes back to live.
+- **Hottest, coldest and windiest places:** a link in the Today's weather legend ranks 91 cities by today's high,
+  tonight's low and strongest gust.
+- **My places check** adds each place's ZIP code (tap it for the ZIP card), today's high and low, rain chance, and flags
+  for 110°F+ or freezing in the next three days (also in the CSV).
+- **NOAA 3-month outlook** link under the climate normals.
+
 ### Round 24: radar, weather by high/low/gusts, ZIP outlines, sunrise, climate normals
 - **Weather & air** is a new layer group (radar, today's weather, air quality forecast, unhealthy air days, UV, pollen,
   rain); Safety & services keeps fires, schools and crashes.
