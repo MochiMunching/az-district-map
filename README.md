@@ -434,6 +434,15 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - **Earthquakes** (Safety & services): magnitude 2.5+ in and near Arizona over 30 days from the USGS, colored by age.
 - **Today's weather** adds "Snow on the ground", and wind-direction arrows when showing gusts.
 
+### Round 28: reservoirs, drought, flood stage, gauge charts, snowpack by basin, quakes this year, sun times
+
+- **Reservoirs** map layer: water stored as a share of capacity (NRCS / Bureau of Reclamation daily reports), with the typical level for the date.
+- **Drought** map layer from the U.S. Drought Monitor. `scripts/drought.py` (workflow "Drought map", Thursdays) clips the national map to Arizona into `data/drought.json`.
+- Streamflow layer: gauges at or near flood stage are ringed (NOAA National Water Prediction Service), and each gauge's popup draws its last 30 days of daily flow.
+- Snowpack legend sums stations by river basin (Little Colorado, Verde, Salt, Upper Gila).
+- Earthquakes legend: "Past year list" with a magnitude filter (USGS catalog).
+- My places check: sunrise and sunset at each saved place, and a choice of which weather alerts light the red dot.
+
 ### Round 27: streamflow, snowpack, nearby earthquakes, daylight, heat tips
 
 - **Streamflow (live)** map layer: latest discharge at about 200 USGS stream gauges, sized and coloured by flow, with gauge height and a link to each gauge's history.

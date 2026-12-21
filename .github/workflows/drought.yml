@@ -1,0 +1,36 @@
+name: Drought map
+
+# Weekly U.S. Drought Monitor map, clipped to Arizona -> data/drought.json.
+# The map comes out on Thursday mornings; this runs Thursday at 1:23 PM Arizona time (20:23 UTC).
+on:
+  schedule:
+    - cron: "23 20 * * 4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-updates
+  cancel-in-progress: false
+
+jobs:
+  drought:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests shapely
+      - name: Download and clip the drought map
+        run: python scripts/drought.py
+      - name: Commit if anything changed
+        run: |
+          git config user.name "MochiMunching"
+          git config user.email "96800094+MochiMunching@users.noreply.github.com"
+          git add -A data/drought.json
+          git diff --cached --quiet || git commit -m "Update drought map $(date -u +%F)"
+          git pull --rebase --quiet || true
+          git push
