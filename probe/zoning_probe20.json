@@ -1,0 +1,29 @@
+{
+ "acs2024": [
+  200,
+  "*",
+  "<html style=\"font-size: 14px;\">\n\n<head>\n    <title>Missing Key</title>\n    <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"assets/styles.css\">\n    <script type=\"text/javascript\" src=\"assets/jquery-1.4.4.min.js\"></script>\n    <script type=\"text/javascript\">\n        $(document).ready(function () {\n            function getCookie(name) {\n      "
+ ],
+ "acs2023": [
+  200,
+  "*",
+  "<html style=\"font-size: 14px;\">\n\n<head>\n    <title>Missing Key</title>\n    <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"assets/styles.css\">\n    <script type=\"text/javascript\" src=\"assets/jquery-1.4.4.min.js\"></script>\n    <script type=\"text/javascript\">\n        $(document).ready(function () {\n            function getCookie(name) {\n      "
+ ],
+ "iem": [
+  200,
+  "image/png",
+  1272,
+  "*"
+ ],
+ "normals": [
+  200,
+  321036,
+  10958
+ ],
+ "sun": "{\"latitude\":33.440266,\"longitude\":-112.06021,\"generationtime_ms\":0.0133514404296875,\"utc_offset_seconds\":-25200,\"timezone\":\"America/Phoenix\",\"timezone_abbreviation\":\"GMT-7\",\"elevation\":335.0,\"daily_units\":{\"time\":\"iso8601\",\"sunrise\":\"iso8601\",\"sunset\":\"iso8601\",\"daylight_duration\":\"s\"},\"daily\":{\"tim",
+ "zcta env": [
+  200,
+  59086,
+  38
+ ]
+}
