@@ -1,0 +1,236 @@
+{
+ "layers": [
+  [
+   0,
+   "2020 Census Public Use Microdata Areas"
+  ],
+  [
+   1,
+   "2020 Census ZIP Code Tabulation Areas"
+  ],
+  [
+   2,
+   "ACS 2026"
+  ],
+  [
+   3,
+   "2020 Census Public Use Microdata Areas"
+  ],
+  [
+   4,
+   "2020 Census ZIP Code Tabulation Areas"
+  ],
+  [
+   5,
+   "ACS 2025"
+  ],
+  [
+   6,
+   "2020 Census Public Use Microdata Areas"
+  ],
+  [
+   7,
+   "2020 Census ZIP Code Tabulation Areas"
+  ],
+  [
+   8,
+   "Census 2020"
+  ],
+  [
+   9,
+   "Public Use Microdata Areas"
+  ],
+  [
+   10,
+   "Urban Growth Areas"
+  ],
+  [
+   11,
+   "ZIP Code Tabulation Areas"
+  ]
+ ],
+ "l1": {
+  "name": "2020 Census ZIP Code Tabulation Areas",
+  "fields": [
+   "OID",
+   "ZCTA5",
+   "GEOID",
+   "BASENAME",
+   "LSADC",
+   "NAME",
+   "ZCTA5CC",
+   "MTFCC",
+   "FUNCSTAT",
+   "AREALAND",
+   "AREAWATER",
+   "STGEOMETRY",
+   "CENTLAT",
+   "CENTLON",
+   "INTPTLAT",
+   "INTPTLON",
+   "HU100",
+   "POP100",
+   "OBJECTID"
+  ],
+  "cors": "https://mochimunching.github.io",
+  "n": 1,
+  "props": {
+   "OID": "221704258467515",
+   "ZCTA5": "85004",
+   "GEOID": "85004",
+   "BASENAME": "85004",
+   "LSADC": "Z5",
+   "NAME": "ZCTA5 85004",
+   "ZCTA5CC": "B5",
+   "MTFCC": "G6350",
+   "FUNCSTAT": "S",
+   "AREALAND": 5315941,
+   "AREAWATER": 0,
+   "CENTLAT": "+33.4516094",
+   "CENTLON": "-112.0698796",
+   "INTPTLAT": "+33.4516094",
+   "INTPTLON": "-112.0698796",
+   "HU100": 6271,
+   "POP100": 8833,
+   "OBJECTID": 27026
+  }
+ },
+ "l4": {
+  "name": "2020 Census ZIP Code Tabulation Areas",
+  "fields": [
+   "OID",
+   "ZCTA5",
+   "GEOID",
+   "BASENAME",
+   "LSADC",
+   "NAME",
+   "ZCTA5CC",
+   "MTFCC",
+   "FUNCSTAT",
+   "AREALAND",
+   "AREAWATER",
+   "STGEOMETRY",
+   "CENTLAT",
+   "CENTLON",
+   "INTPTLAT",
+   "INTPTLON",
+   "HU100",
+   "POP100",
+   "OBJECTID"
+  ],
+  "cors": "https://mochimunching.github.io",
+  "n": 1,
+  "props": {
+   "OID": "221704258467515",
+   "ZCTA5": "85004",
+   "GEOID": "85004",
+   "BASENAME": "85004",
+   "LSADC": "Z5",
+   "NAME": "ZCTA5 85004",
+   "ZCTA5CC": "B5",
+   "MTFCC": "G6350",
+   "FUNCSTAT": "S",
+   "AREALAND": 5315941,
+   "AREAWATER": 0,
+   "CENTLAT": "+33.4516094",
+   "CENTLON": "-112.0698796",
+   "INTPTLAT": "+33.4516094",
+   "INTPTLON": "-112.0698796",
+   "HU100": 6271,
+   "POP100": 8833,
+   "OBJECTID": 27026
+  }
+ },
+ "l7": {
+  "name": "2020 Census ZIP Code Tabulation Areas",
+  "fields": [
+   "OID",
+   "GEOID",
+   "ZCTA5",
+   "ZCTA5CC",
+   "MTFCC",
+   "BASENAME",
+   "LSADC",
+   "NAME",
+   "FUNCSTAT",
+   "AREALAND",
+   "AREAWATER",
+   "STGEOMETRY",
+   "CENTLAT",
+   "CENTLON",
+   "INTPTLAT",
+   "INTPTLON",
+   "HU100",
+   "POP100",
+   "OBJECTID"
+  ],
+  "cors": "https://mochimunching.github.io",
+  "n": 1,
+  "props": {
+   "OID": "221704258467515",
+   "GEOID": "85004",
+   "ZCTA5": "85004",
+   "ZCTA5CC": "B5",
+   "MTFCC": "G6350",
+   "BASENAME": "85004",
+   "LSADC": "Z5",
+   "NAME": "ZCTA5 85004",
+   "FUNCSTAT": "S",
+   "AREALAND": 5315941,
+   "AREAWATER": 0,
+   "CENTLAT": "+33.4516094",
+   "CENTLON": "-112.0698796",
+   "INTPTLAT": "+33.4516094",
+   "INTPTLON": "-112.0698796",
+   "HU100": 6271,
+   "POP100": 8833,
+   "OBJECTID": 27026
+  }
+ },
+ "l11": {
+  "name": "ZIP Code Tabulation Areas",
+  "fields": [
+   "AREALAND",
+   "AREAWATER",
+   "BASENAME",
+   "CENTLAT",
+   "CENTLON",
+   "FUNCSTAT",
+   "GEOID",
+   "HU100",
+   "INTPTLAT",
+   "INTPTLON",
+   "LSADC",
+   "MTFCC",
+   "NAME",
+   "OBJECTID",
+   "OID",
+   "POP100",
+   "STGEOMETRY",
+   "ZCTA5",
+   "ZCTA5CC"
+  ],
+  "cors": "https://mochimunching.github.io",
+  "n": 1,
+  "props": {
+   "AREALAND": 5315941,
+   "AREAWATER": 0,
+   "BASENAME": "85004",
+   "CENTLAT": "+33.4516094",
+   "CENTLON": "-112.0698796",
+   "FUNCSTAT": "S",
+   "GEOID": "85004",
+   "HU100": 6271,
+   "INTPTLAT": "+33.4516094",
+   "INTPTLON": "-112.0698796",
+   "LSADC": "Z5",
+   "MTFCC": "G6350",
+   "NAME": "ZCTA5 85004",
+   "OBJECTID": 27026,
+   "OID": "221704258467515",
+   "POP100": 8833,
+   "ZCTA5": "85004",
+   "ZCTA5CC": "B5"
+  }
+ }
+}
