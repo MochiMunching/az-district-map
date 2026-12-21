@@ -1,0 +1,134 @@
+{
+ "fields": [
+  "OBJECTID",
+  "poly_SourceOID",
+  "poly_IncidentName",
+  "poly_FeatureCategory",
+  "poly_MapMethod",
+  "poly_GISAcres",
+  "poly_DeleteThis",
+  "poly_FeatureAccess",
+  "poly_FeatureStatus",
+  "poly_IsVisible",
+  "poly_CreateDate",
+  "poly_DateCurrent",
+  "poly_PolygonDateTime",
+  "poly_IRWINID",
+  "poly_FORID",
+  "poly_Acres_AutoCalc",
+  "poly_SourceGlobalID",
+  "poly_Source",
+  "attr_SourceOID",
+  "attr_ABCDMisc",
+  "attr_ADSPermissionState",
+  "attr_CalculatedAcres",
+  "attr_ContainmentDateTime",
+  "attr_ControlDateTime",
+  "attr_CreatedBySystem",
+  "attr_IncidentSize",
+  "attr_DiscoveryAcres",
+  "attr_DispatchCenterID",
+  "attr_EstimatedCostToDate",
+  "attr_FinalAcres",
+  "attr_FFReportApprovedByTitle",
+  "attr_FFReportApprovedByUnit",
+  "attr_FFReportApprovedDate",
+  "attr_FireBehaviorGeneral",
+  "attr_FireBehaviorGeneral1",
+  "attr_FireBehaviorGeneral2",
+  "attr_FireBehaviorGeneral3",
+  "attr_FireCause",
+  "attr_FireCauseGeneral",
+  "attr_FireCauseSpecific",
+  "attr_FireCode",
+  "attr_FireDepartmentID",
+  "attr_FireDiscoveryDateTime",
+  "attr_FireMgmtComplexity",
+  "attr_FireOutDateTime",
+  "attr_FireStrategyConfinePercent",
+  "attr_FireStrategyFullSuppPrcnt",
+  "attr_FireStrategyMonitorPercent",
+  "attr_FireStrategyPointZonePrcnt",
+  "attr_FSJobCode",
+  "attr_FSOverrideCode",
+  "attr_GACC",
+  "attr_ICS209ReportDateTime",
+  "attr_ICS209RptForTimePeriodFrom",
+  "attr_ICS209RptForTimePeriodTo",
+  "attr_ICS209ReportStatus",
+  "attr_IncidentManagementOrg",
+  "attr_IncidentName",
+  "attr_IncidentShortDescription",
+  "attr_IncidentTypeCategory",
+  "attr_IncidentTypeKind",
+  "attr_InitialLatitude",
+  "attr_InitialLongitude",
+  "attr_InitialResponseAcres",
+  "attr_InitialResponseDateTime",
+  "attr_IrwinID",
+  "attr_IsFireCauseInvestigated",
+  "attr_IsFireCodeRequested",
+  "attr_IsFSAssisted",
+  "attr_IsMultiJurisdictional",
+  "attr_IsReimbursable",
+  "attr_IsTrespass",
+  "attr_IsUnifiedCommand",
+  "attr_LocalIncidentIdentifier",
+  "attr_ModifiedBySystem",
+  "attr_PercentContained",
+  "attr_PercentPerimToBeContained",
+  "attr_POOCity",
+  "attr_POOCounty",
+  "attr_POODispatchCenterID"
+ ],
+ "count attr_POOState='US-AZ'": [
+  {
+   "count": 0
+  },
+  "*"
+ ],
+ "count poly_IncidentName IS NOT NULL": [
+  {
+   "count": 27
+  },
+  "*"
+ ],
+ "sample": [
+  {
+   "attributes": {
+    "poly_IncidentName": "BISO Newtie King RX",
+    "attr_IncidentName": "BSP - FY26 BISO RX - Newtie King",
+    "poly_GISAcres": 136.64159251920665,
+    "attr_PercentContained": null,
+    "attr_POOState": "US-KY",
+    "poly_DateCurrent": 1778244618981
+   }
+  },
+  {
+   "attributes": {
+    "poly_IncidentName": "Willow",
+    "attr_IncidentName": "Willow",
+    "poly_GISAcres": 7258.591764402346,
+    "attr_PercentContained": 100,
+    "attr_POOState": "US-CO",
+    "poly_DateCurrent": 1789590156000
+   }
+  },
+  {
+   "attributes": {
+    "poly_IncidentName": "Aspen Acres",
+    "attr_IncidentName": "Aspen Acres",
+    "poly_GISAcres": 102003.46033741273,
+    "attr_PercentContained": 96,
+    "attr_POOState": "US-CO",
+    "poly_DateCurrent": 1786370640000
+   }
+  }
+ ],
+ "archive": [
+  200,
+  "*",
+  3836,
+  "2026-12-15"
+ ]
+}
