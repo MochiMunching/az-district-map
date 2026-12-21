@@ -1,0 +1,5 @@
+{
+ "secs": 9.8,
+ "normals": "Climate normals, 1991\u20132020 (month by month) High Low Rain 100\u00b0+ days Frost nights Jan 64\u00b0 41\u00b0 1.62\u2033 0 1 Feb 67\u00b0 43\u00b0 1.86\u2033 0 0.4 Mar 74\u00b0 48\u00b0 1.23\u2033 0 0.0 Apr 82\u00b0 55\u00b0 0.41\u2033 0.2 0 May 91\u00b0 65\u00b0 0.17\u2033 3 0 Jun 101\u00b0 74\u00b0 0.07\u2033 19 0 Jul 103\u00b0 81\u00b0 0.72\u2033 24 0 Aug 102\u00b0 80\u00b0 0.98\u2033 21 0 Sep 96\u00b0 73\u00b0 0.99\u2033 10 0 Oct 85\u00b0 60\u00b0 0.89\u2033 0.6 0 Nov 73\u00b0 49\u00b0 0.86\u2033 0 0.1 Dec 63\u00b0 41\u00b0 1.48\u2033 0 2 Year 11.3\u2033 78 4 Averages for 1991\u20132020 at the district's center from ERA5 reanalysis (Open-Meteo), about 9 km across; official station normals (NOAA) can differ, especially in the mountains.",
+ "errors": []
+}
