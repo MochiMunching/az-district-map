@@ -423,6 +423,17 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - Chandler, Goodyear, Lake Havasu City, Bullhead City, Apache Junction, Maricopa (city), Pinal County and others don't
   publish a zoning map service this map can read; they get code links only.
 
+### Round 26: warning strip, saved-place alerts, 24-hour chart, earthquakes, snow and wind
+- **Warning strip:** a district, county or congressional profile opens with a strip naming any weather warning, watch or
+  advisory covering part of its counties; tap it for the Environment tab.
+- **Saved-place alerts:** while the page is open it checks the National Weather Service every 15 minutes (and shortly
+  after loading) for new warnings and watches at up to 10 saved places, and shows a message. My places check has
+  "Check now" and an opt-in for browser notifications.
+- **Next 24 hours** chart in the Environment tab: temperature line with the high and low marked, and hourly rain chances.
+- **AZ 511** link for road closures, crashes, snow and dust, in the Environment tab.
+- **Earthquakes** (Safety & services): magnitude 2.5+ in and near Arizona over 30 days from the USGS, colored by age.
+- **Today's weather** adds "Snow on the ground", and wind-direction arrows when showing gusts.
+
 ### Round 25: alert areas, radar loop, weather rankings, saved-place weather
 - **Weather alerts** (Weather & air): every active National Weather Service alert for Arizona drawn as its forecast
   zones (warnings solid, watches dashed, advisories purple), with the headline and instructions on click and a legend
