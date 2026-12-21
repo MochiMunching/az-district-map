@@ -397,6 +397,7 @@ body.sheet #panel{bottom:calc(56px + env(safe-area-inset-bottom))!important}body
 .eql{margin:4px 0;padding-left:18px;font-size:13px}.eql li{margin:2px 0}
 .adn span.rsv{position:relative;display:block;width:38px;height:24px;border-radius:5px;border:1.5px solid #2266b3;background:var(--bg);padding:0;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.3)}.adn span.rsv i{position:absolute;left:0;right:0;bottom:0;border-radius:0}.adn span.rsv b{position:relative;display:block;text-align:center;font-size:11px;line-height:22px;color:var(--fg);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg)}
 .gch{margin:4px 0;min-height:16px}
+.dmbar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:6px;max-width:520px}.dmbar i{display:block;height:100%}
 </style>
 </head>
 <body>
@@ -440,6 +441,7 @@ body.sheet #panel{bottom:calc(56px + env(safe-area-inset-bottom))!important}body
       <button data-tool="historic">Historic places<small>search historic districts and buildings</small></button>
       <button data-tool="permtrend">Permit trends<small>Phoenix building permits by month</small></button>
       <button data-tool="zcompare">Compare zoning<small>two or three cities side by side</small></button>
+      <button data-tool="watersum">Water summary<small>reservoirs, snowpack, drought and rivers on one page</small></button>
       <button data-tool="placescheck">My places check<small>zoning, flood risk and new cases for saved places</small></button>
       <button data-tool="gloss">What does this mean?<small>plain-language explanations</small></button>
       <button data-tool="table">Table view of the map<small>the map's colours as a readable list</small></button>
@@ -457,6 +459,8 @@ body.sheet #panel{bottom:calc(56px + env(safe-area-inset-bottom))!important}body
   <div class="mleg" style="margin:-2px 0 4px 26px"><span><i style="background:#e08a3c"></i>Natural gas</span><span><i style="background:#f2c12e"></i>Solar</span><span><i style="background:#8e6bbf"></i>Nuclear</span><span><i style="background:#5b4636"></i>Coal</span><span><i style="background:#2f6fb0"></i>Hydro</span><span><i style="background:#4fa8a8"></i>Wind</span><span><i style="background:#c94f7c"></i>Battery storage</span></div>
   <label><input type="checkbox" data-l="bigusers"><span class="sw" style="width:8px;height:8px;background:#444;border:1px solid #fff;box-shadow:0 0 0 1px #444;transform:rotate(45deg)"></span>Large energy users</label>
   <label><input type="checkbox" data-l="fires"><span class="sw" style="width:9px;height:9px;border-radius:50%;background:#e25822;border:1px solid #fff;box-shadow:0 0 0 1px #e25822"></span>Active wildfires <span class="mut" id="fireCnt" style="margin-left:4px">live</span></label>
+  <label><input type="checkbox" data-l="smoke"><span class="sw" style="background:#8a7f70;opacity:.7"></span>Wildfire smoke <span class="mut" id="smSt" style="margin-left:4px"></span></label>
+  <div class="mleg" id="smLeg" style="margin:-2px 0 4px 26px"></div>
   <label><input type="checkbox" data-l="pollen"><span class="sw" style="width:9px;height:9px;border-radius:50%;background:#f2a600;border:1px solid #fff;box-shadow:0 0 0 1px #d97706"></span>Pollen today <span class="mut" id="polSt" style="margin-left:4px"></span></label>
   <div class="mleg" id="polLeg" style="margin:-2px 0 4px 26px"></div>
   <label><input type="checkbox" data-l="uv"><span class="sw" style="width:9px;height:9px;border-radius:50%;background:#f47a00;border:1px solid #fff;box-shadow:0 0 0 1px #d7262e"></span>UV index today <span class="mut" id="uvSt" style="margin-left:4px"></span></label>
@@ -874,7 +878,7 @@ function build() {
 const on = l => document.querySelector(`#layers input[data-l=${l}]`).checked;
 // ---------- layer menu in collapsible groups ----------
 const LGROUPS = [["base", "Boundaries & places", ["counties", "cities", "tribal", "supdist", "council", "zips", "precincts", "other", "old", "major", "fac", "labels", "tiles"]],
-  ["energy", "Energy & water", ["water", "utilities", "plants", "bigusers"]], ["weather", "Weather & air", ["nws", "radar", "flow", "reservoirs", "snowpack", "drought", "hitemp", "aqf", "airdays", "uv", "pollen", "rain"]], ["safety", "Safety & services", ["fires", "quakes", "schools", "crashes"]], ["land", "Land use & zoning", ["zoning", "genplan", "zcases", "overlays", "permits", "flood", "fissures", "parcels"]],
+  ["weather", "Weather", ["nws", "radar", "hitemp", "rain", "uv"]], ["air", "Air & smoke", ["aqf", "airdays", "smoke", "pollen"]], ["waterg", "Water & drought", ["flow", "reservoirs", "snowpack", "drought", "water"]], ["safety", "Hazards & safety", ["fires", "quakes", "schools", "crashes"]], ["energy", "Energy", ["utilities", "plants", "bigusers"]], ["land", "Land use & zoning", ["zoning", "genplan", "zcases", "overlays", "permits", "flood", "fissures", "parcels"]],
   ["transport", "Transportation", ["airports", "transit", "busstops", "rail", "traffic"]], ["internet", "Internet", ["broadband"]], ["heat", "Heat", ["cooling", "heatcsa", "heatrisk"]]];
 function groupLayers() {
   const lp = $("layers"); if (!lp || lp.querySelector(".lgrp")) return;
@@ -970,7 +974,7 @@ function applyLayers() {
   transportLayers(); routePicker(); busStopLayer(); broadbandLayer(); heatLayers(); heatRiskLayer();
   if (on("schools")) { needSchools(); const sl = schoolLayer(); if (sl) sl.addTo(map); } else if (S.layers.schools) S.layers.schools.remove();
   if (on("fires")) fireLayer().then(l => { if (on("fires")) l.addTo(map); }); else if (S.layers.fires) S.layers.fires.remove();
-  zoningSync(); gpSync(); casesSync(); overlaysSync(); permitsSync(); floodSync(); fissuresSync(); parcelsSync(); pollenSync(); uvSync(); airDaysSync(); rainSync(); hiTempSync(); aqfSync(); radarSync(); zipSync(); nwsSync(); quakeSync(); flowSync(); snowSync(); resSync(); droughtSync(); if (S.zonDark !== isDark()) { S.zonDark = isDark(); zRestyle(); }
+  zoningSync(); gpSync(); casesSync(); overlaysSync(); permitsSync(); floodSync(); fissuresSync(); parcelsSync(); pollenSync(); uvSync(); airDaysSync(); rainSync(); hiTempSync(); aqfSync(); radarSync(); zipSync(); nwsSync(); quakeSync(); flowSync(); snowSync(); resSync(); droughtSync(); smokeSync(); if (S.zonDark !== isDark()) { S.zonDark = isDark(); zRestyle(); }
   if (on("tiles") && !tiles) {
     tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" }).addTo(map);
     let failed = 0; tiles.on("tileerror", () => { if (++failed === 4) { tiles.remove(); tiles = null; const i = document.querySelector("#layers input[data-l=tiles]"); i.checked = false; i.parentElement.lastChild.textContent = "Street basemap (unavailable in this viewer)"; } });
@@ -1571,7 +1575,9 @@ async function fillEnv(box, o) {   // o: { lv, key, pt:[lat,lon], counties:[name
   h += await pollenHTML(o.pt);
   h += await monsoonHTML(o.pt);
   h += normalsHTML(o.pt);
+  h += await droughtShareHTML(o);
   h += daylightHTML(o.pt[0]);
+  h += moonHTML();
   h += await quakesNearHTML(o.pt);
   // fires
   if (fi.status === "fulfilled") {
@@ -2575,7 +2581,7 @@ Object.assign(ES_EXACT, {
   "shift since 2024 (president → governor)": "cambio desde 2024 (presidente → gobernador)", "toward R": "hacia R", "toward D": "hacia D", "no change": "sin cambio", "grey: boundary changed": "gris: el límite cambió",
   "Yes": "Sí", "Democrat": "Demócrata", "Republican": "Republicano",
   "Congressional lines": "Límites congresionales", "Legislative lines": "Límites legislativos", "Major cities": "Ciudades principales", "Major facilities": "Instalaciones principales", "Labels": "Etiquetas", "Street basemap": "Mapa base de calles",
-  "Energy & water": "Energía y agua", "Groundwater areas": "Áreas de agua subterránea", "Electric utilities": "Empresas eléctricas", "private · public · co-op": "privadas · públicas · cooperativas", "Power plants": "Plantas de energía",
+  "Energy & water": "Energía y agua", "Weather": "Clima", "Air & smoke": "Aire y humo", "Water & drought": "Agua y sequía", "Hazards & safety": "Riesgos y seguridad", "Energy": "Energía", "Wildfire smoke": "Humo de incendios", "Water summary": "Resumen del agua", "Groundwater areas": "Áreas de agua subterránea", "Electric utilities": "Empresas eléctricas", "private · public · co-op": "privadas · públicas · cooperativas", "Power plants": "Plantas de energía",
   "Natural gas": "Gas natural", "Coal": "Carbón", "Hydro": "Hidroeléctrica", "Wind": "Eólica", "Battery storage": "Baterías", "Large energy users": "Grandes consumidores de energía",
   "Safety & services": "Seguridad y servicios", "Active wildfires": "Incendios forestales activos", "live": "en vivo", "Schools": "Escuelas", "Fatal crashes": "Choques mortales",
   "Transportation": "Transporte", "Airports": "Aeropuertos", "sized by passengers": "tamaño según pasajeros", "Transit routes & rail stations": "Rutas de transporte y estaciones de tren", "All routes": "Todas las rutas",
@@ -6162,8 +6168,9 @@ async function openPctTable() {
 }
 
 // ---------- what's new in the app, on the Home page until dismissed ----------
-const WN_VER = "r28";
+const WN_VER = "r29";
 const WHATS_NEW = () => [
+  [T2("Map layers reorganized into Weather, Air & smoke, and Water & drought; a wildfire smoke layer; how much of each district is in drought; river forecast charts at flooding gauges; moon phase; and a printable Arizona water summary", "Capas reorganizadas en Clima, Aire y humo, y Agua y sequía; capa de humo; sequía por distrito; pronóstico de ríos; fase lunar; y un resumen del agua para imprimir"), "watersum"],
   [T2("Reservoir levels and drought map layers, river gauges near flood stage, a 30-day flow chart on each gauge, snowpack by river basin, a past-year earthquake list, sunrise and sunset at your places, and a choice of which alerts light the My places dot", "Capas de embalses y sequía, medidores cerca de inundación, gráfica de 30 días por medidor, nieve por cuenca, lista de sismos del año, salida y puesta del sol en sus lugares y qué avisos encienden el punto de Mis lugares"), "whatsnew"],
   [T2("Live streamflow and snowpack map layers, nearby earthquakes, a daylight-through-the-year chart, extreme heat tips, and a red dot on My places when a saved place has a weather warning", "Capas de caudal de ríos y capa de nieve, sismos cercanos, gráfica de luz del día, consejos de calor extremo y un punto rojo en Mis lugares cuando hay un aviso"), "whatsnew"],
   [T2("A warning strip on district profiles, weather alerts for saved places (with optional notifications), a 24-hour forecast chart, AZ 511 road conditions, earthquakes, snow on the ground and wind directions", "Franja de avisos en los perfiles, alertas para lugares guardados, pronóstico de 24 horas, condiciones de carreteras AZ 511, sismos, nieve en el suelo y dirección del viento"), "whatsnew"],
@@ -7592,15 +7599,19 @@ async function flowSync() {
 }
 
 // ---------- snowpack: snow water at SNOTEL stations against the median for the date ----------
+async function snowFetch() {
+  const end = new Date().toISOString().slice(0, 10), beg = new Date(Date.now() - 4 * 864e5).toISOString().slice(0, 10);
+  let Sn, D; try { [Sn, D] = await Promise.all([liveGet("https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/stations?stationTriplets=*:AZ:SNTL&returnForecastPointMetadata=false"), liveGet(`https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=*:AZ:SNTL&elements=WTEQ,SNWD&duration=DAILY&beginDate=${beg}&endDate=${end}&centralTendencyType=MEDIAN`)]); } catch (e) { return null; }
+  const by = {}; (D || []).forEach(s => { const x = by[s.stationTriplet] = {}; (s.data || []).forEach(e => { const v = (e.values || []).filter(y => y.value != null).pop(); if (!v) return; x[e.stationElement.elementCode] = { v: v.value, med: v.median, d: v.date }; }); });
+  const L0 = (Sn || []).filter(s => !s.endDate || s.endDate > end).map(s => ({ ...s, x: by[s.stationTriplet] || {} })).filter(s => s.x.WTEQ);
+  return L0;
+}
 async function snowSync() {
   if (!on("snowpack")) { if (S.layers.snowpack) S.layers.snowpack.remove(); const el = $("spSt"); if (el) el.textContent = ""; return; }
   const st = t => { const el = $("spSt"); if (el) el.textContent = t; };
   if (S.layers.snowpack && Date.now() - S.spT < 36e5) { S.layers.snowpack.addTo(map); return; }
   if (S.layers.snowpack) S.layers.snowpack.remove(); st(T2("loading…", "cargando…"));
-  const end = new Date().toISOString().slice(0, 10), beg = new Date(Date.now() - 4 * 864e5).toISOString().slice(0, 10);
-  let Sn, D; try { [Sn, D] = await Promise.all([liveGet("https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/stations?stationTriplets=*:AZ:SNTL&returnForecastPointMetadata=false"), liveGet(`https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=*:AZ:SNTL&elements=WTEQ,SNWD&duration=DAILY&beginDate=${beg}&endDate=${end}&centralTendencyType=MEDIAN`)]); } catch (e) { st(T2("couldn't load right now", "no se pudo cargar")); return; }
-  const by = {}; (D || []).forEach(s => { const x = by[s.stationTriplet] = {}; (s.data || []).forEach(e => { const v = (e.values || []).filter(y => y.value != null).pop(); if (!v) return; x[e.stationElement.elementCode] = { v: v.value, med: v.median, d: v.date }; }); });
-  const L0 = (Sn || []).filter(s => !s.endDate || s.endDate > end).map(s => ({ ...s, x: by[s.stationTriplet] || {} })).filter(s => s.x.WTEQ); if (!on("snowpack")) return;
+  const L0 = await snowFetch(); if (!L0) { st(T2("couldn't load right now", "no se pudo cargar")); return; } if (!on("snowpack")) return;
   if (!map.getPane("spp")) map.createPane("spp").style.zIndex = 642;
   const pc = s => s.x.WTEQ.med ? Math.round(100 * s.x.WTEQ.v / s.x.WTEQ.med) : null, col = p => p == null ? "#cbd5e1" : p < 50 ? "#b45309" : p < 90 ? "#f2a600" : p < 110 ? "#8fc0ea" : p < 150 ? "#2266b3" : "#173f78";
   S.layers.snowpack = L.layerGroup(L0.map(s => { const p = pc(s), w = s.x.WTEQ;
@@ -7655,7 +7666,7 @@ async function floodGaugesLayer() {
   const lay = L.layerGroup(fl.map(g => { const o = g.status.observed, f = g.status.forecast || {}, k = FLOODCAT[o.floodCategory] ? o.floodCategory : f.floodCategory, c = FLOODCAT[k];
     return L.circleMarker([g.latitude, g.longitude], { pane: "fwp", radius: 11, weight: 3, color: c[0], fill: false, dashArray: FLOODCAT[o.floodCategory] ? null : "4 3" })
       .bindTooltip(`<b>${esc(g.name)}</b><br>${esc(T2(c[1], c[2]))}${FLOODCAT[o.floodCategory] ? "" : ` · ${T2("forecast", "pronóstico")}`}<br>${T2("Stage", "Nivel")} ${o.primary} ${esc(o.primaryUnit || "ft")}${f.primary != null ? ` · ${T2("forecast", "pronóstico")} ${f.primary} ${esc(f.primaryUnit || "ft")}` : ""}`, { direction: "top" })
-      .bindPopup(`<b>${esc(g.name)}</b><br><a href="https://water.noaa.gov/gauges/${esc(g.lid)}" target="_blank" rel="noopener">${T2("NWS river forecast", "Pronóstico del río (NWS)")} ↗</a>`); }));
+      .bindPopup(`<b>${esc(g.name)}</b><div data-rchart="${esc(g.lid)}" class="gch meta">${T2("Loading the river forecast…", "Cargando el pronóstico…")}</div><a href="https://water.noaa.gov/gauges/${esc(g.lid)}" target="_blank" rel="noopener">${T2("NWS river forecast", "Pronóstico del río (NWS)")} ↗</a>`); }));
   return { lay, n: fl.length, all: G.length };
 }
 
@@ -7670,15 +7681,19 @@ async function gaugeChart(id, el) {
 map.on("popupopen", e => { const el = e.popup.getElement() && e.popup.getElement().querySelector("[data-gchart]"); if (el && !el.dataset.done) { el.dataset.done = 1; gaugeChart(el.dataset.gchart, el); } });
 
 // ---------- reservoirs: storage as a share of capacity (NRCS / Bureau of Reclamation) ----------
+async function resFetch() {
+  const end = new Date().toISOString().slice(0, 10), beg = new Date(Date.now() - 8 * 864e5).toISOString().slice(0, 10), trip = "*:AZ:BOR,*:UT:BOR,*:NV:BOR";
+  let Sn, D; try { [Sn, D] = await Promise.all([liveGet(`https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/stations?stationTriplets=${trip}&returnForecastPointMetadata=false&returnReservoirMetadata=true`), liveGet(`https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=${trip}&elements=RESC&duration=DAILY&beginDate=${beg}&endDate=${end}&centralTendencyType=MEDIAN`)]); } catch (e) { return null; }
+  const by = {}; (D || []).forEach(s => { const v = (((s.data || [])[0] || {}).values || []).filter(y => y.value != null).pop(); if (v) by[s.stationTriplet] = v; });
+  const L0 = (Sn || []).filter(s => by[s.stationTriplet] && s.reservoirMetadata && s.reservoirMetadata.capacity > 0 && (s.stateCode === "AZ" || /powell|mead|mohave/i.test(s.name)) && s.longitude > -115.5 && s.latitude < 37.5).map(s => ({ ...s, v: by[s.stationTriplet], pc: Math.round(100 * by[s.stationTriplet].value / s.reservoirMetadata.capacity) }));
+  return L0;
+}
 async function resSync() {
   if (!on("reservoirs")) { if (S.layers.reservoirs) S.layers.reservoirs.remove(); const el = $("rsSt"); if (el) el.textContent = ""; return; }
   const st = t => { const el = $("rsSt"); if (el) el.textContent = t; };
   if (S.layers.reservoirs && Date.now() - S.rsT < 36e5) { S.layers.reservoirs.addTo(map); return; }
   if (S.layers.reservoirs) S.layers.reservoirs.remove(); st(T2("loading…", "cargando…"));
-  const end = new Date().toISOString().slice(0, 10), beg = new Date(Date.now() - 8 * 864e5).toISOString().slice(0, 10), trip = "*:AZ:BOR,*:UT:BOR,*:NV:BOR";
-  let Sn, D; try { [Sn, D] = await Promise.all([liveGet(`https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/stations?stationTriplets=${trip}&returnForecastPointMetadata=false&returnReservoirMetadata=true`), liveGet(`https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=${trip}&elements=RESC&duration=DAILY&beginDate=${beg}&endDate=${end}&centralTendencyType=MEDIAN`)]); } catch (e) { st(T2("couldn't load right now", "no se pudo cargar")); return; }
-  const by = {}; (D || []).forEach(s => { const v = (((s.data || [])[0] || {}).values || []).filter(y => y.value != null).pop(); if (v) by[s.stationTriplet] = v; });
-  const L0 = (Sn || []).filter(s => by[s.stationTriplet] && s.reservoirMetadata && s.reservoirMetadata.capacity > 0 && (s.stateCode === "AZ" || /powell|mead|mohave/i.test(s.name)) && s.longitude > -115.5 && s.latitude < 37.5).map(s => ({ ...s, v: by[s.stationTriplet], pc: Math.round(100 * by[s.stationTriplet].value / s.reservoirMetadata.capacity) }));
+  const L0 = await resFetch(); if (!L0) { st(T2("couldn't load right now", "no se pudo cargar")); return; }
   if (!on("reservoirs")) return; if (!map.getPane("rsp")) map.createPane("rsp").style.zIndex = 643;
   const col = p => p < 25 ? "#b45309" : p < 50 ? "#f2a600" : p < 75 ? "#8fc0ea" : "#2266b3";
   S.layers.reservoirs = L.layerGroup(L0.map(s => L.marker([s.latitude, s.longitude], { pane: "rsp", keyboard: false, icon: L.divIcon({ className: "adn", html: `<span class="rsv"><i style="height:${Math.min(100, s.pc)}%;background:${col(s.pc)}"></i><b>${s.pc}%</b></span>`, iconSize: [40, 28], iconAnchor: [20, 14] }) })
@@ -7701,7 +7716,7 @@ async function droughtSync() {
   if (!on("drought")) { if (S.layers.drought) S.layers.drought.remove(); const el = $("dmSt"); if (el) el.textContent = ""; return; }
   const st = t => { const el = $("dmSt"); if (el) el.textContent = t; };
   if (S.layers.drought) { S.layers.drought.addTo(map); return; }
-  st(T2("loading…", "cargando…")); let J; try { const r = await fetch("data/drought.json", { cache: "no-cache" }); if (!r.ok) throw 0; J = await r.json(); } catch (e) { st(T2("appears after the first weekly update", "aparece tras la primera actualización")); return; }
+  st(T2("loading…", "cargando…")); const J = await droughtFetch(); if (!J) { st(T2("appears after the first weekly update", "aparece tras la primera actualización")); return; }
   if (!on("drought")) return; if (!map.getPane("dmp")) map.createPane("dmp").style.zIndex = 395;
   S.layers.drought = L.layerGroup(J.areas.map(a => L.polygon(a.polys.map(p => p.map(r => r.map(([x, y]) => [y, x]))), { pane: "dmp", stroke: false, fillColor: DMC[a.dm][0], fillOpacity: .5, interactive: true }).bindTooltip(`<b>${esc(T2(DMC[a.dm][1], DMC[a.dm][2]))}</b> (D${a.dm})`, { sticky: true }))).addTo(map);
   const lg = $("dmLeg"); if (lg) lg.innerHTML = DMC.map(([c, en, es], i) => `<span><i style="background:${c}"></i>D${i} ${esc(T2(en, es))}</span>`).join("") + `<span class="mut" style="display:block">${T2(`U.S. Drought Monitor, updated weekly${J.modified ? " · map of " + esc(new Date(J.modified).toLocaleDateString("en-US", { month: "short", day: "numeric" })) : ""}. No color means no drought.`, `Monitor de Sequía de EE. UU., semanal. Sin color: sin sequía.`)}</span>`;
@@ -7732,6 +7747,70 @@ function sunTableHTML() {
   return `<details class="nrmd dayl" style="margin-top:10px"><summary>${T2("Sunrise and sunset at your places", "Salida y puesta del sol en sus lugares")}</summary><table class="cmp-t" style="margin-top:6px"><thead><tr><th>${T2("Place", "Lugar")}</th><th>${T2("Sunrise", "Salida")}</th><th>${T2("Sunset", "Puesta")}</th><th>${T2("Daylight", "Luz del día")}</th></tr></thead><tbody>${P.map(p => { const s = sunTimes(p.lat, p.lon), h = (s.set - s.rise) / 36e5; return `<tr><td>${esc(p.label || `${p.lat.toFixed(3)}, ${p.lon.toFixed(3)}`)}</td><td>${f(s.rise)}</td><td>${f(s.set)}</td><td>${Math.floor(h)} h ${Math.round(h % 1 * 60)} min</td></tr>`; }).join("")}</tbody></table><p class="meta" style="margin:2px 0 0">${T2("Arizona time (no daylight saving, except on the Navajo Nation). Computed from the sun's position; within a minute or two.", "Hora de Arizona. Calculado por la posición del sol; con un margen de uno o dos minutos.")}</p></details>`;
 }
 
+// ====================== Round 29: smoke, district drought, river forecasts, moon, water summary ======================
+
+// ---------- satellite smoke plumes (NOAA HMS; data/smoke.json is saved twice a day by a workflow) ----------
+const SMC = { Light: ["#b9b2a6", .3, "Light smoke", "Humo ligero"], Medium: ["#8a7f70", .42, "Medium smoke", "Humo moderado"], Heavy: ["#4f4538", .55, "Heavy smoke", "Humo denso"] };
+async function smokeSync() {
+  if (!on("smoke")) { if (S.layers.smoke) S.layers.smoke.remove(); const el = $("smSt"); if (el) el.textContent = ""; return; }
+  const st = t => { const el = $("smSt"); if (el) el.textContent = t; };
+  if (S.layers.smoke && Date.now() - S.smT < 18e5) { S.layers.smoke.addTo(map); return; }
+  if (S.layers.smoke) S.layers.smoke.remove(); st(T2("loading…", "cargando…"));
+  let J; try { const r = await fetch("data/smoke.json", { cache: "no-cache" }); if (!r.ok) throw 0; J = await r.json(); } catch (e) { st(T2("appears after the first update", "aparece tras la primera actualización")); return; }
+  if (!on("smoke")) return; if (!map.getPane("smp")) map.createPane("smp").style.zIndex = 396;
+  const order = { Light: 0, Medium: 1, Heavy: 2 };
+  S.layers.smoke = L.layerGroup(J.plumes.slice().sort((a, b) => order[a.d] - order[b.d]).map(p => { const c = SMC[p.d] || SMC.Light; return L.polygon(p.r.map(([x, y]) => [y, x]), { pane: "smp", weight: .6, color: c[0], fillColor: c[0], fillOpacity: c[1] }).bindTooltip(esc(T2(c[2], c[3])), { sticky: true }); })).addTo(map);
+  const lg = $("smLeg"); if (lg) lg.innerHTML = Object.values(SMC).map(c => `<span><i style="background:${c[0]}"></i>${esc(T2(c[2], c[3]))}</span>`).join("") + `<span class="mut" style="display:block">${T2(`Smoke analysts saw on satellite images${J.date ? " on " + esc(new Date(J.date + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })) : ""} (NOAA HMS). Smoke can be high above the ground; check the air quality index for what you breathe.`, `Humo visto en imágenes de satélite (NOAA HMS). Puede estar muy alto; revise el índice de calidad del aire.`)}</span>`;
+  S.smT = Date.now(); st(J.plumes.length ? T2(`${J.plumes.length} plume${J.plumes.length === 1 ? "" : "s"} · NOAA`, `${J.plumes.length} columnas · NOAA`) : T2("no smoke near Arizona", "sin humo cerca de Arizona"));
+}
+
+// ---------- how much of a district is in drought (samples a grid of points over the district) ----------
+async function droughtFetch() { if (S.dmJ) return S.dmJ; try { const r = await fetch("data/drought.json", { cache: "no-cache" }); if (!r.ok) return null; return S.dmJ = await r.json(); } catch (e) { return null; } }
+async function droughtShareHTML(o) {
+  const J = await droughtFetch(); if (!J) return ""; const f = o.lv === "co" ? feat("co", coNumOf(o.key)) : feat(o.lv, +o.key); if (!f) return "";
+  const bb = f._bb || (f._bb = L.geoJSON(f).getBounds()), A = J.areas.map(a => ({ dm: a.dm, f: { geometry: { type: "MultiPolygon", coordinates: a.polys } } }));
+  const n = 40, cnt = [0, 0, 0, 0, 0], dla = (bb.getNorth() - bb.getSouth()) / n, dlo = (bb.getEast() - bb.getWest()) / n; let inside = 0;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const la = bb.getSouth() + (i + .5) * dla, lo = bb.getWest() + (j + .5) * dlo; if (!featHas(f, la, lo)) continue; inside++;
+    let worst = -1; for (const a of A) if (a.dm > worst && featHas(a.f, la, lo)) worst = a.dm; if (worst >= 0) cnt[worst]++; }
+  if (!inside) return ""; const any = cnt.reduce((a, b) => a + b, 0), pct = v => Math.round(100 * v / inside);
+  const when = J.modified ? new Date(J.modified).toLocaleDateString(LANG() === "es" ? "es-US" : "en-US", { month: "short", day: "numeric" }) : "";
+  if (!any) return `<p class="meta" style="margin:10px 0 0">🌵 ${T2(`No drought or abnormal dryness in ${esc(o.label)} on this week's U.S. Drought Monitor${when ? " (" + esc(when) + ")" : ""}.`, `Sin sequía ni sequedad anormal en ${esc(o.label)} esta semana${when ? " (" + esc(when) + ")" : ""}.`)}</p>`;
+  return `<div style="font-weight:600;font-size:14px;margin-top:14px">${T2("Drought this week", "Sequía esta semana")}</div><div class="dmbar" role="img" aria-label="${esc(cnt.map((v, k) => v ? `D${k} ${pct(v)}%` : "").filter(Boolean).join(", "))}">${cnt.map((v, k) => v ? `<i style="width:${100 * v / inside}%;background:${DMC[k][0]}"></i>` : "").join("")}<i style="flex:1;background:var(--line)"></i></div>
+    <p class="meta" style="margin:3px 0 0">${cnt.map((v, k) => v ? `${esc(T2(DMC[k][1], DMC[k][2]))} ${pct(v)}%` : "").filter(Boolean).join(" · ")} · ${T2(`${pct(inside - any)}% none`, `${pct(inside - any)}% sin sequía`)}. ${T2(`U.S. Drought Monitor${when ? ", " + esc(when) : ""}; shares are approximate.`, `Monitor de Sequía de EE. UU.${when ? ", " + esc(when) : ""}; porcentajes aproximados.`)}</p>`;
+}
+
+// ---------- the river forecast chart for gauges near flood stage ----------
+async function riverChart(lid, el) {
+  let G, F; try { [G, F] = await Promise.all([liveGet(`https://api.water.noaa.gov/nwps/v1/gauges/${encodeURIComponent(lid)}`), liveGet(`https://api.water.noaa.gov/nwps/v1/gauges/${encodeURIComponent(lid)}/stageflow`)]); } catch (e) { el.textContent = T2("Forecast unavailable right now", "Pronóstico no disponible"); return; }
+  const ob = ((F.observed || {}).data || []).slice(-48).map(d => [Date.parse(d.validTime), d.primary]).filter(d => d[1] > -999), fc = ((F.forecast || {}).data || []).map(d => [Date.parse(d.validTime), d.primary]).filter(d => d[1] > -999);
+  const all = ob.concat(fc); if (all.length < 2) { el.textContent = T2("No forecast issued for this gauge", "Sin pronóstico para este medidor"); return; }
+  const cats = ((G.flood || {}).categories) || {}, thr = ["action", "minor", "moderate", "major"].map(k => [k, cats[k] && cats[k].stage]).filter(t => t[1] > 0);
+  const t0 = all[0][0], t1 = all[all.length - 1][0], vs = all.map(d => d[1]).concat(thr.slice(0, 2).map(t => t[1])), lo = Math.min(...vs), hi = Math.max(...vs) + .01, W = 240, H = 80;
+  const x = t => 4 + (t - t0) / (t1 - t0 || 1) * (W - 8), y = v => 66 - (v - lo) / (hi - lo) * 58, line = pts => pts.map(p => `${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join(" ");
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="${esc(T2(`River stage, observed then forecast, from ${lo.toFixed(1)} to ${hi.toFixed(1)} feet`, `Nivel del río observado y pronosticado`))}">${thr.filter(t => t[1] <= hi).map(([k, v]) => `<line x1="4" x2="${W - 4}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="${FLOODCAT[k][0]}" stroke-dasharray="3 2"/><text x="${W - 4}" y="${(y(v) - 2).toFixed(1)}" font-size="8.5" text-anchor="end" fill="currentColor" opacity=".7">${esc(T2(k, k))} ${v} ft</text>`).join("")}<polyline points="${line(ob)}" fill="none" stroke="#2266b3" stroke-width="2"/>${fc.length ? `<polyline points="${line(fc)}" fill="none" stroke="#2266b3" stroke-width="2" stroke-dasharray="4 3"/>` : ""}<text x="4" y="78" font-size="9" fill="currentColor" opacity=".6">${T2("solid: observed · dashed: forecast", "sólido: observado · rayas: pronóstico")}</text></svg>`;
+}
+map.on("popupopen", e => { const el = e.popup.getElement() && e.popup.getElement().querySelector("[data-rchart]"); if (el && !el.dataset.done) { el.dataset.done = 1; riverChart(el.dataset.rchart, el); } });
+
+// ---------- moon phase (computed from the average lunar month) ----------
+function moonHTML() {
+  const syn = 29.530588853, ref = Date.UTC(2000, 0, 6, 18, 14), age = (((Date.now() - ref) / 864e5) % syn + syn) % syn, frac = (1 - Math.cos(2 * Math.PI * age / syn)) / 2;
+  const names = [["New moon", "Luna nueva", "🌑"], ["Waxing crescent", "Creciente", "🌒"], ["First quarter", "Cuarto creciente", "🌓"], ["Waxing gibbous", "Gibosa creciente", "🌔"], ["Full moon", "Luna llena", "🌕"], ["Waning gibbous", "Gibosa menguante", "🌖"], ["Last quarter", "Cuarto menguante", "🌗"], ["Waning crescent", "Menguante", "🌘"]];
+  const ph = names[Math.floor((age / syn * 8 + .5) % 8)], toFull = ((syn / 2 - age) % syn + syn) % syn, toNew = syn - age;
+  const d = n => new Date(Date.now() + n * 864e5).toLocaleDateString(LANG() === "es" ? "es-US" : "en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "America/Phoenix" });
+  return `<p class="meta" style="margin:10px 0 0">${ph[2]} <b>${esc(T2(ph[0], ph[1]))}</b>, ${Math.round(frac * 100)}% ${T2("lit", "iluminada")} · ${T2("next full moon", "próxima luna llena")} ${esc(d(toFull < .5 ? toFull + syn : toFull))} · ${T2("next new moon", "próxima luna nueva")} ${esc(d(toNew < .5 ? toNew + syn : toNew))}. <span style="opacity:.75">${T2("Dates are approximate (within a day).", "Fechas aproximadas (un día).")}</span></p>`;
+}
+
+// ---------- water summary: reservoirs, snowpack, drought and rivers on one page ----------
+async function openWaterSummary() {
+  const box = dlg("watersum", dtop(T2("Arizona water summary", "Resumen del agua en Arizona"), `<button class="btn" id="wsPrint" type="button" disabled>${T2("Print", "Imprimir")}</button>`) + `<div class="cmp-scroll" id="wsBody"><p class="meta">${T2("Loading reservoirs, snowpack, drought and rivers…", "Cargando embalses, nieve, sequía y ríos…")}</p></div>`, 680);
+  const [R, Sn, D, FG] = await Promise.all([resFetch(), snowFetch(), droughtFetch(), floodGaugesLayer()]);
+  let h = `<h3>${T2("Reservoirs", "Embalses")}</h3>` + (R && R.length ? `<table class="cmp-t"><thead><tr><th>${T2("Reservoir", "Embalse")}</th><th style="text-align:right">${T2("Full", "Lleno")}</th><th style="text-align:right">${T2("Typical for the date", "Típico")}</th><th style="text-align:right">${T2("Acre-feet stored", "Acres-pie")}</th></tr></thead><tbody>${R.sort((a, b) => b.reservoirMetadata.capacity - a.reservoirMetadata.capacity).map(s => `<tr><td>${esc(s.name)}</td><td style="text-align:right"><b>${s.pc}%</b></td><td style="text-align:right">${s.v.median ? Math.round(100 * s.v.median / s.reservoirMetadata.capacity) + "%" : "–"}</td><td style="text-align:right">${fmt(Math.round(s.v.value))}</td></tr>`).join("")}</tbody></table>` : `<p class="meta">${T2("Couldn't load reservoirs right now.", "No se pudieron cargar los embalses.")}</p>`);
+  h += `<h3>${T2("Snowpack", "Capa de nieve")}</h3>` + (Sn && Sn.length ? `<p>${basinSummary(Sn).replace(/<\/?span[^>]*>/g, "") || T2("No basin medians available.", "Sin medianas.")}</p><p class="meta">${T2(`${Sn.length} SNOTEL stations; percent of the 1991–2020 median snow water for today's date.`, `${Sn.length} estaciones SNOTEL; porcentaje de la mediana para hoy.`)}</p>` : `<p class="meta">${T2("Couldn't load snowpack right now.", "No se pudo cargar la nieve.")}</p>`);
+  h += `<h3>${T2("Drought", "Sequía")}</h3>` + (D ? (D.areas.length ? `<p>${T2("This week's U.S. Drought Monitor shows", "El Monitor de Sequía muestra")} ${D.areas.map(a => esc(T2(DMC[a.dm][1], DMC[a.dm][2])).toLowerCase()).join(", ")} ${T2("in parts of Arizona. Turn on the Drought layer to see where.", "en partes de Arizona. Active la capa Sequía para ver dónde.")}</p>` : `<p>${T2("No drought in Arizona on this week's map.", "Sin sequía en Arizona esta semana.")}</p>`) : `<p class="meta">${T2("Drought map not available yet.", "Mapa de sequía no disponible.")}</p>`);
+  h += `<h3>${T2("Rivers", "Ríos")}</h3><p>${FG ? (FG.n ? T2(`${FG.n} of ${FG.all} river forecast gauges are at or near flood stage. Turn on Streamflow to see them.`, `${FG.n} de ${FG.all} medidores están en o cerca de nivel de inundación.`) : T2(`None of ${FG.all} river forecast gauges is near flood stage.`, `Ninguno de ${FG.all} medidores está cerca de inundación.`)) : T2("River forecasts couldn't be loaded right now.", "No se pudieron cargar los pronósticos.")}</p><p class="note">${T2("Sources: NRCS and Bureau of Reclamation (reservoirs, SNOTEL), U.S. Drought Monitor, NOAA National Water Prediction Service. Figures are provisional.", "Fuentes: NRCS, Monitor de Sequía, NOAA. Cifras provisionales.")}</p>`;
+  $("wsBody").innerHTML = h; const pb = $("wsPrint"); pb.disabled = false; pb.onclick = () => printHTML(T2("Arizona water summary", "Resumen del agua en Arizona"), h);
+}
+
 // ---------- the Tools menu ----------
 function closeTools() { const d = $("toolsMenu"); if (d) d.open = false; }
 // ---------- the Tools menu, in sections: a filter box, then collapsible groups (open ones are remembered) ----------
@@ -7739,6 +7818,7 @@ const TGROUPS = () => [
   ["vote", T2("Elections & voting", "Elecciones y votación"), ["ballot", "where", "cal", "cands", "timeline", "pcmp", "pcttable", "draw"]],
   ["follow", T2("Follow & stay informed", "Seguir y mantenerse informado"), ["digest", "follow", "watch", "zalerts", "comment"]],
   ["places", T2("My places & notes", "Mis lugares y notas"), ["placescheck", "pcompare", "notes", "notesmap", "collection", "transit"]],
+  ["envg", T2("Weather & water", "Clima y agua"), ["watersum"]],
   ["land", T2("Zoning & land", "Zonificación y terreno"), ["zcompare", "historic", "permtrend"]],
   ["share", T2("Maps & sharing", "Mapas y compartir"), ["swipe", "annotate", "story", "qr", "embed", "table"]],
   ["help", T2("Help, data & settings", "Ayuda, datos y ajustes"), ["palette", "tours", "whatsnew", "gloss", "display", "a11y", "offline", "fresh", "changes"]]];
@@ -7786,7 +7866,7 @@ function runTool(t) { closeTools(); try { recentToolsPush(t); } catch (e) {} if 
   if (t === "follow") openFollowing();
   if (t === "zalerts") openZAlerts();
   if (t === "historic") openHistoric();
-  if (t === "placescheck") openPlacesCheck();
+  if (t === "placescheck") openPlacesCheck(); if (t === "watersum") return openWaterSummary();
   if (t === "permtrend") openPermitTrends();
   if (t === "zcompare") openZoningCompare(S.city ? [S.city] : ["Tempe", "Mesa"]);
   if (t === "zbreak") { const c = S.city || (savedPlaces()[0] && whereIs(savedPlaces()[0].lat, savedPlaces()[0].lon).city?.properties.name); if (c) openZoningBreakdown(c); else toast(T2("Open a city first", "Abra primero una ciudad")); }
