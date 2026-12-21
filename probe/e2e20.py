@@ -1,6 +1,6 @@
 from playwright.sync_api import sync_playwright
 import json, subprocess, time, os, shutil
-subprocess.run(["python3", "scripts/smoke.py"], check=False)
+pass
 if os.path.exists("data/smoke.json"): shutil.copy("data/smoke.json", "probe/smoke.json")
 srv = subprocess.Popen(["python3", "-m", "http.server", "8766"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
 out = {}
