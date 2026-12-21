@@ -1,0 +1,43 @@
+{
+ "groups": [
+  "Boundaries & places3 on :: counties,cities,tribal,supdist,council,zips,precincts,other,old,major,fac,labels,tiles",
+  "Weather :: nws,radar,hitemp,rain,uv",
+  "Air & smoke :: aqf,airdays,smoke,pollen",
+  "Water & drought :: flow,reservoirs,snowpack,drought,water",
+  "Hazards & safety :: fires,quakes,schools,crashes",
+  "Energy :: utilities,plants,bigusers",
+  "Land use & zoning :: zoning,genplan,zcases,overlays,permits,flood,fissures,parcels",
+  "Transportation :: airports,transit,busstops,rail,traffic",
+  "Internet :: broadband",
+  "Heat :: cooling,heatcsa,heatrisk"
+ ],
+ "ungrouped": [],
+ "smoke": "no smoke near Arizona",
+ "smoke legend": "Light smokeMedium smokeHeavy smokeSmoke analysts saw on satellite images on Dec 21 (NOAA HMS). Smoke can be high above the ground; check the air quality index for what you breathe.",
+ "flow": "197 gauges \u00b7 USGS \u00b7 2 near flood",
+ "rchart n": 2,
+ "rchart": "Moenkopi Wash near Tuba city action 26 ft minor 27 ft solid: observed \u00b7 dashed: forecast NWS river forecast \u2197",
+ "rchart svg": true,
+ "water summary": "Reservoirs Reservoir Full Typical for the date Acre-feet stored Lake Powell 28% \u2013 6,571,286 Lake Mohave 89% \u2013 1,615,000 San Carlos Reservoir 27% \u2013 236,500 Lake Havasu 89% \u2013 549,900 Lyman Reservoir 38% \u2013 11,290 Cragin Dam Reservoir 100% \u2013 15,060 Snowpack By basin: Little Colorado 69% (7) \u00b7 Verde 54% (6) \u00b7 Salt 61% (5) \u00b7 Upper Gila 70% (2) 23 SNOTEL stations; percent of the 1991\u20132020 median snow water for today's date. Drought This week's U.S. Drought Monitor shows abnormally dry, moderate drought in parts of Arizona. Turn on the Drought layer to see where. Rivers 2 of 143 river forecast gauges are at or near flood stage. Turn on Streamflow to see them. Sources: NRCS and Bureau of Reclamation (reservoirs, SNOTEL), U.S. Drought Monitor, NOAA National Water Prediction Service. Figures are provisional.",
+ "#ld-23~env": "NO DROUGHT LINE || NO MOON",
+ "#ld-6~env": "NO DROUGHT LINE || NO MOON",
+ "#co-Yuma~env": "NO DROUGHT LINE || NO MOON",
+ "errors": [
+  "Invalid GeoJSON object. @ Error: Invalid GeoJSON object.\n    at bi (http://localhost:8766/leaflet.js:5:87716)\n    at e.addData (http://localhost:8766/leaflet.js:5:86451)\n    at e.initialize (http://localhost:8766/leaflet.js:5:86210)\n    at new e (http://localhost:8766/leaflet.js:5:2708)\n    at Object.Si (http://localhost:876",
+  "Invalid GeoJSON object. @ Error: Invalid GeoJSON object.\n    at bi (http://localhost:8766/leaflet.js:5:87716)\n    at e.addData (http://localhost:8766/leaflet.js:5:86451)\n    at e.initialize (http://localhost:8766/leaflet.js:5:86210)\n    at new e (http://localhost:8766/leaflet.js:5:2708)\n    at Object.Si (http://localhost:876",
+  "Invalid GeoJSON object. @ Error: Invalid GeoJSON object.\n    at bi (http://localhost:8766/leaflet.js:5:87716)\n    at e.addData (http://localhost:8766/leaflet.js:5:86451)\n    at e.initialize (http://localhost:8766/leaflet.js:5:86210)\n    at new e (http://localhost:8766/leaflet.js:5:2708)\n    at Object.Si (http://localhost:876",
+  "Invalid GeoJSON object. @ Error: Invalid GeoJSON object.\n    at bi (http://localhost:8766/leaflet.js:5:87716)\n    at e.addData (http://localhost:8766/leaflet.js:5:86451)\n    at e.initialize (http://localhost:8766/leaflet.js:5:86210)\n    at new e (http://localhost:8766/leaflet.js:5:2708)\n    at Object.Si (http://localhost:876",
+  "Invalid GeoJSON object. @ Error: Invalid GeoJSON object.\n    at bi (http://localhost:8766/leaflet.js:5:87716)\n    at e.addData (http://localhost:8766/leaflet.js:5:86451)\n    at e.initialize (http://localhost:8766/leaflet.js:5:86210)\n    at new e (http://localhost:8766/leaflet.js:5:2708)\n    at Object.Si (http://localhost:876",
+  "Invalid GeoJSON object. @ Error: Invalid GeoJSON object.\n    at bi (http://localhost:8766/leaflet.js:5:87716)\n    at e.addData (http://localhost:8766/leaflet.js:5:86451)\n    at e.initialize (http://localhost:8766/leaflet.js:5:86210)\n    at new e (http://localhost:8766/leaflet.js:5:2708)\n    at Object.Si (http://localhost:876",
+  "Invalid GeoJSON object. @ Error: Invalid GeoJSON object.\n    at bi (http://localhost:8766/leaflet.js:5:87716)\n    at e.addData (http://localhost:8766/leaflet.js:5:86451)\n    at e.initialize (http://localhost:8766/leaflet.js:5:86210)\n    at new e (http://localhost:8766/leaflet.js:5:2708)\n    at Object.Si (http://localhost:876",
+  "Invalid GeoJSON object. @ Error: Invalid GeoJSON object.\n    at bi (http://localhost:8766/leaflet.js:5:87716)\n    at e.addData (http://localhost:8766/leaflet.js:5:86451)\n    at e.initialize (http://localhost:8766/leaflet.js:5:86210)\n    at new e (http://localhost:8766/leaflet.js:5:2708)\n    at Object.Si (http://localhost:876",
+  "Invalid GeoJSON object. @ Error: Invalid GeoJSON object.\n    at bi (http://localhost:8766/leaflet.js:5:87716)\n    at e.addData (http://localhost:8766/leaflet.js:5:86451)\n    at e.initialize (http://localhost:8766/leaflet.js:5:86210)\n    at new e (http://localhost:8766/leaflet.js:5:2708)\n    at Object.Si (http://localhost:876",
+  "Invalid GeoJSON object. @ Error: Invalid GeoJSON object.\n    at bi (http://localhost:8766/leaflet.js:5:87716)\n    at e.addData (http://localhost:8766/leaflet.js:5:86451)\n    at e.initialize (http://localhost:8766/leaflet.js:5:86210)\n    at new e (http://localhost:8766/leaflet.js:5:2708)\n    at Object.Si (http://localhost:876",
+  "Invalid GeoJSON object. @ Error: Invalid GeoJSON object.\n    at bi (http://localhost:8766/leaflet.js:5:87716)\n    at e.addData (http://localhost:8766/leaflet.js:5:86451)\n    at e.initialize (http://localhost:8766/leaflet.js:5:86210)\n    at new e (http://localhost:8766/leaflet.js:5:2708)\n    at Object.Si (http://localhost:876",
+  "Invalid GeoJSON object. @ Error: Invalid GeoJSON object.\n    at bi (http://localhost:8766/leaflet.js:5:87716)\n    at e.addData (http://localhost:8766/leaflet.js:5:86451)\n    at e.initialize (http://localhost:8766/leaflet.js:5:86210)\n    at new e (http://localhost:8766/leaflet.js:5:2708)\n    at Object.Si (http://localhost:876",
+  "Invalid GeoJSON object. @ Error: Invalid GeoJSON object.\n    at bi (http://localhost:8766/leaflet.js:5:87716)\n    at e.addData (http://localhost:8766/leaflet.js:5:86451)\n    at e.initialize (http://localhost:8766/leaflet.js:5:86210)\n    at new e (http://localhost:8766/leaflet.js:5:2708)\n    at Object.Si (http://localhost:876",
+  "Invalid GeoJSON object. @ Error: Invalid GeoJSON object.\n    at bi (http://localhost:8766/leaflet.js:5:87716)\n    at e.addData (http://localhost:8766/leaflet.js:5:86451)\n    at e.initialize (http://localhost:8766/leaflet.js:5:86210)\n    at new e (http://localhost:8766/leaflet.js:5:2708)\n    at Object.Si (http://localhost:876",
+  "Invalid GeoJSON object. @ Error: Invalid GeoJSON object.\n    at bi (http://localhost:8766/leaflet.js:5:87716)\n    at e.addData (http://localhost:8766/leaflet.js:5:86451)\n    at e.initialize (http://localhost:8766/leaflet.js:5:86210)\n    at new e (http://localhost:8766/leaflet.js:5:2708)\n    at Object.Si (http://localhost:876",
+  "Invalid GeoJSON object. @ Error: Invalid GeoJSON object.\n    at bi (http://localhost:8766/leaflet.js:5:87716)\n    at e.addData (http://localhost:8766/leaflet.js:5:86451)\n    at e.initialize (http://localhost:8766/leaflet.js:5:86210)\n    at new e (http://localhost:8766/leaflet.js:5:2708)\n    at Object.Si (http://localhost:876"
+ ]
+}
