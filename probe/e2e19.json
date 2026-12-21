@@ -1,0 +1,20 @@
+{
+ "drought_size": 1454,
+ "reservoirs": "6 reservoirs \u00b7 NRCS",
+ "reservoirs legend": "<25%25\u201349%50\u201374%75%+Water stored as a share of capacity (NRCS, Bureau of Reclamation reports). Not every Arizona reservoir reports here.",
+ "drought": "weekly \u00b7 USDM",
+ "drought legend": "D0 Abnormally dryD1 Moderate droughtD2 Severe droughtD3 Extreme droughtD4 Exceptional droughtU.S. Drought Monitor, updated weekly \u00b7 map of Dec 17. No color means no drought.",
+ "snowpack": "23 stations \u00b7 NRCS SNOTEL",
+ "snowpack legend": "<50%50\u201389%90\u2013109%110\u2013149%150%+Snow water equivalent as a share of the 1991\u20132020 median for today (NRCS SNOTEL). Snowmelt fills the Salt, Verde and Little Colorado.By basin: Little Colorado 69% (7) \u00b7 Verde 54% (6) \u00b7 Salt 61% (5) \u00b7 Upper Gila 70% (2)",
+ "flow": "197 gauges \u00b7 USGS \u00b7 2 near flood",
+ "flow legend": "dry<1010\u201399100\u20139991,000+Cubic feet per second, latest reading (provisional). Desert washes are often dry.2 river gauges at or near flood stage (ringed; dashed = forecast)",
+ "gauge popup": "Banning Creek Near Bisbee, AZ 11-21 12-19 peak 1 cfs USGS gauge page and history \u2197",
+ "gauge svg": true,
+ "quakes": "11 in 30 days \u00b7 USGS",
+ "quakes legend": "last daylast weeklast 30 daysMagnitude 2.5 and up in and near Arizona; bigger circle, bigger quake \u00b7 Past year list",
+ "quake year": "13 earthquakes of magnitude 2.5 or more inside the Arizona box (including bits of neighboring states and Mexico); 3 were reported felt. Date M Where Felt reports Dec 15, 2026 3.0 23 km ENE of Golfo de Santa Clara, Mexico \u2013 Dec 7, 2026 3.8 107 km SE of Estacion Coahuila, B.C., MX \u2013 Nov 26, 2026 2.6 10 km N of Many Farms, Arizona \u2013 Oct 8, 2026 3.1 86 km SSE of Estacion Coahuila, B.C., MX \u2013 Oct 3, 2026 2.7 13 km SSE of Navajo Mountain, Utah \u2013 Aug 10, 2026 2.9 21 km E of Golfo de Santa Clara, Mexico \u2013 Apr 6, 2026 2.7 5 km W of LeChee, Arizona 8 Mar 18, 2026 2.9 29 km S of Centennial Park, Arizona ",
+ "quake year m3": "4 earthquakes of magnitude 3 or more inside the Arizona box (including bits of neighboring states and Mexico); 1 were reported felt. Date M Where Felt reports Dec 15, 2026 3.0 23 km ENE of Golfo de Sa",
+ "sun table": "ases are zoning cases from the last four months, or still in review, from Phoenix, Tucson, Gilbert and unincorporated Maricopa County. Open Details for the full \u201cWhat can I build here?\u201d card. \u26a0 While this page is open, it checks the National Weather Service every 15 minutes for new warnings and watches at your saved places. Check now \u00b7 Turn on phone/desktop notifications Red dot on My places (phones) for warnings and watches advisories too Sunrise and sunset at your places Place Sunrise Sunset Daylight Flagstaff 7:32 AM 5:19 PM 9 h 47 min Tucson 7:22 AM 5:24 PM 10 h 2 min Arizona time (no daylight saving, except on the Navajo Nation). Computed from the sun's position; within a minute or two.",
+ "dot select": "warn",
+ "errors": []
+}
