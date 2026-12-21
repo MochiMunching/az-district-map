@@ -11,7 +11,5 @@
   "Wind Advisory",
   "Winter Weather Advisory"
  ],
- "errors": [
-  "Cannot read properties of undefined (reading 'split') @ TypeError: Cannot read properties of undefined (reading 'split')\n    at HTMLDocument.<anonymous> (http://localhost:8766/:7415:223)"
- ]
+ "errors": []
 }
