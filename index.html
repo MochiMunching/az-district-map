@@ -393,6 +393,8 @@ body.sheet #panel{bottom:calc(56px + env(safe-area-inset-bottom))!important}body
 .wrg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:600px){.wrg{grid-template-columns:1fr}}.wrl{margin:0;padding-left:20px;font-size:13px}.wrl li{margin:2px 0}
 .alslot:empty{display:none}.alstrip{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;margin:0 0 10px;padding:8px 12px;border-radius:10px;border:1px solid #c2410c;background:#fff4ea;color:#5a2a0a;font-size:13px}.alstrip span{opacity:.8}.alstrip.warn{border-color:#b91c1c;background:#fdecec;color:#5c1010}:root[data-theme=dark] .alstrip{background:#3a2414;color:#ffd9bd}:root[data-theme=dark] .alstrip.warn{background:#3b1515;color:#ffd0d0}.alstrip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .wda{position:absolute;right:-7px;top:-8px;font-style:normal;font-size:12px;line-height:1;background:#1b2228;color:#fff;border-radius:50%;width:14px;height:14px;display:flex;align-items:center;justify-content:center}
+#tabbar button.hasdot{position:relative}#tabbar button.hasdot::after{content:"";position:absolute;top:5px;left:calc(50% + 7px);width:9px;height:9px;border-radius:50%;background:#dc2626;border:2px solid var(--bg)}
+.eql{margin:4px 0;padding-left:18px;font-size:13px}.eql li{margin:2px 0}
 </style>
 </head>
 <body>
@@ -467,6 +469,10 @@ body.sheet #panel{bottom:calc(56px + env(safe-area-inset-bottom))!important}body
   <div class="mleg" id="nwLeg" style="margin:-2px 0 4px 26px"></div>
   <label><input type="checkbox" data-l="quakes"><span class="sw" style="width:9px;height:9px;border-radius:50%;background:#f97316;border:1px solid #7c2d12"></span>Earthquakes <span class="mut" id="eqSt" style="margin-left:4px"></span></label>
   <div class="mleg" id="eqLeg" style="margin:-2px 0 4px 26px"></div>
+  <label><input type="checkbox" data-l="flow"><span class="sw" style="width:9px;height:9px;border-radius:50%;background:#2266b3;border:1px solid #fff;box-shadow:0 0 0 1px #173f78"></span>Streamflow (live) <span class="mut" id="fwSt" style="margin-left:4px"></span></label>
+  <div class="mleg" id="fwLeg" style="margin:-2px 0 4px 26px"></div>
+  <label><input type="checkbox" data-l="snowpack"><span class="sw" style="width:9px;height:9px;border-radius:50%;background:#8fc0ea;border:1px solid #fff;box-shadow:0 0 0 1px #2266b3"></span>Snowpack <span class="mut" id="spSt" style="margin-left:4px"></span></label>
+  <div class="mleg" id="spLeg" style="margin:-2px 0 4px 26px"></div>
   <label><input type="checkbox" data-l="zips"><span class="sw" style="background:transparent;border:1.6px dashed #5b2a86"></span>ZIP codes <span class="mut" id="zpSt" style="margin-left:4px"></span></label>
   <label><input type="checkbox" data-l="hitemp"><span class="sw" style="width:9px;height:9px;border-radius:50%;background:#e86a17;border:1px solid #fff;box-shadow:0 0 0 1px #c62828"></span>Today's weather <span class="mut" id="htSt" style="margin-left:4px"></span></label>
   <div class="mleg" id="htLeg" style="margin:-2px 0 4px 26px"></div>
@@ -862,7 +868,7 @@ function build() {
 const on = l => document.querySelector(`#layers input[data-l=${l}]`).checked;
 // ---------- layer menu in collapsible groups ----------
 const LGROUPS = [["base", "Boundaries & places", ["counties", "cities", "tribal", "supdist", "council", "zips", "precincts", "other", "old", "major", "fac", "labels", "tiles"]],
-  ["energy", "Energy & water", ["water", "utilities", "plants", "bigusers"]], ["weather", "Weather & air", ["nws", "radar", "hitemp", "aqf", "airdays", "uv", "pollen", "rain"]], ["safety", "Safety & services", ["fires", "quakes", "schools", "crashes"]], ["land", "Land use & zoning", ["zoning", "genplan", "zcases", "overlays", "permits", "flood", "fissures", "parcels"]],
+  ["energy", "Energy & water", ["water", "utilities", "plants", "bigusers"]], ["weather", "Weather & air", ["nws", "radar", "flow", "snowpack", "hitemp", "aqf", "airdays", "uv", "pollen", "rain"]], ["safety", "Safety & services", ["fires", "quakes", "schools", "crashes"]], ["land", "Land use & zoning", ["zoning", "genplan", "zcases", "overlays", "permits", "flood", "fissures", "parcels"]],
   ["transport", "Transportation", ["airports", "transit", "busstops", "rail", "traffic"]], ["internet", "Internet", ["broadband"]], ["heat", "Heat", ["cooling", "heatcsa", "heatrisk"]]];
 function groupLayers() {
   const lp = $("layers"); if (!lp || lp.querySelector(".lgrp")) return;
@@ -958,7 +964,7 @@ function applyLayers() {
   transportLayers(); routePicker(); busStopLayer(); broadbandLayer(); heatLayers(); heatRiskLayer();
   if (on("schools")) { needSchools(); const sl = schoolLayer(); if (sl) sl.addTo(map); } else if (S.layers.schools) S.layers.schools.remove();
   if (on("fires")) fireLayer().then(l => { if (on("fires")) l.addTo(map); }); else if (S.layers.fires) S.layers.fires.remove();
-  zoningSync(); gpSync(); casesSync(); overlaysSync(); permitsSync(); floodSync(); fissuresSync(); parcelsSync(); pollenSync(); uvSync(); airDaysSync(); rainSync(); hiTempSync(); aqfSync(); radarSync(); zipSync(); nwsSync(); quakeSync(); if (S.zonDark !== isDark()) { S.zonDark = isDark(); zRestyle(); }
+  zoningSync(); gpSync(); casesSync(); overlaysSync(); permitsSync(); floodSync(); fissuresSync(); parcelsSync(); pollenSync(); uvSync(); airDaysSync(); rainSync(); hiTempSync(); aqfSync(); radarSync(); zipSync(); nwsSync(); quakeSync(); flowSync(); snowSync(); if (S.zonDark !== isDark()) { S.zonDark = isDark(); zRestyle(); }
   if (on("tiles") && !tiles) {
     tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" }).addTo(map);
     let failed = 0; tiles.on("tileerror", () => { if (++failed === 4) { tiles.remove(); tiles = null; const i = document.querySelector("#layers input[data-l=tiles]"); i.checked = false; i.parentElement.lastChild.textContent = "Street basemap (unavailable in this viewer)"; } });
@@ -1554,11 +1560,13 @@ async function fillEnv(box, o) {   // o: { lv, key, pt:[lat,lon], counties:[name
   h += `<p class="meta" style="margin:8px 0 0">🚗 ${T2("Road closures, crashes, snow and dust on highways", "Cierres, choques, nieve y polvo en las carreteras")}: <a href="https://www.az511.com/" target="_blank" rel="noopener">AZ 511 ↗</a> ${T2("(or dial 511)", "(o marque 511)")}</p>`;
   if (aq.status === "fulfilled" && aq.value.current) h += `<p class="note" style="margin:4px 0 0">Air quality index (U.S. EPA scale) for the point at the center of ${esc(o.label)}; it can differ across a large district. 0–50 good, 51–100 moderate, 101–150 unhealthy for sensitive groups, 151+ unhealthy.</p>`;
   if (aq.status === "fulfilled" && wx.status === "fulfilled") h += heatAirHTML(aq.value.hourly, wx.value.daily);
-  if (wx.status === "fulfilled") h += freezeHTML(wx.value.daily);
+  if (wx.status === "fulfilled") { h += freezeHTML(wx.value.daily); h += heatTipsHTML(wx.value.daily); }
   h += await airHistoryHTML(o.pt);
   h += await pollenHTML(o.pt);
   h += await monsoonHTML(o.pt);
   h += normalsHTML(o.pt);
+  h += daylightHTML(o.pt[0]);
+  h += await quakesNearHTML(o.pt);
   // fires
   if (fi.status === "fulfilled") {
     const polys = featGeoms(o.lv, o.key), F = (fi.value.features || []).filter(f => f.geometry).map(f => ({ ...f.properties, lo: f.geometry.coordinates[0], la: f.geometry.coordinates[1] }));
@@ -2806,7 +2814,7 @@ Object.assign(ES_EXACT, { "Tools": "Herramientas", "My 2026 ballot": "Mi boleta 
   "Display and accessibility": "Pantalla y accesibilidad", "larger text, high contrast, less motion": "texto más grande, alto contraste, menos movimiento", "Embed this view": "Insertar esta vista", "code for another website": "código para otro sitio web",
   "Compare with another precinct": "Comparar con otro precinto", "✉ Write or call": "✉ Escribir o llamar", "☆ Follow": "☆ Seguir", "★ Following": "★ Siguiendo", "Larger text": "Texto más grande", "High contrast": "Alto contraste", "Less motion": "Menos movimiento",
   "Panel, header and cards at 115%": "Panel, encabezado y tarjetas al 115%", "Darker text, stronger lines and outlines": "Texto más oscuro, líneas y contornos más marcados", "Jump instead of animated zooms": "Saltar en lugar de acercamientos animados",
-  "Copy code": "Copiar código", "Overlay districts": "Distritos superpuestos", "Flood zones (FEMA)": "Zonas de inundación (FEMA)", "Lot lines": "Líneas de lotes", "Earth fissures": "Fisuras de tierra", "Pollen today": "Polen hoy", "Find a tool": "Buscar una herramienta", "UV index today": "Índice UV hoy", "Rain, last 30 days": "Lluvia, últimos 30 días", "Weather radar": "Radar meteorológico", "Weather alerts": "Alertas meteorológicas", "Earthquakes": "Sismos", "ZIP codes": "Códigos postales", "Weather & air": "Clima y aire", "Today's weather": "El clima de hoy", "Today's high temperature": "Temperatura máxima de hoy", "Air quality forecast": "Pronóstico de calidad del aire", "Unhealthy air days (90 days)": "Días de aire insalubre (90 días)", "My places check": "Revisión de mis lugares", "zoning, flood risk and new cases for saved places": "zonificación, inundación y casos nuevos de lugares guardados", "Historic places": "Lugares históricos", "search historic districts and buildings": "buscar distritos y edificios históricos", "Permit trends": "Tendencias de permisos", "Phoenix building permits by month": "permisos de construcción de Phoenix por mes", "Compare zoning": "Comparar zonificación", "two or three cities side by side": "dos o tres ciudades lado a lado", "Building permits": "Permisos de construcción", "Rezoning alerts": "Alertas de rezonificación", "new cases near saved places and watched cities": "casos nuevos cerca de lugares guardados y ciudades vigiladas", "Zoning": "Zonificación", "Land use & zoning": "Uso del suelo y zonificación", "codes, casitas & the zoning map": "códigos, casitas y el mapa de zonificación", "Zoning here": "Zonificación aquí", "Future land use (general plans)": "Uso futuro del suelo (planes generales)", "Rezoning cases": "Casos de rezonificación", "Dashed outlines in the zoning colours: what each city's or county's general plan intends for the land. Phoenix area, Tucson, Pima County and more.": "Contornos discontinuos en los colores de zonificación: lo que el plan general de cada ciudad o condado prevé para el terreno.", "My notes on the map": "Mis notas en el mapa", "a pin for each noted place, district and precinct": "un marcador por cada lugar, distrito y precinto con nota", "All precincts table": "Tabla de todos los precintos", "search, sort and download every precinct": "buscar, ordenar y descargar cada precinto", "What's new in the app": "Novedades de la aplicación", "recently added features": "funciones añadidas hace poco", "1 team": "1 equipo", "2 teams": "2 equipos", "3 teams": "3 equipos", "Walk sheet teams": "Equipos de la hoja de recorrido", "Turnout vs. the state": "Participación frente al estado", "QR code for this view": "Código QR de esta vista", "for flyers, slides and meetings": "para volantes, presentaciones y reuniones", "President 2016 (today's lines)": "Presidente 2016 (líneas actuales)", "What changed in the data": "Qué cambió en los datos", "a log of each daily update": "un registro de cada actualización diaria", "Walk sheet (print)": "Hoja de recorrido (imprimir)", "Describe the map": "Describir el mapa", "Who won the old districts": "Quién ganó los distritos anteriores", "Turnout, 2018–2026": "Participación, 2018–2026", "Simpler wording": "Lenguaje más sencillo", "Shorter sentences and rounded numbers in summaries and explanations": "Oraciones más cortas y números redondeados en resúmenes y explicaciones", "High-contrast map": "Mapa de alto contraste", "Thicker, darker district outlines and bolder map labels": "Contornos de distritos más gruesos y oscuros y etiquetas más marcadas",
+  "Copy code": "Copiar código", "Overlay districts": "Distritos superpuestos", "Flood zones (FEMA)": "Zonas de inundación (FEMA)", "Lot lines": "Líneas de lotes", "Earth fissures": "Fisuras de tierra", "Pollen today": "Polen hoy", "Find a tool": "Buscar una herramienta", "UV index today": "Índice UV hoy", "Rain, last 30 days": "Lluvia, últimos 30 días", "Weather radar": "Radar meteorológico", "Weather alerts": "Alertas meteorológicas", "Earthquakes": "Sismos", "Streamflow (live)": "Caudal de ríos (en vivo)", "Daylight through the year": "Luz del día a lo largo del año", "Earthquakes within 150 miles, last 30 days": "Sismos a menos de 150 millas, últimos 30 días", "Snowpack": "Capa de nieve", "ZIP codes": "Códigos postales", "Weather & air": "Clima y aire", "Today's weather": "El clima de hoy", "Today's high temperature": "Temperatura máxima de hoy", "Air quality forecast": "Pronóstico de calidad del aire", "Unhealthy air days (90 days)": "Días de aire insalubre (90 días)", "My places check": "Revisión de mis lugares", "zoning, flood risk and new cases for saved places": "zonificación, inundación y casos nuevos de lugares guardados", "Historic places": "Lugares históricos", "search historic districts and buildings": "buscar distritos y edificios históricos", "Permit trends": "Tendencias de permisos", "Phoenix building permits by month": "permisos de construcción de Phoenix por mes", "Compare zoning": "Comparar zonificación", "two or three cities side by side": "dos o tres ciudades lado a lado", "Building permits": "Permisos de construcción", "Rezoning alerts": "Alertas de rezonificación", "new cases near saved places and watched cities": "casos nuevos cerca de lugares guardados y ciudades vigiladas", "Zoning": "Zonificación", "Land use & zoning": "Uso del suelo y zonificación", "codes, casitas & the zoning map": "códigos, casitas y el mapa de zonificación", "Zoning here": "Zonificación aquí", "Future land use (general plans)": "Uso futuro del suelo (planes generales)", "Rezoning cases": "Casos de rezonificación", "Dashed outlines in the zoning colours: what each city's or county's general plan intends for the land. Phoenix area, Tucson, Pima County and more.": "Contornos discontinuos en los colores de zonificación: lo que el plan general de cada ciudad o condado prevé para el terreno.", "My notes on the map": "Mis notas en el mapa", "a pin for each noted place, district and precinct": "un marcador por cada lugar, distrito y precinto con nota", "All precincts table": "Tabla de todos los precintos", "search, sort and download every precinct": "buscar, ordenar y descargar cada precinto", "What's new in the app": "Novedades de la aplicación", "recently added features": "funciones añadidas hace poco", "1 team": "1 equipo", "2 teams": "2 equipos", "3 teams": "3 equipos", "Walk sheet teams": "Equipos de la hoja de recorrido", "Turnout vs. the state": "Participación frente al estado", "QR code for this view": "Código QR de esta vista", "for flyers, slides and meetings": "para volantes, presentaciones y reuniones", "President 2016 (today's lines)": "Presidente 2016 (líneas actuales)", "What changed in the data": "Qué cambió en los datos", "a log of each daily update": "un registro de cada actualización diaria", "Walk sheet (print)": "Hoja de recorrido (imprimir)", "Describe the map": "Describir el mapa", "Who won the old districts": "Quién ganó los distritos anteriores", "Turnout, 2018–2026": "Participación, 2018–2026", "Simpler wording": "Lenguaje más sencillo", "Shorter sentences and rounded numbers in summaries and explanations": "Oraciones más cortas y números redondeados en resúmenes y explicaciones", "High-contrast map": "Mapa de alto contraste", "Thicker, darker district outlines and bolder map labels": "Contornos de distritos más gruesos y oscuros y etiquetas más marcadas",
   "This week": "Esta semana", "hearings, dates and changes for you": "audiencias, fechas y cambios para usted", "Compare my places": "Comparar mis lugares", "saved addresses side by side": "direcciones guardadas lado a lado", "Data freshness": "Actualidad de los datos", "when each dataset was last updated": "cuándo se actualizó cada conjunto de datos",
   "Legislative districts and legislators": "Distritos legislativos y legisladores", "Election results by district": "Resultados electorales por distrito", "Capitol hearings": "Audiencias en el Capitolio", "Local news": "Noticias locales", "City council meetings": "Reuniones de concejos municipales", "Population estimates": "Estimaciones de población", "Voter registration": "Registro de votantes", "Precinct results": "Resultados por precinto", "Transit schedules": "Horarios de transporte", "Transportation": "Transporte", "Campaign money": "Dinero de campaña", "Voting locations": "Lugares de votación", "Taxes": "Impuestos", "Schools": "Escuelas", "Heat": "Calor", "Broadband": "Banda ancha", "Housing": "Vivienda", "Water": "Agua", "City economies": "Economías municipales", "Energy": "Energía",
   "Before the 2022 redistricting": "Antes de la redistribución de 2022", "President 2020 (old lines)": "Presidente 2020 (líneas anteriores)", "Governor 2018 (old lines)": "Gobernador 2018 (líneas anteriores)", "Share a collection": "Compartir una colección", "places, districts and notes in one link": "lugares, distritos y notas en un enlace", "Annotate the map": "Anotar el mapa", "labels, arrows and highlights": "etiquetas, flechas y resaltados",
@@ -6148,8 +6156,9 @@ async function openPctTable() {
 }
 
 // ---------- what's new in the app, on the Home page until dismissed ----------
-const WN_VER = "r26";
+const WN_VER = "r27";
 const WHATS_NEW = () => [
+  [T2("Live streamflow and snowpack map layers, nearby earthquakes, a daylight-through-the-year chart, extreme heat tips, and a red dot on My places when a saved place has a weather warning", "Capas de caudal de ríos y capa de nieve, sismos cercanos, gráfica de luz del día, consejos de calor extremo y un punto rojo en Mis lugares cuando hay un aviso"), "whatsnew"],
   [T2("A warning strip on district profiles, weather alerts for saved places (with optional notifications), a 24-hour forecast chart, AZ 511 road conditions, earthquakes, snow on the ground and wind directions", "Franja de avisos en los perfiles, alertas para lugares guardados, pronóstico de 24 horas, condiciones de carreteras AZ 511, sismos, nieve en el suelo y dirección del viento"), "whatsnew"],
   [T2("Weather alert areas on the map, a radar loop of the last 50 minutes, hottest-coldest-windiest rankings, and today's weather, heat and freeze flags and ZIP codes in My places check", "Áreas de alertas meteorológicas, animación del radar, clasificación de temperaturas y vientos, y clima, calor, heladas y códigos postales en Mis lugares"), "whatsnew"],
   [T2("Weather radar, ZIP code outlines on the map, a Weather & air layer group, today's weather by high, low or wind gusts, sunrise and sunset, and month-by-month climate normals in the Environment tab", "Radar meteorológico, contornos de códigos postales, grupo de capas Clima y aire, el clima de hoy por máxima, mínima o ráfagas, amanecer y atardecer, y normales climáticas por mes"), "whatsnew"],
@@ -7403,7 +7412,7 @@ async function normalsFill(el, pt) {
     <p class="note">${T2("Averages for 1991–2020 at the district's center from ERA5 reanalysis (Open-Meteo), about 9 km across; official station normals (NOAA) can differ, especially in the mountains.", "Promedios de 1991–2020 en el centro del distrito (ERA5, Open-Meteo); las normales oficiales de NOAA pueden diferir.")} <a href="https://www.cpc.ncep.noaa.gov/products/predictions/long_range/seasonal.php?lead=1" target="_blank" rel="noopener">${T2("NOAA's 3-month outlook", "Perspectiva de 3 meses de NOAA")} ↗</a></p>`;
 }
 function normalsHTML(pt) { return `<details class="nrmd" data-pt="${pt.join(",")}"><summary>${T2("Climate normals, 1991–2020 (month by month)", "Normales climáticas, 1991–2020 (por mes)")}</summary><div class="nrmb"><p class="meta">${T2("Loading 30 years of daily weather (about 10 seconds)…", "Cargando 30 años de clima diario (unos 10 segundos)…")}</p></div></details>`; }
-document.addEventListener("toggle", e => { const d = e.target; if (!d.classList || !d.classList.contains("nrmd") || !d.open || d.dataset.done) return; d.dataset.done = 1; normalsFill(d.querySelector(".nrmb"), d.dataset.pt.split(",").map(Number)); }, true);
+document.addEventListener("toggle", e => { const d = e.target; if (!d.classList || !d.classList.contains("nrmd") || d.classList.contains("dayl") || !d.open || d.dataset.done) return; d.dataset.done = 1; normalsFill(d.querySelector(".nrmb"), d.dataset.pt.split(",").map(Number)); }, true);
 
 // ---------- sunrise, sunset and day length ----------
 function sunHTML(d) {
@@ -7501,7 +7510,8 @@ async function placeAlertsCheck(manual) {
   try { if (store("azmap-alertnotify") === "1" && "Notification" in window && Notification.permission === "granted") fresh.slice(0, 3).forEach(x => new Notification(x.a.event, { body: `${x.p.label || ""}: ${x.a.headline || ""}`.slice(0, 180), tag: x.a.id })); } catch (e) {}
 }
 setInterval(() => { if (!document.hidden && store("azmap-alertwatch") !== "0") placeAlertsCheck(false); }, 9e5);
-setTimeout(() => { if (store("azmap-alertwatch") !== "0" && savedPlaces().length) placeAlertsCheck(false); }, 8000);
+setTimeout(() => { if (store("azmap-alertwatch") !== "0" && savedPlaces().length) { placeAlertsCheck(false); placesDot(); } }, 8000);
+setInterval(() => { if (!document.hidden && savedPlaces().length) placesDot(); }, 9e5);
 async function alertNotifyToggle(btn) {
   if (store("azmap-alertnotify") === "1") { store("azmap-alertnotify", "0"); btn.textContent = T2("Turn on phone/desktop notifications", "Activar notificaciones"); return; }
   if (!("Notification" in window)) { toast(T2("This browser can't show notifications.", "Este navegador no puede mostrar notificaciones.")); return; }
@@ -7545,6 +7555,84 @@ async function quakeSync() {
       .bindPopup(`<b>M ${m.toFixed(1)}</b> · ${esc(p.place || "")}<br><a href="${esc(p.url)}" target="_blank" rel="noopener">USGS ${T2("event page", "página del evento")} ↗</a>`); })).addTo(map);
   const lg = $("eqLeg"); if (lg) lg.innerHTML = [["#ef4444", T2("last day", "último día")], ["#f97316", T2("last week", "última semana")], ["#fdba74", T2("last 30 days", "últimos 30 días")]].map(([c, l]) => `<span><i style="background:${c}"></i>${esc(l)}</span>`).join("") + `<span class="mut" style="display:block">${T2("Magnitude 2.5 and up in and near Arizona; bigger circle, bigger quake", "Magnitud 2.5 o más en Arizona y cerca; círculo mayor, sismo mayor")}</span>`;
   S.eqT = Date.now(); st(T2(`${F.length} in 30 days · USGS`, `${F.length} en 30 días · USGS`));
+}
+
+// ====================== Round 27: streamflow, snowpack, nearby earthquakes, daylight chart, heat tips, warning dot ======================
+
+// ---------- live streamflow at USGS gauges (cubic feet per second) ----------
+async function flowSync() {
+  if (!on("flow")) { if (S.layers.flow) S.layers.flow.remove(); const el = $("fwSt"); if (el) el.textContent = ""; return; }
+  const st = t => { const el = $("fwSt"); if (el) el.textContent = t; };
+  if (S.layers.flow && Date.now() - S.flowT < 9e5) { S.layers.flow.addTo(map); return; }
+  if (S.layers.flow) S.layers.flow.remove(); st(T2("loading…", "cargando…"));
+  let J; try { J = await liveGet("https://waterservices.usgs.gov/nwis/iv/?format=json&stateCd=az&parameterCd=00060,00065&siteStatus=active"); } catch (e) { st(T2("couldn't load right now", "no se pudo cargar")); return; }
+  const sites = {};
+  (J.value && J.value.timeSeries || []).forEach(ts => { const si = ts.sourceInfo, id = si.siteCode[0].value, g = si.geoLocation.geogLocation, v = ((ts.values[0] || {}).value || [])[0]; if (!v) return;
+    const x = sites[id] || (sites[id] = { id, n: si.siteName, la: g.latitude, lo: g.longitude }); const code = ts.variable.variableCode[0].value, num = +v.value; if (num <= -999) return;
+    if (code === "00060") { x.q = num; x.t = v.dateTime; } else x.h = num; });
+  const L0 = Object.values(sites).filter(x => x.q != null); if (!on("flow")) return;
+  if (!map.getPane("fwp")) map.createPane("fwp").style.zIndex = 642;
+  const col = q => q <= 0 ? "#d6c9b0" : q < 10 ? "#a9cbee" : q < 100 ? "#5b9bd5" : q < 1000 ? "#2266b3" : "#173f78";
+  const nm = s => s.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase()).replace(/\bAz\b/, "AZ").replace(/\bNr\b/, "near").replace(/\bAb\b/, "above").replace(/\bBl\b/, "below").replace(/\bCk\b/, "Creek").replace(/\bR\b/, "River");
+  S.layers.flow = L.layerGroup(L0.map(x => L.circleMarker([x.la, x.lo], { pane: "fwp", radius: x.q <= 0 ? 3.5 : 3.5 + Math.min(7, Math.log10(x.q + 1) * 2), weight: 1.2, color: isDark() ? "#1b2228" : "#fff", fillColor: col(x.q), fillOpacity: .95 })
+    .bindTooltip(`<b>${esc(nm(x.n))}</b><br>${x.q <= 0 ? T2("Dry (no flow)", "Seco (sin caudal)") : `${fmt(Math.round(x.q * 10) / 10)} ${T2("cubic feet per second", "pies cúbicos por segundo")}`}${x.h != null ? ` · ${T2("gauge height", "altura")} ${x.h.toFixed(2)} ft` : ""}<br><span style="opacity:.8">${esc(new Date(x.t).toLocaleString(LANG() === "es" ? "es-US" : "en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Phoenix" }))}</span>`, { direction: "top" })
+    .bindPopup(`<b>${esc(nm(x.n))}</b><br><a href="https://waterdata.usgs.gov/monitoring-location/USGS-${esc(x.id)}/" target="_blank" rel="noopener">USGS ${T2("gauge page and history", "página del medidor")} ↗</a>`))).addTo(map);
+  const lg = $("fwLeg"); if (lg) lg.innerHTML = [["#d6c9b0", T2("dry", "seco")], ["#a9cbee", "<10"], ["#5b9bd5", "10–99"], ["#2266b3", "100–999"], ["#173f78", "1,000+"]].map(([c, l]) => `<span><i style="background:${c}"></i>${esc(l)}</span>`).join("") + `<span class="mut" style="display:block">${T2("Cubic feet per second, latest reading (provisional). Desert washes are often dry.", "Pies cúbicos por segundo, última lectura (provisional).")}</span>`;
+  S.flowT = Date.now(); st(T2(`${L0.length} gauges · USGS`, `${L0.length} medidores · USGS`));
+}
+
+// ---------- snowpack: snow water at SNOTEL stations against the median for the date ----------
+async function snowSync() {
+  if (!on("snowpack")) { if (S.layers.snowpack) S.layers.snowpack.remove(); const el = $("spSt"); if (el) el.textContent = ""; return; }
+  const st = t => { const el = $("spSt"); if (el) el.textContent = t; };
+  if (S.layers.snowpack && Date.now() - S.spT < 36e5) { S.layers.snowpack.addTo(map); return; }
+  if (S.layers.snowpack) S.layers.snowpack.remove(); st(T2("loading…", "cargando…"));
+  const end = new Date().toISOString().slice(0, 10), beg = new Date(Date.now() - 4 * 864e5).toISOString().slice(0, 10);
+  let Sn, D; try { [Sn, D] = await Promise.all([liveGet("https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/stations?stationTriplets=*:AZ:SNTL&returnForecastPointMetadata=false"), liveGet(`https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=*:AZ:SNTL&elements=WTEQ,SNWD&duration=DAILY&beginDate=${beg}&endDate=${end}&centralTendencyType=MEDIAN`)]); } catch (e) { st(T2("couldn't load right now", "no se pudo cargar")); return; }
+  const by = {}; (D || []).forEach(s => { const x = by[s.stationTriplet] = {}; (s.data || []).forEach(e => { const v = (e.values || []).filter(y => y.value != null).pop(); if (!v) return; x[e.stationElement.elementCode] = { v: v.value, med: v.median, d: v.date }; }); });
+  const L0 = (Sn || []).filter(s => !s.endDate || s.endDate > end).map(s => ({ ...s, x: by[s.stationTriplet] || {} })).filter(s => s.x.WTEQ); if (!on("snowpack")) return;
+  if (!map.getPane("spp")) map.createPane("spp").style.zIndex = 642;
+  const pc = s => s.x.WTEQ.med ? Math.round(100 * s.x.WTEQ.v / s.x.WTEQ.med) : null, col = p => p == null ? "#cbd5e1" : p < 50 ? "#b45309" : p < 90 ? "#f2a600" : p < 110 ? "#8fc0ea" : p < 150 ? "#2266b3" : "#173f78";
+  S.layers.snowpack = L.layerGroup(L0.map(s => { const p = pc(s), w = s.x.WTEQ;
+    return L.marker([s.latitude, s.longitude], { pane: "spp", keyboard: false, icon: L.divIcon({ className: "adn", html: `<span style="background:${col(p)};color:${p != null && (p < 50 || p >= 110) ? "#fff" : "#1b2228"};width:34px;border-radius:12px">${p != null ? p + "%" : w.v.toFixed(1) + "″"}</span>`, iconSize: [36, 26], iconAnchor: [18, 13] }) })
+      .bindTooltip(`<b>${esc(s.name)}</b> · ${fmt(Math.round(s.elevation))} ft<br>${T2("Snow water", "Agua en la nieve")}: <b>${w.v.toFixed(1)}″</b>${w.med != null ? ` · ${T2("median for the date", "mediana para la fecha")} ${w.med.toFixed(1)}″${p != null ? ` (${p}%)` : ""}` : ""}${s.x.SNWD ? `<br>${T2("Snow depth", "Profundidad")}: ${Math.round(s.x.SNWD.v)}″` : ""}<br><span style="opacity:.8">${esc(w.d)}</span>`, { direction: "top" }); })).addTo(map);
+  const lg = $("spLeg"); if (lg) lg.innerHTML = [["#b45309", "<50%"], ["#f2a600", "50–89%"], ["#8fc0ea", "90–109%"], ["#2266b3", "110–149%"], ["#173f78", "150%+"]].map(([c, l]) => `<span><i style="background:${c}"></i>${l}</span>`).join("") + `<span class="mut" style="display:block">${T2("Snow water equivalent as a share of the 1991–2020 median for today (NRCS SNOTEL). Snowmelt fills the Salt, Verde and Little Colorado.", "Agua equivalente en la nieve como porcentaje de la mediana para hoy (NRCS SNOTEL).")}</span>`;
+  S.spT = Date.now(); st(T2(`${L0.length} stations · NRCS SNOTEL`, `${L0.length} estaciones · NRCS SNOTEL`));
+}
+
+// ---------- recent earthquakes within 150 miles of the district's center ----------
+async function quakesNearHTML(pt) {
+  let J; try { J = await liveGet("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_month.geojson"); } catch (e) { return ""; }
+  const [la, lo] = pt, Q = (J.features || []).map(f => ({ p: f.properties, d: miAway(la, lo, f.geometry.coordinates[1], f.geometry.coordinates[0]) })).filter(x => x.d <= 150).sort((a, b) => b.p.time - a.p.time);
+  if (!Q.length) return `<p class="meta" style="margin:10px 0 0">🌐 ${T2("No earthquakes of magnitude 2.5 or more within 150 miles in the last 30 days (USGS).", "Sin sismos de magnitud 2.5 o más a 150 millas en los últimos 30 días (USGS).")}</p>`;
+  return `<div style="font-weight:600;font-size:14px;margin-top:14px">${T2("Earthquakes within 150 miles, last 30 days", "Sismos a menos de 150 millas, últimos 30 días")}</div><ul class="eql">${Q.slice(0, 6).map(x => `<li><b>M ${x.p.mag.toFixed(1)}</b> · ${esc(x.p.place || "")} <span class="meta">· ${Math.round(x.d)} mi · ${esc(new Date(x.p.time).toLocaleDateString(LANG() === "es" ? "es-US" : "en-US", { month: "short", day: "numeric", timeZone: "America/Phoenix" }))}${x.p.felt ? ` · ${T2(`felt by ${fmt(x.p.felt)}`, `sentido por ${fmt(x.p.felt)}`)}` : ""}</span></li>`).join("")}</ul>${Q.length > 6 ? `<p class="meta" style="margin:0">${T2(`and ${Q.length - 6} more`, `y ${Q.length - 6} más`)}</p>` : ""}`;
+}
+
+// ---------- day length across the year (computed from the sun's position; no data needed) ----------
+function dayLenH(lat, doy) { const dec = 23.44 * Math.sin(2 * Math.PI / 365 * (doy - 81)) * Math.PI / 180, phi = lat * Math.PI / 180, c = (Math.sin(-0.833 * Math.PI / 180) - Math.sin(phi) * Math.sin(dec)) / (Math.cos(phi) * Math.cos(dec)); return 24 / Math.PI * Math.acos(Math.max(-1, Math.min(1, c))); }
+function daylightHTML(lat) {
+  const now = new Date(), doy = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5), V = Array.from({ length: 365 }, (_, k) => dayLenH(lat, k + 1));
+  const mx = Math.max(...V), mn = Math.min(...V), W = 320, H = 70, x = k => 6 + k * (W - 12) / 364, y = v => 54 - (v - mn) / (mx - mn) * 40;
+  const hm = v => `${Math.floor(v)} h ${Math.round(v % 1 * 60)} min`, mo = k => new Date(2001, k, 1).toLocaleDateString(LANG() === "es" ? "es-US" : "en-US", { month: "narrow" });
+  return `<details class="nrmd dayl"><summary>${T2("Daylight through the year", "Luz del día a lo largo del año")}</summary><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(T2(`Day length from ${hm(mn)} in December to ${hm(mx)} in June; today ${hm(V[doy - 1])}`, `Duración del día de ${hm(mn)} en diciembre a ${hm(mx)} en junio; hoy ${hm(V[doy - 1])}`))}" style="display:block;max-width:520px;margin-top:6px">
+    <polyline points="${V.map((v, k) => `${x(k).toFixed(1)},${y(v).toFixed(1)}`).join(" ")}" fill="none" stroke="#f2a600" stroke-width="2"/>
+    <circle cx="${x(doy - 1).toFixed(1)}" cy="${y(V[doy - 1]).toFixed(1)}" r="4" fill="#e86a17" stroke="#fff" stroke-width="1.5"/>
+    ${Array.from({ length: 12 }, (_, m) => `<text x="${x(Math.round(m * 30.4 + 15)).toFixed(1)}" y="${H - 3}" font-size="9.5" text-anchor="middle" fill="currentColor" opacity=".6">${mo(m)}</text>`).join("")}</svg>
+    <p class="meta" style="margin:2px 0 0">${T2(`Shortest day ${hm(mn)} (around December 21), longest ${hm(mx)} (around June 21). Today ${hm(V[doy - 1])}.`, `Día más corto ${hm(mn)} (21 de diciembre), más largo ${hm(mx)} (21 de junio). Hoy ${hm(V[doy - 1])}.`)}</p></details>`;
+}
+
+// ---------- extreme heat: what to do when the forecast reaches 110°F ----------
+function heatTipsHTML(d) {
+  if (!d || !d.time) return ""; const k = d.time.findIndex((t, j) => Math.max(d.temperature_2m_max[j] ?? 0, d.apparent_temperature_max[j] ?? 0) >= 110); if (k < 0) return "";
+  return `<div class="dustb" role="alert" style="border-color:#b91c1c"><b>🌡 ${T2(`Extreme heat ${k ? "on " + new Date(d.time[k] + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" }) : "today"}: ${Math.round(d.temperature_2m_max[k])}°F`, `Calor extremo ${k ? "el " + new Date(d.time[k] + "T12:00:00Z").toLocaleDateString("es-US", { weekday: "long", timeZone: "UTC" }) : "hoy"}: ${Math.round(d.temperature_2m_max[k])}°F`)}</b>
+    <p>${T2("Drink water before you're thirsty, stay in air conditioning from late morning to evening, never leave anyone or pets in a parked car, and check on older neighbors. Heat exhaustion (heavy sweating, dizziness, nausea): move to shade and cool down. Heat stroke (confusion, hot dry skin, fainting) is an emergency: call 911 and cool the person right away.", "Tome agua antes de tener sed, quédese en aire acondicionado desde media mañana hasta la tarde, nunca deje personas ni mascotas en un auto estacionado y revise a vecinos mayores. Agotamiento por calor (mucho sudor, mareo, náuseas): vaya a la sombra y refrésquese. Golpe de calor (confusión, piel caliente y seca, desmayo) es una emergencia: llame al 911 y enfríe a la persona de inmediato.")}</p></div>`;
+}
+
+// ---------- a dot on "My places" in the bottom bar while a warning or watch covers a saved place ----------
+async function placesDot() {
+  const b = document.querySelector('#tabbar [data-tb="places"]'); if (!b) return; const P = savedPlaces().slice(0, 10); let hit = 0;
+  for (const p of P) { try { const j = await liveGet(`https://api.weather.gov/alerts/active?point=${p.lat.toFixed(4)},${p.lon.toFixed(4)}`); if ((j.features || []).some(f => /warning|watch/i.test(f.properties.event))) hit++; } catch (e) {} }
+  b.classList.toggle("hasdot", hit > 0); b.setAttribute("aria-label", hit ? T2(`My places: ${hit} with a weather warning or watch`, `Mis lugares: ${hit} con aviso`) : T2("My places", "Mis lugares"));
 }
 
 // ---------- the Tools menu ----------

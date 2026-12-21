@@ -434,7 +434,14 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - **Earthquakes** (Safety & services): magnitude 2.5+ in and near Arizona over 30 days from the USGS, colored by age.
 - **Today's weather** adds "Snow on the ground", and wind-direction arrows when showing gusts.
 
-### Round 25: alert areas, radar loop, weather rankings, saved-place weather
+### Round 27: streamflow, snowpack, nearby earthquakes, daylight, heat tips
+
+- **Streamflow (live)** map layer: latest discharge at about 200 USGS stream gauges, sized and coloured by flow, with gauge height and a link to each gauge's history.
+- **Snowpack** map layer: snow water at Arizona's NRCS SNOTEL stations as a share of the 1991-2020 median for the date.
+- Environment tab: earthquakes of magnitude 2.5+ within 150 miles in the last 30 days, a daylight-through-the-year chart (computed in the browser), and extreme heat advice when the forecast reaches 110°F.
+- Phones: a red dot on **My places** in the bottom bar while a weather warning or watch covers a saved place (checked every 15 minutes).
+
+ alert areas, radar loop, weather rankings, saved-place weather
 - **Weather alerts** (Weather & air): every active National Weather Service alert for Arizona drawn as its forecast
   zones (warnings solid, watches dashed, advisories purple), with the headline and instructions on click and a legend
   counting each kind. Refreshes every 15 minutes while on.
