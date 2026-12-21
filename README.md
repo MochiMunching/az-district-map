@@ -434,6 +434,14 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - **Earthquakes** (Safety & services): magnitude 2.5+ in and near Arizona over 30 days from the USGS, colored by age.
 - **Today's weather** adds "Snow on the ground", and wind-direction arrows when showing gusts.
 
+### Round 29: layers reorganized, smoke, district drought, river forecasts, moon, water summary
+
+- Map layers regrouped: **Weather** (alerts, radar, high temperature, rain, UV), **Air & smoke** (air forecast, unhealthy-air days, smoke, pollen), **Water & drought** (streamflow, reservoirs, snowpack, drought, water providers), **Hazards & safety**, and **Energy**.
+- **Wildfire smoke** layer from NOAA's Hazard Mapping System. `scripts/smoke.py` (workflow "Smoke map", twice a day) saves plumes near Arizona to `data/smoke.json`.
+- Environment tab: the share of the district in each drought level this week, and the moon phase with the next full and new moon.
+- Flood-stage gauges: the popup charts the last two days of river stage, the NWS forecast, and the action and flood stages.
+- New tool **Water summary** (Tools > Weather & water): reservoirs, snowpack by basin, drought and river flood status on one printable page.
+
 ### Round 28: reservoirs, drought, flood stage, gauge charts, snowpack by basin, quakes this year, sun times
 
 - **Reservoirs** map layer: water stored as a share of capacity (NRCS / Bureau of Reclamation daily reports), with the typical level for the date.

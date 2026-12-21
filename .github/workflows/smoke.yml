@@ -1,0 +1,37 @@
+name: Smoke map
+
+# NOAA Hazard Mapping System smoke plumes near Arizona -> data/smoke.json.
+# Analysts update the day's map through the afternoon; this runs at 10:17 AM and 5:17 PM Arizona time (17:17 and 00:17 UTC).
+on:
+  schedule:
+    - cron: "17 17 * * *"
+    - cron: "17 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-updates
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Download the smoke map
+        run: python scripts/smoke.py
+      - name: Commit if anything changed
+        run: |
+          git config user.name "MochiMunching"
+          git config user.email "96800094+MochiMunching@users.noreply.github.com"
+          git add -A data/smoke.json
+          git diff --cached --quiet || git commit -m "Update smoke map $(date -u +%F)"
+          git pull --rebase --quiet || true
+          git push
