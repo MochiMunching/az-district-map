@@ -3,8 +3,8 @@
  "flow sample": 101,
  "snowpack": "23 stations \u00b7 NRCS SNOTEL",
  "snowpack sample": 124,
- "quakes near": "",
- "daylight": "",
+ "quakes near": "Earthquakes within 150 miles, last 30 days M 3.3 \u00b7 22 km SW of Pinehill, New Mexico \u00b7 143 mi \u00b7 Nov 27 M 2.6 \u00b7 10 km N of Many Farms, Arizona \u00b7 150 mi \u00b7 Nov 26 Active wildfires No active wildfires reported in this district. 1 active in Arizona; turn on \"Active wildfires\" under Map layers to see them. Live from Open-Meteo (air quality from the Copernicus atmosphere model; weather forecast), National",
+ "daylight": "Daylight through the year Earthquakes within 150 miles, last",
  "daylight open": "Daylight through the year J F M A M J J A S O N D Shortest day 9 h 50 min (around December 21), longest 14 h 29 min (around June 21). Today 9 h 50 min.",
  "dot": " | My places",
  "nws flag show low": [
@@ -12,6 +12,6 @@
   "Winter Weather Advisory"
  ],
  "errors": [
-  "Cannot read properties of undefined (reading 'split')"
+  "Cannot read properties of undefined (reading 'split') @ TypeError: Cannot read properties of undefined (reading 'split')\n    at HTMLDocument.<anonymous> (http://localhost:8766/:7415:223)"
  ]
 }
