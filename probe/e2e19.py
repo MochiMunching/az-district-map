@@ -19,7 +19,7 @@ with sync_playwright() as p:
         out[l] = txt(pg, "#" + sid); out[l + " legend"] = txt(pg, "#" + leg)[-500:]; print(l, out[l], flush=True)
         if l == "flow":
             pg.evaluate("document.querySelectorAll('dialog[open]').forEach(d=>d.close())")
-            pg.evaluate("(()=>{const m=document.querySelectorAll('.leaflet-fwp-pane path.leaflet-interactive');m[Math.floor(m.length/2)].dispatchEvent(new MouseEvent('click',{bubbles:true}))})()"); pg.wait_for_timeout(8000)
+            pg.evaluate("(()=>{let c=[];azMap.eachLayer(l=>{const p=l.getPopup&&l.getPopup();if(p&&String(p.getContent()).includes('data-gchart'))c.push(l)});out=c.length;c[Math.floor(c.length/3)].openPopup();return out})()"); pg.wait_for_timeout(8000)
             out["gauge popup"] = txt(pg, ".leaflet-popup-content"); out["gauge svg"] = pg.evaluate("!!document.querySelector('.leaflet-popup-content [data-gchart] svg')")
         if l == "quakes":
             pg.evaluate("document.getElementById('eqYear').click()"); pg.wait_for_timeout(8000); out["quake year"] = txt(pg, "#qyBody")[:600]
