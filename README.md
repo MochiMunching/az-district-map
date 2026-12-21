@@ -423,6 +423,20 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - Chandler, Goodyear, Lake Havasu City, Bullhead City, Apache Junction, Maricopa (city), Pinal County and others don't
   publish a zoning map service this map can read; they get code links only.
 
+### Round 23: ZIP codes, recent tools, freezes, monsoon, high temperatures, air forecast, fire perimeters
+- **ZIP codes:** type an Arizona ZIP code in search for "ZIP code 85004": its 2020 population and homes, and the
+  legislative and congressional districts, county and cities it covers with each one's share of the area (Census ZIP
+  code tabulation areas). The ZIP outline is drawn on the map; tap a district to open it.
+- **Recent tools:** the last four tools you opened appear as chips at the top of the Tools menu.
+- **Freeze warnings** in the Environment tab for nights at or below 32°F in the next four days, with plant, pipe and pet
+  steps (a "hard freeze" at 28°F or below).
+- **Monsoon rain** in the Environment tab: this season (June 15 to September 30) against each of the ten seasons before,
+  as a bar chart, from ERA5 reanalysis via Open-Meteo.
+- **Today's high temperature** and **Air quality forecast** (worst hour of today and tomorrow, following the district
+  level) map layers under Safety & services.
+- **Wildfire perimeters:** the Active wildfires layer also draws current fire perimeters from the National Interagency
+  Fire Center when Arizona has any.
+
 ### Tools menu in sections
 - The 37 tools are grouped into six collapsible sections: **Elections & voting**, **Follow & stay informed**,
   **My places & notes**, **Zoning & land**, **Maps & sharing**, and **Help, data & settings**, each with a count.
