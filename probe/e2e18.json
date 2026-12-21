@@ -1,0 +1,17 @@
+{
+ "flow": "197 gauges \u00b7 USGS",
+ "flow sample": 101,
+ "snowpack": "23 stations \u00b7 NRCS SNOTEL",
+ "snowpack sample": 124,
+ "quakes near": "",
+ "daylight": "",
+ "daylight open": "Daylight through the year J F M A M J J A S O N D Shortest day 9 h 50 min (around December 21), longest 14 h 29 min (around June 21). Today 9 h 50 min.",
+ "dot": " | My places",
+ "nws flag show low": [
+  "Wind Advisory",
+  "Winter Weather Advisory"
+ ],
+ "errors": [
+  "Cannot read properties of undefined (reading 'split')"
+ ]
+}
