@@ -398,6 +398,7 @@ body.sheet #panel{bottom:calc(56px + env(safe-area-inset-bottom))!important}body
 .adn span.rsv{position:relative;display:block;width:38px;height:24px;border-radius:5px;border:1.5px solid #2266b3;background:var(--bg);padding:0;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.3)}.adn span.rsv i{position:absolute;left:0;right:0;bottom:0;border-radius:0}.adn span.rsv b{position:relative;display:block;text-align:center;font-size:11px;line-height:22px;color:var(--fg);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg)}
 .gch{margin:4px 0;min-height:16px}
 .dmbar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:6px;max-width:520px}.dmbar i{display:block;height:100%}
+#layers .lsets{display:flex;flex-wrap:wrap;gap:5px 6px;align-items:center;margin:0 0 8px}#layers .lsc{font:inherit;font-size:12.5px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:inherit;cursor:pointer;min-height:28px}#layers .lsc:hover{border-color:var(--accent,#2266b3)}#layers .lsets .lnk{font-size:12.5px}
 </style>
 </head>
 <body>
@@ -855,7 +856,7 @@ function build() {
   const cl = document.querySelector("#layers input[data-l=counties]"); cl.checked = store("azmap-colines") === "on";
   cl.addEventListener("change", () => store("azmap-colines", cl.checked ? "on" : "off"));
   document.querySelectorAll("#layers input").forEach(i => i.addEventListener("change", applyLayers));
-  groupLayers();
+  groupLayers(); layerSetsInit();
   $("langBtn").textContent = repsLang() === "es" ? "English" : "Español";
   $("langBtn").onclick = () => { store("azmap-lang", repsLang() === "es" ? "en" : "es"); location.reload(); };
   if (repsLang() === "es") setTimeout(watchSpanishUI, 0);
@@ -1571,11 +1572,13 @@ async function fillEnv(box, o) {   // o: { lv, key, pt:[lat,lon], counties:[name
   if (aq.status === "fulfilled" && aq.value.current) h += `<p class="note" style="margin:4px 0 0">Air quality index (U.S. EPA scale) for the point at the center of ${esc(o.label)}; it can differ across a large district. 0–50 good, 51–100 moderate, 101–150 unhealthy for sensitive groups, 151+ unhealthy.</p>`;
   if (aq.status === "fulfilled" && wx.status === "fulfilled") h += heatAirHTML(aq.value.hourly, wx.value.daily);
   if (wx.status === "fulfilled") { h += freezeHTML(wx.value.daily); h += heatTipsHTML(wx.value.daily); }
+  h += await smokeNoteHTML(o.pt);
   h += await airHistoryHTML(o.pt);
   h += await pollenHTML(o.pt);
   h += await monsoonHTML(o.pt);
   h += normalsHTML(o.pt);
   h += await droughtShareHTML(o);
+  h += await droughtTrendHTML(o);
   h += daylightHTML(o.pt[0]);
   h += moonHTML();
   h += await quakesNearHTML(o.pt);
@@ -2581,7 +2584,7 @@ Object.assign(ES_EXACT, {
   "shift since 2024 (president → governor)": "cambio desde 2024 (presidente → gobernador)", "toward R": "hacia R", "toward D": "hacia D", "no change": "sin cambio", "grey: boundary changed": "gris: el límite cambió",
   "Yes": "Sí", "Democrat": "Demócrata", "Republican": "Republicano",
   "Congressional lines": "Límites congresionales", "Legislative lines": "Límites legislativos", "Major cities": "Ciudades principales", "Major facilities": "Instalaciones principales", "Labels": "Etiquetas", "Street basemap": "Mapa base de calles",
-  "Energy & water": "Energía y agua", "Weather": "Clima", "Air & smoke": "Aire y humo", "Water & drought": "Agua y sequía", "Hazards & safety": "Riesgos y seguridad", "Energy": "Energía", "Wildfire smoke": "Humo de incendios", "Water summary": "Resumen del agua", "Groundwater areas": "Áreas de agua subterránea", "Electric utilities": "Empresas eléctricas", "private · public · co-op": "privadas · públicas · cooperativas", "Power plants": "Plantas de energía",
+  "Energy & water": "Energía y agua", "Weather": "Clima", "Air & smoke": "Aire y humo", "Water & drought": "Agua y sequía", "Hazards & safety": "Riesgos y seguridad", "Energy": "Energía", "Wildfire smoke": "Humo de incendios", "Drought this week": "Sequía esta semana", "Water summary": "Resumen del agua", "Groundwater areas": "Áreas de agua subterránea", "Electric utilities": "Empresas eléctricas", "private · public · co-op": "privadas · públicas · cooperativas", "Power plants": "Plantas de energía",
   "Natural gas": "Gas natural", "Coal": "Carbón", "Hydro": "Hidroeléctrica", "Wind": "Eólica", "Battery storage": "Baterías", "Large energy users": "Grandes consumidores de energía",
   "Safety & services": "Seguridad y servicios", "Active wildfires": "Incendios forestales activos", "live": "en vivo", "Schools": "Escuelas", "Fatal crashes": "Choques mortales",
   "Transportation": "Transporte", "Airports": "Aeropuertos", "sized by passengers": "tamaño según pasajeros", "Transit routes & rail stations": "Rutas de transporte y estaciones de tren", "All routes": "Todas las rutas",
@@ -6168,8 +6171,9 @@ async function openPctTable() {
 }
 
 // ---------- what's new in the app, on the Home page until dismissed ----------
-const WN_VER = "r29";
+const WN_VER = "r30";
 const WHATS_NEW = () => [
+  [T2("Quick layer sets (Water, Air, Storms, Hazards, or save your own) and an All off button; smoke and nearby flooding rivers in My places check; a smoke note on district profiles; and a week-by-week drought trend", "Grupos rápidos de capas (Agua, Aire, Tormentas, Riesgos o el suyo) y botón Apagar todas; humo y ríos crecidos en Mis lugares; aviso de humo en perfiles; y tendencia semanal de sequía"), ""],
   [T2("Map layers reorganized into Weather, Air & smoke, and Water & drought; a wildfire smoke layer; how much of each district is in drought; river forecast charts at flooding gauges; moon phase; and a printable Arizona water summary", "Capas reorganizadas en Clima, Aire y humo, y Agua y sequía; capa de humo; sequía por distrito; pronóstico de ríos; fase lunar; y un resumen del agua para imprimir"), "watersum"],
   [T2("Reservoir levels and drought map layers, river gauges near flood stage, a 30-day flow chart on each gauge, snowpack by river basin, a past-year earthquake list, sunrise and sunset at your places, and a choice of which alerts light the My places dot", "Capas de embalses y sequía, medidores cerca de inundación, gráfica de 30 días por medidor, nieve por cuenca, lista de sismos del año, salida y puesta del sol en sus lugares y qué avisos encienden el punto de Mis lugares"), "whatsnew"],
   [T2("Live streamflow and snowpack map layers, nearby earthquakes, a daylight-through-the-year chart, extreme heat tips, and a red dot on My places when a saved place has a weather warning", "Capas de caudal de ríos y capa de nieve, sismos cercanos, gráfica de luz del día, consejos de calor extremo y un punto rojo en Mis lugares cuando hay un aviso"), "whatsnew"],
@@ -7072,6 +7076,7 @@ async function openPlacesCheck() {
       <td>${fl ? `<span class="zsw" style="background:${FK[fl.k][1]};display:inline-block;vertical-align:middle"></span> ${esc(FK[fl.k][0])}` : "–"}</td><td>${hz.length ? "⚠ " + esc(hz.map(hzName).join(", ")) : `<span class="meta">${T2("none mapped", "ninguno")}</span>`}</td>
       <td style="text-align:right">${near ? `<b>${near}</b>` : "0"}</td>${hasPol ? `<td>${po && po.v != null ? `<span class="polsw" style="background:${POLC[Math.min(5, po.v)]}"></span>${esc(POLCAT(po.v))}${po.v >= 4 ? " ⚠" : ""}` : "–"}</td>` : ""}${hasAq ? `<td>${aqt != null ? `<b style="color:${aqiCat(aqt)[2]}">${aqt}</b> ${esc(aqiCat(aqt)[1])}${aqt > 100 ? " ⚠" : ""}` : "–"}</td>` : ""}<td><button class="lnk" data-pcb="${p.lat},${p.lon},${esc(p.label || "")}">${T2("Details", "Detalles")}</button></td></tr>`).join("")}</tbody></table>
     <p class="note">${T2("Cases are zoning cases from the last four months, or still in review, from Phoenix, Tucson, Gilbert and unincorporated Maricopa County. Open Details for the full “What can I build here?” card.", "Los casos son de los últimos cuatro meses o en revisión. Abra Detalles para la tarjeta completa.")}</p>`;
+  body.insertAdjacentHTML("beforeend", await placesSmokeRiverHTML(rows.map(x => x.p)));
   body.insertAdjacentHTML("beforeend", `<p class="meta" style="margin:8px 0 0">⚠ ${T2("While this page is open, it checks the National Weather Service every 15 minutes for new warnings and watches at your saved places.", "Mientras esta página esté abierta, revisa cada 15 minutos si hay avisos nuevos en sus lugares guardados.")} <button class="lnk" id="pcAlNow">${T2("Check now", "Revisar ahora")}</button> · <button class="lnk" id="pcAlNote">${store("azmap-alertnotify") === "1" ? T2("Turn off notifications", "Desactivar notificaciones") : T2("Turn on phone/desktop notifications", "Activar notificaciones")}</button></p>`);
   body.insertAdjacentHTML("beforeend", `<p class="meta" style="margin:4px 0 0">${T2("Red dot on My places (phones) for", "Punto rojo en Mis lugares (teléfonos) para")} <select id="pcDotLv"><option value="warn">${T2("warnings and watches", "avisos y vigilancias")}</option><option value="all">${T2("advisories too", "también advertencias")}</option></select></p>` + sunTableHTML());
   $("pcDotLv").value = store("azmap-dotlevel") === "all" ? "all" : "warn"; $("pcDotLv").onchange = e => { store("azmap-dotlevel", e.target.value); placesDot(); };
@@ -7652,7 +7657,7 @@ function heatTipsHTML(d) {
 // ---------- a dot on "My places" in the bottom bar while a warning or watch covers a saved place ----------
 async function placesDot() {
   const b = document.querySelector('#tabbar [data-tb="places"]'); if (!b) return; const P = savedPlaces().slice(0, 10); let hit = 0;
-  for (const p of P) { try { const j = await liveGet(`https://api.weather.gov/alerts/active?point=${p.lat.toFixed(4)},${p.lon.toFixed(4)}`); const rx = store("azmap-dotlevel") === "all" ? /warning|watch|advisory/i : /warning|watch/i; if ((j.features || []).some(f => rx.test(f.properties.event))) hit++; } catch (e) {} }
+  for (const p of P) { try { const j = await liveGet(`https://api.weather.gov/alerts/active?point=${p.lat.toFixed(4)},${p.lon.toFixed(4)}`); const rx = store("azmap-dotlevel") === "all" ? /warning|watch|advisory/i : /warning|watch/i; if ((j.features || []).some(f => rx.test(f.properties.event))) hit++; else if ((await floodNear(p.lat, p.lon, 1)).length) hit++; } catch (e) {} }
   b.classList.toggle("hasdot", hit > 0); b.setAttribute("aria-label", hit ? T2(`My places: ${hit} with a weather alert`, `Mis lugares: ${hit} con aviso`) : T2("My places", "Mis lugares"));
 }
 
@@ -7662,7 +7667,7 @@ async function placesDot() {
 const FLOODCAT = { action: ["#f2c94c", "Action stage (near flood)", "Nivel de acción (cerca de inundación)"], minor: ["#f2994a", "Minor flooding", "Inundación menor"], moderate: ["#eb5757", "Moderate flooding", "Inundación moderada"], major: ["#9b51e0", "Major flooding", "Inundación mayor"] };
 async function floodGaugesLayer() {
   let J; try { J = await liveGet("https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=-114.8&bbox.ymin=31.3&bbox.xmax=-109&bbox.ymax=37&srid=EPSG_4326"); } catch (e) { return null; }
-  const G = (J.gauges || []).filter(g => g.status && g.status.observed), fl = G.filter(g => FLOODCAT[g.status.observed.floodCategory] || FLOODCAT[(g.status.forecast || {}).floodCategory]);
+  const G = (J.gauges || []).filter(g => g.status && g.status.observed), fl = G.filter(g => FLOODCAT[g.status.observed.floodCategory] || FLOODCAT[(g.status.forecast || {}).floodCategory]); S.fgList = fl;
   const lay = L.layerGroup(fl.map(g => { const o = g.status.observed, f = g.status.forecast || {}, k = FLOODCAT[o.floodCategory] ? o.floodCategory : f.floodCategory, c = FLOODCAT[k];
     return L.circleMarker([g.latitude, g.longitude], { pane: "fwp", radius: 11, weight: 3, color: c[0], fill: false, dashArray: FLOODCAT[o.floodCategory] ? null : "4 3" })
       .bindTooltip(`<b>${esc(g.name)}</b><br>${esc(T2(c[1], c[2]))}${FLOODCAT[o.floodCategory] ? "" : ` · ${T2("forecast", "pronóstico")}`}<br>${T2("Stage", "Nivel")} ${o.primary} ${esc(o.primaryUnit || "ft")}${f.primary != null ? ` · ${T2("forecast", "pronóstico")} ${f.primary} ${esc(f.primaryUnit || "ft")}` : ""}`, { direction: "top" })
@@ -7809,6 +7814,64 @@ async function openWaterSummary() {
   h += `<h3>${T2("Drought", "Sequía")}</h3>` + (D ? (D.areas.length ? `<p>${T2("This week's U.S. Drought Monitor shows", "El Monitor de Sequía muestra")} ${D.areas.map(a => esc(T2(DMC[a.dm][1], DMC[a.dm][2])).toLowerCase()).join(", ")} ${T2("in parts of Arizona. Turn on the Drought layer to see where.", "en partes de Arizona. Active la capa Sequía para ver dónde.")}</p>` : `<p>${T2("No drought in Arizona on this week's map.", "Sin sequía en Arizona esta semana.")}</p>`) : `<p class="meta">${T2("Drought map not available yet.", "Mapa de sequía no disponible.")}</p>`);
   h += `<h3>${T2("Rivers", "Ríos")}</h3><p>${FG ? (FG.n ? T2(`${FG.n} of ${FG.all} river forecast gauges are at or near flood stage. Turn on Streamflow to see them.`, `${FG.n} de ${FG.all} medidores están en o cerca de nivel de inundación.`) : T2(`None of ${FG.all} river forecast gauges is near flood stage.`, `Ninguno de ${FG.all} medidores está cerca de inundación.`)) : T2("River forecasts couldn't be loaded right now.", "No se pudieron cargar los pronósticos.")}</p><p class="note">${T2("Sources: NRCS and Bureau of Reclamation (reservoirs, SNOTEL), U.S. Drought Monitor, NOAA National Water Prediction Service. Figures are provisional.", "Fuentes: NRCS, Monitor de Sequía, NOAA. Cifras provisionales.")}</p>`;
   $("wsBody").innerHTML = h; const pb = $("wsPrint"); pb.disabled = false; pb.onclick = () => printHTML(T2("Arizona water summary", "Resumen del agua en Arizona"), h);
+}
+
+// ====================== Round 30: layer sets, smoke and river checks at places, drought trend ======================
+
+// ---------- layer sets: one tap turns on a themed group of layers (and you can save your own) ----------
+const LSETS = () => [["water", T2("Water", "Agua"), ["flow", "reservoirs", "snowpack", "drought"]], ["air", T2("Air", "Aire"), ["aqf", "smoke", "pollen"]], ["storm", T2("Storms", "Tormentas"), ["nws", "radar", "rain"]], ["hazard", T2("Hazards", "Riesgos"), ["fires", "quakes", "flood", "fissures"]]];
+const LSKEEP = new Set(LGROUPS[0][2]);   // boundaries & places are left as they are
+function setLayers(list) {
+  const want = new Set(list);
+  document.querySelectorAll("#layers input[data-l]").forEach(i => { const l = i.dataset.l; if (LSKEEP.has(l)) return; i.checked = want.has(l); });
+  applyLayers(); buzz && buzz(10);
+}
+function layerSetsInit() {
+  const lp = $("layers"); if (!lp || lp.querySelector(".lsets")) return; const fi = lp.querySelector(".lfind"); if (!fi) return;
+  const wrap = document.createElement("div"); wrap.className = "lsets"; wrap.setAttribute("role", "group"); wrap.setAttribute("aria-label", T2("Layer sets", "Grupos de capas"));
+  const draw = () => { let mine = null; try { mine = JSON.parse(store("azmap-lset") || "null"); } catch (e) {}
+    wrap.innerHTML = `<span class="meta">${T2("Quick sets", "Grupos rápidos")}:</span>` + LSETS().map(([k, n]) => `<button type="button" class="lsc" data-ls="${k}">${esc(n)}</button>`).join("")
+      + (mine && mine.length ? `<button type="button" class="lsc" data-ls="mine" title="${esc(mine.join(", "))}">★ ${T2("My set", "Mi grupo")}</button>` : "")
+      + `<button type="button" class="lnk" data-ls="save">${T2(mine && mine.length ? "Save current as My set" : "Save current as a set", "Guardar las actuales")}</button><button type="button" class="lnk" data-ls="off">${T2("All off", "Apagar todas")}</button>`;
+    wrap.querySelectorAll("button").forEach(b => b.onclick = e => { e.stopPropagation(); const k = b.dataset.ls;
+      if (k === "off") { setLayers([]); toast(T2("Map layers turned off (boundaries kept)", "Capas apagadas (límites conservados)")); return; }
+      if (k === "save") { const cur = [...document.querySelectorAll("#layers input[data-l]:checked")].map(i => i.dataset.l).filter(l => !LSKEEP.has(l)); if (!cur.length) { toast(T2("Turn on some layers first", "Active algunas capas primero")); return; } store("azmap-lset", JSON.stringify(cur)); toast(T2(`Saved ${cur.length} layer${cur.length === 1 ? "" : "s"} as My set`, `${cur.length} capas guardadas`)); draw(); return; }
+      if (k === "mine") { try { setLayers(JSON.parse(store("azmap-lset") || "[]")); } catch (e) {} return; }
+      const s = LSETS().find(x => x[0] === k); if (s) { setLayers(s[2]); lp.querySelectorAll(".lgrp").forEach(d => { if (s[2].some(l => d.querySelector(`input[data-l=${l}]`))) d.open = true; }); toast(T2(`${s[1]} layers on`, `Capas de ${s[1]} activadas`)); } }); };
+  draw(); fi.after(wrap);
+}
+
+// ---------- smoke over a point (from data/smoke.json) ----------
+async function smokeFetch() { if (S.smJ && Date.now() - S.smJT < 18e5) return S.smJ; try { const r = await fetch("data/smoke.json", { cache: "no-cache" }); if (!r.ok) return null; S.smJT = Date.now(); return S.smJ = await r.json(); } catch (e) { return null; } }
+async function smokeAt(lat, lon) { const J = await smokeFetch(); if (!J) return null; let best = null; const rank = { Light: 1, Medium: 2, Heavy: 3 };
+  for (const p of J.plumes) if (ringHas(p.r, lon, lat) && (!best || rank[p.d] > rank[best])) best = p.d; return best; }
+async function smokeNoteHTML(pt) {
+  const d = await smokeAt(pt[0], pt[1]); if (!d) return ""; const c = SMC[d] || SMC.Light;
+  return `<div class="dustb" style="border-color:${c[0]}"><b>🌫 ${esc(T2(c[2], c[3]))} ${T2("over this area on today's satellite smoke map", "sobre esta zona en el mapa de humo de hoy")}</b><p>${T2("Smoke may be high overhead or near the ground. If the air quality index above is over 100, or you smell smoke, limit time outdoors and keep windows closed.", "El humo puede estar alto o cerca del suelo. Si el índice de calidad del aire pasa de 100 o huele a humo, limite el tiempo afuera y cierre las ventanas.")}</p></div>`;
+}
+
+// ---------- rivers near flood stage close to a point ----------
+async function floodNear(lat, lon, mi = 5) { if (!S.fgList) await floodGaugesLayer(); return (S.fgList || []).map(g => ({ g, d: miAway(lat, lon, g.latitude, g.longitude) })).filter(x => x.d <= mi).sort((a, b) => a.d - b.d); }
+
+// ---------- smoke and river lines for saved places (shown under the places check table) ----------
+async function placesSmokeRiverHTML(P) {
+  const R = await Promise.all(P.map(async p => ({ p, sm: await smokeAt(p.lat, p.lon), fl: await floodNear(p.lat, p.lon) })));
+  const hit = R.filter(x => x.sm || x.fl.length);
+  if (!hit.length) return `<p class="meta" style="margin:8px 0 0">🌫 ${T2("No satellite-mapped smoke over your places, and no river gauge near flood stage within 5 miles of them.", "Sin humo sobre sus lugares y ningún río cerca de inundación a 5 millas.")}</p>`;
+  return `<ul class="eql" style="margin-top:8px">${hit.map(x => `<li><b>${esc(x.p.label || `${x.p.lat.toFixed(3)}, ${x.p.lon.toFixed(3)}`)}</b>: ${[x.sm ? `🌫 ${esc(T2((SMC[x.sm] || SMC.Light)[2], (SMC[x.sm] || SMC.Light)[3]))}` : "", x.fl.length ? `🌊 ${esc(x.fl[0].g.name)} ${T2("near flood stage", "cerca de inundación")}, ${x.fl[0].d.toFixed(1)} mi` : ""].filter(Boolean).join(" · ")}</li>`).join("")}</ul>`;
+}
+
+// ---------- the district's drought over recent weeks (data/drought_history.json, kept by the drought workflow) ----------
+async function droughtTrendHTML(o) {
+  let H; try { const r = await fetch("data/drought_history.json", { cache: "no-cache" }); if (!r.ok) return ""; H = await r.json(); } catch (e) { return ""; }
+  const W = (H.weeks || []).slice(-12); if (W.length < 2) return `<p class="meta" style="margin:3px 0 0">${T2("A week-by-week trend appears here as the weekly drought maps build up.", "La tendencia semanal aparecerá aquí conforme se acumulen los mapas.")}</p>`;
+  const f = o.lv === "co" ? feat("co", coNumOf(o.key)) : feat(o.lv, +o.key); if (!f) return "";
+  const bb = f._bb || (f._bb = L.geoJSON(f).getBounds()), n = 22, pts = [];
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const la = bb.getSouth() + (i + .5) * (bb.getNorth() - bb.getSouth()) / n, lo = bb.getWest() + (j + .5) * (bb.getEast() - bb.getWest()) / n; if (featHas(f, la, lo)) pts.push([la, lo]); }
+  if (!pts.length) return "";
+  const V = W.map(w => { const A = w.areas.filter(a => a.dm >= 1).map(a => ({ type: "Feature", properties: {}, geometry: { type: "MultiPolygon", coordinates: a.polys } })); return Math.round(100 * pts.filter(p => A.some(a => featHas(a, p[0], p[1]))).length / pts.length); });
+  const bw = 16, gap = 4, Wd = W.length * (bw + gap), Hh = 52, d = s => new Date(s + "T12:00:00Z").toLocaleDateString(LANG() === "es" ? "es-US" : "en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+  return `<svg viewBox="0 0 ${Wd} ${Hh + 14}" width="${Math.min(520, Wd * 1.4)}" role="img" aria-label="${esc(T2(`Share of the district in drought (moderate or worse), last ${W.length} weeks: ${V.join("%, ")}%`, `Porcentaje del distrito en sequía, últimas ${W.length} semanas: ${V.join("%, ")}%`))}" style="display:block;margin-top:6px">${V.map((v, k) => `<rect x="${k * (bw + gap)}" y="${Hh - Math.max(1, v / 100 * Hh)}" width="${bw}" height="${Math.max(1, v / 100 * Hh)}" rx="3" fill="${v ? "#ffaa00" : "var(--line)"}"><title>${esc(d(W[k].date))}: ${v}%</title></rect>`).join("")}<text x="0" y="${Hh + 12}" font-size="9" fill="currentColor" opacity=".6">${esc(d(W[0].date))}</text><text x="${Wd - gap}" y="${Hh + 12}" font-size="9" text-anchor="end" fill="currentColor" opacity=".6">${esc(d(W[W.length - 1].date))}</text></svg><p class="meta" style="margin:0">${T2(`Share in moderate drought or worse, week by week (now ${V[V.length - 1]}%).`, `Porcentaje en sequía moderada o peor, semana a semana (ahora ${V[V.length - 1]}%).`)}</p>`;
 }
 
 // ---------- the Tools menu ----------
