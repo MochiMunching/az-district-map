@@ -29,5 +29,19 @@ for f in J.get("features", []):
         out.append({"dm": int(dm), "polys": rings})
 print("properties seen:", list((J.get("features") or [{}])[0].get("properties", {}).keys()))
 date = r.headers.get("Last-Modified", "")
-json.dump({"fetched": datetime.date.today().isoformat(), "modified": date, "source": "U.S. Drought Monitor (droughtmonitor.unl.edu)", "areas": sorted(out, key=lambda a: a["dm"])}, open("data/drought.json", "w"), separators=(",", ":"))
+areas = sorted(out, key=lambda a: a["dm"])
+# keep the last 12 weekly maps for the week-by-week trend on district profiles
+from email.utils import parsedate_to_datetime
+try:
+    week = parsedate_to_datetime(date).date().isoformat() if date else datetime.date.today().isoformat()
+except Exception:
+    week = datetime.date.today().isoformat()
+try:
+    H = json.load(open("data/drought_history.json"))
+except Exception:
+    H = {"weeks": []}
+H["weeks"] = [w for w in H.get("weeks", []) if w.get("date") != week] + [{"date": week, "areas": areas}]
+H["weeks"] = sorted(H["weeks"], key=lambda w: w["date"])[-12:]
+json.dump(H, open("data/drought_history.json", "w"), separators=(",", ":"))
+json.dump({"fetched": datetime.date.today().isoformat(), "modified": date, "source": "U.S. Drought Monitor (droughtmonitor.unl.edu)", "areas": areas}, open("data/drought.json", "w"), separators=(",", ":"))
 print(len(out), "drought categories in Arizona")

@@ -434,6 +434,12 @@ Interactive map of Arizona's 30 legislative districts, 9 congressional districts
 - **Earthquakes** (Safety & services): magnitude 2.5+ in and near Arizona over 30 days from the USGS, colored by age.
 - **Today's weather** adds "Snow on the ground", and wind-direction arrows when showing gusts.
 
+### Round 30: layer sets, smoke and rivers at saved places, drought trend
+
+- Map layers menu: **Quick sets** (Water, Air, Storms, Hazards) turn on a themed group in one tap; **Save current as My set** keeps your own; **All off** clears everything except boundaries.
+- My places check lists saved places under satellite-mapped smoke, or within 5 miles of a river gauge near flood stage. The red dot on My places also lights for a flooding river within a mile.
+- District profiles: a smoke note when a plume is over the area, and a week-by-week bar chart of the share in moderate drought or worse. `scripts/drought.py` now keeps the last 12 weekly maps in `data/drought_history.json`.
+
 ### Round 29: layers reorganized, smoke, district drought, river forecasts, moon, water summary
 
 - Map layers regrouped: **Weather** (alerts, radar, high temperature, rain, UV), **Air & smoke** (air forecast, unhealthy-air days, smoke, pollen), **Water & drought** (streamflow, reservoirs, snowpack, drought, water providers), **Hazards & safety**, and **Energy**.

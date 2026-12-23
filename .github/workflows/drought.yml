@@ -30,7 +30,7 @@ jobs:
         run: |
           git config user.name "MochiMunching"
           git config user.email "96800094+MochiMunching@users.noreply.github.com"
-          git add -A data/drought.json
+          git add -A data/drought.json data/drought_history.json
           git diff --cached --quiet || git commit -m "Update drought map $(date -u +%F)"
           git pull --rebase --quiet || true
           git push
