@@ -1,0 +1,31 @@
+{
+ "sets": "Quick sets:WaterAirStormsHazardsSave current as a setAll off",
+ "after water": [
+  "major",
+  "fac",
+  "labels",
+  "flow",
+  "reservoirs",
+  "snowpack",
+  "drought"
+ ],
+ "after off": [
+  "major",
+  "fac",
+  "labels"
+ ],
+ "after mine": [
+  "major",
+  "fac",
+  "labels",
+  "flow",
+  "reservoirs",
+  "snowpack",
+  "drought"
+ ],
+ "places smoke/river": "6045 31\u00b0 / 18\u00b0 \u2744 down to 16\u00b0 CG-10,000 Single-family homes \u2013 none mapped 0 33 Good Details Phoenix ZIP 85004 54\u00b0 / 36\u00b0 \u2744 down to 30\u00b0 DTC-BCORE Mixed use & downtown \u2013 \u26a0 subsidence 1 58 Moderate Details Cases are zoning cases from the last four months, or still in review, from Phoenix, Tucson, Gilbert and unincorporated Maricopa County. Open Details for the full \u201cWhat can I build here?\u201d card. Yuma: \ud83c\udf2b Medium smoke Tuba City: \ud83c\udf0a Moenkopi Wash near Tuba city near flood stage, 2.8 mi \u26a0 While this page is open, it checks the National Weather Service every 15 minutes for new warnings and watches at your saved places. Check now \u00b7 Turn on phone/desktop notifications Red dot on My places (phones) for wa",
+ "smoke note": "NONE",
+ "drought + trend": "Drought this week Abnormally dry 26% \u00b7 Moderate drought 18% \u00b7 56% none. U.S. Drought Monitor, Dec 17; shares are approximate. Dec 10 Dec 17 Share in moderate drought or worse, week by week (now 18%). Daylight through the year \ud83c\udf15 Full moon, 100% lit \u00b7 next full moon Fri, Jan 22 \u00b7 next new moon Thu, Jan 7. Dates are approximate (within a day). Earthquakes within 150 miles, last 30 days M 3.2 \u00b7 12 km ",
+ "trend svg": "Share of the district in drought (moderate or worse), last 2 weeks: 0%, 18%",
+ "errors": []
+}
