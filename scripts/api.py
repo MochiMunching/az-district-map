@@ -9,6 +9,7 @@ Run after build.py, county.py, elections.py and econ.py:  python3 scripts/api.py
 """
 import json, re, shutil, datetime, unicodedata
 from pathlib import Path
+import api_stats
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 if not DATA.exists(): DATA = Path("/home/claude/build/out/data")          # build-machine layout
@@ -98,6 +99,9 @@ def local_gov(counties, city_names):
 DEMO = ["latino", "white", "black", "asian", "native"]
 CVAP = ["cvap_latino", "cvap_white", "cvap_black", "cvap_asian", "cvap_native"]
 
+def stats_url(rec):
+    return f"{BASE}/statistics/{rec['level']}/{rec.get('slug', rec.get('district'))}.json"
+
 def district_record(lv, f):
     p = f["properties"]; i = json.loads(p["info"]); d = p["district"]
     olv = "cd" if lv == "ld" else "ld"
@@ -122,6 +126,7 @@ def district_record(lv, f):
     if lv == "ld":
         rec["capitol_hearings"] = [hearing(hear["hearings"][k], d) for k in hear["by_ld"].get(str(d), []) if hear["hearings"][k]["date"] >= TODAY]
     rec["local_government"] = local_gov([c["name"] for c in i["counties"]], [c["name"] for c in i["cities"]])
+    rec["statistics_url"] = stats_url(rec)
     return rec, i
 
 def county_est(n):
@@ -145,6 +150,7 @@ def county_record(f):
            "elections": elections(el["co"].get(n, {})),
            "local_government": local_gov([n], [c["name"] for c in sorted(i["cities"], key=lambda c: -c["pop"])]),
            "economy": econ_for([n], [c["name"] for c in i["cities"]], fac_in("co", n))}
+    rec["statistics_url"] = stats_url(rec)
     return rec
 
 if OUT.exists(): shutil.rmtree(OUT)
@@ -178,6 +184,7 @@ write("legislators.json", {"session": meta["legislators"]["session"], "retrieved
 for c in city_index.values():
     n, ci, cm = c["name"], cinfo.get(c["name"], {}), council.get(c["name"])
     c["area_sq_mi"] = ci.get("sqmi")
+    c["statistics_url"] = f"{BASE}/statistics/cities/{slug(n)}.json"
     e = (popest.get("cities") or {}).get(n)
     c["population_estimate"] = {"population": e["pop"], "as_of": popest.get("cities_as_of"), "population_2020_base": e["base2020"], "growth_since_2020_pct": e["growth_pct"]} if e else None
     c["website"] = (lgov["cities"].get(n) or {}).get("website")
@@ -294,7 +301,9 @@ if (DATA / "broadband.json").exists():
         "legislative": {k: row(v) for k, v in sorted(BB["areas"]["ld"].items(), key=lambda kv: int(kv[0]))},
         "congressional": {k: row(v) for k, v in sorted(BB["areas"]["cd"].items(), key=lambda kv: int(kv[0]))},
         "counties": {k: row(v) for k, v in sorted(BB["areas"]["co"].items())}, "cities": {k: row(v) for k, v in sorted(BB["areas"]["city"].items())},
-        "bead_project_areas": [b["id"] for b in BB.get("bead", [])]})
+        "technology": {"note": "Locations by the technology offered there (FCC); one location can count under several.", "fields": BB.get("tech_fields"), "legislative": BB["tech"].get("ld"), "congressional": BB["tech"].get("cd"),
+                       "counties": BB["tech"].get("co"), "cities": BB["tech"].get("city")} if BB.get("tech") else None,
+        "state_map_totals": BB.get("state_summaries"), "bead_project_areas": [b["id"] for b in BB.get("bead", [])]})
 
 # heat: deaths and ER visits by county, FEMA heat-wave risk by district, cooling centers
 if (DATA / "heat.json").exists():
@@ -366,15 +375,16 @@ if (DATA / "precincts.json").exists():
     write("geo/voting_precincts.json", {"type": "FeatureCollection", "updated": PRC.get("updated"), "sources": PRC.get("sources"),
         "features": [{"type": "Feature", "properties": {k: d[k] for k in ("county", "n", "name")}, "geometry": {"type": "MultiPolygon", "coordinates": d["r"]}} for d in PRC["d"]]})
 if (DATA / "city_results.json").exists():
-    write("city_results_2026.json", json.loads((DATA / "city_results.json").read_text()))
+    write("city_results_2026.json", {**load("city_results"), "note": "v: votes by race as [Democrat or Yes, Republican or No, all votes]. t: [ballots cast, registered voters]. p24: 2024 president in the same precincts as [Democrat, Republican, all votes, registered voters]. "
+                                     "pcts: [precinct number, share of its residents inside the city]. split: precincts that cross the city line."})
 if (DATA / "measures.json").exists():
-    write("ballot_measures_2026.json", json.loads((DATA / "measures.json").read_text()))
+    write("ballot_measures_2026.json", {**load("measures"), "note": "Votes as [Yes, No] for each proposition."})
 if (DATA / "registration.json").exists():
-    write("voter_registration.json", json.loads((DATA / "registration.json").read_text()))
+    write("voter_registration.json", {**load("registration"), "note": "Active registered voters. D = Democratic, R = Republican, L = Libertarian, G = Green, NL = No Labels, O = other and no party, T = total."})
 if (DATA / "turnout.json").exists():
-    write("turnout.json", json.loads((DATA / "turnout.json").read_text()))
+    write("turnout.json", {**load("turnout"), "note": "Each figure is [ballots cast, registered voters, coverage]. Coverage is the share of votes from precincts reporting both counts; treat anything under 0.95 as incomplete. The top-level ld, cd, co and state are 2026."})
 if (DATA / "precinct_results.json").exists():
-    write("precinct_results.json", json.loads((DATA / "precinct_results.json").read_text()))
+    write("precinct_results.json", {**load("precinct_results"), "note": "c: county, then precinct number. v: votes by race as [Democrat or Yes, Republican or No, all votes]. t: [ballots cast, registered voters]. p24: 2024 president as [Democrat, Republican, all votes, registered voters]."})
 if (DATA / "stops.json").exists():
     BS = load("stops")
     write("bus_stops.json", {"source": BS.get("source"), "updated": BS.get("updated"), "fields": ["lat", "lon", "name", "agency (index into agencies; NTD ids)"], "agencies": BS["agencies"], "stops": BS["stops"]})
@@ -386,16 +396,23 @@ write("geo/legislative.json", geo(ld, lambda p: {"district": p["district"], "nam
 write("geo/congressional.json", geo(cd, lambda p: {"district": p["district"], "name": f"Congressional District {p['district']}", "population_2020": p["pop"], "url": f"{BASE}/congressional/{p['district']}.json"}))
 write("geo/counties.json", geo(co, lambda p: {"county": p["name"], "name": p["name"] + " County", "population_2020": p["pop"], "url": f"{BASE}/counties/{CO_SLUG[p['name']]}.json"}))
 
+# every indicator for every place, and the datasets not covered above
+stats = api_stats.build(DATA, OUT, BASE, write)
+
+ENDPOINTS = {
+    "legislative_districts": f"{BASE}/legislative/index.json", "legislative_district": f"{BASE}/legislative/{{1-30}}.json",
+    "congressional_districts": f"{BASE}/congressional/index.json", "congressional_district": f"{BASE}/congressional/{{1-9}}.json",
+    "counties": f"{BASE}/counties/index.json", "county": f"{BASE}/counties/{{slug}}.json",
+    "legislators": f"{BASE}/legislators.json", "bills_and_votes": f"{BASE}/bills/index.json", "transportation": f"{BASE}/transportation.json", "broadband": f"{BASE}/broadband.json", "heat": f"{BASE}/heat.json", "commute": f"{BASE}/commute.json", "taxes": f"{BASE}/taxes.json", "bus_stops": f"{BASE}/bus_stops.json", "transit_schedules": f"{BASE}/transit_schedules.json", "boundaries_supervisor_and_council_districts": f"{BASE}/geo/local_districts.json", "boundaries_voting_precincts": f"{BASE}/geo/voting_precincts.json", "precinct_results_2026": f"{BASE}/precinct_results.json", "turnout_2026": f"{BASE}/turnout.json", "voter_registration": f"{BASE}/voter_registration.json", "ballot_measures_2026": f"{BASE}/ballot_measures_2026.json", "city_results_2026": f"{BASE}/city_results_2026.json", "capitol_hearings": f"{BASE}/hearings.json", "city_trends": f"{BASE}/city_trends.json", "city_economy": f"{BASE}/city_economy.json", "housing": f"{BASE}/housing.json", "county_economy": f"{BASE}/county_economy.json", "water": f"{BASE}/water.json", "safety_health": f"{BASE}/safety_health.json", "schools": f"{BASE}/schools.json", "energy": f"{BASE}/energy.json", "water_use": f"{BASE}/water_use.json", "boundaries_electric_utilities": f"{BASE}/geo/utility_territories.json", "boundaries_groundwater_areas": f"{BASE}/geo/groundwater_areas.json", "news": f"{BASE}/news.json", "local_government": f"{BASE}/local_government.json", "cities": f"{BASE}/cities.json", "elections": f"{BASE}/elections.json", "economy": f"{BASE}/economy.json",
+    "boundaries_legislative": f"{BASE}/geo/legislative.json", "boundaries_congressional": f"{BASE}/geo/congressional.json", "boundaries_counties": f"{BASE}/geo/counties.json"} | stats["endpoints"]
+ENDPOINTS = {k: u for k, u in ENDPOINTS.items() if "{" in u or (OUT / u[len(BASE) + 1:]).exists()}   # list only what has been written
+
 write("index.json", {
     "name": "Arizona District Map API", "version": "v1", "generated": datetime.date.today().isoformat(),
     "docs": "https://mochimunching.github.io/az-district-map/api/",
-    "about": "Read-only JSON for Arizona's 30 legislative districts, 9 congressional districts and 15 counties: population, demographics, legislators, election results, economy and boundaries. Every endpoint is a static file; fetch it with GET from any site or script.",
-    "endpoints": {
-        "legislative_districts": f"{BASE}/legislative/index.json", "legislative_district": f"{BASE}/legislative/{{1-30}}.json",
-        "congressional_districts": f"{BASE}/congressional/index.json", "congressional_district": f"{BASE}/congressional/{{1-9}}.json",
-        "counties": f"{BASE}/counties/index.json", "county": f"{BASE}/counties/{{slug}}.json",
-        "legislators": f"{BASE}/legislators.json", "bills_and_votes": f"{BASE}/bills/index.json", "transportation": f"{BASE}/transportation.json", "broadband": f"{BASE}/broadband.json", "heat": f"{BASE}/heat.json", "commute": f"{BASE}/commute.json", "taxes": f"{BASE}/taxes.json", "bus_stops": f"{BASE}/bus_stops.json", "transit_schedules": f"{BASE}/transit_schedules.json", "boundaries_supervisor_and_council_districts": f"{BASE}/geo/local_districts.json", "boundaries_voting_precincts": f"{BASE}/geo/voting_precincts.json", "precinct_results_2026": f"{BASE}/precinct_results.json", "turnout_2026": f"{BASE}/turnout.json", "voter_registration": f"{BASE}/voter_registration.json", "ballot_measures_2026": f"{BASE}/ballot_measures_2026.json", "city_results_2026": f"{BASE}/city_results_2026.json", "capitol_hearings": f"{BASE}/hearings.json", "city_trends": f"{BASE}/city_trends.json", "city_economy": f"{BASE}/city_economy.json", "housing": f"{BASE}/housing.json", "county_economy": f"{BASE}/county_economy.json", "water": f"{BASE}/water.json", "safety_health": f"{BASE}/safety_health.json", "schools": f"{BASE}/schools.json", "energy": f"{BASE}/energy.json", "water_use": f"{BASE}/water_use.json", "boundaries_electric_utilities": f"{BASE}/geo/utility_territories.json", "boundaries_groundwater_areas": f"{BASE}/geo/groundwater_areas.json", "news": f"{BASE}/news.json", "local_government": f"{BASE}/local_government.json", "cities": f"{BASE}/cities.json", "elections": f"{BASE}/elections.json", "economy": f"{BASE}/economy.json",
-        "boundaries_legislative": f"{BASE}/geo/legislative.json", "boundaries_congressional": f"{BASE}/geo/congressional.json", "boundaries_counties": f"{BASE}/geo/counties.json"},
+    "about": "Read-only JSON for Arizona's 30 legislative districts, 9 congressional districts and 15 counties: population, demographics, legislators, elections, economy, housing, health, water and more. Every endpoint is a static file; fetch it with GET from any site or script.",
+    "endpoints": ENDPOINTS,
+    "statistics_indicators": stats["indicators"], "live_sources": api_stats.LIVE,
     "county_slugs": sorted(CO_SLUG.values()),
     "data_dates": {"legislators_retrieved": meta["legislators"]["retrieved"], "members_elect_status": meta["members_elect"]["status"]},
     "sources": {"boundaries_population_demographics": "Arizona Independent Redistricting Commission, Approved Official Maps (2022)",

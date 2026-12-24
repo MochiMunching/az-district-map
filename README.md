@@ -140,13 +140,23 @@ After changing a data file by hand, regenerate the API with `python3 scripts/api
 
 ## Data API
 
-Much of the map's data is also available as a free, read-only JSON API:
+The data behind the map is also available as a free, read-only JSON API, with no key or sign-up:
 
 ```
 https://mochimunching.github.io/az-district-map/api/v1/
 ```
 
-The [API documentation](https://mochimunching.github.io/az-district-map/api/) lists every endpoint with examples.
+| To get | Fetch |
+|---|---|
+| The catalog of more than 100 indicators | `statistics/index.json` |
+| One indicator for every place | `statistics/indicators/unemployment_rate.json` |
+| Every indicator for one place | `statistics/legislative/8.json`, `statistics/cities/mesa.json` |
+| A spreadsheet of every indicator | `statistics/csv/counties.csv` |
+| Full datasets and boundaries | Listed in `index.json` |
+
+The [API documentation](https://mochimunching.github.io/az-district-map/api/) describes every endpoint with examples. Live conditions such as weather and streamflow come from their providers and aren't copied into the API.
+
+`scripts/api.py` builds the API, and every workflow that changes published data runs it. To add an indicator, add one line to the catalog in `scripts/api_stats.py`, then run `python3 scripts/api.py` and `python3 scripts/check_api.py`.
 
 ## Deployment
 

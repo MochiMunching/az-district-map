@@ -4,6 +4,14 @@
 
 Newest first. Each entry describes the app as it was when that round shipped, so later rounds may have moved or renamed something (map layer groups were reorganized in Round 29).
 
+## Round 31: Statistics API
+
+- **Statistics endpoints:** 113 indicators in 14 topics for every legislative and congressional district, county, city and the state, by place, by indicator or as CSV (`api/v1/statistics/`). Built by `scripts/api_stats.py`.
+- **New datasets in the API:** 2016–2020 election history, district crosswalk, precinct population, candidates, campaign finance, election calendar, voting locations, school district trends, traffic, zoning sources, drought, smoke, population estimates, and boundaries for cities, tribal lands and the 2012–2022 districts.
+- **Checks:** `scripts/check_api.py` tests every link, value range and total in the generated files.
+- The drought, smoke, pollen, ZIP and zoning workflows now refresh the API too.
+- **Fixed in the map:** the city ranking and comparison counted only homes in multi-unit buildings as "New homes permitted" and now include single-family homes. "Median household income" there was an average and is now labeled that way. Links straight to a ranking no longer fail while the data loads.
+
 ## Round 30: Layer sets, smoke and rivers at saved places, drought trend
 
 - Map layers menu: **Quick sets** (Water, Air, Storms, Hazards) turn on a themed group in one tap; **Save current as My set** keeps your own; **All off** clears everything except boundaries.

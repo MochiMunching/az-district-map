@@ -2202,7 +2202,7 @@ function cmpRender() {
     if (co) h += row("Sales tax outside cities", (D.taxes.sales.co[A.p.name] || {}).retail, (D.taxes.sales.co[Bd.p.name] || {}).retail, v => pctx(v), { bar: false, diffFmt: v => v.toFixed(2) + " pts", tiny: .1 }); }
   else if (!D.taxes) { need("taxes"); h += sec("Taxes") + `<tr><td colspan="5" class="mut">Loading taxes…</td></tr>`; }
   h += sec("Household energy and income");
-  if (A.hh || Bd.hh) h += row("Median household income", A.hh && A.hh.income, Bd.hh && Bd.hh.income, v => "$" + N(v)) + row("Yearly electricity bill (average)", A.hh && A.hh.elec, Bd.hh && Bd.hh.elec, v => "$" + N(v))
+  if (A.hh || Bd.hh) h += row("Average household income", A.hh && A.hh.income, Bd.hh && Bd.hh.income, v => "$" + N(v)) + row("Yearly electricity bill (average)", A.hh && A.hh.elec, Bd.hh && Bd.hh.elec, v => "$" + N(v))
     + row("Energy burden", A.hh && A.hh.burden, Bd.hh && Bd.hh.burden, v => v.toFixed(1) + "%", { note: "share of income spent on home energy", diffFmt: PP });
   if (A.mw != null) h += row("Power plant capacity", A.mw, Bd.mw, v => N(v) + " MW", { note: `${A.nPlants} · ${Bd.nPlants} plants` });
   if (!A.hh && A.mw == null) h += `<tr><td colspan="5" class="mut">Loading energy…</td></tr>`;
@@ -3363,12 +3363,12 @@ function cityTax(name) {
   return h + collBlock(name, cp) + cityProp(name, cp) + txBlock("city", name, "city");
 }
 function cityVals(c, name) {   // every comparable figure for one city (null where the data isn't loaded)
-  const D = S.data; const pp = cityPop(c), T = D.city_trends && D.city_trends.cities[name], last = s => s && s.length ? s[s.length - 1][1] : null, ago = (s, k) => s && s.length > k ? s[s.length - 1 - k][1] : null;
+  const D = S.data; const pp = cityPop(c), T = ((D.city_trends || {}).cities || {})[name], last = s => s && s.length ? s[s.length - 1][1] : null, ago = (s, k) => s && s.length > k ? s[s.length - 1 - k][1] : null;
     const eco = (D.city_economy || {}).cities && D.city_economy.cities[name], hh = ((D.energy || {}).household || {}).cities && D.energy.household.cities[name], H = (D.housing || {}).cities && D.housing.cities[name];
     const bb = D.broadband && D.broadband.areas && D.broadband.areas.city[name], cm = cmStats(cmRec("city", name)), sh = D.safety_health, cr = sh && sh.crashes.cities[name], hl = sh && sh.health.cities[name];
     const fe = D.heat && D.heat.fema && D.heat.fema.city[name], f = c.f, inn = (la, lo) => featHas(f, la, lo), Tt = D.transport, F = D.traffic;
     return { cres: cityRes(name), pp, sq: c.sqmi, inc: c.p.inc, idx: c.idx, jobs: eco && eco.jobs, top: eco && eco.sectors[0], jobs5: T && T.jobs ? [last(T.jobs), ago(T.jobs, 60)] : null, unemp: T && last(T.unemployment),
-      hv: H && H.home_value && H.home_value.length ? H.home_value[H.home_value.length - 1][1] : null, rent: H && H.rent && H.rent.length ? H.rent[H.rent.length - 1][1] : null, permits: H && H.permits && H.permits.length ? H.permits[H.permits.length - 1][2] : null, pyr: H && H.permits && H.permits.length ? H.permits[H.permits.length - 1][0] : null, hh, bb: bb ? 100 * bb[0] / (bb[0] + bb[1] + bb[2]) : null, cm, cr, hl, fe,
+      hv: H && H.home_value && H.home_value.length ? H.home_value[H.home_value.length - 1][1] : null, rent: H && H.rent && H.rent.length ? H.rent[H.rent.length - 1][1] : null, permits: H && H.permits && H.permits.length ? H.permits[H.permits.length - 1][1] + H.permits[H.permits.length - 1][2] : null, pyr: H && H.permits && H.permits.length ? H.permits[H.permits.length - 1][0] : null, hh, bb: bb ? 100 * bb[0] / (bb[0] + bb[1] + bb[2]) : null, cm, cr, hl, fe,
       cool: D.heat && D.heat.cooling ? D.heat.cooling.filter(x => inn(x.lat, x.lon)).length : null,
       ap: Tt && Tt.airports ? Tt.airports.filter(x => (x.use === "Public use" || x.enp) && inn(x.lat, x.lon)) : null, rail: Tt && Tt.transit ? Tt.transit.stations.filter(x => inn(x.lat, x.lon)).length : null,
       tx: D.taxes ? txStats(txRec("city", name)) : null, st: D.taxes ? salesCity(name) : null,
@@ -3409,7 +3409,7 @@ function cmpRenderCity(box) {
     + txt("Largest industry", A.top ? `${esc(SHORTSEC[A.top.code])} ${Math.round(A.top.share)}%` : "–", B.top ? `${esc(SHORTSEC[B.top.code])} ${Math.round(B.top.share)}%` : "–")
     + row("Employed residents, change over 5 years", A.jobs5 && A.jobs5[1] ? 100 * (A.jobs5[0] - A.jobs5[1]) / A.jobs5[1] : null, B.jobs5 && B.jobs5[1] ? 100 * (B.jobs5[0] - B.jobs5[1]) / B.jobs5[1] : null, v => (v > 0 ? "+" : "") + v.toFixed(1) + "%", { bar: false, diffFmt: PP })
     + row("Unemployment rate (latest month)", A.unemp, B.unemp, P1, { bar: false, diffFmt: PP });
-  if (A.hh || B.hh) h += row("Median household income", A.hh && A.hh.income, B.hh && B.hh.income, v => "$" + N(v)) + row("Energy burden", A.hh && A.hh.burden, B.hh && B.hh.burden, v => v.toFixed(1) + "%", { note: "share of income spent on home energy", diffFmt: PP });
+  if (A.hh || B.hh) h += row("Average household income", A.hh && A.hh.income, B.hh && B.hh.income, v => "$" + N(v)) + row("Energy burden", A.hh && A.hh.burden, B.hh && B.hh.burden, v => v.toFixed(1) + "%", { note: "share of income spent on home energy", diffFmt: PP });
   if (D.taxes && D.taxes.state) { const az = txStats(D.taxes.state), $$ = v => "$" + N(v), t = x => x.tx || {};
     h += sec("Taxes") + row("Sales tax rate, total", A.st && A.st.total, B.st && B.st.total, v => pctx(v), { bar: false, diffFmt: v => v.toFixed(2) + " pts", note: "state + county + city" })
       + row("City sales tax rate", A.st && A.st.city, B.st && B.st.city, v => pctx(v), { bar: false, diffFmt: v => v.toFixed(2) + " pts" })
@@ -3435,7 +3435,7 @@ function cmpRenderCity(box) {
     <div class="cmp-heads">${head(ca, a, "a")}${head(cb, b, "b")}</div>
     <div class="cmp-scroll"><table class="cmp-t"><colgroup><col class="c1"><col><col><col class="c4"><col class="c5"></colgroup>
       <thead><tr><th></th><th scope="col"><span class="ca-dot"></span>${nmA}</th><th scope="col"><span class="cb-dot"></span>${nmB}</th><th scope="col" class="caz">Arizona</th><th scope="col" class="cdf">Difference</th></tr></thead><tbody>${h}</tbody></table>
-    <p class="note">City figures cover each city's incorporated limits: Census population estimates; Census LEHD jobs; BLS employment and unemployment; Zillow home values and rents; Census building permits; Census ACS commuting and household income; Arizona state broadband map; ADOT/FARS fatal crashes; CDC PLACES; FEMA National Risk Index; FAA, BTS and ADOT transportation data.</p></div></div>`;
+    <p class="note">City figures cover each city's incorporated limits: Census population estimates; Census LEHD jobs; BLS employment and unemployment; Zillow home values and rents; Census building permits; Census ACS commuting; DOE LEAD household income and energy costs; Arizona state broadband map; ADOT/FARS fatal crashes; CDC PLACES; FEMA National Risk Index; FAA, BTS and ADOT transportation data.</p></div></div>`;
   $("cmpA").onchange = e => openCompare("city", e.target.value, e.target.value === b ? a : b);
   $("cmpB").onchange = e => openCompare("city", e.target.value === a ? b : a, e.target.value);
   $("cmpSwap").onclick = () => openCompare("city", b, a);
@@ -3451,7 +3451,7 @@ const RANK = [
     ["sqmi", "Area, square miles", v => fmt(Math.round(v)), x => x.sq], ["density", "People per square mile", v => fmt(Math.round(v)), x => x.sq ? x.pp.pop / x.sq : null]]],
   ["Economy", [["jobs", "Jobs located in the city", v => fmt(v), x => x.jobs], ["jobspr", "Jobs per resident", v => v.toFixed(2), x => x.jobs ? x.jobs / x.pp.pop : null],
     ["jobs5", "Employed residents, 5-year change", v => (v > 0 ? "+" : "") + v.toFixed(1) + "%", x => x.jobs5 && x.jobs5[1] ? 100 * (x.jobs5[0] - x.jobs5[1]) / x.jobs5[1] : null],
-    ["unemp", "Unemployment rate", v => v.toFixed(1) + "%", x => x.unemp], ["income", "Median household income", v => "$" + fmt(Math.round(v)), x => x.hh && x.hh.income],
+    ["unemp", "Unemployment rate", v => v.toFixed(1) + "%", x => x.unemp], ["income", "Average household income", v => "$" + fmt(Math.round(v)), x => x.hh && x.hh.income],
     ["burden", "Energy burden (share of income)", v => v.toFixed(1) + "%", x => x.hh && x.hh.burden]]],
   ["Housing", [["hv", "Typical home value", v => "$" + fmt(Math.round(v)), x => x.hv], ["rent", "Typical rent", v => "$" + fmt(Math.round(v)), x => x.rent],
     ["permits", "New homes permitted, latest year", v => fmt(v), x => x.permits], ["permitspk", "New homes per 1,000 residents", v => v.toFixed(1), x => x.permits != null ? 1000 * x.permits / x.pp.pop : null]]],
