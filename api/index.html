@@ -13,13 +13,13 @@ p{margin:8px 0}a{color:var(--acc)}.lead{color:var(--mut);font-size:17px;margin:0
 code{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow:auto}pre code{background:none;padding:0}
 table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600;font-size:13px}
-td code{white-space:nowrap}.note{color:var(--mut);font-size:14px}.pill{display:inline-block;font-size:12px;font-weight:600;color:var(--mut);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:0 8px;margin-left:6px}
+td code{white-space:nowrap}.sc{overflow-x:auto}summary{cursor:pointer}@media(max-width:600px){td code{white-space:normal;overflow-wrap:anywhere}}.note{color:var(--mut);font-size:14px}.pill{display:inline-block;font-size:12px;font-weight:600;color:var(--mut);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:0 8px;margin-left:6px}
 </style>
 </head>
 <body>
 <main>
 <h1>Arizona District Map API</h1>
-<p class="lead">Read-only JSON for Arizona's 30 legislative districts, 9 congressional districts and 15 counties. It covers population, demographics, legislators, election results, economy and boundaries. This is the same data behind the <a href="../">Arizona District Map</a>.</p>
+<p class="lead">Read-only JSON for Arizona's 30 legislative districts, 9 congressional districts and 15 counties. It covers more than 100 statistics on people, elections, the economy, housing, taxes, health, water and more, plus legislators, hearings and boundaries. This is the same data behind the <a href="../">Arizona District Map</a>.</p>
 
 <p>Every endpoint is a plain JSON file served over HTTPS. There's no key, no sign-up and no rate limit. Use <code>GET</code> from a browser, a script or another website. Cross-origin requests are allowed.</p>
 <p><b>Base URL:</b> <code>https://mochimunching.github.io/az-district-map/api/v1</code></p>
@@ -37,10 +37,33 @@ print(county["name"], county["population_2020"], county["elections"]["gov26"])</
 <h3>Command line</h3>
 <pre><code>curl https://mochimunching.github.io/az-district-map/api/v1/legislators.json</code></pre>
 
-<h2>Endpoints</h2>
-<table>
-<thead><tr><th>Path</th><th>Returns</th></tr></thead>
-<tbody>
+<h2 id="statistics">Statistics</h2>
+<p>These endpoints put every figure behind the map in one shape, for all 30 legislative districts, 9 congressional districts, 15 counties, 91 cities and the state. Start with the catalog, then choose by place or by indicator.</p>
+<table><thead><tr><th>Path</th><th>Returns</th></tr></thead><tbody>
+<tr><td><code>/statistics/index.json</code></td><td>The catalog: each indicator's id, label, topic, unit, period, source and how many places have a value. Also lists the city and county slugs.</td></tr>
+<tr><td><code>/statistics/indicators/{id}.json</code></td><td>One indicator for every place, such as <code>unemployment_rate</code> or <code>home_value</code>.</td></tr>
+<tr><td><code>/statistics/arizona.json</code></td><td>Every indicator for the state.</td></tr>
+<tr><td><code>/statistics/legislative/{1-30}.json</code></td><td>Every indicator for one legislative district.</td></tr>
+<tr><td><code>/statistics/congressional/{1-9}.json</code></td><td>Every indicator for one congressional district.</td></tr>
+<tr><td><code>/statistics/counties/{slug}.json</code></td><td>Every indicator for one county.</td></tr>
+<tr><td><code>/statistics/cities/{slug}.json</code></td><td>Every indicator for one city or town, such as <code>lake-havasu-city</code>.</td></tr>
+<tr><td><code>/statistics/csv/{level}.csv</code></td><td>A spreadsheet with a row per place and a column per indicator. Levels: <code>legislative</code> <code>congressional</code> <code>counties</code> <code>cities</code>.</td></tr>
+</tbody></table>
+<pre><code># unemployment in every county
+r = requests.get(f"{BASE}/statistics/indicators/unemployment_rate.json").json()
+for county, rate in r["counties"].items(): print(county, rate)
+
+# everything about Mesa
+mesa = requests.get(f"{BASE}/statistics/cities/mesa.json").json()["statistics"]
+print(mesa["home_value"])   # {"label": ..., "value": ..., "unit": "dollars", "period": ...}</code></pre>
+<p>In an indicator file, <code>null</code> means the source doesn't publish that figure for that place. <code>other_periods</code> lists places whose newest figure is from a different date than <code>period</code>.</p>
+<p><a href="v1/statistics/csv/legislative.csv">Legislative districts CSV</a> · <a href="v1/statistics/csv/congressional.csv">Congressional districts CSV</a> · <a href="v1/statistics/csv/counties.csv">Counties CSV</a> · <a href="v1/statistics/csv/cities.csv">Cities CSV</a></p>
+<details><summary><b>All indicators</b></summary><div id="cat"><p class="note">Loading the catalog…</p></div></details>
+
+<h2>Datasets</h2>
+<p>Full detail for each topic, including history and breakdowns.</p>
+<h3>Places</h3>
+<table><thead><tr><th>Path</th><th>Returns</th></tr></thead><tbody>
 <tr><td><code>/index.json</code></td><td>List of every endpoint, data dates and sources.</td></tr>
 <tr><td><code>/legislative/index.json</code></td><td>All 30 legislative districts: population, area, legislators, 2026 governor result.</td></tr>
 <tr><td><code>/legislative/{1-30}.json</code></td><td>One legislative district in full (fields below).</td></tr>
@@ -48,26 +71,93 @@ print(county["name"], county["population_2020"], county["elections"]["gov26"])</
 <tr><td><code>/congressional/{1-9}.json</code></td><td>One congressional district in full.</td></tr>
 <tr><td><code>/counties/index.json</code></td><td>All 15 counties, with their slugs.</td></tr>
 <tr><td><code>/counties/{slug}.json</code></td><td>One county in full. Slugs: <code>apache</code> <code>cochise</code> <code>coconino</code> <code>gila</code> <code>graham</code> <code>greenlee</code> <code>la-paz</code> <code>maricopa</code> <code>mohave</code> <code>navajo</code> <code>pima</code> <code>pinal</code> <code>santa-cruz</code> <code>yavapai</code> <code>yuma</code></td></tr>
+<tr><td><code>/cities.json</code></td><td>Every incorporated city and town, with its area, website, meeting calendar, the districts and county it falls in, and upcoming council meetings for cities on Legistar.</td></tr>
+<tr><td><code>/population.json</code></td><td>Newest Census population estimates for cities, counties and the state.</td></tr>
+<tr><td><code>/zip_codes.json</code></td><td>Census ACS income, age, housing and poverty by ZIP code. Appears once its workflow has run with a Census key.</td></tr>
+</tbody></table>
+<h3>Legislature and local government</h3>
+<table><thead><tr><th>Path</th><th>Returns</th></tr></thead><tbody>
 <tr><td><code>/legislators.json</code></td><td>Every current state legislator, with district, chamber, party, contact details and committees.</td></tr>
-<tr><td><code>/news.json</code></td><td>Recent headlines (title, outlet, date, link) for each legislative district, congressional district and county, refreshed three times a day.</td></tr>
-<tr><td><code>/energy.json</code></td><td>Electric utilities serving each district, county and city (public, private or co-op; customers, sales, prices, and the fuel mix of the plants each owns), power plants, household energy spending and energy burden, and the largest fuel-burning facilities.</td></tr>
-<tr><td><code>/geo/utility_territories.json</code></td><td>Detailed electric utility service-area outlines (GeoJSON).</td></tr>
-<tr><td><code>/water_use.json</code></td><td>Water use in each Active Management Area by sector and source (ADWR, 1985 onward), plus irrigation and power plant cooling water by district, county and city.</td></tr>
-<tr><td><code>/schools.json</code></td><td>Every public and charter school (location, grades, enrollment, charter, A-F letter grade when loaded), school districts with enrollment, students per teacher and spending per student, the schools located in each district, county and city, and the school districts that serve each one.</td></tr>
-<tr><td><code>/safety_health.json</code></td><td>Fatal traffic crashes over the newest five years (NHTSA FARS) by district, county and city, with crash locations for the newest year, and CDC PLACES adult health measures (uninsured, chronic conditions, mental health, behaviors, social needs) for counties, cities and districts.</td></tr>
-<tr><td><code>/water.json</code></td><td>Groundwater management areas (AMAs and INAs) covering each district, county and city, weekly drought by county (U.S. Drought Monitor), Lake Mead and Lake Powell elevations (Reclamation) and the current Colorado River operating rules. Boundaries in <code>/geo/groundwater_areas.json</code>.</td></tr>
-<tr><td><code>/county_economy.json</code></td><td>Jobs, business locations and average pay by county and industry (BLS QCEW), monthly unemployment rate and labor force (BLS LAUS), and applications to start a business each year (Census Business Formation Statistics).</td></tr>
-<tr><td><code>/housing.json</code></td><td>Housing and cost of living for cities, counties and districts: Zillow typical home values and rents (monthly), new housing units permitted each year (Census Building Permits Survey) and Census ACS rents, home values and cost burden.</td></tr>
-<tr><td><code>/city_economy.json</code></td><td>Jobs located in each city by industry (with a location quotient against the state), and the areas of each city with the most jobs overall and in each top industry, from Census LEHD data.</td></tr>
-<tr><td><code>/city_trends.json</code></td><td>Yearly population (2010 on), monthly jobs and unemployment (cities of about 25,000+) and median household income for every city and town, as [period, value] series.</td></tr>
+<tr><td><code>/bills/index.json</code></td><td>Every legislator's bills and floor votes, with a file for each. Appears once the bill data is loaded.</td></tr>
 <tr><td><code>/hearings.json</code></td><td>Upcoming state legislative committee hearings (and the past two weeks): date, time, committee, room, agenda and livestream links, bills, and which legislators and districts are involved. Refreshed twice a day from azleg.gov.</td></tr>
 <tr><td><code>/local_government.json</code></td><td>Official websites of every county and incorporated city and town, where each posts its meeting agendas.</td></tr>
-<tr><td><code>/cities.json</code></td><td>Every incorporated city and town, with its area, website, meeting calendar, the districts and county it falls in, and upcoming council meetings for cities on Legistar.</td></tr>
+<tr><td><code>/news.json</code></td><td>Recent headlines (title, outlet, date, link) for each legislative district, congressional district and county, refreshed three times a day.</td></tr>
+</tbody></table>
+<h3>Elections</h3>
+<table><thead><tr><th>Path</th><th>Returns</th></tr></thead><tbody>
 <tr><td><code>/elections.json</code></td><td>Statewide totals plus results by legislative district, congressional district and county.</td></tr>
+<tr><td><code>/election_history.json</code></td><td>2016-2020 results by county and by the 2012-2022 districts, with turnout and legislative winners.</td></tr>
+<tr><td><code>/turnout.json</code></td><td>Ballots cast and registered voters for 2022, 2024 and 2026.</td></tr>
+<tr><td><code>/voter_registration.json</code></td><td>Active voters by party for 2022, 2024 and 2026.</td></tr>
+<tr><td><code>/ballot_measures_2026.json</code></td><td>Yes and No votes on the eight 2026 propositions.</td></tr>
+<tr><td><code>/candidates_2026.json</code></td><td>Every 2026 state and federal candidate, with votes by county and legislative district.</td></tr>
+<tr><td><code>/campaign_finance.json</code></td><td>Campaign money raised, spent and outside spending, 2025-26.</td></tr>
+<tr><td><code>/precinct_results.json</code></td><td>Every 2026 race, turnout and the 2024 presidential vote in each mapped precinct.</td></tr>
+<tr><td><code>/precinct_population.json</code></td><td>Residents and homes in each voting precinct, 2010 and 2020.</td></tr>
+<tr><td><code>/city_results_2026.json</code></td><td>2026 results estimated for each city from its precincts.</td></tr>
+<tr><td><code>/district_crosswalk.json</code></td><td>Share of each district's residents by the district they were in before 2022.</td></tr>
+<tr><td><code>/election_calendar.json</code></td><td>Election dates and campaign finance deadlines.</td></tr>
+<tr><td><code>/voting_locations.json</code></td><td>2026 voting locations in the counties that publish them.</td></tr>
+</tbody></table>
+<h3>Economy, housing and taxes</h3>
+<table><thead><tr><th>Path</th><th>Returns</th></tr></thead><tbody>
 <tr><td><code>/economy.json</code></td><td>Top property taxpayers and employers for each county and city that publishes them, plus major facilities.</td></tr>
+<tr><td><code>/county_economy.json</code></td><td>Jobs, business locations and average pay by county and industry (BLS QCEW), monthly unemployment rate and labor force (BLS LAUS), and applications to start a business each year (Census Business Formation Statistics).</td></tr>
+<tr><td><code>/city_economy.json</code></td><td>Jobs located in each city by industry (with a location quotient against the state), and the areas of each city with the most jobs overall and in each top industry, from Census LEHD data.</td></tr>
+<tr><td><code>/city_trends.json</code></td><td>Yearly population (2010 on), monthly jobs and unemployment (cities of about 25,000+) and median household income for every city and town, as [period, value] series.</td></tr>
+<tr><td><code>/housing.json</code></td><td>Housing and cost of living for cities, counties and districts: Zillow typical home values and rents (monthly), new housing units permitted each year (Census Building Permits Survey) and Census ACS rents, home values and cost burden.</td></tr>
+<tr><td><code>/taxes.json</code></td><td>Income tax statistics, property tax rates and values, sales tax rates and collections.</td></tr>
+</tbody></table>
+<h3>Schools, health and safety</h3>
+<table><thead><tr><th>Path</th><th>Returns</th></tr></thead><tbody>
+<tr><td><code>/schools.json</code></td><td>Every public and charter school (location, grades, enrollment, charter, A-F letter grade when loaded), school districts with enrollment, students per teacher and spending per student, the schools located in each district, county and city, and the school districts that serve each one.</td></tr>
+<tr><td><code>/school_district_trends.json</code></td><td>Enrollment by year and state test results for each school district.</td></tr>
+<tr><td><code>/safety_health.json</code></td><td>Fatal traffic crashes over the newest five years (NHTSA FARS) by district, county and city, with crash locations for the newest year, and CDC PLACES adult health measures (uninsured, chronic conditions, mental health, behaviors, social needs) for counties, cities and districts.</td></tr>
+<tr><td><code>/heat.json</code></td><td>Heat deaths and emergency visits by year and county, heat-wave risk, and cooling centers.</td></tr>
+</tbody></table>
+<h3>Water, energy and environment</h3>
+<table><thead><tr><th>Path</th><th>Returns</th></tr></thead><tbody>
+<tr><td><code>/water.json</code></td><td>Groundwater management areas (AMAs and INAs) covering each district, county and city, weekly drought by county (U.S. Drought Monitor), Lake Mead and Lake Powell elevations (Reclamation) and the current Colorado River operating rules. Boundaries in <code>/geo/groundwater_areas.json</code>.</td></tr>
+<tr><td><code>/water_use.json</code></td><td>Water use in each Active Management Area by sector and source (ADWR, 1985 onward), plus irrigation and power plant cooling water by district, county and city.</td></tr>
+<tr><td><code>/drought.json</code></td><td>Drought areas on this week's U.S. Drought Monitor map, and up to 12 weeks of history.</td></tr>
+<tr><td><code>/energy.json</code></td><td>Electric utilities serving each district, county and city (public, private or co-op; customers, sales, prices, and the fuel mix of the plants each owns), power plants, household energy spending and energy burden, and the largest fuel-burning facilities.</td></tr>
+<tr><td><code>/smoke.json</code></td><td>Wildfire smoke plumes near Arizona (NOAA).</td></tr>
+<tr><td><code>/pollen.json</code></td><td>Pollen forecast by city and county center. Appears once its workflow has run with a pollen key.</td></tr>
+<tr><td><code>/zoning_sources.json</code></td><td>Zoning codes, map services and their latest status check.</td></tr>
+</tbody></table>
+<h3>Transportation and internet</h3>
+<table><thead><tr><th>Path</th><th>Returns</th></tr></thead><tbody>
+<tr><td><code>/transportation.json</code></td><td>Airports with passenger counts, transit routes, rail stations, railroads and Amtrak stations.</td></tr>
+<tr><td><code>/traffic.json</code></td><td>Average daily vehicles on each road segment.</td></tr>
+<tr><td><code>/commute.json</code></td><td>How people get to work and how long it takes, by district, county and city.</td></tr>
+<tr><td><code>/bus_stops.json</code></td><td>Every bus stop, with its agency.</td></tr>
+<tr><td><code>/transit_schedules.json</code></td><td>Trips a day, first and last departure and usual wait for each route.</td></tr>
+<tr><td><code>/broadband.json</code></td><td>Homes and businesses by the internet speed and technology they can get, by district, county and city.</td></tr>
+</tbody></table>
+<h3>Boundaries (GeoJSON)</h3>
+<table><thead><tr><th>Path</th><th>Returns</th></tr></thead><tbody>
 <tr><td><code>/geo/legislative.json</code><br><code>/geo/congressional.json</code><br><code>/geo/counties.json</code></td><td>Boundaries as GeoJSON, ready for Leaflet, Mapbox, QGIS or ArcGIS. Each feature links to its record.</td></tr>
-</tbody>
-</table>
+<tr><td><code>/geo/utility_territories.json</code></td><td>Detailed electric utility service-area outlines (GeoJSON).</td></tr>
+<tr><td><code>/geo/groundwater_areas.json</code></td><td>Groundwater management areas.</td></tr>
+<tr><td><code>/geo/local_districts.json</code></td><td>County supervisor and city council districts.</td></tr>
+<tr><td><code>/geo/voting_precincts.json</code></td><td>Voting precincts in 10 counties.</td></tr>
+<tr><td><code>/geo/cities.json</code></td><td>City and town boundaries (GeoJSON).</td></tr>
+<tr><td><code>/geo/tribal_lands.json</code></td><td>Tribal land boundaries (GeoJSON).</td></tr>
+<tr><td><code>/geo/legislative_2012.json</code></td><td>2012-2022 legislative districts (GeoJSON).</td></tr>
+<tr><td><code>/geo/congressional_2012.json</code></td><td>2012-2022 congressional districts (GeoJSON).</td></tr>
+</tbody></table>
+<h3>Live conditions</h3>
+<p>The map reads these straight from their providers when someone opens it, so they aren't copied here. Each provider has its own API.</p>
+<ul>
+<li><b>Weather, air quality and UV forecast:</b> <a href="https://open-meteo.com/en/docs">Open-Meteo</a></li>
+<li><b>Weather alerts:</b> <a href="https://www.weather.gov/documentation/services-web-api">National Weather Service</a></li>
+<li><b>River stage and flood forecasts:</b> <a href="https://api.water.noaa.gov/nwps/v1/docs/">NOAA National Water Prediction Service</a></li>
+<li><b>Streamflow:</b> <a href="https://waterservices.usgs.gov/">USGS Water Services</a></li>
+<li><b>Reservoir storage and snowpack:</b> <a href="https://wcc.sc.egov.usda.gov/awdbRestApi/swagger-ui/index.html">USDA NRCS</a></li>
+<li><b>Earthquakes:</b> <a href="https://earthquake.usgs.gov/fdsnws/event/1/">USGS</a></li>
+<li><b>Active wildfires:</b> <a href="https://data-nifc.opendata.arcgis.com/">National Interagency Fire Center</a></li>
+<li><b>Zoning and parcels:</b> <a href="https://mochimunching.github.io/az-district-map/api/v1/zoning_sources.json">City and county map services</a></li>
+</ul>
 
 <h2>What's in a record</h2>
 <h3>Legislative or congressional district</h3>
@@ -83,10 +173,11 @@ print(county["name"], county["population_2020"], county["elections"]["gov26"])</
 <tr><td><code>elections</code></td><td>Seven statewide races (Governor, Attorney General and Secretary of State 2026; President and U.S. Senate 2024; Governor and U.S. Senate 2022), with votes and percentages. <code>own_race_2026</code> is the district's own 2026 race: State Senate for legislative districts, U.S. House for congressional districts.</td></tr>
 <tr><td><code>capitol_hearings</code> <span class="pill">legislative only</span></td><td>Upcoming committee hearings that include the district's legislators.</td></tr>
 <tr><td><code>local_government</code></td><td>The counties, cities and towns in the district, with their official websites.</td></tr>
+<tr><td><code>statistics_url</code></td><td>Link to every indicator for the district.</td></tr>
 <tr><td><code>economy</code></td><td>Major facilities in the district, plus taxpayer and employer lists for its counties and cities.</td></tr>
 </tbody></table>
 <h3>County</h3>
-<p>The same layout, with <code>county_seat</code>, <code>legislative_districts</code> and <code>congressional_districts</code> (each with the share of that district inside the county). Counties have no demographic breakdown or competitiveness index.</p>
+<p>The same layout, with <code>county_seat</code>, <code>legislative_districts</code> and <code>congressional_districts</code> (each with the share of that district inside the county). Race and ethnicity shares are in <code>population_estimate</code>. Counties have no competitiveness index.</p>
 
 <h3>Example: one election result</h3>
 <pre><code>"gov26": {
@@ -102,11 +193,19 @@ print(county["name"], county["population_2020"], county["elections"]["gov26"])</
 <li><b>Read-only.</b> The API serves files, so it can't take queries like "which district is this address in?" The boundary files can answer that in your own code, or ask the maintainer about a hosted version.</li>
 <li><b>Shares are by area, not population.</b> For example, "Phoenix: 18.5% in LD 11" means 18.5% of Phoenix's land area.</li>
 <li><b>Election totals:</b> county results add up exactly to the statewide totals. District results can come out slightly short (about 0.1% in 2024), because a few precincts in the official canvass don't list a district.</li>
+<li><b>Estimates:</b> some district and city figures are added up from census tracts, ZIP codes or precincts. Each indicator's <code>note</code> says so where it matters.</li>
 <li><b>Freshness:</b> <code>index.json</code> shows when the data was generated and when the legislator roster was retrieved. Paths under <code>/v1</code> won't be renamed. Breaking changes would get a new version path.</li>
 </ul>
 
 <h2>Sources</h2>
-<p class="note">Boundaries, population, demographics and competitiveness: Arizona Independent Redistricting Commission, Approved Official Maps (2022). County population: 2020 Census. Legislators: azleg.gov. Elections: OpenElections precinct results built from the counties' official canvasses. Economy: county and city Annual Comprehensive Financial Reports (FY2023–FY2025); each list links to its report. Cities and tribal lands: AZ State Land Dept. County boundaries: Natural Earth.</p>
+<p class="note">Boundaries, population, demographics and competitiveness: Arizona Independent Redistricting Commission, Approved Official Maps (2022). County population: 2020 Census. Legislators: azleg.gov. Elections: OpenElections precinct results built from the counties' official canvasses. Economy: county and city Annual Comprehensive Financial Reports (FY2023–FY2025); each list links to its report. Cities and tribal lands: AZ State Land Dept. County boundaries: Natural Earth. The statistics catalog names the source of every indicator.</p>
 </main>
+<script>
+fetch("v1/statistics/index.json").then(r => r.json()).then(c => {
+  const esc = s => String(s).replace(/[&<>"]/g, x => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[x]));
+  document.getElementById("cat").innerHTML = c.topics.map(t => `<h3>${esc(t)}</h3><div class="sc"><table><thead><tr><th>Id</th><th>Measure</th><th>Unit</th><th>Period</th></tr></thead><tbody>` +
+    c.indicators.filter(i => i.topic === t).map(i => `<tr><td><a href="v1/statistics/indicators/${esc(i.id)}.json"><code>${esc(i.id)}</code></a></td><td>${esc(i.label)}</td><td>${esc(i.unit)}</td><td>${esc(i.period)}</td></tr>`).join("") + "</tbody></table></div>").join("");
+}).catch(() => { document.getElementById("cat").innerHTML = '<p class="note">The catalog could not load. Open <a href="v1/statistics/index.json">statistics/index.json</a>.</p>'; });
+</script>
 </body>
 </html>

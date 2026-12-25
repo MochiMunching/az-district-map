@@ -396,9 +396,15 @@ body.sheet #panel{bottom:calc(56px + env(safe-area-inset-bottom))!important}body
 #tabbar button.hasdot{position:relative}#tabbar button.hasdot::after{content:"";position:absolute;top:5px;left:calc(50% + 7px);width:9px;height:9px;border-radius:50%;background:#dc2626;border:2px solid var(--bg)}
 .eql{margin:4px 0;padding-left:18px;font-size:13px}.eql li{margin:2px 0}
 .adn span.rsv{position:relative;display:block;width:38px;height:24px;border-radius:5px;border:1.5px solid #2266b3;background:var(--bg);padding:0;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.3)}.adn span.rsv i{position:absolute;left:0;right:0;bottom:0;border-radius:0}.adn span.rsv b{position:relative;display:block;text-align:center;font-size:11px;line-height:22px;color:var(--fg);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg)}
-.gch{margin:4px 0;min-height:16px}
+.gch{margin:4px 0;min-height:16px;min-width:222px}[data-rchart]{min-width:242px}
 .dmbar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:6px;max-width:520px}.dmbar i{display:block;height:100%}
 #layers .lsets{display:flex;flex-wrap:wrap;gap:5px 6px;align-items:center;margin:0 0 8px}#layers .lsc{font:inherit;font-size:12.5px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:inherit;cursor:pointer;min-height:28px}#layers .lsc:hover{border-color:var(--accent,#2266b3)}#layers .lsets .lnk{font-size:12.5px}
+#lkey{position:absolute;left:10px;z-index:799;width:240px;box-sizing:border-box;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;font-size:12.5px;box-shadow:0 2px 10px #0001}
+.lkh{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:6px;align-items:center;width:100%;padding:8px 10px;font-weight:700;position:sticky;top:0;background:var(--bg)}.lkh:focus-visible{outline:2px solid var(--acc2);outline-offset:-2px}.lkh span{font-weight:600;color:var(--mut)}.lkh i{margin-left:auto;font-style:normal}
+.lkr{padding:6px 10px;border-top:1px solid var(--line)}.lkn{display:flex;gap:6px;align-items:center}.lkn b{font-weight:600;flex:1}.lkn .lnk{padding:2px 4px;font-size:12px}.lkn .sw{flex:none}.lks{color:var(--mut)}#lkey .mleg{margin:2px 0 0}
+body.pop #lkey{opacity:0;pointer-events:none}body.printmap #lkey,body.printwalk #lkey{display:none!important}@media(min-width:601px){header .ctl>#mode{max-width:300px}}@media(max-width:600px){#lkey{width:190px;left:auto;right:8px;top:10px;bottom:auto!important;max-height:34vh!important}#dbBody>.seg button{font-size:13px;padding-left:9px;padding-right:9px}}
+.dbcols{display:grid;grid-template-columns:3fr 2fr;gap:14px}.dbcols fieldset{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0;min-width:0}.dbcols legend{font-weight:600;padding:0 4px}.dbcols input[type=search]{font:inherit;font-size:14px;width:100%;box-sizing:border-box;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit}
+.dbact{display:flex;gap:12px;margin:6px 0}.dblist{height:230px;overflow:auto}.dblist label{display:flex;gap:7px;align-items:flex-start;font-size:13.5px;padding:3px 0}.dbt{font-weight:600;font-size:12.5px;color:var(--mut);margin:8px 0 2px}@media(max-width:600px){.dbcols{grid-template-columns:1fr}.dblist{height:180px}}
 </style>
 </head>
 <body>
@@ -445,6 +451,7 @@ body.sheet #panel{bottom:calc(56px + env(safe-area-inset-bottom))!important}body
       <button data-tool="watersum">Water summary<small>reservoirs, snowpack, drought and rivers on one page</small></button>
       <button data-tool="placescheck">My places check<small>zoning, flood risk and new cases for saved places</small></button>
       <button data-tool="gloss">What does this mean?<small>plain-language explanations</small></button>
+      <button data-tool="databuild">Build a spreadsheet<small>choose places and statistics, then download</small></button>
       <button data-tool="table">Table view of the map<small>the map's colours as a readable list</small></button>
       <button data-tool="display">Display and accessibility<small>larger text, high contrast, less motion</small></button>
       <button data-tool="embed">Embed this view<small>code for another website</small></button>
@@ -586,7 +593,7 @@ function applyTheme(t) {
 $("themeBtn").onclick = () => { const t = isDark() ? "light" : "dark"; store("azmap-theme", t); applyTheme(t); };
 applyTheme(store("azmap-theme"));
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => applyTheme());
-const hideBtn = pr => `<div class="ptop">${pr ? `<button class="pbtn" id="noteBtn" title="A private note on this place, kept on this device">📝 ${typeof notes === "function" && notes()[noteKey()] ? "Note ✓" : "Note"}</button>` : ""}${pr ? `<button class="pbtn" id="cmpBtn" title="Compare this with another district or county"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3h5v10H2zM9 3h5v10H9z"/></svg>Compare</button>` : ""}${pr ? `<details class="pmenu"><summary class="pbtn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6V2h8v4M4 12H2.5V6.5h11V12H12M4 9.5h8V14H4z"/></svg>Print</summary><div><button data-print="summary">One-page summary<small>key facts, people and results</small></button><button data-print="recap">Election recap<small>every 2026 race, measure and turnout</small></button><button data-print="booklet">Booklet (save as PDF)<small>cover card, every tab and your note</small></button>${pr === 2 ? `<button data-print="full">Full profile<small>every tab, several pages</small></button>` : ""}<button data-csv="1">Download data (CSV)<small>every measure, as a spreadsheet</small></button><button data-csv="elec">Election results (CSV)<small>races, measures, turnout, registration</small></button></div></details>` : ""}<button class="pbtn" id="hidePanel" aria-label="Hide side panel">Hide panel<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3l5 5-5 5"/></svg></button></div>`;
+const hideBtn = pr => `<div class="ptop">${pr ? `<button class="pbtn" id="noteBtn" title="A private note on this place, kept on this device">📝 ${typeof notes === "function" && notes()[noteKey()] ? "Note ✓" : "Note"}</button>` : ""}${pr ? `<button class="pbtn" id="cmpBtn" title="Compare this with another district or county"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3h5v10H2zM9 3h5v10H9z"/></svg>Compare</button>` : ""}${pr ? `<details class="pmenu"><summary class="pbtn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6V2h8v4M4 12H2.5V6.5h11V12H12M4 9.5h8V14H4z"/></svg>Print</summary><div><button data-print="summary">One-page summary<small>key facts, people and results</small></button><button data-print="recap">Election recap<small>every 2026 race, measure and turnout</small></button><button data-print="booklet">Booklet (save as PDF)<small>cover card, every tab and your note</small></button>${pr === 2 ? `<button data-print="full">Full profile<small>every tab, several pages</small></button>` : ""}<button data-csv="1">Download data (CSV)<small>every measure, as a spreadsheet</small></button><button data-csv="stats">All statistics (CSV)<small>every indicator, with Arizona, units and sources</small></button><button data-csv="elec">Election results (CSV)<small>races, measures, turnout, registration</small></button></div></details>` : ""}<button class="pbtn" id="hidePanel" aria-label="Hide side panel">Hide panel<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3l5 5-5 5"/></svg></button></div>`;
 function setPanel(open) {
   document.querySelector("main").classList.toggle("collapsed", !open); store("azmap-panel", open ? "open" : "closed");
   setTimeout(() => { map.invalidateSize(); if (S.layers.ld) { lockView(); labelVis(); } }, 280);
@@ -808,7 +815,7 @@ async function load(name) {
     const [res, optRes] = await Promise.all([Promise.all(names.map(n => load(n).then(d => { tick(n); return d; }))), Promise.all(opt.map(n => load(n).catch(() => ({}))))]);
     names.forEach((n, i) => S.data[n] = res[i]); opt.forEach((n, i) => S.data[n] = optRes[i]);
     S.data.city_trends = {}; S.data.city_economy = { cities: {} }; S.data.news = {};   // placeholders until the deferred files arrive
-    setTimeout(() => Promise.all(["city_trends", "city_economy", "news"].map(n => load(n).then(d => { S.data[n] = d; }).catch(() => {}))).then(() => { if (S.sel || S.city) panel(); }), 300);   // optional: built monthly by scripts/housing.py
+    setTimeout(() => Promise.all(["city_trends", "city_economy", "news"].map(n => load(n).then(d => { S.data[n] = d; }).catch(() => {}))).then(() => { if (S.sel || S.city) panel(); if (S.rank) rankRender(); }), 300);   // optional: built monthly by scripts/housing.py
     for (const lv of LEVELS) S.data[lv].features.forEach(f => { f.properties.i = JSON.parse(f.properties.info); f.properties.el = (S.data.elections[lv] || {})[lv === "co" ? f.properties.name : f.properties.district] || {}; });
     // which county each major facility sits in
     for (const f of S.data.econ.facilities) f.co = S.data.co.features.find(c => { const g = c.geometry; return (g.type === "Polygon" ? [g.coordinates] : g.coordinates).some(p => inPoly(f.lon, f.lat, p)); })?.properties.district;
@@ -820,7 +827,7 @@ async function load(name) {
     if (PO.counties_vintage) CO_MODES.push("latino", "native", "white", "growth"); else if (PO.cities_vintage) CO_MODES.push("growth");
     $("status").remove(); build(); S.ready = true; setTimeout(() => { drawAnnots(); keyNavInit(); micInit(); setTimeout(digestCheck, 1500); followBadge(); checkReminders(); watchCheck(false).catch(() => {}); }, 0); need("calendar");
     if (!location.hash && !EMBED && store("azmap-home") !== "off" && !new URLSearchParams(location.search).get("focus")) setTimeout(() => { if (!location.hash) openHome(); }, 400);
-    { const q = new URLSearchParams(location.search); if (q.get("source") === "app" && !location.hash && store("azmap-last") && !/^#(reps|addr)~/.test(store("azmap-last"))) history.replaceState(null, "", store("azmap-last")); if (q.get("focus") === "search") setTimeout(() => $("q").focus(), 300); } const V = readView(); route(); applyView(V);
+    { const q = new URLSearchParams(location.search); if (q.get("source") === "app" && !location.hash && store("azmap-last") && !/^#(reps|addr)~/.test(store("azmap-last"))) history.replaceState(null, "", store("azmap-last")); if (q.get("focus") === "search") setTimeout(() => $("q").focus(), 300); } const V = readView(); layerKeyInit(); restoreLayers(V && V.l); route(); if (V && V.m && V.m.startsWith("s_")) await statCatalog().catch(() => {}); applyView(V); setTimeout(() => statCatalog().catch(() => {}), 4000);
   } catch (e) { $("status").textContent = "Couldn't load the map data (" + e.message + ")."; }
 })();
 
@@ -951,7 +958,7 @@ function tabLayers(k, same) {
 const CITYSW = [["water", "Water"], ["health", "Crashes"], ["transport", "Transportation"], ["heat", "Heat"], ["internet", "Internet"], ["energy", "Energy"], ["schools", "Schools"], ["env", "Wildfires"], ["zoning", "Zoning"]];
 function tabLyrMark() { document.querySelectorAll(".dtab.haslyr").forEach(t => { const ls = TABLAYERS[t.dataset.dtab]; t.classList.toggle("lyron", !!ls && ls.some(on)); });
   document.querySelectorAll("[data-tabl]").forEach(b => b.setAttribute("aria-pressed", TABLAYERS[b.dataset.tabl].some(on))); }
-function layerCount() { tabLyrMark(); groupCounts(); $("layersCnt").textContent = [...document.querySelectorAll("#layers label")].filter(l => l.style.display !== "none" && l.querySelector("input").checked).length + " on"; }
+function layerCount() { if (S.layerKey) S.layerKey(); tabLyrMark(); groupCounts(); $("layersCnt").textContent = [...document.querySelectorAll("#layers label")].filter(l => l.style.display !== "none" && l.querySelector("input").checked).length + " on"; }
 function applyLayers() {
   const co = S.level === "co"; // the county level draws its own county shapes, so the reference county lines step aside
   const want = { states: 1, stateLbl: on("labels"), [S.level]: 1, counties: on("counties") && !co, cities: on("cities"), tribal: on("tribal") };
@@ -1024,10 +1031,10 @@ function setLevel(lv, quiet) {
   $("otherName").textContent = lv === "ld" ? "Congressional lines" : "Legislative lines";
   $("coLines").style.display = lv === "co" ? "none" : "";
   // counties have no IRC index, deviation or race data: those colour modes are switched off at the county level
-  for (const o of $("mode").options) o.disabled = (lv === "co" && !CO_MODES.includes(o.value)) || (lv !== "co" && o.value === "growth") || (lv !== "ld" && o.value === "money");
+  for (const o of $("mode").options) o.disabled = statModeOff(o.value, lv) || (lv === "co" && !CO_MODES.includes(o.value) && !o.value.startsWith("s_")) || (lv !== "co" && o.value === "growth") || (lv !== "ld" && o.value === "money");
   if (lv !== "ld" && S.mode === "money") { S.mode = "district"; $("mode").value = "district"; }
   if (lv !== "co" && S.mode === "growth") { S.mode = "district"; $("mode").value = "district"; }
-  if (lv === "co" && !CO_MODES.includes(S.mode)) { S.mode = "district"; $("mode").value = "district"; }
+  if (statModeOff(S.mode, lv) || (lv === "co" && !CO_MODES.includes(S.mode) && !S.mode.startsWith("s_"))) { S.mode = "district"; $("mode").value = "district"; }
   if (S.sel && S.sel[0] !== lv) { S.sel = null; S.hi.clearLayers(); }
   if (!quiet) map.closePopup(); // a card from the other level would be stale
   if (!quiet && S.city) setTimeout(() => S.city && openCity(S.city, false), 0);   // redraw the city card for the new level
@@ -2102,7 +2109,7 @@ function printProfile(mode) {
   window.addEventListener("afterprint", done);
   setTimeout(() => window.print(), 60);
 }
-document.addEventListener("click", e => { const c = e.target.closest("[data-csv]"); if (c) { c.closest("details").open = false; c.dataset.csv === "elec" ? electionCSV() : profileCSV(); } });
+document.addEventListener("click", e => { const c = e.target.closest("[data-csv]"); if (c) { c.closest("details").open = false; c.dataset.csv === "elec" ? electionCSV() : c.dataset.csv === "stats" ? statProfileCSV() : profileCSV(); } });
 function electionCSV() {   // one spreadsheet of the election figures for the open district, county or city
   const want = ["turnout", "registration", "measures", "city_results", "precinct_results"].filter(n => !S.data[n]);
   if (want.length) { want.forEach(n => need(n)); toast("Preparing the file…"); Promise.all(want.map(n => lazy[n])).then(electionCSV); return; }
@@ -2202,7 +2209,7 @@ function cmpRender() {
     if (co) h += row("Sales tax outside cities", (D.taxes.sales.co[A.p.name] || {}).retail, (D.taxes.sales.co[Bd.p.name] || {}).retail, v => pctx(v), { bar: false, diffFmt: v => v.toFixed(2) + " pts", tiny: .1 }); }
   else if (!D.taxes) { need("taxes"); h += sec("Taxes") + `<tr><td colspan="5" class="mut">Loading taxes…</td></tr>`; }
   h += sec("Household energy and income");
-  if (A.hh || Bd.hh) h += row("Median household income", A.hh && A.hh.income, Bd.hh && Bd.hh.income, v => "$" + N(v)) + row("Yearly electricity bill (average)", A.hh && A.hh.elec, Bd.hh && Bd.hh.elec, v => "$" + N(v))
+  if (A.hh || Bd.hh) h += row("Average household income", A.hh && A.hh.income, Bd.hh && Bd.hh.income, v => "$" + N(v)) + row("Yearly electricity bill (average)", A.hh && A.hh.elec, Bd.hh && Bd.hh.elec, v => "$" + N(v))
     + row("Energy burden", A.hh && A.hh.burden, Bd.hh && Bd.hh.burden, v => v.toFixed(1) + "%", { note: "share of income spent on home energy", diffFmt: PP });
   if (A.mw != null) h += row("Power plant capacity", A.mw, Bd.mw, v => N(v) + " MW", { note: `${A.nPlants} · ${Bd.nPlants} plants` });
   if (!A.hh && A.mw == null) h += `<tr><td colspan="5" class="mut">Loading energy…</td></tr>`;
@@ -2584,7 +2591,7 @@ Object.assign(ES_EXACT, {
   "shift since 2024 (president → governor)": "cambio desde 2024 (presidente → gobernador)", "toward R": "hacia R", "toward D": "hacia D", "no change": "sin cambio", "grey: boundary changed": "gris: el límite cambió",
   "Yes": "Sí", "Democrat": "Demócrata", "Republican": "Republicano",
   "Congressional lines": "Límites congresionales", "Legislative lines": "Límites legislativos", "Major cities": "Ciudades principales", "Major facilities": "Instalaciones principales", "Labels": "Etiquetas", "Street basemap": "Mapa base de calles",
-  "Energy & water": "Energía y agua", "Weather": "Clima", "Air & smoke": "Aire y humo", "Water & drought": "Agua y sequía", "Hazards & safety": "Riesgos y seguridad", "Energy": "Energía", "Wildfire smoke": "Humo de incendios", "Drought this week": "Sequía esta semana", "Water summary": "Resumen del agua", "Groundwater areas": "Áreas de agua subterránea", "Electric utilities": "Empresas eléctricas", "private · public · co-op": "privadas · públicas · cooperativas", "Power plants": "Plantas de energía",
+  "Energy & water": "Energía y agua", "Weather": "Clima", "Air & smoke": "Aire y humo", "Water & drought": "Agua y sequía", "Hazards & safety": "Riesgos y seguridad", "Energy": "Energía", "Wildfire smoke": "Humo de incendios", "Drought this week": "Sequía esta semana", "Build a spreadsheet": "Crear una hoja de cálculo", "All statistics (CSV)": "Todas las estadísticas (CSV)", "Water summary": "Resumen del agua", "Groundwater areas": "Áreas de agua subterránea", "Electric utilities": "Empresas eléctricas", "private · public · co-op": "privadas · públicas · cooperativas", "Power plants": "Plantas de energía",
   "Natural gas": "Gas natural", "Coal": "Carbón", "Hydro": "Hidroeléctrica", "Wind": "Eólica", "Battery storage": "Baterías", "Large energy users": "Grandes consumidores de energía",
   "Safety & services": "Seguridad y servicios", "Active wildfires": "Incendios forestales activos", "live": "en vivo", "Schools": "Escuelas", "Fatal crashes": "Choques mortales",
   "Transportation": "Transporte", "Airports": "Aeropuertos", "sized by passengers": "tamaño según pasajeros", "Transit routes & rail stations": "Rutas de transporte y estaciones de tren", "All routes": "Todas las rutas",
@@ -3363,12 +3370,12 @@ function cityTax(name) {
   return h + collBlock(name, cp) + cityProp(name, cp) + txBlock("city", name, "city");
 }
 function cityVals(c, name) {   // every comparable figure for one city (null where the data isn't loaded)
-  const D = S.data; const pp = cityPop(c), T = D.city_trends && D.city_trends.cities[name], last = s => s && s.length ? s[s.length - 1][1] : null, ago = (s, k) => s && s.length > k ? s[s.length - 1 - k][1] : null;
+  const D = S.data; const pp = cityPop(c), T = ((D.city_trends || {}).cities || {})[name], last = s => s && s.length ? s[s.length - 1][1] : null, ago = (s, k) => s && s.length > k ? s[s.length - 1 - k][1] : null;
     const eco = (D.city_economy || {}).cities && D.city_economy.cities[name], hh = ((D.energy || {}).household || {}).cities && D.energy.household.cities[name], H = (D.housing || {}).cities && D.housing.cities[name];
     const bb = D.broadband && D.broadband.areas && D.broadband.areas.city[name], cm = cmStats(cmRec("city", name)), sh = D.safety_health, cr = sh && sh.crashes.cities[name], hl = sh && sh.health.cities[name];
     const fe = D.heat && D.heat.fema && D.heat.fema.city[name], f = c.f, inn = (la, lo) => featHas(f, la, lo), Tt = D.transport, F = D.traffic;
     return { cres: cityRes(name), pp, sq: c.sqmi, inc: c.p.inc, idx: c.idx, jobs: eco && eco.jobs, top: eco && eco.sectors[0], jobs5: T && T.jobs ? [last(T.jobs), ago(T.jobs, 60)] : null, unemp: T && last(T.unemployment),
-      hv: H && H.home_value && H.home_value.length ? H.home_value[H.home_value.length - 1][1] : null, rent: H && H.rent && H.rent.length ? H.rent[H.rent.length - 1][1] : null, permits: H && H.permits && H.permits.length ? H.permits[H.permits.length - 1][2] : null, pyr: H && H.permits && H.permits.length ? H.permits[H.permits.length - 1][0] : null, hh, bb: bb ? 100 * bb[0] / (bb[0] + bb[1] + bb[2]) : null, cm, cr, hl, fe,
+      hv: H && H.home_value && H.home_value.length ? H.home_value[H.home_value.length - 1][1] : null, rent: H && H.rent && H.rent.length ? H.rent[H.rent.length - 1][1] : null, permits: H && H.permits && H.permits.length ? H.permits[H.permits.length - 1][1] + H.permits[H.permits.length - 1][2] : null, pyr: H && H.permits && H.permits.length ? H.permits[H.permits.length - 1][0] : null, hh, bb: bb ? 100 * bb[0] / (bb[0] + bb[1] + bb[2]) : null, cm, cr, hl, fe,
       cool: D.heat && D.heat.cooling ? D.heat.cooling.filter(x => inn(x.lat, x.lon)).length : null,
       ap: Tt && Tt.airports ? Tt.airports.filter(x => (x.use === "Public use" || x.enp) && inn(x.lat, x.lon)) : null, rail: Tt && Tt.transit ? Tt.transit.stations.filter(x => inn(x.lat, x.lon)).length : null,
       tx: D.taxes ? txStats(txRec("city", name)) : null, st: D.taxes ? salesCity(name) : null,
@@ -3409,7 +3416,7 @@ function cmpRenderCity(box) {
     + txt("Largest industry", A.top ? `${esc(SHORTSEC[A.top.code])} ${Math.round(A.top.share)}%` : "–", B.top ? `${esc(SHORTSEC[B.top.code])} ${Math.round(B.top.share)}%` : "–")
     + row("Employed residents, change over 5 years", A.jobs5 && A.jobs5[1] ? 100 * (A.jobs5[0] - A.jobs5[1]) / A.jobs5[1] : null, B.jobs5 && B.jobs5[1] ? 100 * (B.jobs5[0] - B.jobs5[1]) / B.jobs5[1] : null, v => (v > 0 ? "+" : "") + v.toFixed(1) + "%", { bar: false, diffFmt: PP })
     + row("Unemployment rate (latest month)", A.unemp, B.unemp, P1, { bar: false, diffFmt: PP });
-  if (A.hh || B.hh) h += row("Median household income", A.hh && A.hh.income, B.hh && B.hh.income, v => "$" + N(v)) + row("Energy burden", A.hh && A.hh.burden, B.hh && B.hh.burden, v => v.toFixed(1) + "%", { note: "share of income spent on home energy", diffFmt: PP });
+  if (A.hh || B.hh) h += row("Average household income", A.hh && A.hh.income, B.hh && B.hh.income, v => "$" + N(v)) + row("Energy burden", A.hh && A.hh.burden, B.hh && B.hh.burden, v => v.toFixed(1) + "%", { note: "share of income spent on home energy", diffFmt: PP });
   if (D.taxes && D.taxes.state) { const az = txStats(D.taxes.state), $$ = v => "$" + N(v), t = x => x.tx || {};
     h += sec("Taxes") + row("Sales tax rate, total", A.st && A.st.total, B.st && B.st.total, v => pctx(v), { bar: false, diffFmt: v => v.toFixed(2) + " pts", note: "state + county + city" })
       + row("City sales tax rate", A.st && A.st.city, B.st && B.st.city, v => pctx(v), { bar: false, diffFmt: v => v.toFixed(2) + " pts" })
@@ -3435,7 +3442,7 @@ function cmpRenderCity(box) {
     <div class="cmp-heads">${head(ca, a, "a")}${head(cb, b, "b")}</div>
     <div class="cmp-scroll"><table class="cmp-t"><colgroup><col class="c1"><col><col><col class="c4"><col class="c5"></colgroup>
       <thead><tr><th></th><th scope="col"><span class="ca-dot"></span>${nmA}</th><th scope="col"><span class="cb-dot"></span>${nmB}</th><th scope="col" class="caz">Arizona</th><th scope="col" class="cdf">Difference</th></tr></thead><tbody>${h}</tbody></table>
-    <p class="note">City figures cover each city's incorporated limits: Census population estimates; Census LEHD jobs; BLS employment and unemployment; Zillow home values and rents; Census building permits; Census ACS commuting and household income; Arizona state broadband map; ADOT/FARS fatal crashes; CDC PLACES; FEMA National Risk Index; FAA, BTS and ADOT transportation data.</p></div></div>`;
+    <p class="note">City figures cover each city's incorporated limits: Census population estimates; Census LEHD jobs; BLS employment and unemployment; Zillow home values and rents; Census building permits; Census ACS commuting; DOE LEAD household income and energy costs; Arizona state broadband map; ADOT/FARS fatal crashes; CDC PLACES; FEMA National Risk Index; FAA, BTS and ADOT transportation data.</p></div></div>`;
   $("cmpA").onchange = e => openCompare("city", e.target.value, e.target.value === b ? a : b);
   $("cmpB").onchange = e => openCompare("city", e.target.value === a ? b : a, e.target.value);
   $("cmpSwap").onclick = () => openCompare("city", b, a);
@@ -3451,7 +3458,7 @@ const RANK = [
     ["sqmi", "Area, square miles", v => fmt(Math.round(v)), x => x.sq], ["density", "People per square mile", v => fmt(Math.round(v)), x => x.sq ? x.pp.pop / x.sq : null]]],
   ["Economy", [["jobs", "Jobs located in the city", v => fmt(v), x => x.jobs], ["jobspr", "Jobs per resident", v => v.toFixed(2), x => x.jobs ? x.jobs / x.pp.pop : null],
     ["jobs5", "Employed residents, 5-year change", v => (v > 0 ? "+" : "") + v.toFixed(1) + "%", x => x.jobs5 && x.jobs5[1] ? 100 * (x.jobs5[0] - x.jobs5[1]) / x.jobs5[1] : null],
-    ["unemp", "Unemployment rate", v => v.toFixed(1) + "%", x => x.unemp], ["income", "Median household income", v => "$" + fmt(Math.round(v)), x => x.hh && x.hh.income],
+    ["unemp", "Unemployment rate", v => v.toFixed(1) + "%", x => x.unemp], ["income", "Average household income", v => "$" + fmt(Math.round(v)), x => x.hh && x.hh.income],
     ["burden", "Energy burden (share of income)", v => v.toFixed(1) + "%", x => x.hh && x.hh.burden]]],
   ["Housing", [["hv", "Typical home value", v => "$" + fmt(Math.round(v)), x => x.hv], ["rent", "Typical rent", v => "$" + fmt(Math.round(v)), x => x.rent],
     ["permits", "New homes permitted, latest year", v => fmt(v), x => x.permits], ["permitspk", "New homes per 1,000 residents", v => v.toFixed(1), x => x.permits != null ? 1000 * x.permits / x.pp.pop : null]]],
@@ -3492,6 +3499,7 @@ const RANK = [
 const RANKF = Object.fromEntries(RANK.flatMap(([g, ms]) => ms.map(m => [m[0], { g, k: m[0], f: m[2], get: m[3], label: m[1] }])));
 const RLV = { cities: "Cities and towns", ld: "Legislative districts", cd: "Congressional districts", co: "Counties" };
 function openRank(metric, lvl) {
+  if (!S.statCat) { const w = /^s_/.test(metric || ""); statCatalog().then(() => { if (w) openRank(metric, lvl); else if (S.rank) rankRender(); }).catch(() => { if (w) openRank("pop", lvl); }); if (w) return; }
   S.rank = { k: metric && RANKF[metric] ? metric : (S.rank && S.rank.k) || "pop", dir: -1, q: "", lv: RLV[lvl] ? lvl : (S.rank && S.rank.lv) || "cities" };
   if (S.cmp) { S.cmp = null; const c = $("cmp"); if (c) c.hidden = true; }
   for (const n of ["housing", "broadband", "safety_health", "energy", "heat", "commute", "taxes", "turnout", "registration", "measures", "city_results"]) need(n);
@@ -3511,17 +3519,20 @@ function rankRender() {
   const box = $("rank"); if (!box || !S.rank) return;
   const HM = (S.data.safety_health && S.data.safety_health.health.measures) || {};
   const lvl = S.rank.lv, isC = lvl === "cities";
-  const safe = (fn, x) => { try { const v = fn(x); return v == null || Number.isNaN(v) ? null : v; } catch (e) { return null; } };
+  const safe = (fn, x, r) => { try { const v = fn(x, r); return v == null || Number.isNaN(v) ? null : v; } catch (e) { return null; } };
   const base = isC ? S.data.cities.features.map(f => f.properties.name).map(n => { const c = cityData(n); return { n, id: n, x: cityVals(c, n), co: c.idx.co.map(y => y.name).join(", ") }; })
     : S.data[lvl].features.map(f => f.properties).map(p => ({ n: lvl === "co" ? p.name + " County" : dname(lvl, p), id: p.district, x: distVals(lvl, p), co: lvl === "co" ? (p.i.seat ? "seat: " + p.i.seat : "") : p.i.counties.map(c => c.name).join(", ") }));
-  const avail = new Set(Object.keys(RANKF).filter(k => base.some(r => safe(RANKF[k].get, r.x) != null)));
+  const avail = new Set(Object.keys(RANKF).filter(k => RANKF[k].st ? statHas(RANKF[k].st, lvl) : base.some(r => safe(RANKF[k].get, r.x) != null)));
+  { const st = RANKF[S.rank.k].st; if (st && !S.stat[st.id]) statLoad(st.id).then(() => { if (S.rank) rankRender(); }).catch(() => toast(T2("That statistic couldn't load.", "No se pudo cargar esa estadística."))); }
+  if (RANKF[S.rank.k].st && !avail.has(S.rank.k)) S.rank.k = "pop";
   if (!avail.has(S.rank.k) && avail.size && !["housing", "broadband", "safety_health", "energy", "heat", "commute", "taxes"].some(n => !S.data[n])) S.rank.k = avail.has("pop") ? "pop" : [...avail][0];
-  const rows = base.map(r => ({ ...r, v: safe(RANKF[S.rank.k].get, r.x) }));
+  const rows = base.map(r => ({ ...r, v: safe(RANKF[S.rank.k].get, r.x, r) }));
   const M = RANKF[S.rank.k], label = M.label || (HM[M.k.slice(2)] || {}).label || M.k, unitN = isC ? "cities and towns" : RLV[lvl].toLowerCase();
   const have = rows.filter(r => r.v != null).sort((a, b) => (b.v - a.v) * -S.rank.dir), none = rows.filter(r => r.v == null);
   const q = S.rank.q.trim().toLowerCase(), mx = Math.max(...have.map(r => Math.abs(r.v)), 1), vals = have.map(r => r.v).sort((a, b) => a - b), med = vals.length ? vals[vals.length >> 1] : null;
   const loading = ["housing", "broadband", "safety_health", "energy", "heat", "commute", "taxes", "transport", "traffic"].some(n => !S.data[n]);
-  const opt = RANK.map(([g, ms]) => { const mm = ms.filter(m => avail.has(m[0]) || m[0] === S.rank.k); return mm.length ? `<optgroup label="${esc(g)}">${mm.map(m => `<option value="${m[0]}"${m[0] === S.rank.k ? " selected" : ""}>${esc(m[1] || (HM[m[0].slice(2)] || {}).label || m[0])}</option>`).join("")}</optgroup>` : ""; }).join("");
+  const opt = RANK.map(([g, ms]) => { const mm = ms.filter(m => avail.has(m[0]) || m[0] === S.rank.k); return mm.length ? `<optgroup label="${esc(g)}">${mm.map(m => `<option value="${m[0]}"${m[0] === S.rank.k ? " selected" : ""}>${esc(m[1] || (HM[m[0].slice(2)] || {}).label || m[0])}</option>`).join("")}</optgroup>` : ""; }).join("")
+    + (S.statCat ? S.statCat.topics.map(t => { const mm = S.statCat.indicators.filter(x => x.topic === t && RANKF["s_" + x.id] && avail.has("s_" + x.id)); return mm.length ? `<optgroup label="${esc(T2("More: ", "Más: ") + t)}">${mm.map(x => `<option value="s_${x.id}"${"s_" + x.id === S.rank.k ? " selected" : ""}>${esc(x.label)}</option>`).join("")}</optgroup>` : ""; }).join("") : "");
   box.innerHTML = `<div class="cmp-card"><div class="cmp-top"><h2 id="rankTitle">Rank ${esc(unitN)}</h2>
       <div class="cmp-pick"><label>By <select id="rankM" aria-label="Measure">${opt}</select></label><button class="pbtn" id="rankDir" title="Reverse the order">${S.rank.dir < 0 ? "Highest first ↓" : "Lowest first ↑"}</button>
       <input id="rankQ" type="search" placeholder="${isC ? "Find a city" : "Find"}" value="${esc(S.rank.q)}" aria-label="Find" style="font:inherit;font-size:14px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0;flex:1 1 140px">
@@ -3531,7 +3542,7 @@ function rankRender() {
       <table class="rank-t"><thead><tr><th>#</th><th>${isC ? "City or town" : lvl === "co" ? "County" : "District"}</th><th>${esc(label)}</th><th class="rk-co">${isC || lvl !== "co" ? "County" : ""}</th><th></th></tr></thead><tbody>
       ${have.map((r, i) => ({ r, i })).filter(({ r }) => !q || r.n.toLowerCase().includes(q)).map(({ r, i }) => `<tr data-rid="${esc(String(r.id))}"><td class="rk-n">${i + 1}</td><td><b>${esc(r.n)}</b></td><td><span class="rk-v">${esc(M.f(r.v))}</span><span class="cbar"><i class="sa" style="width:${Math.max(1, 100 * Math.abs(r.v) / mx).toFixed(1)}%"></i></span></td><td class="rk-co mut">${esc(r.co)}</td><td><button class="lnk" data-rcmp="${esc(String(r.id))}" title="Compare with ${esc(have[0].n)}">⇄</button></td></tr>`).join("")}
       </tbody></table>${none.length ? `<p class="meta" style="margin:8px 0 0">No data: ${none.map(r => esc(r.n)).join(", ")}.</p>` : ""}
-      <p class="note">${isC ? "Each figure covers the city's incorporated limits. Sources are the same as each city profile: Census, BLS, Zillow, ACS, Arizona state broadband map, ADOT/FARS, CDC PLACES, FEMA, ADHS and MAG, FAA, BTS, ADOT, IRS, ADOR and NAU." : "Same sources as each profile; district figures are added up from census tracts, blocks or ZIP codes as each profile explains. Population is the 2020 Census."}</p></div></div>`;
+      <p class="note">${M.st ? esc(`${M.st.label}: ${M.st.source}, ${statPeriod(M.st, lvl)}.${M.st.note ? " " + statNote(M.st) : ""}`) : isC ? "Each figure covers the city's incorporated limits. Sources are the same as each city profile: Census, BLS, Zillow, ACS, Arizona state broadband map, ADOT/FARS, CDC PLACES, FEMA, ADHS and MAG, FAA, BTS, ADOT, IRS, ADOR and NAU." : "Same sources as each profile; district figures are added up from census tracts, blocks or ZIP codes as each profile explains. Population is the 2020 Census."}</p></div></div>`;
   $("rankM").onchange = e => { S.rank.k = e.target.value; rankRender(); };
   if ($("rankSum")) $("rankSum").onclick = () => { const txt = rankSummary(have, M, label, unitN, rows.length, med);
     const u = location.href.split("#")[0] + "#rank-" + lvl + "~" + S.rank.k;
@@ -6171,8 +6182,9 @@ async function openPctTable() {
 }
 
 // ---------- what's new in the app, on the Home page until dismissed ----------
-const WN_VER = "r30";
+const WN_VER = "r32";
 const WHATS_NEW = () => [
+  [T2("Color the map or rank places by more than 100 statistics; build and download your own spreadsheet; an on-map key for the layers that are on; layers stay on between visits; and links that share a set of layers", "Coloree el mapa u ordene lugares con más de 100 estadísticas; cree su propia hoja de cálculo; leyenda de capas en el mapa; las capas se recuerdan entre visitas; y enlaces para compartir capas"), "databuild"],
   [T2("Quick layer sets (Water, Air, Storms, Hazards, or save your own) and an All off button; smoke and nearby flooding rivers in My places check; a smoke note on district profiles; and a week-by-week drought trend", "Grupos rápidos de capas (Agua, Aire, Tormentas, Riesgos o el suyo) y botón Apagar todas; humo y ríos crecidos en Mis lugares; aviso de humo en perfiles; y tendencia semanal de sequía"), ""],
   [T2("Map layers reorganized into Weather, Air & smoke, and Water & drought; a wildfire smoke layer; how much of each district is in drought; river forecast charts at flooding gauges; moon phase; and a printable Arizona water summary", "Capas reorganizadas en Clima, Aire y humo, y Agua y sequía; capa de humo; sequía por distrito; pronóstico de ríos; fase lunar; y un resumen del agua para imprimir"), "watersum"],
   [T2("Reservoir levels and drought map layers, river gauges near flood stage, a 30-day flow chart on each gauge, snowpack by river basin, a past-year earthquake list, sunrise and sunset at your places, and a choice of which alerts light the My places dot", "Capas de embalses y sequía, medidores cerca de inundación, gráfica de 30 días por medidor, nieve por cuenca, lista de sismos del año, salida y puesta del sol en sus lugares y qué avisos encienden el punto de Mis lugares"), "whatsnew"],
@@ -7702,7 +7714,8 @@ async function resSync() {
   if (!on("reservoirs")) return; if (!map.getPane("rsp")) map.createPane("rsp").style.zIndex = 643;
   const col = p => p < 25 ? "#b45309" : p < 50 ? "#f2a600" : p < 75 ? "#8fc0ea" : "#2266b3";
   S.layers.reservoirs = L.layerGroup(L0.map(s => L.marker([s.latitude, s.longitude], { pane: "rsp", keyboard: false, icon: L.divIcon({ className: "adn", html: `<span class="rsv"><i style="height:${Math.min(100, s.pc)}%;background:${col(s.pc)}"></i><b>${s.pc}%</b></span>`, iconSize: [40, 28], iconAnchor: [20, 14] }) })
-    .bindTooltip(`<b>${esc(s.name)}</b><br>${fmt(Math.round(s.v.value))} ${T2("of", "de")} ${fmt(Math.round(s.reservoirMetadata.capacity))} ${T2("acre-feet", "acres-pie")} (${s.pc}% ${T2("full", "lleno")})${s.v.median ? `<br>${T2("Typical for this date", "Típico para esta fecha")}: ${Math.round(100 * s.v.median / s.reservoirMetadata.capacity)}%` : ""}<br><span style="opacity:.8">${esc(s.v.date)}</span>`, { direction: "top" }))).addTo(map);
+    .bindTooltip(`<b>${esc(s.name)}</b><br>${fmt(Math.round(s.v.value))} ${T2("of", "de")} ${fmt(Math.round(s.reservoirMetadata.capacity))} ${T2("acre-feet", "acres-pie")} (${s.pc}% ${T2("full", "lleno")})${s.v.median ? `<br>${T2("Typical for this date", "Típico para esta fecha")}: ${Math.round(100 * s.v.median / s.reservoirMetadata.capacity)}%` : ""}<br><span style="opacity:.8">${esc(s.v.date)}</span>`, { direction: "top" })
+    .bindPopup(`<b>${esc(s.name)}</b><br>${s.pc}% ${T2("full", "lleno")}<div data-rschart="${esc(s.stationTriplet)}" data-cap="${s.reservoirMetadata.capacity}" class="gch meta">${T2("Loading 30 days…", "Cargando 30 días…")}</div>`))).addTo(map);
   const lg = $("rsLeg"); if (lg) lg.innerHTML = [["#b45309", "<25%"], ["#f2a600", "25–49%"], ["#8fc0ea", "50–74%"], ["#2266b3", "75%+"]].map(([c, l]) => `<span><i style="background:${c}"></i>${l}</span>`).join("") + `<span class="mut" style="display:block">${T2("Water stored as a share of capacity (NRCS, Bureau of Reclamation reports). Not every Arizona reservoir reports here.", "Agua almacenada como porcentaje de la capacidad (NRCS). No todos los embalses reportan aquí.")}</span>`;
   S.rsT = Date.now(); st(T2(`${L0.length} reservoirs · NRCS`, `${L0.length} embalses · NRCS`));
 }
@@ -7832,8 +7845,10 @@ function layerSetsInit() {
   const draw = () => { let mine = null; try { mine = JSON.parse(store("azmap-lset") || "null"); } catch (e) {}
     wrap.innerHTML = `<span class="meta">${T2("Quick sets", "Grupos rápidos")}:</span>` + LSETS().map(([k, n]) => `<button type="button" class="lsc" data-ls="${k}">${esc(n)}</button>`).join("")
       + (mine && mine.length ? `<button type="button" class="lsc" data-ls="mine" title="${esc(mine.join(", "))}">★ ${T2("My set", "Mi grupo")}</button>` : "")
-      + `<button type="button" class="lnk" data-ls="save">${T2(mine && mine.length ? "Save current as My set" : "Save current as a set", "Guardar las actuales")}</button><button type="button" class="lnk" data-ls="off">${T2("All off", "Apagar todas")}</button>`;
+      + `<button type="button" class="lnk" data-ls="save">${T2(mine && mine.length ? "Save current as My set" : "Save current as a set", "Guardar las actuales")}</button><button type="button" class="lnk" data-ls="off">${T2("All off", "Apagar todas")}</button><button type="button" class="lnk" data-ls="link">${T2("Copy link to these layers", "Copiar enlace")}</button><button type="button" class="lnk" data-ls="mem" aria-pressed="${lmemOn()}">${lmemOn() ? "☑" : "☐"} ${T2("Remember my layers", "Recordar mis capas")}</button>`;
     wrap.querySelectorAll("button").forEach(b => b.onclick = e => { e.stopPropagation(); const k = b.dataset.ls;
+      if (k === "link") { copyTxt(location.origin + location.pathname + "#?l=" + (curLayers().join(",") || "-"), T2("Link copied: it opens the map with these layers on", "Enlace copiado con estas capas")); return; }
+      if (k === "mem") { const v = !lmemOn(); store("azmap-lmem", v ? "1" : "0"); if (!v) store("azmap-llast", "null"); saveLayers(); draw(); wrap.querySelector('[data-ls="mem"]').focus(); toast(v ? T2("Your layers will be on next time", "Sus capas seguirán activas la próxima vez") : T2("The map will start with its usual layers", "El mapa iniciará con las capas de siempre")); return; }
       if (k === "off") { setLayers([]); toast(T2("Map layers turned off (boundaries kept)", "Capas apagadas (límites conservados)")); return; }
       if (k === "save") { const cur = [...document.querySelectorAll("#layers input[data-l]:checked")].map(i => i.dataset.l).filter(l => !LSKEEP.has(l)); if (!cur.length) { toast(T2("Turn on some layers first", "Active algunas capas primero")); return; } store("azmap-lset", JSON.stringify(cur)); toast(T2(`Saved ${cur.length} layer${cur.length === 1 ? "" : "s"} as My set`, `${cur.length} capas guardadas`)); draw(); return; }
       if (k === "mine") { try { setLayers(JSON.parse(store("azmap-lset") || "[]")); } catch (e) {} return; }
@@ -7874,6 +7889,155 @@ async function droughtTrendHTML(o) {
   return `<svg viewBox="0 0 ${Wd} ${Hh + 14}" width="${Math.min(520, Wd * 1.4)}" role="img" aria-label="${esc(T2(`Share of the district in drought (moderate or worse), last ${W.length} weeks: ${V.join("%, ")}%`, `Porcentaje del distrito en sequía, últimas ${W.length} semanas: ${V.join("%, ")}%`))}" style="display:block;margin-top:6px">${V.map((v, k) => `<rect x="${k * (bw + gap)}" y="${Hh - Math.max(1, v / 100 * Hh)}" width="${bw}" height="${Math.max(1, v / 100 * Hh)}" rx="3" fill="${v ? "#ffaa00" : "var(--line)"}"><title>${esc(d(W[k].date))}: ${v}%</title></rect>`).join("")}<text x="0" y="${Hh + 12}" font-size="9" fill="currentColor" opacity=".6">${esc(d(W[0].date))}</text><text x="${Wd - gap}" y="${Hh + 12}" font-size="9" text-anchor="end" fill="currentColor" opacity=".6">${esc(d(W[W.length - 1].date))}</text></svg><p class="meta" style="margin:0">${T2(`Share in moderate drought or worse, week by week (now ${V[V.length - 1]}%).`, `Porcentaje en sequía moderada o peor, semana a semana (ahora ${V[V.length - 1]}%).`)}</p>`;
 }
 
+// ====================== Round 32: every statistic in rankings and map colours, spreadsheet builder, layer memory and legend ======================
+
+// ---------- the statistics catalog and files (api/v1/statistics, built by scripts/api_stats.py) ----------
+const STLV = { ld: "legislative", cd: "congressional", co: "counties", cities: "cities", city: "cities" };
+// indicators the map already offers under its own name, so each appears once
+const STRANK = new Set("population_latest population_growth_pct area_sq_mi people_per_sq_mi jobs unemployment_rate household_income_average energy_burden_pct home_value rent new_homes_permitted new_homes_per_1000 commute_minutes transit_pct work_from_home_pct commute_45_plus_pct shift_2024_2026 registered_republican_pct registered_democrat_pct registered_other_pct registration_edge registration_edge_change turnout_2026 turnout_2024 property_tax_rate sales_tax_rate city_sales_tax_rate income_per_tax_return federal_tax_per_return federal_tax_rate_pct eitc_pct returns_200k_pct broadband_served_pct health_uninsured_pct health_obesity_pct health_diabetes_pct health_depression_pct health_food_insecurity_pct health_routine_checkup_pct health_no_reliable_transportation_pct pedestrian_fatal_crashes heat_wave_risk heat_waves_per_year cooling_sites rail_stations airline_passengers".split(" "));
+const STMODE = new Set("margin_gov26 margin_pres24 margin_gov22 shift_2024_2026 registration_edge turnout_2026 people_per_sq_mi population_growth_pct pct_latino pct_white pct_native commute_minutes income_per_tax_return federal_tax_rate_pct eitc_pct heat_wave_risk campaign_money_raised".split(" "));
+S.stat = {};   // indicator id -> its file, once loaded
+let statCatP = null;
+function statCatalog() {
+  if (!statCatP) statCatP = fetch("api/v1/statistics/index.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(c => { S.statCat = c; statRegister(c); return c; }).catch(e => { statCatP = null; throw e; });
+  return statCatP;
+}
+const statP = {};
+function statLoad(id) { return statP[id] || (statP[id] = fetch(`api/v1/statistics/indicators/${id}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => S.stat[id] = d).catch(e => { delete statP[id]; throw e; })); }
+function statFmt(unit, v) {
+  if (v == null) return "–";
+  const n = (d = 1) => Math.abs(v).toLocaleString("en-US", { maximumFractionDigits: d }), s = v < 0 ? "−" : "";
+  if (unit === "percentage points") return (v > 0 ? "+" : s) + n() + " pts";
+  if (unit.startsWith("percent")) return s + n(Math.abs(v) < 20 ? 2 : 1) + "%";
+  if (unit.startsWith("dollars")) return s + "$" + n(unit === "dollars" ? 0 : 2);
+  return s + n(1);
+}
+function statPeriod(x, lv) {   // the date for this level: some places come from a different release than the catalog's usual one
+  const o = Object.values(((S.stat[x.id] || {}).other_periods || {})[STLV[lv]] || {}); if (o.length && o.length === (x.places_with_data[STLV[lv]] || 0) && new Set(o).size === 1) return o[0];
+  return x.period.split(" (")[0]; }
+const statNote = x => (x.note || "").replace(/\bNull where/, "Blank where");
+const statSkip = id => /^prop_/.test(id);   // ballot measures have their own entries everywhere
+const statHas = (x, lv) => (x.places_with_data[STLV[lv]] || 0) > 0;
+function statRegister(c) {   // add the rest of the catalog to the ranking measures and the map's colour list
+  for (const x of c.indicators) { if (statSkip(x.id)) continue; const k = "s_" + x.id;
+    if (!STRANK.has(x.id)) RANKF[k] = { g: "More: " + x.topic, k, st: x, label: x.label, f: v => statFmt(x.unit, v), get: (_, r) => { const d = S.stat[x.id]; if (!d || !r) return null; return (d[STLV[S.rank.lv]] || {})[S.rank.lv === "co" ? r.n.replace(/ County$/, "") : r.id] ?? null; } };
+    if (!STMODE.has(x.id) && ["ld", "cd", "co"].some(l => statHas(x, l))) MODES[k] = statMode(x); }
+  const sel = $("mode");
+  for (const t of c.topics) { const ms = c.indicators.filter(x => x.topic === t && MODES["s_" + x.id]); if (!ms.length) continue;
+    const g = document.createElement("optgroup"); g.label = T2("More: ", "Más: ") + t; g.innerHTML = ms.map(x => `<option value="s_${x.id}">${esc(x.label)}</option>`).join(""); sel.append(g); }
+  statModeOptions();
+}
+const statModeOff = (v, lv) => { const m = MODES[v]; return !!(m && m.st) && !statHas(m.st, lv); };
+function statModeOptions() { for (const o of $("mode").options) if (o.value.startsWith("s_")) o.disabled = statModeOff(o.value, S.level); }
+function statMode(x) {
+  const get = p => { const d = S.stat[x.id]; if (!d) return undefined; return (d[STLV[S.level]] || {})[S.level === "co" ? p.name : p.district] ?? null; };
+  const ask = () => { if (!statP[x.id]) statLoad(x.id).then(() => { if (S.mode === "s_" + x.id) { restyle(); panel(); } }).catch(() => toast(T2("That statistic couldn't load. Check the connection and try again.", "No se pudo cargar esa estadística."))); };
+  const scale = () => { const d = S.stat[x.id], vs = d ? Object.values(d[STLV[S.level]] || {}).filter(v => v != null).sort((a, b) => a - b) : []; if (!vs.length) return null;
+    const signed = vs[0] < 0 && vs[vs.length - 1] > 0 || x.unit === "percentage points", q = f => vs[Math.round(f * (vs.length - 1))];
+    if (signed) { const m = Math.max(Math.abs(q(.05)), Math.abs(q(.95))) || 1; return { signed, lo: -m, hi: m }; }
+    return { lo: vs[0], hi: q(.95) > vs[0] ? q(.95) : vs[vs.length - 1] || 1, top: vs[vs.length - 1] }; };   // the top 5% share the darkest colour, so one outlier doesn't wash out the rest
+  const ends3 = /^margin_/.test(x.id) ? ["#e58a80", "#7fa9d6"] : /^registration_edge/.test(x.id) ? ["#7fa9d6", "#e58a80"] : ["#a99bd0", "#efb47a"];
+  const when = () => statPeriod(x, S.level);
+  return { st: x, get label() { const w = when(); return x.label.includes(w) ? x.label : `${x.label} (${w})`; },
+    color: p => { const v = get(p); if (v === undefined) { ask(); return "#d9d9d9"; } if (v == null) return "#d9d9d9"; const s = scale(), t = clamp((v - s.lo) / ((s.hi - s.lo) || 1)); return s.signed ? div(t, ...ends3) : seq(t); },
+    get ramp() { const s = scale(); return s && s.signed ? [ends3[0], "#f7f7f7", ends3[1]] : [seq(0), seq(.5), seq(1)]; },
+    get ends() { const s = scale(); if (!s) return ["", T2("loading…", "cargando…"), ""]; const f = v => statFmt(x.unit, x.unit.startsWith("percent") || Math.abs(v) < 20 ? Math.round(v * 10) / 10 : Math.round(v)); return s.signed ? [f(s.lo), "0", f(s.hi)] : [f(s.lo), f((s.lo + s.hi) / 2), f(s.hi) + (s.top > s.hi ? "+" : "")]; },
+    val: p => { const v = get(p); return v === undefined ? T2("loading…", "cargando…") : v == null ? T2("no figure published", "sin dato publicado") : statFmt(x.unit, v) + (/percent|dollars/.test(x.unit) ? "" : " " + x.unit.replace(/^score, 0-100$/, T2("of 100", "de 100"))); }, key: p => get(p) ?? -1e12 };
+}
+$("mode").addEventListener("pointerdown", () => statCatalog().catch(() => {})); $("mode").addEventListener("focus", () => statCatalog().catch(() => {}));
+
+// ---------- every statistic for the open profile, as a spreadsheet ----------
+const statSlug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+async function statProfileCSV() {
+  const lv = S.city ? "city" : S.sel && S.sel[0], key = S.city || (S.sel && (lv === "co" ? feat("co", S.sel[1]).properties.name : S.sel[1])); if (!lv) return;
+  try {
+    const get = u => fetch("api/v1/statistics/" + u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const [c, d, az] = await Promise.all([statCatalog(), get(`${STLV[lv]}/${statSlug(key)}.json`), get("arizona.json")]);
+    const rows = c.indicators.filter(x => d.statistics[x.id]).map(x => { const v = d.statistics[x.id], a = az.statistics[x.id]; return [x.topic, x.label, v.value, a ? a.value : "", x.unit, v.period, x.source, statNote(x)]; });
+    csvDownload([["Topic", "Statistic", d.name, "Arizona", "Unit", "Period", "Source", "Note"], ...rows], `${statSlug(d.name)}-statistics.csv`); toast(T2(`${rows.length} statistics downloaded`, `${rows.length} estadísticas descargadas`));
+  } catch (e) { toast(T2("The statistics couldn't load. Check the connection and try again.", "No se pudieron cargar las estadísticas.")); }
+}
+
+// ---------- spreadsheet builder: choose places and statistics, preview, download ----------
+async function openBuilder() {
+  const box = dlg("databuild", dtop(T2("Build a spreadsheet", "Crear una hoja de cálculo"), `<button class="pbtn" id="dbGo" type="button" disabled>${T2("Download CSV", "Descargar CSV")}</button>`) + `<div class="cmp-scroll" id="dbBody"><p class="meta">${T2("Loading the list of statistics…", "Cargando la lista de estadísticas…")}</p></div>`, 860);
+  let c; try { c = await statCatalog(); } catch (e) { $("dbBody").innerHTML = `<p class="meta">${T2("The list couldn't load. Close this and try again.", "No se pudo cargar la lista. Cierre e intente de nuevo.")}</p>`; return; }
+  const B = S.dbuild || (S.dbuild = { lv: S.level, ids: new Set(["population_2020", "margin_gov26"]), pl: {} });
+  const names = lv => lv === "city" ? S.data.cities.features.map(f => f.properties.name).sort() : lv === "co" ? S.data.co.features.map(f => f.properties.name).sort() : S.data[lv].features.map(f => String(f.properties.district)).sort((a, b) => a - b);
+  const nm = (lv, k) => lv === "ld" ? "LD " + k : lv === "cd" ? "CD " + k : lv === "co" ? k + " County" : k, places = () => B.pl[B.lv] || (B.pl[B.lv] = new Set(names(B.lv)));
+  const picked = () => c.indicators.filter(x => B.ids.has(x.id) && statHas(x, B.lv));
+  $("dbBody").innerHTML = `<div class="seg" role="group" aria-label="${T2("Kind of place", "Tipo de lugar")}" style="margin:8px 0">${[["ld", T2("Legislative", "Legislativos")], ["cd", T2("Congressional", "Congreso")], ["co", T2("Counties", "Condados")], ["city", T2("Cities", "Ciudades")]].map(([k, l]) => `<button type="button" data-dblv="${k}">${l}</button>`).join("")}</div>
+    <div class="dbcols"><fieldset><legend>${T2("Statistics", "Estadísticas")} <span class="meta" id="dbN"></span></legend><input type="search" id="dbQ" placeholder="${T2("Find a statistic", "Buscar una estadística")}" aria-label="${T2("Find a statistic", "Buscar una estadística")}"><div class="dbact"><button type="button" class="lnk" data-dball="1">${T2("Select all", "Todas")}</button><button type="button" class="lnk" data-dball="0">${T2("Clear", "Ninguna")}</button></div><div class="dblist" id="dbS"></div></fieldset>
+    <fieldset><legend>${T2("Places", "Lugares")} <span class="meta" id="dbM"></span></legend><input type="search" id="dbP" placeholder="${T2("Find a place", "Buscar un lugar")}" aria-label="${T2("Find a place", "Buscar un lugar")}"><div class="dbact"><button type="button" class="lnk" data-dbpl="1">${T2("Select all", "Todos")}</button><button type="button" class="lnk" data-dbpl="0">${T2("Clear", "Ninguno")}</button></div><div class="dblist" id="dbL"></div></fieldset></div>
+    <h3>${T2("Preview", "Vista previa")}</h3><div class="scroll" id="dbT"></div><p class="note">${T2("Blank means the source doesn't publish that figure. Sources and dates are added below the table in the file. The same data is available from the", "En blanco: la fuente no publica ese dato. Las fuentes y fechas van debajo de la tabla en el archivo. También en la")} <a href="api/" target="_blank" rel="noopener">${T2("data API", "API de datos")}</a>.</p>`;
+  const lists = () => {
+    box.querySelectorAll("[data-dblv]").forEach(b => b.setAttribute("aria-pressed", b.dataset.dblv === B.lv));
+    const q = $("dbQ").value.trim().toLowerCase();
+    $("dbS").innerHTML = c.topics.map(t => { const xs = c.indicators.filter(x => x.topic === t && statHas(x, B.lv) && (!q || (x.label + " " + t).toLowerCase().includes(q))); return xs.length ? `<div class="dbt">${esc(t)}</div>` + xs.map(x => `<label><input type="checkbox" data-dbs="${x.id}"${B.ids.has(x.id) ? " checked" : ""}> ${esc(x.label)}</label>`).join("") : ""; }).join("") || `<p class="meta">${T2("Nothing matches.", "Sin resultados.")}</p>`;
+    const pq = $("dbP").value.trim().toLowerCase();
+    $("dbL").innerHTML = names(B.lv).filter(k => !pq || nm(B.lv, k).toLowerCase().includes(pq)).map(k => `<label><input type="checkbox" data-dbp="${esc(k)}"${places().has(k) ? " checked" : ""}> ${esc(nm(B.lv, k))}</label>`).join("") || `<p class="meta">${T2("Nothing matches.", "Sin resultados.")}</p>`; };
+  let seqn = 0;
+  const table = async () => { const xs = picked(), ks = names(B.lv).filter(k => places().has(k)), my = ++seqn;
+    $("dbN").textContent = T2(`${xs.length} chosen`, `${xs.length} elegidas`); $("dbM").textContent = T2(`${ks.length} chosen`, `${ks.length} elegidos`); $("dbGo").disabled = !xs.length || !ks.length;
+    if (!xs.length || !ks.length) { $("dbT").innerHTML = `<p class="meta">${T2("Choose at least one statistic and one place.", "Elija al menos una estadística y un lugar.")}</p>`; return; }
+    const show = xs.slice(0, 5); try { await Promise.all(show.map(x => statLoad(x.id))); } catch (e) { if (my === seqn) $("dbT").innerHTML = `<p class="meta">${T2("Couldn't load the figures. Try again.", "No se pudieron cargar los datos.")}</p>`; return; } if (my !== seqn || !$("dbT")) return;
+    $("dbT").innerHTML = `<table class="cmp-t"><thead><tr><th>${T2("Place", "Lugar")}</th>${show.map(x => `<th>${esc(x.label)}</th>`).join("")}${xs.length > 5 ? `<th>+${xs.length - 5}</th>` : ""}</tr></thead><tbody>${ks.slice(0, 6).map(k => `<tr><td>${esc(nm(B.lv, k))}</td>${show.map(x => `<td>${esc(statFmt(x.unit, S.stat[x.id][STLV[B.lv]][k]))}</td>`).join("")}${xs.length > 5 ? "<td>…</td>" : ""}</tr>`).join("")}</tbody></table>${ks.length > 6 ? `<p class="meta">${T2(`and ${ks.length - 6} more rows`, `y ${ks.length - 6} filas más`)}</p>` : ""}`; };
+  const all = () => { lists(); table(); };
+  $("dbBody").addEventListener("change", e => { const t = e.target; if (t.dataset.dbs) { t.checked ? B.ids.add(t.dataset.dbs) : B.ids.delete(t.dataset.dbs); table(); } if (t.dataset.dbp) { t.checked ? places().add(t.dataset.dbp) : places().delete(t.dataset.dbp); table(); } });
+  $("dbBody").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.dblv) { B.lv = b.dataset.dblv; $("dbP").value = ""; all(); }
+    if (b.dataset.dball) { box.querySelectorAll("[data-dbs]").forEach(i => b.dataset.dball === "1" ? B.ids.add(i.dataset.dbs) : B.ids.delete(i.dataset.dbs)); all(); }   // only what the search box shows
+    if (b.dataset.dbpl) { box.querySelectorAll("[data-dbp]").forEach(i => b.dataset.dbpl === "1" ? places().add(i.dataset.dbp) : places().delete(i.dataset.dbp)); all(); } });
+  $("dbQ").oninput = lists; $("dbP").oninput = lists;
+  $("dbGo").onclick = async () => { const xs = picked(), ks = names(B.lv).filter(k => places().has(k)), btn = $("dbGo"); btn.disabled = true;
+    try { await Promise.all(xs.map(x => statLoad(x.id)));
+      const V = (x, k) => S.stat[x.id][STLV[B.lv]][k] ?? "", per = (x, k) => ((S.stat[x.id].other_periods || {})[STLV[B.lv]] || {})[k];
+      const odd = xs.flatMap(x => { const by = {}; ks.forEach(k => { const d = per(x, k); if (d) (by[d] = by[d] || []).push(nm(B.lv, k)); }); return Object.entries(by).map(([d, l]) => [x.label, x.unit, d, x.source, l.length === ks.length ? "Applies to every place listed" : "Applies to " + l.join("; ")]); });
+      csvDownload([["Place", ...xs.map(x => x.label)], ...ks.map(k => [nm(B.lv, k), ...xs.map(x => V(x, k))]), [], ["Statistic", "Unit", "Period", "Source", "Note"], ...xs.map(x => [x.label, x.unit, x.period, x.source, statNote(x)]), ...odd], `arizona-${STLV[B.lv]}-statistics.csv`); toast(T2("Spreadsheet downloaded", "Hoja descargada"));
+    } catch (e) { toast(T2("Some figures couldn't load. Try again.", "Algunos datos no se cargaron. Intente de nuevo.")); } btn.disabled = false; };
+  all();
+}
+
+// ---------- remember the layers that were on ----------
+const lmemOn = () => store("azmap-lmem") !== "0", curLayers = () => [...document.querySelectorAll("#layers input[data-l]:checked")].map(i => i.dataset.l);
+function saveLayers() { if (!EMBED && lmemOn() && S.lmReady) store("azmap-llast", JSON.stringify(curLayers().filter(l => !(S.tabOn && TABLAYERS[S.tabOn].includes(l))))); }   // layers a profile tab switched on aren't the reader's own choice
+function restoreLayers(fromLink) {
+  if (!EMBED && !fromLink && lmemOn()) { let l = null; try { l = JSON.parse(store("azmap-llast") || "null"); } catch (e) {}
+    if (Array.isArray(l)) { document.querySelectorAll("#layers input[data-l]").forEach(i => i.checked = l.includes(i.dataset.l)); applyLayers(); } }
+  S.lmReady = true;
+  for (const ev of ["change", "click"]) { $("layers").addEventListener(ev, () => setTimeout(saveLayers, 0), true); }   // capturing, because the buttons inside stop their clicks from bubbling
+}
+
+// ---------- on-map key: one row for each data layer that is on ----------
+function layerKeyInit() {
+  if (EMBED || $("lkey")) return; const box = document.createElement("div"); box.id = "lkey"; box.hidden = true; $("legend").after(box);
+  let open = store("azmap-lkey") ? store("azmap-lkey") === "1" : innerWidth > 860;
+  const place = () => { const lg = $("legend"), h = lg.offsetHeight, mh = $("map").clientHeight; box.style.bottom = h + parseInt(getComputedStyle(lg).bottom || 22) + 8 + "px"; box.style.maxHeight = Math.max(38, mh - h - 280) + "px"; };
+  const draw = () => {
+    const rows = [...document.querySelectorAll("#layers input[data-l]:checked")].filter(i => !LSKEEP.has(i.dataset.l) && i.dataset.l !== "tiles" && i.closest("label").style.display !== "none").map(i => { const lab = i.closest("label"), sw = lab.querySelector(".sw"), mut = lab.querySelector(".mut"); let n = lab.nextElementSibling, leg = "";
+      while (n && n.tagName !== "LABEL") { if (n.classList.contains("mleg") && !n.hidden) leg += [...n.children].filter(x => x.tagName === "SPAN" && !x.classList.contains("mut")).map(x => x.outerHTML).join(""); n = n.nextElementSibling; }
+      const name = [...lab.childNodes].filter(x => x.nodeType === 3).map(x => x.textContent).join(" ").trim();
+      return `<div class="lkr"><div class="lkn">${sw ? sw.outerHTML : ""}<b>${esc(name)}</b><button type="button" class="lnk" data-lkoff="${i.dataset.l}" aria-label="${esc(T2("Turn off ", "Apagar ") + name)}">✕</button></div>${mut && mut.textContent.trim() ? `<div class="lks">${esc(mut.textContent.trim())}</div>` : ""}${leg ? `<div class="mleg">${leg}</div>` : ""}</div>`; });
+    box.hidden = !rows.length; if (!rows.length) return;
+    const html = `<button type="button" class="lkh" aria-expanded="${open}">${T2("Layers on the map", "Capas en el mapa")} <span>${rows.length}</span><i aria-hidden="true">${open ? "▾" : "▸"}</i></button>${open ? rows.join("") : ""}`;
+    if (box._h !== html) { box._h = html; box.innerHTML = html.replace(/ id="[^"]*"/g, ""); } place(); };
+  box.addEventListener("click", e => { const x = e.target.closest("[data-lkoff]"); if (x) { const i = document.querySelector(`#layers input[data-l=${x.dataset.lkoff}]`); i.checked = false; i.dispatchEvent(new Event("change", { bubbles: true })); return; }
+    if (e.target.closest(".lkh")) { open = !open; store("azmap-lkey", open ? "1" : "0"); draw(); box.querySelector(".lkh").focus(); } });
+  let t; const soon = () => { clearTimeout(t); t = setTimeout(draw, 120); }; S.layerKey = soon;
+  new MutationObserver(soon).observe($("layers"), { childList: true, subtree: true, characterData: true }); new ResizeObserver(place).observe($("legend")); new ResizeObserver(place).observe($("map")); draw();
+}
+
+// ---------- 30 days of reservoir storage, loaded when a reservoir's popup opens ----------
+async function resChart(trip, cap, el) {
+  const day = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10); let J;
+  try { J = await liveGet(`https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=${encodeURIComponent(trip)}&elements=RESC&duration=DAILY&beginDate=${day(31)}&endDate=${day(0)}`); } catch (e) { el.textContent = T2("Chart unavailable right now", "Gráfica no disponible"); return; }
+  const P = ((((J[0] || {}).data || [])[0] || {}).values || []).filter(v => v.value != null).map(v => [v.date, v.value]);
+  if (P.length < 2) { el.textContent = T2("No daily record for the last 30 days", "Sin registro diario de 30 días"); return; }
+  const vs = P.map(p => p[1]), mn = Math.min(...vs), mx = Math.max(...vs), pad = (mx - mn) * .1 || 1, W = 220, x = i => 4 + i * (W - 8) / (P.length - 1), y = v => 52 - (v - mn + pad) / (mx - mn + 2 * pad) * 40, d = P[P.length - 1][1] - P[0][1], pc = v => (100 * v / cap).toFixed(1) + "%", sg = v => (v > 0 ? "+" : v < 0 ? "−" : "") + fmt(Math.round(Math.abs(v)));
+  el.innerHTML = `<svg viewBox="0 0 ${W} 66" width="${W}" role="img" aria-label="${esc(T2(`Storage over 30 days, from ${pc(vs[0])} to ${pc(vs[vs.length - 1])} full`, `Almacenamiento en 30 días, de ${pc(vs[0])} a ${pc(vs[vs.length - 1])}`))}"><polyline points="${P.map((p, i) => `${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join(" ")}" fill="none" stroke="#2266b3" stroke-width="2"/><text x="4" y="9" font-size="9" fill="currentColor" opacity=".7">${pc(vs[0])} → ${pc(vs[vs.length - 1])}</text><text x="4" y="64" font-size="9" fill="currentColor" opacity=".6">${esc(P[0][0].slice(5))}</text><text x="${W - 4}" y="64" font-size="9" text-anchor="end" fill="currentColor" opacity=".6">${esc(P[P.length - 1][0].slice(5))}</text></svg><div>${T2(`${sg(d)} acre-feet over the period. The chart is zoomed in to show small changes.`, `${sg(d)} acres-pie en el periodo. La gráfica está ampliada.`)}</div>`;
+}
+map.on("popupopen", e => { const el = e.popup.getElement() && e.popup.getElement().querySelector("[data-rschart]"); if (el && !el.dataset.done) { el.dataset.done = 1; resChart(el.dataset.rschart, +el.dataset.cap, el); } });
+
 // ---------- the Tools menu ----------
 function closeTools() { const d = $("toolsMenu"); if (d) d.open = false; }
 // ---------- the Tools menu, in sections: a filter box, then collapsible groups (open ones are remembered) ----------
@@ -7883,7 +8047,7 @@ const TGROUPS = () => [
   ["places", T2("My places & notes", "Mis lugares y notas"), ["placescheck", "pcompare", "notes", "notesmap", "collection", "transit"]],
   ["envg", T2("Weather & water", "Clima y agua"), ["watersum"]],
   ["land", T2("Zoning & land", "Zonificación y terreno"), ["zcompare", "historic", "permtrend"]],
-  ["share", T2("Maps & sharing", "Mapas y compartir"), ["swipe", "annotate", "story", "qr", "embed", "table"]],
+  ["share", T2("Maps & sharing", "Mapas y compartir"), ["databuild", "swipe", "annotate", "story", "qr", "embed", "table"]],
   ["help", T2("Help, data & settings", "Ayuda, datos y ajustes"), ["palette", "tours", "whatsnew", "gloss", "display", "a11y", "offline", "fresh", "changes"]]];
 function toolsGroupInit() {
   const box = $("toolsMenu").querySelector("div"), all = [...box.querySelectorAll(":scope > [data-tool]")], by = new Map(all.map(b => [b.dataset.tool, b]));
@@ -7929,7 +8093,7 @@ function runTool(t) { closeTools(); try { recentToolsPush(t); } catch (e) {} if 
   if (t === "follow") openFollowing();
   if (t === "zalerts") openZAlerts();
   if (t === "historic") openHistoric();
-  if (t === "placescheck") openPlacesCheck(); if (t === "watersum") return openWaterSummary();
+  if (t === "placescheck") openPlacesCheck(); if (t === "watersum") return openWaterSummary(); if (t === "databuild") return openBuilder();
   if (t === "permtrend") openPermitTrends();
   if (t === "zcompare") openZoningCompare(S.city ? [S.city] : ["Tempe", "Mesa"]);
   if (t === "zbreak") { const c = S.city || (savedPlaces()[0] && whereIs(savedPlaces()[0].lat, savedPlaces()[0].lon).city?.properties.name); if (c) openZoningBreakdown(c); else toast(T2("Open a city first", "Abra primero una ciudad")); }
