@@ -1,0 +1,25 @@
+{
+ "key": "Layers on the map\n4\n\u25be\nStreamflow (live)\n\u2715\n197 gauges \u00b7 USGS \u00b7 2 near flood\ndry\n<10\n10\u201399\n100\u2013999\n1,000+\nReservoirs\n\u2715\n6 reservoirs \u00b7 NRCS\n<25%\n25\u201349%\n50\u201374%\n75%+\nSnowpack\n\u2715\n23 stations \u00b7 NRCS SNOTEL\n<50%\n50\u201389%\n90\u2013109%\n110\u2013149%\n150%+\nDrought\n\u2715\nweekly \u00b7 USDM\nD0 Abnormally dry\nD1 Moderate drought\nD2 Severe drought\nD3 Extreme drought\nD4 Exceptional drought",
+ "rschart": [
+  12,
+  [
+   "Cragin Dam Reservoir\n100% full\n100.3% \u2192 100.4%\n11-24\n12-19\n+20 acre-feet over the period. The chart is zoomed in to show small changes.",
+   true
+  ]
+ ],
+ "gchart": [
+  394,
+  [
+   "Chinle Creek At Chinle, AZ\nLoading 30 days\u2026\nUSGS gauge page and history \u2197",
+   null
+  ]
+ ],
+ "rchart": [
+  4,
+  [
+   "Moenkopi Wash near Tuba city\naction 26 ft\nminor 27 ft\nsolid: observed \u00b7 dashed: forecast\nNWS river forecast \u2197",
+   true
+  ]
+ ],
+ "errors": []
+}
