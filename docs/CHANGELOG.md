@@ -4,6 +4,18 @@
 
 Newest first. Each entry describes the app as it was when that round shipped, so later rounds may have moved or renamed something (map layer groups were reorganized in Round 29).
 
+## Round 32: Every statistic on the map, spreadsheet builder, layer key and memory
+
+- **Color the map and rank places** by any statistic in the catalog. The extra choices sit under "More:" headings in the color menu and the ranking tool, and load from the statistics API when chosen.
+- **Build a spreadsheet** (Tools > Maps & sharing): choose places and statistics, preview them and download a CSV with units, dates and sources.
+- **All statistics (CSV)** in each profile's Print menu, with Arizona alongside.
+- **Layers on the map:** an on-map key for each data layer that is on, with a button to turn it off.
+- **Layer memory:** the map opens with the layers you last had on. "Remember my layers" in the Map layers menu turns this off, and shared links are never overridden.
+- **Copy link to these layers** in the Map layers menu shares a set of layers.
+- **Reservoirs:** tap one for its last 30 days of storage.
+- **API:** drought shares now cover legislative and congressional districts and cities, estimated from the weekly drought map.
+- **Fixed:** river and gauge charts no longer spill out of their popups.
+
 ## Round 31: Statistics API
 
 - **Statistics endpoints:** 113 indicators in 14 topics for every legislative and congressional district, county, city and the state, by place, by indicator or as CSV (`api/v1/statistics/`). Built by `scripts/api_stats.py`.

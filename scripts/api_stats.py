@@ -276,9 +276,30 @@ def build(DATA, OUT, BASE, write):
         ("household_gas_cost", "Average household gas cost per year", "dollars", 0, lambda lv, k: hh(lv, k, "gas"), {"more": "energy.json"}),
         ("energy_burden_pct", "Energy burden: home energy cost as a share of income", "percent", 1, lambda lv, k: hh(lv, k, "burden"), {"more": "energy.json"})])
     ddate = (dig(WA, "drought", "Maricopa", "date"))
+    # counties come from the Drought Monitor's own table; other places are sampled from its weekly map (data/drought.json) on a 60 by 60 grid
+    dm = load("drought") if has("drought") else None; dshare = {}
+    if dm:
+        from datetime import timedelta
+        from email.utils import parsedate_to_datetime
+        d0 = parsedate_to_datetime(dm["modified"]); dday = (d0 - timedelta(days=(d0.weekday() - 1) % 7)).strftime("%Y-%m-%d")   # published Thursday, describes conditions on Tuesday
+        polys = [(a["dm"], pg, min(p[0] for p in pg[0]), min(p[1] for p in pg[0]), max(p[0] for p in pg[0]), max(p[1] for p in pg[0])) for a in dm["areas"] for pg in a["polys"]]
+    def sampled(lv, k, lowest, N=60):
+        if not dm or lv not in ("ld", "cd", "city"): return None
+        if (lv, k) not in dshare:
+            rs, x0, y0, x1, y1 = shp[lv][k]; n = 0; by = [0] * 5
+            near = [q for q in polys if q[2] <= x1 and q[4] >= x0 and q[3] <= y1 and q[5] >= y0]
+            for i in range(N):
+                for j in range(N):
+                    x, y = x0 + (i + .5) * (x1 - x0) / N, y0 + (j + .5) * (y1 - y0) / N
+                    if not hit(rs, x, y): continue
+                    n += 1; w = max((q[0] for q in near if hit(q[1], x, y)), default=-1)
+                    if w >= 0: by[w] += 1
+            dshare[lv, k] = (n, by)
+        n, by = dshare[lv, k]
+        return (100 * sum(by[lowest:]) / n, dday) if n else None
     topic("Water", "U.S. Drought Monitor", ddate, [
-        ("drought_pct", "Area in moderate drought or worse", "percent", 1, dr("d1", "d2", "d3", "d4"), {"more": "water.json"}),
-        ("drought_severe_pct", "Area in severe drought or worse", "percent", 1, dr("d2", "d3", "d4"), {"more": "water.json"}),
+        ("drought_pct", "Area in moderate drought or worse", "percent", 1, lambda lv, k: sampled(lv, k, 1) or dr("d1", "d2", "d3", "d4")(lv, k), {"note": "Counties are the Drought Monitor's own figures. Districts and cities are estimated from its map.", "more": "water.json"}),
+        ("drought_severe_pct", "Area in severe drought or worse", "percent", 1, lambda lv, k: sampled(lv, k, 2) or dr("d2", "d3", "d4")(lv, k), {"note": "Counties are the Drought Monitor's own figures. Districts and cities are estimated from its map.", "more": "water.json"}),
         ("groundwater_regulated_pct", "Area inside a groundwater management area", "percent", 1, gw, {"source": "Arizona Department of Water Resources", "period": str(WA.get("updated")), "note": "Active Management Areas and Irrigation Non-Expansion Areas.", "more": "water.json"}),
         ("irrigation_water_use", "Water consumed by irrigation", "acre-feet per year", 0, use("irr"), {"source": "USGS", "period": wuy("irr"), "note": "Null where no use is recorded.", "more": "water_use.json"}),
         ("power_plant_water_use", "Water consumed for power plant cooling", "acre-feet per year", 0, use("power_cu"), {"source": "Energy Information Administration", "period": wuy("power_cu"), "note": "Null where no use is recorded.", "more": "water_use.json"})])

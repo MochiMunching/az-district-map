@@ -42,6 +42,8 @@ An interactive map of Arizona's 30 legislative districts, 9 congressional distri
 | Internet | Broadband coverage |
 | Heat | Cooling centers, heat illness, HeatRisk forecast |
 
+**Statistics.** Color the map, rank places or build a spreadsheet with more than 100 statistics, each with its date and source.
+
 **Tools.** A printable ballot, election calendar, precinct comparison, area drawing, "What can I build here?", saved-place checks, a water summary, embeds, QR codes and more.
 
 **Accessible and portable.** The map works in English and Spanish, on phones, with a keyboard or screen reader, and offline as an installed app. Saved places and notes stay on the user's device.
