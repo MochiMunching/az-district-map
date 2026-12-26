@@ -1,7 +1,9 @@
 name: Update state data
 on:
   workflow_dispatch:
-  schedule: [{ cron: "23 11 6 * *" }]
+  schedule:
+    - cron: "23 11 6 * *"
+    - cron: "23 11 12,19,27 1 *"   # January, while new legislators, governors and members of Congress take their seats
 permissions: { contents: write }
 concurrency: { group: states }
 jobs:
@@ -10,7 +12,8 @@ jobs:
     strategy:
       fail-fast: false
       max-parallel: 4
-      matrix: { state: [ca, or, wa, nv, ut, id, mt, wy, co, nm, ak, hi] }
+      # Arizona has its own map; its files here feed the map of the whole West
+      matrix: { state: [ca, or, wa, nv, ut, id, mt, wy, co, nm, ak, hi, az] }
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -32,10 +35,17 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { path: new }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests shapely openpyxl pyyaml
       - run: |
-          for d in new/*/; do s=$(basename "$d"); rm -rf "states/$s/data"; mkdir -p "states/$s"; mv "$d" "states/$s/data"; done
-          python3 scripts/states/index.py
+          for d in new/*/; do s=$(basename "$d"); cp "states/$s/data/env.json" "$d" 2>/dev/null || true; rm -rf "states/$s/data"; mkdir -p "states/$s"; mv "$d" "states/$s/data"; done
+          rm -rf new
+          python scripts/states/region.py
+          python scripts/states/env.py || echo "::warning::Drought, snow and reservoirs keep last week's figures"
+          python scripts/states/index.py
+          python scripts/states/check.py
           git config user.name MochiMunching
           git config user.email 96800094+MochiMunching@users.noreply.github.com
-          git add states ':!new'; git diff --cached --quiet || git commit -m "Update state data"
+          git add states api/v1/states; git diff --cached --quiet || git commit -m "Update state data"
           git pull -q --rebase origin "$GITHUB_REF_NAME"; git push origin "HEAD:$GITHUB_REF_NAME"

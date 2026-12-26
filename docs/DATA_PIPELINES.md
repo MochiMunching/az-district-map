@@ -194,14 +194,17 @@ Run any workflow by hand from the repository's **Actions** tab → the workflow 
 
 ## Other states
 
-`.github/workflows/states.yml` runs `scripts/states/build.py` on the 6th of each month, then `scripts/states/check.py`. Nothing is saved if a check fails.
+`.github/workflows/states.yml` runs `scripts/states/build.py` on the 6th of each month (and four more times in January, as new terms begin), then `scripts/states/check.py`. Nothing is saved if a check fails.
 Files go to `states/<state>/data/`. None of the sources needs a key.
 
 | What | Source |
 |---|---|
 | Boundaries | Census TIGER/Line 2026, clipped to the shoreline and simplified with mapshaper |
 | Statistics | Census ACS five-year table files, population estimates, BLS unemployment and jobs, Zillow, CDC PLACES |
-| Members | Open States people files; unitedstates/congress-legislators |
+| Members, governors and other statewide officials | Open States people files; unitedstates/congress-legislators |
+| Drought | U.S. Drought Monitor, weekly |
+| Snow, reservoirs | USDA Natural Resources Conservation Service: SNOTEL stations (daily) and reservoirs (end of month) |
+| Tribal lands | Census cartographic boundaries, 2025 |
 | California elections | Secretary of State statement of vote (2026, 2024) and registration report; OpenElections precinct files for governor by district |
 | Oregon elections | Secretary of State abstract of votes (2026, a PDF); OpenElections precinct file for 2024 by district |
 | Alaska elections | Division of Elections precinct file, recounts and ranked-choice reports (2026) |
@@ -220,4 +223,8 @@ Files go to `states/<state>/data/`. None of the sources needs a key.
 - **State Senate gaps.** Colorado, Hawaii and Utah don't build Senate districts from House districts, so 2024 results show only for Senate seats that were on that ballot. Wyoming's Senate Districts 21 and 22 split two House districts and are blank.
 - **Utah's congressional districts** are the court-ordered 2026 lines, handled like California's. The 2024 vote isn't shown on them.
 - **Seat counts.** For seven states, `check.py` also compares the number of House seats each party won with published counts.
+- **The whole West** is built by `scripts/states/region.py` from the finished state files, as one more "state" with the same file format. County and city keys carry the state (`Alameda, CA`). Arizona is built here too, in `states/az/`, only to feed it.
+- **Drought, snow, reservoirs and tribal lands** come from `scripts/states/env.py`, run by `states-water.yml` on Mondays and Thursdays. A state's snow figure is the water held at its stations divided by the usual water for the date, using only stations that have a usual amount. California's reservoir figures cover the Lake Tahoe and eastern Sierra lakes only, because the state reports the rest elsewhere. Alaska has no reservoirs in this source and Hawaii has neither.
+- **Officials.** Open States lists no lieutenant governor or secretary of state for some states; those posts are left out. One party is corrected by hand in `members.py` (`FIX`).
+- **Spanish** is in `states/es.js`: whole phrases, then patterns. Text it doesn't know stays in English.
 - **To add a state,** add it to `scripts/states/config.py`, write its reader in `west.py`, and add its certified totals to `check.py`.

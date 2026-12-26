@@ -44,6 +44,8 @@ An interactive map of Arizona's 30 legislative districts, 9 congressional distri
 
 **Other Western states.** [Alaska](https://mochimunching.github.io/az-district-map/states/?s=ak), [California](https://mochimunching.github.io/az-district-map/states/?s=ca), [Colorado](https://mochimunching.github.io/az-district-map/states/?s=co), [Hawaii](https://mochimunching.github.io/az-district-map/states/?s=hi), [Idaho](https://mochimunching.github.io/az-district-map/states/?s=id), [Montana](https://mochimunching.github.io/az-district-map/states/?s=mt), [Nevada](https://mochimunching.github.io/az-district-map/states/?s=nv), [New Mexico](https://mochimunching.github.io/az-district-map/states/?s=nm), [Oregon](https://mochimunching.github.io/az-district-map/states/?s=or), [Utah](https://mochimunching.github.io/az-district-map/states/?s=ut), [Washington](https://mochimunching.github.io/az-district-map/states/?s=wa) and [Wyoming](https://mochimunching.github.io/az-district-map/states/?s=wy) have their own maps with districts, members, results and statistics. [See them all](https://mochimunching.github.io/az-district-map/states/).
 
+**The whole West.** [One map of 13 states](https://mochimunching.github.io/az-district-map/states/?s=west) ranks and compares states, congressional districts, counties and cities across state lines, with drought, mountain snow, reservoirs and tribal lands. The state maps also work in Spanish.
+
 **Statistics.** Color the map, rank places or build a spreadsheet with more than 100 statistics, each with its date and source.
 
 **Tools.** A printable ballot, election calendar, precinct comparison, area drawing, "What can I build here?", saved-place checks, a water summary, embeds, QR codes and more.

@@ -19,7 +19,7 @@ def officials(st, d):
         y = yaml.safe_load(open(f)); r = next((r for r in y["roles"] if r["type"] in POST and str(r.get("start_date") or "0") <= TODAY and str(r.get("end_date") or "9") > TODAY), None)
         if not r: continue
         of = (y.get("offices") or [{}])[0]; ps = y.get("party") or []
-        out.append({"name": y["name"], "party": FIX.get((st, y["name"])) or (P(ps[-1]["name"]) if ps else ""), "post": POST[r["type"]], "until": str(r.get("end_date") or ""), "img": y.get("image") or "", "email": y.get("email") or "", "phone": of.get("voice") or "", "office": "", "url": next((l["url"] for l in y.get("links") or []), "")})
+        out.append({"name": y["name"], "party": FIX.get((st, y["name"])) or (P(ps[-1]["name"]) if ps else ""), "post": POST[r["type"]], "until": str(r.get("end_date") or ""), "img": y.get("image") or "", "email": "" if re.search(r"legislature|@le\.", y.get("email") or "") else y.get("email") or "", "phone": of.get("voice") or "", "office": "", "url": next((l["url"] for l in y.get("links") or []), "")})
     return sorted(out, key=lambda m: list(POST.values()).index(m["post"]))
 
 

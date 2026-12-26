@@ -4,6 +4,17 @@
 
 Newest first. Each entry describes the app as it was when that round shipped, so later rounds may have moved or renamed something (map layer groups were reorganized in Round 29).
 
+## Round 37: The West on one map
+
+- **The whole West** (`states/?s=west`): 13 states, 104 congressional districts, 449 counties and 1,048 cities of 5,000 people or more on one map. Color, rank, compare and chart any of them together, and move between a place's own state map and the West.
+- **Governors and other statewide officials** on every state map, with a card for governors elected in November who haven't taken office.
+- **Drought, mountain snow and reservoirs** for each state, updated twice a week: map layers, a summary, the share of each place in drought, and drought as a statistic to rank and color by.
+- **Tribal lands** as a map layer, and listed on each place's Inside tab.
+- **Spanish** on all the state maps. It shares its setting with the Arizona map. Ballot titles and source names stay in English.
+- **API:** `states/index.json` and a file for each state list its statistics, spreadsheets, results, members and outlines.
+- **January:** member lists update five times that month while new terms begin, and notes about the change remove themselves.
+- **Phones:** language and theme moved into Tools, so the header is one row shorter.
+
 ## Round 36: The rest of the West
 
 - **Nine more states:** Alaska, Colorado, Hawaii, Idaho, Montana, Nevada, New Mexico, Utah and Wyoming. With Arizona, California, Oregon and Washington, that covers all 13 states in the Census Bureau's West region.
