@@ -153,12 +153,13 @@ https://mochimunching.github.io/az-district-map/api/v1/
 | The catalog of more than 100 indicators | `statistics/index.json` |
 | One indicator for every place | `statistics/indicators/unemployment_rate.json` |
 | Every indicator for one place | `statistics/legislative/8.json`, `statistics/cities/mesa.json` |
+| Earlier values of an indicator | `statistics/history/home_value.json` |
 | A spreadsheet of every indicator | `statistics/csv/counties.csv` |
 | Full datasets and boundaries | Listed in `index.json` |
 
 The [API documentation](https://mochimunching.github.io/az-district-map/api/) describes every endpoint with examples. Live conditions such as weather and streamflow come from their providers and aren't copied into the API.
 
-`scripts/api.py` builds the API, and every workflow that changes published data runs it. To add an indicator, add one line to the catalog in `scripts/api_stats.py`, then run `python3 scripts/api.py` and `python3 scripts/check_api.py`.
+`scripts/api.py` builds the API, and every workflow that changes published data runs it. To add an indicator, add one line to the catalog in `scripts/api_stats.py` and its Spanish name in `scripts/api_labels_es.py`, then run `python3 scripts/api.py` and `python3 scripts/check_api.py`.
 
 ## Deployment
 

@@ -4,11 +4,13 @@ Called by api.py. Writes, under api/v1/:
   statistics/index.json                    the catalog: id, label, topic, unit, period, source and coverage of each indicator
   statistics/indicators/{id}.json          one indicator for every district, county, city and the state
   statistics/{level}/{key}.json            every indicator for one place
+  statistics/history/{id}.json             earlier values of an indicator, where a source has them
   statistics/csv/{level}.csv               one row per place, one column per indicator
 and the dataset files listed in DATASETS below. A value is null where a source doesn't publish it; nothing is filled in.
 """
 import csv, io, json, re
 from pathlib import Path
+from api_labels_es import LABELS as ES_LABELS, TOPICS as ES_TOPICS, UNITS as ES_UNITS
 
 LEVELS = {"ld": "legislative", "cd": "congressional", "co": "counties", "city": "cities", "state": "arizona"}
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", str(s).lower()).strip("-")
@@ -312,6 +314,35 @@ def build(DATA, OUT, BASE, write):
         ("airline_passengers", "Airline passengers boarded", "passengers", 0, lambda lv, k: sum((a.get("enp") or [0])[0] or 0 for a in air[lv][k]) if air else None, {"source": "Federal Aviation Administration", "period": enpy, "more": "transportation.json"}),
         ("rail_stations", "Light rail and streetcar stations", "stations", 0, lambda lv, k: len(rail[lv][k]) if rail else None, {"more": "transportation.json"})])
 
+    # ---- earlier values, oldest first, for the indicators whose sources keep them on today's boundaries
+    def quarterly(s):   # monthly series: keep each quarter's last month and the newest month
+        return [r for i, r in enumerate(s) if i == len(s) - 1 or str(r[0])[5:7] in ("03", "06", "09", "12")]
+    hs = lambda s: (lambda lv, k: dig(D["housing"], {"city": "cities", "co": "counties", "state": "state"}.get(lv, lv), k, s) or [])
+    OLD = load("old_results") if has("old_results") else {}
+    def oldrace(lv, k, r):
+        v = dig(OLD, "co", k, r) if lv == "co" else dig(OLD, "statewide", r) if lv == "state" else None; return ratio(v[0] - v[1], v[2], 100) if v else None
+    def oldturn(lv, k, y):
+        v = dig(OLD, "turnout", y, "co", k) if lv == "co" else None; return ratio(v[0], v[1], 100) if v and v[1] and (v[2] or 0) >= .95 else None
+    years = lambda *f: (lambda lv, k: [[y, g(lv, k)] for y, g in f])
+    regy = lambda g: (lambda lv, k: [[y, g(reg(lv, k, y))] for y in ("2022", "2024", "2026") if (reg(lv, k, y) or {}).get("T")])
+    ery_ = lambda t: (lambda lv, k: [list(x) for x in zip(dig(D["heat"], "er", t, "years") or [], dig(D["heat"], "er", t, "rows", k) or [])] if lv == "co" else [])
+    newest = lambda i: (lambda lv, k: next(p for p in P if p["id"] == i)["get"](lv, k))
+    HIST = {
+        "population_latest": lambda lv, k: trend(lv, k, "population") or [],
+        "unemployment_rate": lambda lv, k: quarterly((trend(lv, k, "unemployment") if lv == "city" else dig(econ(lv, k), "unemployment")) or []),
+        "home_value": lambda lv, k: quarterly(hs("home_value")(lv, k)), "rent": lambda lv, k: quarterly(hs("rent")(lv, k)),
+        "new_homes_permitted": lambda lv, k: [[r[0], r[1] + r[2]] for r in hs("permits")(lv, k)],
+        "business_applications": lambda lv, k: dig(econ(lv, k), "business_applications") or [],
+        "margin_gov26": years(("2018", lambda lv, k: oldrace(lv, k, "gov18")), ("2022", newest("margin_gov22")), ("2026", newest("margin_gov26"))),
+        "margin_pres24": years(("2016", lambda lv, k: oldrace(lv, k, "pres16")), ("2020", lambda lv, k: oldrace(lv, k, "pres20")), ("2024", newest("margin_pres24"))),
+        "turnout_2026": years(("2018", lambda lv, k: oldturn(lv, k, "2018")), ("2020", lambda lv, k: oldturn(lv, k, "2020")), *[(y, newest(f"turnout_{y}")) for y in ("2022", "2024", "2026")]),
+        "registered_voters": regy(lambda r: r["T"]), "registration_edge": regy(lambda r: 100 * (r["R"] - r["D"]) / r["T"]),
+        "registered_republican_pct": regy(lambda r: 100 * r["R"] / r["T"]), "registered_democrat_pct": regy(lambda r: 100 * r["D"] / r["T"]), "registered_other_pct": regy(lambda r: 100 * (r["T"] - r["R"] - r["D"]) / r["T"]),
+        "heat_er_visits": ery_("ed"), "heat_er_visits_per_100k": ery_("ed_rate"),
+    }
+    HLABEL = {"margin_gov26": ("Governor: Democratic minus Republican share of all votes", "Gobernador: demócratas menos republicanos, porcentaje de todos los votos"), "margin_pres24": ("President: Democratic minus Republican share of all votes", "Presidente: demócratas menos republicanos, porcentaje de todos los votos"),
+              "turnout_2026": ("Turnout (ballots cast / registered voters)", "Participación (boletas / votantes inscritos)"), "new_homes_permitted": ("New homes permitted each year", "Viviendas nuevas autorizadas por año"), "population_latest": ("Population", "Población")}
+
     # ---- write them out
     ids = [p["id"] for p in P]; assert len(ids) == len(set(ids)), "duplicate indicator id"
     url = lambda lv, k: f"{BASE}/statistics/arizona.json" if lv == "state" else f"{BASE}/statistics/{LEVELS[lv]}/{slug(k)}.json"
@@ -326,12 +357,35 @@ def build(DATA, OUT, BASE, write):
                     v = v[0]
                 val[p["id"]][lv][k] = None if v is None else round(v, p["dp"]) if p["dp"] else round(v)
     P = [p for p in P if any(v is not None for lv in keys for v in val[p["id"]][lv].values())]   # skip what no data file fills yet
-    meta = lambda p: {k: p[k] for k in ("id", "label", "topic", "unit", "period", "source")} | ({"note": p["note"]} if p["note"] else {})
+    missing = [p["id"] for p in P if p["id"] not in ES_LABELS]; assert not missing, f"add Spanish names in api_labels_es.py: {missing}"
+    history = {}
+    for p in P:
+        if p["id"] not in HIST: continue
+        out = {}
+        for lv in keys:
+            rows = {}
+            for k in keys[lv]:
+                s = [[str(t), round(v, p["dp"]) if p["dp"] else round(v)] for t, v in ((t, v[0] if isinstance(v, tuple) else v) for t, v in HIST[p["id"]](lv, k)) if v is not None]
+                if len(s) > 1: rows[k] = s
+            if rows: out[LEVELS[lv]] = rows["Arizona"] if lv == "state" else rows
+        if out: history[p["id"]] = out
+    # a county canvass can report more registered voters than the Secretary of State's active count, which lowers its turnout
+    for p in P:
+        y = p["id"][-4:]
+        if not p["id"].startswith("turnout_"): continue
+        off = {k: v[1] / reg("co", k, y)["T"] - 1 for k, v in (dig(D["turnout"], "years", y, "co") or {}).items() if reg("co", k, y) and v[1] and abs(v[1] / reg("co", k, y)["T"] - 1) > .05}
+        if off:
+            p["caution"] = {"counties": sorted(off)}
+            p["note"] += " " + " ".join(f"{k} County's canvass lists {abs(100 * d):.0f}% {'more' if d > 0 else 'fewer'} registered voters than the Secretary of State's active count, so its turnout may be {'under' if d > 0 else 'over'}stated." for k, d in sorted(off.items()))
+    meta = lambda p: {k: p[k] for k in ("id", "label")} | {"label_es": ES_LABELS[p["id"]]} | {k: p[k] for k in ("topic", "unit", "period", "source")} | ({"note": p["note"]} if p["note"] else {}) | ({"caution": p["caution"]} if p.get("caution") else {})
     for p in P:
         v = val[p["id"]]
         write(f"statistics/indicators/{p['id']}.json", meta(p) | ({"detail_url": f"{BASE}/{p['more']}"} if p["more"] else {}) |
               {"arizona": v["state"]["Arizona"]} | {LEVELS[lv]: v[lv] for lv in ("ld", "cd", "co", "city") if any(x is not None for x in v[lv].values())} |
               ({"other_periods": {LEVELS[lv]: o for lv, o in own[p["id"]].items() if o}} if any(own[p["id"]].values()) else {}))
+        if p["id"] in history:
+            en, es = HLABEL.get(p["id"], (p["label"], ES_LABELS[p["id"]]))
+            write(f"statistics/history/{p['id']}.json", {"id": p["id"], "label": en, "label_es": es, "unit": p["unit"], "source": p["source"], "note": "Each point is [date, value], oldest first. Monthly figures are kept for the last month of each quarter and the newest month."} | history[p["id"]])
     for lv in keys:
         for k in keys[lv]:
             write(url(lv, k)[len(BASE) + 1:], {"level": LEVELS[lv], "key": int(k) if lv in ("ld", "cd") else k, "name": name(lv, k),
@@ -343,12 +397,12 @@ def build(DATA, OUT, BASE, write):
         path = Path(OUT) / "statistics" / "csv" / f"{LEVELS[lv]}.csv"; path.parent.mkdir(parents=True, exist_ok=True); path.write_text(buf.getvalue())
     write("statistics/index.json", {
         "about": "Every indicator behind the map, in one shape for all places. Fetch one indicator for every place, or every indicator for one place. Null means the source doesn't publish that figure.",
-        "count": len(P), "topics": list(dict.fromkeys(p["topic"] for p in P)),
+        "count": len(P), "topics": list(dict.fromkeys(p["topic"] for p in P)), "topics_es": ES_TOPICS, "units_es": ES_UNITS,
         "by_place": {"arizona": f"{BASE}/statistics/arizona.json", "legislative": f"{BASE}/statistics/legislative/{{1-30}}.json", "congressional": f"{BASE}/statistics/congressional/{{1-9}}.json",
                      "counties": f"{BASE}/statistics/counties/{{slug}}.json", "cities": f"{BASE}/statistics/cities/{{slug}}.json"},
         "csv": {LEVELS[lv]: f"{BASE}/statistics/csv/{LEVELS[lv]}.csv" for lv in keys if lv != "state"},
         "city_slugs": {k: slug(k) for k in keys["city"]}, "county_slugs": {k: slug(k) for k in keys["co"]},
-        "indicators": [meta(p) | {"places_with_data": {LEVELS[lv]: sum(x is not None for x in val[p["id"]][lv].values()) for lv in keys}, "url": f"{BASE}/statistics/indicators/{p['id']}.json"} for p in P]})
+        "indicators": [meta(p) | {"places_with_data": {LEVELS[lv]: sum(x is not None for x in val[p["id"]][lv].values()) for lv in keys}, "url": f"{BASE}/statistics/indicators/{p['id']}.json"} | ({"history_url": f"{BASE}/statistics/history/{p['id']}.json", "history_places": [LEVELS[lv] for lv in keys if LEVELS[lv] in history[p["id"]]]} if p["id"] in history else {}) for p in P]})
 
     # ---- datasets the rest of the API doesn't cover
     three = lambda v: {"democrat": v[0], "republican": v[1], "total": v[2]}

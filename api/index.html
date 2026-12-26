@@ -42,6 +42,7 @@ print(county["name"], county["population_2020"], county["elections"]["gov26"])</
 <table><thead><tr><th>Path</th><th>Returns</th></tr></thead><tbody>
 <tr><td><code>/statistics/index.json</code></td><td>The catalog: each indicator's id, label, topic, unit, period, source and how many places have a value. Also lists the city and county slugs.</td></tr>
 <tr><td><code>/statistics/indicators/{id}.json</code></td><td>One indicator for every place, such as <code>unemployment_rate</code> or <code>home_value</code>.</td></tr>
+<tr><td><code>/statistics/history/{id}.json</code></td><td>Earlier values, oldest first, for indicators whose catalog entry has a <code>history_url</code>.</td></tr>
 <tr><td><code>/statistics/arizona.json</code></td><td>Every indicator for the state.</td></tr>
 <tr><td><code>/statistics/legislative/{1-30}.json</code></td><td>Every indicator for one legislative district.</td></tr>
 <tr><td><code>/statistics/congressional/{1-9}.json</code></td><td>Every indicator for one congressional district.</td></tr>

@@ -31,6 +31,13 @@ for i, x in I.items():
             if x["unit"].startswith("percent") and x["unit"] != "percentage points" and "growth" not in i and not 0 <= v <= 100: bad.append(f"{i} {lv} {k}: {v}%")
             rec = J[f"statistics/{lv}/{k if lv in ('legislative', 'congressional') else S[{'counties': 'county_slugs', 'cities': 'city_slugs'}[lv]][k]}.json"]
             if rec["statistics"][i]["value"] != v: bad.append(f"{i} {lv} {k}: place file disagrees")
+for f, h in J.items():   # histories are in order and end at the value shown today
+    if not f.startswith("statistics/history/"): continue
+    for lv in size:
+        for k, s in h.get(lv, {}).items():
+            if [t for t, _ in s] != sorted(t for t, _ in s): bad.append(f"{f} {lv} {k}: dates out of order")
+            now = I[h["id"]][lv].get(k)
+            if now is not None and s[-1][1] != now and h["id"] != "population_latest": bad.append(f"{f} {lv} {k}: ends at {s[-1][1]}, today's value is {now}")
 for i in ("population_2020",):   # these add up exactly to the state
     for lv in ("legislative", "congressional", "counties"):
         if sum(I[i][lv].values()) != I[i]["arizona"]: bad.append(f"{i}: {lv} total is not the state's")

@@ -405,6 +405,11 @@ body.sheet #panel{bottom:calc(56px + env(safe-area-inset-bottom))!important}body
 body.pop #lkey{opacity:0;pointer-events:none}body.printmap #lkey,body.printwalk #lkey{display:none!important}@media(min-width:601px){header .ctl>#mode{max-width:300px}}@media(max-width:600px){#lkey{width:190px;left:auto;right:8px;top:10px;bottom:auto!important;max-height:34vh!important}#dbBody>.seg button{font-size:13px;padding-left:9px;padding-right:9px}}
 .dbcols{display:grid;grid-template-columns:3fr 2fr;gap:14px}.dbcols fieldset{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0;min-width:0}.dbcols legend{font-weight:600;padding:0 4px}.dbcols input[type=search]{font:inherit;font-size:14px;width:100%;box-sizing:border-box;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit}
 .dbact{display:flex;gap:12px;margin:6px 0}.dblist{height:230px;overflow:auto}.dblist label{display:flex;gap:7px;align-items:flex-start;font-size:13.5px;padding:3px 0}.dbt{font-weight:600;font-size:12.5px;color:var(--mut);margin:8px 0 2px}@media(max-width:600px){.dbcols{grid-template-columns:1fr}.dblist{height:180px}}
+.stctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0 0;font-size:13.5px}.stctl label{display:flex;gap:6px;align-items:center;min-width:0}.stctl select{font:inherit;font-size:13.5px;max-width:260px;min-width:0;padding:5px 7px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit}
+.stplot{position:relative;margin-top:6px}.stplot svg{display:block;width:100%;height:auto;touch-action:pan-y}.stplot text{font-size:12px;fill:var(--mut)}.stplot .slb,.stplot .axt{fill:var(--ink)}.stplot .slb{font-size:12px;paint-order:stroke;stroke:var(--bg);stroke-width:3px}.grd{stroke:var(--line);stroke-width:1}.axl,.xh{stroke:var(--mut);stroke-width:1}.xh[hidden]{display:none}#trBody ul.l span{white-space:normal}.sdot{stroke:var(--bg);stroke-width:2;cursor:pointer}.sdot.on{stroke:var(--ink)}
+.stip{position:absolute;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12.5px;box-shadow:0 3px 14px #0003;max-width:260px;z-index:2}.stip[hidden]{display:none}.stip i,.trk i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}.trk{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}.trk span{display:inline-flex;align-items:center}.trk .lnk{padding:2px 5px;font-size:11px}
+.prank td{font-size:13px;padding:5px 6px}.prank td:nth-child(2){white-space:nowrap}.ctl2{display:inline-flex!important;gap:6px;align-items:center;font-size:12.5px;padding:0!important}.ctl2 select{font:inherit;font-size:12.5px;max-width:165px;border:1px solid var(--line);border-radius:7px;padding:3px 5px;background:var(--bg);color:inherit}
+@media(max-width:600px){.stctl label{flex:1 1 100%}.stctl select{flex:1;max-width:none}.stctl .seg{flex:1 1 100%;display:flex}.stctl .seg button{flex:1;padding-left:4px;padding-right:4px;font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -451,6 +456,8 @@ body.pop #lkey{opacity:0;pointer-events:none}body.printmap #lkey,body.printwalk 
       <button data-tool="watersum">Water summary<small>reservoirs, snowpack, drought and rivers on one page</small></button>
       <button data-tool="placescheck">My places check<small>zoning, flood risk and new cases for saved places</small></button>
       <button data-tool="gloss">What does this mean?<small>plain-language explanations</small></button>
+      <button data-tool="trend">Change over time<small>chart a statistic for up to three places</small></button>
+      <button data-tool="scatter">Compare two statistics<small>one dot for each district, county or city</small></button>
       <button data-tool="databuild">Build a spreadsheet<small>choose places and statistics, then download</small></button>
       <button data-tool="table">Table view of the map<small>the map's colours as a readable list</small></button>
       <button data-tool="display">Display and accessibility<small>larger text, high contrast, less motion</small></button>
@@ -461,6 +468,7 @@ body.pop #lkey{opacity:0;pointer-events:none}body.printmap #lkey,body.printwalk 
       <div class="layers" id="layers" role="group" aria-label="Map layers" hidden><div class="lh">Show on map</div>
   <label id="coLines"><input type="checkbox" data-l="counties"><span class="sw" style="border:2px solid var(--lbl)"></span>County lines</label>
   <label><input type="checkbox" data-l="cities"><span class="sw" style="background:color-mix(in srgb,var(--lbl) 20%,transparent);border:1px solid var(--lbl)"></span>Cities &amp; towns</label>
+  <div class="mleg" style="margin:-2px 0 4px 26px"><span class="ctl2">Color by <select id="cityStat" aria-label="Color cities by a statistic"><option value="">Plain outline</option></select></span></div><div class="mleg" id="ctLeg" style="margin:-2px 0 4px 26px"></div>
   <label><input type="checkbox" data-l="water"><span class="sw" style="background:#2f6fb033;border:1px dashed #2f6fb0"></span>Groundwater areas</label>
   <label><input type="checkbox" data-l="utilities"><span class="sw" style="background:linear-gradient(90deg,#c0622b55 33%,#2f6fb055 33% 66%,#3d8b5a55 66%);border:1px solid #888"></span>Electric utilities <span class="mut" style="margin-left:4px">private · public · co-op</span></label>
   <label><input type="checkbox" data-l="plants"><span class="sw" style="width:9px;height:9px;border-radius:50%;background:#e08a3c;border:1px solid #fff;box-shadow:0 0 0 1px #888"></span>Power plants</label>
@@ -827,8 +835,8 @@ async function load(name) {
     if (PO.counties_vintage) CO_MODES.push("latino", "native", "white", "growth"); else if (PO.cities_vintage) CO_MODES.push("growth");
     $("status").remove(); build(); S.ready = true; setTimeout(() => { drawAnnots(); keyNavInit(); micInit(); setTimeout(digestCheck, 1500); followBadge(); checkReminders(); watchCheck(false).catch(() => {}); }, 0); need("calendar");
     if (!location.hash && !EMBED && store("azmap-home") !== "off" && !new URLSearchParams(location.search).get("focus")) setTimeout(() => { if (!location.hash) openHome(); }, 400);
-    { const q = new URLSearchParams(location.search); if (q.get("source") === "app" && !location.hash && store("azmap-last") && !/^#(reps|addr)~/.test(store("azmap-last"))) history.replaceState(null, "", store("azmap-last")); if (q.get("focus") === "search") setTimeout(() => $("q").focus(), 300); } const V = readView(); layerKeyInit(); restoreLayers(V && V.l); route(); if (V && V.m && V.m.startsWith("s_")) await statCatalog().catch(() => {}); applyView(V); setTimeout(() => statCatalog().catch(() => {}), 4000);
-  } catch (e) { $("status").textContent = "Couldn't load the map data (" + e.message + ")."; }
+    { const q = new URLSearchParams(location.search); if (q.get("source") === "app" && !location.hash && store("azmap-last") && !/^#(reps|addr)~/.test(store("azmap-last"))) history.replaceState(null, "", store("azmap-last")); if (q.get("focus") === "search") setTimeout(() => $("q").focus(), 300); } const V = readView(); layerKeyInit(); cityStatInit(); restoreLayers(V && V.l); route(); if (V && V.m && V.m.startsWith("s_")) await statCatalog().catch(() => {}); applyView(V); setTimeout(() => statCatalog().catch(() => {}), 4000);
+  } catch (e) { console.error(e); if ($("status")) $("status").textContent = "Couldn't load the map data (" + e.message + ")."; }
 })();
 
 function build() {
@@ -847,7 +855,7 @@ function build() {
   S.layers.counties = L.geoJSON(D.counties, { renderer: R.cnty, smoothFactor: 1.5, interactive: false, style: () => ({ color: TC().line, weight: 1.3, opacity: .75, fill: false }) });
   S.layers.countyLbl = L.layerGroup(D.counties.features.map(f => { const c = L.geoJSON(f).getBounds().getCenter();
     return L.marker(c, { pane: "lbl", interactive: false, icon: L.divIcon({ className: "clbl", html: esc(f.properties.name) + " Co.", iconSize: [110, 14], iconAnchor: [55, 7] }) }); }));
-  S.layers.cities = L.geoJSON(D.cities, { renderer: R.dist, smoothFactor: 1.5, style: () => ({ color: TC().line, weight: .8, fillColor: TC().line, fillOpacity: .14 }),
+  S.layers.cities = L.geoJSON(D.cities, { renderer: R.dist, smoothFactor: 1.5, style: cityStyle,
     onEachFeature: (f, l) => l.on("click", e => openCity(f.properties.name, false, e.latlng)).bindTooltip(`<b>${esc(f.properties.name)}</b><br>${fmt(f.properties.pop)} residents (2017 est.) · click for profile`, { sticky: true }) });
   S.layers.major = L.layerGroup([...D.cities.features].sort((a, b) => b.properties.pop - a.properties.pop).map(f => { const p = f.properties, big = p.pop >= 200000;
     const m = L.marker(p.lbl, { pane: "mcp", interactive: true, keyboard: false, icon: L.divIcon({ className: "", html: `<div class="mc${big ? " big" : ""}"><i></i>${esc(p.name)}</div>`, iconSize: [0, 0], iconAnchor: [big ? 5 : 4, big ? 9 : 8] }) });
@@ -1133,6 +1141,7 @@ function route() {
     history.replaceState(null, "", location.pathname); toast(n ? `Added ${n} saved place${n > 1 ? "s" : ""}. Click the search box to see them.` : "These places are already saved here"); return; }
   const rk = hashPath().match(/^#rank-(cities|ld|cd|co)(?:~(\w+))?$/);
   if (rk) { openRank(rk[2], rk[1]); return; }
+  if (statRoute(hashPath())) return;
   const cc = hashPath().match(/^#compare-city-([a-z0-9-]+)~([a-z0-9-]+)$/);
   if (cc) { const nm = sl => (S.data.cities.features.find(x => citySlug(x.properties.name) === sl) || {}).properties; const pa = nm(cc[1]), pb = nm(cc[2]); if (pa && pb) openCompare("city", pa.name, pb.name); return; }
   const cm = hashPath().match(/^#compare-(ld|cd|co)-(\d+)-(\d+)$/);
@@ -1148,7 +1157,7 @@ function panel() {
   $("dtdock").innerHTML = ""; $("panel").classList.remove("profile");
   if (S.city) return cityPanel(S.city);
   const P = $("panel");
-  if (!S.sel) { P.innerHTML = hideBtn() + overview(); $("rankBtn").onclick = () => openRank(); $("glanceBtn").onclick = openGlance; P.querySelector("details.alld").ontoggle = e => S.allOpen = e.target.open; $("hidePanel").onclick = () => setPanel(false); P.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => { const k = th.dataset.k; S.sort = [k, S.sort[0] === k ? -S.sort[1] : (k === "district" ? 1 : -1)]; panel(); });
+  if (!S.sel) { P.innerHTML = hideBtn() + overview(); smokeLine(); $("rankBtn").onclick = () => openRank(); $("glanceBtn").onclick = openGlance; P.querySelector("details.alld").ontoggle = e => S.allOpen = e.target.open; $("hidePanel").onclick = () => setPanel(false); P.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => { const k = th.dataset.k; S.sort = [k, S.sort[0] === k ? -S.sort[1] : (k === "district" ? 1 : -1)]; panel(); });
     P.querySelectorAll("tbody tr").forEach(tr => tr.onclick = () => select(S.level, +tr.dataset.d, true)); return; }
   const [lv, d] = S.sel, p = feat(lv, d).properties, i = p.i;
   const co = lv === "co", ideal = Math.round(p.pop - p.dev), azPop = S.data.co.features.reduce((t, f) => t + f.properties.pop, 0);
@@ -1183,7 +1192,7 @@ function panel() {
   const up = upcomingHearings(lds).length;
   const ecoN = facIn(lv, d).length + i.cities.filter(c => S.data.econ.cities[c.name]).length + i.counties.filter(c => S.data.econ.counties[c.name]).length;
   const TABS = [
-    ["overview", "Overview", "people & results", explainHTML(lv, d, p) + h],
+    ["overview", "Overview", "people & results", explainHTML(lv, d, p) + `<div id="pRank"></div>` + h],
     ...(lv === "ld" ? [["votes", "Bills & votes", "sponsored bills & floor votes", billsTab(d, i)]] : []),
     ["legislation", "Legislation", up ? `${up} upcoming hearing${up > 1 ? "s" : ""}` : "hearings & meetings", (lv === "ld" ? hearingsPanel(d) : hearingsMulti(lds, lv)) + localGovPanel(lv, i, p)],
     ["economy", "Economy", "jobs, pay & employers", econPanel(lv, d, i, p)],
@@ -1206,7 +1215,7 @@ function panel() {
   $("dtdock").innerHTML = tabBtns(true); setTimeout(tabLyrMark);                                     // desktop: folder tabs on the panel's edge
   h = `<div class="phead">${hideBtn(2)}${head}<nav class="dtabs-in" role="tablist" aria-label="District profile">${tabBtns(false)}</nav></div>`   // phones: a tab row
     + `<div class="dbody"><div class="alslot"></div>${TABS.map(([k, label, , html]) => `<div class="dpane" role="tabpanel" id="dp-${k}" aria-labelledby="dt-${k}" data-title="${esc(label)}"${S.dtab === k ? "" : " hidden"}>${html}</div>`).join("")}</div>`;
-  P.classList.add("profile"); P.innerHTML = h;
+  P.classList.add("profile"); P.innerHTML = h; fillPlaceRank(lv, co ? p.name : String(d));
   const body = P.querySelector(".dbody"); body.scrollTop = 0;
   { const row = P.querySelector(".dtabs-in"), on = row.querySelector("[aria-selected=true]"); if (on) row.scrollLeft = on.offsetLeft - 8; }
   const all = [...document.querySelectorAll("#dtdock .dtab, .dtabs-in .dtab")];
@@ -1588,6 +1597,7 @@ async function fillEnv(box, o) {   // o: { lv, key, pt:[lat,lon], counties:[name
   h += await droughtTrendHTML(o);
   h += daylightHTML(o.pt[0]);
   h += moonHTML();
+  h += await floodListHTML(o);
   h += await quakesNearHTML(o.pt);
   // fires
   if (fi.status === "fulfilled") {
@@ -1983,6 +1993,7 @@ function overview() {
   return `<h2>${co ? "Counties" : NAME[lv] + "s"}</h2><p style="margin:4px 0 0;color:var(--mut)">${co ? `${F.length} counties` : `${F.length} districts · ideal population ${fmt(Math.round(pop / F.length))}`} · ${fmt(pop)} Arizonans. Click a ${unit(lv)} on the map or a row below.</p>
   <button class="rankbtn" id="rankBtn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13V8M8 13V3M13 13v-7"/></svg>Rank cities, districts or counties by any measure</button>
   <button class="rankbtn" id="glanceBtn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 13h12M4 10l3-3 2 2 4-5"/></svg>Arizona's 2026 election at a glance</button>
+  <p class="meta" id="smokeLn" style="margin:8px 0 0"></p>
   <details class="alld"${S.allOpen ? " open" : ""}><summary>All ${F.length} ${plural} (table)</summary><div class="scroll"><table><thead><tr><th data-k="district">${co ? "County" : "District"}</th><th data-k="pop">Population</th><th data-k="sqmi">Sq mi</th>${["gov26", "pres24"].map(r => `<th data-k="${r}">${r === "gov26" ? "Gov 2026" : "Pres 2024"}</th>`).join("")}${m.val && !["gov26", "pres24"].includes(S.mode) ? `<th data-k="metric">${esc(m.label.split(" (")[0].split(":")[0])}</th>` : ""}</tr></thead>
   <tbody>${F.map(p => `<tr data-d="${p.district}"><td><span class="dot" style="background:${m.color(p)}"></span>${esc(sname(lv, p))}</td><td>${fmt(p.pop)}</td><td>${fmt(p.sqmi)}</td><td>${twoParty(p, "gov26")}</td><td>${twoParty(p, "pres24")}</td>${m.val && !["gov26", "pres24"].includes(S.mode) ? `<td>${esc(m.val(p))}</td>` : ""}</tr>`).join("")}</tbody></table></div></details>` + sources();
 }
@@ -2591,7 +2602,7 @@ Object.assign(ES_EXACT, {
   "shift since 2024 (president → governor)": "cambio desde 2024 (presidente → gobernador)", "toward R": "hacia R", "toward D": "hacia D", "no change": "sin cambio", "grey: boundary changed": "gris: el límite cambió",
   "Yes": "Sí", "Democrat": "Demócrata", "Republican": "Republicano",
   "Congressional lines": "Límites congresionales", "Legislative lines": "Límites legislativos", "Major cities": "Ciudades principales", "Major facilities": "Instalaciones principales", "Labels": "Etiquetas", "Street basemap": "Mapa base de calles",
-  "Energy & water": "Energía y agua", "Weather": "Clima", "Air & smoke": "Aire y humo", "Water & drought": "Agua y sequía", "Hazards & safety": "Riesgos y seguridad", "Energy": "Energía", "Wildfire smoke": "Humo de incendios", "Drought this week": "Sequía esta semana", "Build a spreadsheet": "Crear una hoja de cálculo", "All statistics (CSV)": "Todas las estadísticas (CSV)", "Water summary": "Resumen del agua", "Groundwater areas": "Áreas de agua subterránea", "Electric utilities": "Empresas eléctricas", "private · public · co-op": "privadas · públicas · cooperativas", "Power plants": "Plantas de energía",
+  "Energy & water": "Energía y agua", "Weather": "Clima", "Air & smoke": "Aire y humo", "Water & drought": "Agua y sequía", "Hazards & safety": "Riesgos y seguridad", "Energy": "Energía", "Wildfire smoke": "Humo de incendios", "Drought this week": "Sequía esta semana", "Build a spreadsheet": "Crear una hoja de cálculo", "Change over time": "Cambios con el tiempo", "Compare two statistics": "Comparar dos estadísticas", "Color by": "Colorear por", "Plain outline": "Solo contorno", "chart a statistic for up to three places": "grafique una estadística para hasta tres lugares", "one dot for each district, county or city": "un punto por cada distrito, condado o ciudad", "choose places and statistics, then download": "elija lugares y estadísticas y descargue", "All statistics (CSV)": "Todas las estadísticas (CSV)", "Water summary": "Resumen del agua", "Groundwater areas": "Áreas de agua subterránea", "Electric utilities": "Empresas eléctricas", "private · public · co-op": "privadas · públicas · cooperativas", "Power plants": "Plantas de energía",
   "Natural gas": "Gas natural", "Coal": "Carbón", "Hydro": "Hidroeléctrica", "Wind": "Eólica", "Battery storage": "Baterías", "Large energy users": "Grandes consumidores de energía",
   "Safety & services": "Seguridad y servicios", "Active wildfires": "Incendios forestales activos", "live": "en vivo", "Schools": "Escuelas", "Fatal crashes": "Choques mortales",
   "Transportation": "Transporte", "Airports": "Aeropuertos", "sized by passengers": "tamaño según pasajeros", "Transit routes & rail stations": "Rutas de transporte y estaciones de tren", "All routes": "Todas las rutas",
@@ -3532,7 +3543,7 @@ function rankRender() {
   const q = S.rank.q.trim().toLowerCase(), mx = Math.max(...have.map(r => Math.abs(r.v)), 1), vals = have.map(r => r.v).sort((a, b) => a - b), med = vals.length ? vals[vals.length >> 1] : null;
   const loading = ["housing", "broadband", "safety_health", "energy", "heat", "commute", "taxes", "transport", "traffic"].some(n => !S.data[n]);
   const opt = RANK.map(([g, ms]) => { const mm = ms.filter(m => avail.has(m[0]) || m[0] === S.rank.k); return mm.length ? `<optgroup label="${esc(g)}">${mm.map(m => `<option value="${m[0]}"${m[0] === S.rank.k ? " selected" : ""}>${esc(m[1] || (HM[m[0].slice(2)] || {}).label || m[0])}</option>`).join("")}</optgroup>` : ""; }).join("")
-    + (S.statCat ? S.statCat.topics.map(t => { const mm = S.statCat.indicators.filter(x => x.topic === t && RANKF["s_" + x.id] && avail.has("s_" + x.id)); return mm.length ? `<optgroup label="${esc(T2("More: ", "Más: ") + t)}">${mm.map(x => `<option value="s_${x.id}"${"s_" + x.id === S.rank.k ? " selected" : ""}>${esc(x.label)}</option>`).join("")}</optgroup>` : ""; }).join("") : "");
+    + (S.statCat ? S.statCat.topics.map(t => { const mm = S.statCat.indicators.filter(x => x.topic === t && RANKF["s_" + x.id] && avail.has("s_" + x.id)); return mm.length ? `<optgroup label="${esc(T2("More: ", "Más: ") + STO(t))}">${mm.map(x => `<option value="s_${x.id}"${"s_" + x.id === S.rank.k ? " selected" : ""}>${esc(SL(x))}</option>`).join("")}</optgroup>` : ""; }).join("") : "");
   box.innerHTML = `<div class="cmp-card"><div class="cmp-top"><h2 id="rankTitle">Rank ${esc(unitN)}</h2>
       <div class="cmp-pick"><label>By <select id="rankM" aria-label="Measure">${opt}</select></label><button class="pbtn" id="rankDir" title="Reverse the order">${S.rank.dir < 0 ? "Highest first ↓" : "Lowest first ↑"}</button>
       <input id="rankQ" type="search" placeholder="${isC ? "Find a city" : "Find"}" value="${esc(S.rank.q)}" aria-label="Find" style="font:inherit;font-size:14px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0;flex:1 1 140px">
@@ -3542,7 +3553,7 @@ function rankRender() {
       <table class="rank-t"><thead><tr><th>#</th><th>${isC ? "City or town" : lvl === "co" ? "County" : "District"}</th><th>${esc(label)}</th><th class="rk-co">${isC || lvl !== "co" ? "County" : ""}</th><th></th></tr></thead><tbody>
       ${have.map((r, i) => ({ r, i })).filter(({ r }) => !q || r.n.toLowerCase().includes(q)).map(({ r, i }) => `<tr data-rid="${esc(String(r.id))}"><td class="rk-n">${i + 1}</td><td><b>${esc(r.n)}</b></td><td><span class="rk-v">${esc(M.f(r.v))}</span><span class="cbar"><i class="sa" style="width:${Math.max(1, 100 * Math.abs(r.v) / mx).toFixed(1)}%"></i></span></td><td class="rk-co mut">${esc(r.co)}</td><td><button class="lnk" data-rcmp="${esc(String(r.id))}" title="Compare with ${esc(have[0].n)}">⇄</button></td></tr>`).join("")}
       </tbody></table>${none.length ? `<p class="meta" style="margin:8px 0 0">No data: ${none.map(r => esc(r.n)).join(", ")}.</p>` : ""}
-      <p class="note">${M.st ? esc(`${M.st.label}: ${M.st.source}, ${statPeriod(M.st, lvl)}.${M.st.note ? " " + statNote(M.st) : ""}`) : isC ? "Each figure covers the city's incorporated limits. Sources are the same as each city profile: Census, BLS, Zillow, ACS, Arizona state broadband map, ADOT/FARS, CDC PLACES, FEMA, ADHS and MAG, FAA, BTS, ADOT, IRS, ADOR and NAU." : "Same sources as each profile; district figures are added up from census tracts, blocks or ZIP codes as each profile explains. Population is the 2020 Census."}</p></div></div>`;
+      <p class="note">${M.st ? esc(`${SL(M.st)}: ${M.st.source}, ${statPeriod(M.st, lvl)}.${M.st.note ? " " + statNote(M.st) : ""}`) : isC ? "Each figure covers the city's incorporated limits. Sources are the same as each city profile: Census, BLS, Zillow, ACS, Arizona state broadband map, ADOT/FARS, CDC PLACES, FEMA, ADHS and MAG, FAA, BTS, ADOT, IRS, ADOR and NAU." : "Same sources as each profile; district figures are added up from census tracts, blocks or ZIP codes as each profile explains. Population is the 2020 Census."}</p></div></div>`;
   $("rankM").onchange = e => { S.rank.k = e.target.value; rankRender(); };
   if ($("rankSum")) $("rankSum").onclick = () => { const txt = rankSummary(have, M, label, unitN, rows.length, med);
     const u = location.href.split("#")[0] + "#rank-" + lvl + "~" + S.rank.k;
@@ -4529,7 +4540,7 @@ function cityPanel(name) {
   let h = `<button class="back" id="back">← All ${back}</button><h2>${esc(name)}</h2>
   <div class="meta" style="color:var(--mut);font-size:14px">${p.inc ? `Incorporated ${p.inc} · ` : ""}${D.co.map(x => `<button class="lnk" data-go="co-${x.d}">${esc(x.name)} County</button>`).join(", ")}${c.web ? ` · <a href="${esc(c.web)}" target="_blank" rel="noopener" style="color:var(--acc2)">Official website</a>` : ""}</div>
   <div class="kpi"><div><b>${fmt(cp.pop)}</b><span>residents (${esc(cp.label)})</span></div>${cp.growth != null ? `<div><b>${cp.growth > 0 ? "+" : ""}${cp.growth}%</b><span>growth since the 2020 Census (${fmt(cp.base)})</span></div>` : ""}
-  <div><b>${c.sqmi ? fmt(Math.round(c.sqmi)) : "–"}</b><span>square miles</span></div><div><b>${c.sqmi ? fmt(Math.round(cp.pop / c.sqmi)) : "–"}</b><span>people per sq mi</span></div>${cp.growth == null ? `<div><b>${D.ld.length} · ${D.cd.length}</b><span>legislative · congressional districts</span></div>` : ""}</div>${bbCity(name)}`;
+  <div><b>${c.sqmi ? fmt(Math.round(c.sqmi)) : "–"}</b><span>square miles</span></div><div><b>${c.sqmi ? fmt(Math.round(cp.pop / c.sqmi)) : "–"}</b><span>people per sq mi</span></div>${cp.growth == null ? `<div><b>${D.ld.length} · ${D.cd.length}</b><span>legislative · congressional districts</span></div>` : ""}</div>${"<div id=\"pRank\"></div>" + bbCity(name)}`;
   // only the districts of the level picked at the top (Legislative, Congressional or County)
   const lvl = S.level, rows = D[lvl], title = lvl === "ld" ? "Legislative districts" : lvl === "cd" ? "Congressional districts" : "Counties";
   h += `<h3>${title} · share of the city's area</h3><ul class="l">${rows.map(x => `<li><button class="lnk" data-go="${lvl}-${lvl === "co" ? coNumOf(x.name) : x.d}">${lvl === "co" ? esc(x.name) + " County" : `${NAME[lvl]} ${x.d}`}</button><span>${pctArea(x.share)}</span></li>`).join("")}</ul>`;
@@ -4562,7 +4573,7 @@ function cityPanel(name) {
   { const cf = cityData(name); if (cf) h += `<div class="ctr">${cityTransport(name, cf.f)}</div>`; }
   h += `<div class="ctx">${cityTax(name)}</div>`;
   h += `<p class="note">Population: ${cp.growth != null ? `U.S. Census Bureau estimate as of July 1, ${esc(S.data.population.cities_vintage)}` : "AZ State Land Dept 2017 estimate"}. Area from the city's incorporated boundary; district shares are by area. City meetings come from the Legistar Web API for cities that use it. <a href="#sources" data-fresh>Data freshness</a>.</p>`;
-  P.innerHTML = hideBtn(1) + h; P.scrollTop = 0;
+  P.innerHTML = hideBtn(1) + h; P.scrollTop = 0; fillPlaceRank("city", name);
   $("back").onclick = () => { map.closePopup(); clearSel(); }; $("hidePanel").onclick = () => setPanel(false);
   wireTrends(name); wireEco(name);
   P.querySelectorAll("[data-tabl]").forEach(b => b.onclick = () => { const ls = TABLAYERS[b.dataset.tabl], anyOn = ls.some(on); setTabLayers(ls, !anyOn); applyLayers(); });
@@ -6182,8 +6193,9 @@ async function openPctTable() {
 }
 
 // ---------- what's new in the app, on the Home page until dismissed ----------
-const WN_VER = "r32";
+const WN_VER = "r33";
 const WHATS_NEW = () => [
+  [T2("See how each place ranks and which places are most like it; chart a statistic over time; compare any two statistics; color cities by a statistic; and statistic names in Spanish", "Vea cómo se compara cada lugar y cuáles se le parecen más; grafique una estadística en el tiempo; compare dos estadísticas; coloree las ciudades; y nombres de estadísticas en español"), "scatter"],
   [T2("Color the map or rank places by more than 100 statistics; build and download your own spreadsheet; an on-map key for the layers that are on; layers stay on between visits; and links that share a set of layers", "Coloree el mapa u ordene lugares con más de 100 estadísticas; cree su propia hoja de cálculo; leyenda de capas en el mapa; las capas se recuerdan entre visitas; y enlaces para compartir capas"), "databuild"],
   [T2("Quick layer sets (Water, Air, Storms, Hazards, or save your own) and an All off button; smoke and nearby flooding rivers in My places check; a smoke note on district profiles; and a week-by-week drought trend", "Grupos rápidos de capas (Agua, Aire, Tormentas, Riesgos o el suyo) y botón Apagar todas; humo y ríos crecidos en Mis lugares; aviso de humo en perfiles; y tendencia semanal de sequía"), ""],
   [T2("Map layers reorganized into Weather, Air & smoke, and Water & drought; a wildfire smoke layer; how much of each district is in drought; river forecast charts at flooding gauges; moon phase; and a printable Arizona water summary", "Capas reorganizadas en Clima, Aire y humo, y Agua y sequía; capa de humo; sequía por distrito; pronóstico de ríos; fase lunar; y un resumen del agua para imprimir"), "watersum"],
@@ -7536,8 +7548,11 @@ async function placeAlertsCheck(manual) {
   const fresh = [];
   for (const p of P.slice(0, 10)) { let j; try { j = await liveGet(`https://api.weather.gov/alerts/active?point=${p.lat.toFixed(4)},${p.lon.toFixed(4)}`); } catch (e) { continue; }
     (j.features || []).forEach(f => { const a = f.properties; if (!/warning|watch/i.test(a.event) || seen[a.id]) return; seen[a.id] = Date.now(); fresh.push({ p, a }); }); }
+  for (const p of P.slice(0, 10)) { const day = new Date().toISOString().slice(0, 10), sm = await smokeAt(p.lat, p.lon).catch(() => null), ks = `smoke-${p.lat.toFixed(2)},${p.lon.toFixed(2)}-${(S.smJ || {}).date}`;   // smoke: once for each day's map
+    if (sm && sm !== "Light" && !seen[ks]) { seen[ks] = Date.now(); fresh.push({ p, a: { id: ks, event: T2((SMC[sm] || SMC.Light)[2], (SMC[sm] || SMC.Light)[3]), headline: T2("Seen overhead on today's satellite smoke map", "Visto en el mapa de humo de hoy") } }); }
+    for (const x of (await floodNear(p.lat, p.lon).catch(() => [])).slice(0, 2)) { const s = x.g.status.observed, cat = FLOODCAT[s.floodCategory] ? s.floodCategory : x.g.status.forecast.floodCategory, kf = `flood-${x.g.lid}-${cat}-${day}-${p.lat.toFixed(2)}`; if (seen[kf]) continue; seen[kf] = Date.now(); fresh.push({ p, a: { id: kf, event: T2(FLOODCAT[cat][1], FLOODCAT[cat][2]), headline: `${x.g.name}, ${x.d.toFixed(1)} mi` } }); } }
   const cut = Date.now() - 7 * 864e5; Object.keys(seen).forEach(k => { if (seen[k] < cut) delete seen[k]; }); store("azmap-alertseen", JSON.stringify(seen));
-  if (!fresh.length) { if (manual) toast(T2("No weather warnings or watches for your saved places right now.", "No hay avisos para sus lugares guardados ahora.")); return; }
+  if (!fresh.length) { if (manual) toast(T2("No weather warnings, heavier smoke or flooding rivers at your saved places right now.", "No hay avisos, humo denso ni ríos crecidos en sus lugares guardados ahora.")); return; }
   const msg = fresh.slice(0, 3).map(x => `${x.a.event}: ${x.p.label || T2("a saved place", "un lugar guardado")}`).join(" · ");
   toast("⚠ " + msg);
   try { if (store("azmap-alertnotify") === "1" && "Notification" in window && Notification.permission === "granted") fresh.slice(0, 3).forEach(x => new Notification(x.a.event, { body: `${x.p.label || ""}: ${x.a.headline || ""}`.slice(0, 180), tag: x.a.id })); } catch (e) {}
@@ -7549,7 +7564,7 @@ async function alertNotifyToggle(btn) {
   if (store("azmap-alertnotify") === "1") { store("azmap-alertnotify", "0"); btn.textContent = T2("Turn on phone/desktop notifications", "Activar notificaciones"); return; }
   if (!("Notification" in window)) { toast(T2("This browser can't show notifications.", "Este navegador no puede mostrar notificaciones.")); return; }
   const r = await Notification.requestPermission(); if (r !== "granted") { toast(T2("Notifications were not allowed.", "No se permitieron las notificaciones.")); return; }
-  store("azmap-alertnotify", "1"); btn.textContent = T2("Turn off notifications", "Desactivar notificaciones"); toast(T2("You'll get a notification for new warnings and watches at saved places while this page is open.", "Recibirá una notificación de nuevos avisos mientras esta página esté abierta."));
+  store("azmap-alertnotify", "1"); btn.textContent = T2("Turn off notifications", "Desactivar notificaciones"); toast(T2("You'll get a notification for new weather warnings, heavier smoke and flooding rivers at saved places while this page is open.", "Recibirá una notificación de nuevos avisos, humo denso y ríos crecidos mientras esta página esté abierta."));
 }
 
 // ---------- the next 24 hours: temperature line and rain-chance bars ----------
@@ -7784,8 +7799,9 @@ async function smokeSync() {
 
 // ---------- how much of a district is in drought (samples a grid of points over the district) ----------
 async function droughtFetch() { if (S.dmJ) return S.dmJ; try { const r = await fetch("data/drought.json", { cache: "no-cache" }); if (!r.ok) return null; return S.dmJ = await r.json(); } catch (e) { return null; } }
+const envFeat = o => /^cit/.test(o.lv) ? S.data.cities.features.find(x => x.properties.name === o.key) : feat(o.lv, o.lv === "co" && isNaN(o.key) ? coNumOf(o.key) : +o.key);   // the outline of the place an Environment tab is about
 async function droughtShareHTML(o) {
-  const J = await droughtFetch(); if (!J) return ""; const f = o.lv === "co" ? feat("co", coNumOf(o.key)) : feat(o.lv, +o.key); if (!f) return "";
+  const J = await droughtFetch(); if (!J) return ""; const f = envFeat(o); if (!f) return "";
   const bb = f._bb || (f._bb = L.geoJSON(f).getBounds()), A = S.dmA || (S.dmA = J.areas.map(a => ({ dm: a.dm, f: { type: "Feature", properties: {}, geometry: { type: "MultiPolygon", coordinates: a.polys } } })));
   const n = 40, cnt = [0, 0, 0, 0, 0], dla = (bb.getNorth() - bb.getSouth()) / n, dlo = (bb.getEast() - bb.getWest()) / n; let inside = 0;
   for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const la = bb.getSouth() + (i + .5) * dla, lo = bb.getWest() + (j + .5) * dlo; if (!featHas(f, la, lo)) continue; inside++;
@@ -7880,7 +7896,7 @@ async function placesSmokeRiverHTML(P) {
 async function droughtTrendHTML(o) {
   let H; try { const r = await fetch("data/drought_history.json", { cache: "no-cache" }); if (!r.ok) return ""; H = await r.json(); } catch (e) { return ""; }
   const W = (H.weeks || []).slice(-12); if (W.length < 2) return `<p class="meta" style="margin:3px 0 0">${T2("A week-by-week trend appears here as the weekly drought maps build up.", "La tendencia semanal aparecerá aquí conforme se acumulen los mapas.")}</p>`;
-  const f = o.lv === "co" ? feat("co", coNumOf(o.key)) : feat(o.lv, +o.key); if (!f) return "";
+  const f = envFeat(o); if (!f) return "";
   const bb = f._bb || (f._bb = L.geoJSON(f).getBounds()), n = 22, pts = [];
   for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const la = bb.getSouth() + (i + .5) * (bb.getNorth() - bb.getSouth()) / n, lo = bb.getWest() + (j + .5) * (bb.getEast() - bb.getWest()) / n; if (featHas(f, la, lo)) pts.push([la, lo]); }
   if (!pts.length) return "";
@@ -7920,11 +7936,11 @@ const statSkip = id => /^prop_/.test(id);   // ballot measures have their own en
 const statHas = (x, lv) => (x.places_with_data[STLV[lv]] || 0) > 0;
 function statRegister(c) {   // add the rest of the catalog to the ranking measures and the map's colour list
   for (const x of c.indicators) { if (statSkip(x.id)) continue; const k = "s_" + x.id;
-    if (!STRANK.has(x.id)) RANKF[k] = { g: "More: " + x.topic, k, st: x, label: x.label, f: v => statFmt(x.unit, v), get: (_, r) => { const d = S.stat[x.id]; if (!d || !r) return null; return (d[STLV[S.rank.lv]] || {})[S.rank.lv === "co" ? r.n.replace(/ County$/, "") : r.id] ?? null; } };
+    if (!STRANK.has(x.id)) RANKF[k] = { g: "More: " + x.topic, k, st: x, get label() { return SL(x); }, f: v => statFmt(x.unit, v), get: (_, r) => { const d = S.stat[x.id]; if (!d || !r) return null; return (d[STLV[S.rank.lv]] || {})[S.rank.lv === "co" ? r.n.replace(/ County$/, "") : r.id] ?? null; } };
     if (!STMODE.has(x.id) && ["ld", "cd", "co"].some(l => statHas(x, l))) MODES[k] = statMode(x); }
   const sel = $("mode");
   for (const t of c.topics) { const ms = c.indicators.filter(x => x.topic === t && MODES["s_" + x.id]); if (!ms.length) continue;
-    const g = document.createElement("optgroup"); g.label = T2("More: ", "Más: ") + t; g.innerHTML = ms.map(x => `<option value="s_${x.id}">${esc(x.label)}</option>`).join(""); sel.append(g); }
+    const g = document.createElement("optgroup"); g.label = T2("More: ", "Más: ") + STO(t); g.innerHTML = ms.map(x => `<option value="s_${x.id}">${esc(SL(x))}</option>`).join(""); sel.append(g); }
   statModeOptions();
 }
 const statModeOff = (v, lv) => { const m = MODES[v]; return !!(m && m.st) && !statHas(m.st, lv); };
@@ -7938,7 +7954,7 @@ function statMode(x) {
     return { lo: vs[0], hi: q(.95) > vs[0] ? q(.95) : vs[vs.length - 1] || 1, top: vs[vs.length - 1] }; };   // the top 5% share the darkest colour, so one outlier doesn't wash out the rest
   const ends3 = /^margin_/.test(x.id) ? ["#e58a80", "#7fa9d6"] : /^registration_edge/.test(x.id) ? ["#7fa9d6", "#e58a80"] : ["#a99bd0", "#efb47a"];
   const when = () => statPeriod(x, S.level);
-  return { st: x, get label() { const w = when(); return x.label.includes(w) ? x.label : `${x.label} (${w})`; },
+  return { st: x, get label() { const w = when(), n = SL(x); return n.includes(w) ? n : `${n} (${w})`; },
     color: p => { const v = get(p); if (v === undefined) { ask(); return "#d9d9d9"; } if (v == null) return "#d9d9d9"; const s = scale(), t = clamp((v - s.lo) / ((s.hi - s.lo) || 1)); return s.signed ? div(t, ...ends3) : seq(t); },
     get ramp() { const s = scale(); return s && s.signed ? [ends3[0], "#f7f7f7", ends3[1]] : [seq(0), seq(.5), seq(1)]; },
     get ends() { const s = scale(); if (!s) return ["", T2("loading…", "cargando…"), ""]; const f = v => statFmt(x.unit, x.unit.startsWith("percent") || Math.abs(v) < 20 ? Math.round(v * 10) / 10 : Math.round(v)); return s.signed ? [f(s.lo), "0", f(s.hi)] : [f(s.lo), f((s.lo + s.hi) / 2), f(s.hi) + (s.top > s.hi ? "+" : "")]; },
@@ -7953,14 +7969,14 @@ async function statProfileCSV() {
   try {
     const get = u => fetch("api/v1/statistics/" + u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const [c, d, az] = await Promise.all([statCatalog(), get(`${STLV[lv]}/${statSlug(key)}.json`), get("arizona.json")]);
-    const rows = c.indicators.filter(x => d.statistics[x.id]).map(x => { const v = d.statistics[x.id], a = az.statistics[x.id]; return [x.topic, x.label, v.value, a ? a.value : "", x.unit, v.period, x.source, statNote(x)]; });
+    const rows = c.indicators.filter(x => d.statistics[x.id]).map(x => { const v = d.statistics[x.id], a = az.statistics[x.id]; return [STO(x.topic), SL(x), v.value, a ? a.value : "", x.unit, v.period, x.source, statNote(x)]; });
     csvDownload([["Topic", "Statistic", d.name, "Arizona", "Unit", "Period", "Source", "Note"], ...rows], `${statSlug(d.name)}-statistics.csv`); toast(T2(`${rows.length} statistics downloaded`, `${rows.length} estadísticas descargadas`));
   } catch (e) { toast(T2("The statistics couldn't load. Check the connection and try again.", "No se pudieron cargar las estadísticas.")); }
 }
 
 // ---------- spreadsheet builder: choose places and statistics, preview, download ----------
 async function openBuilder() {
-  const box = dlg("databuild", dtop(T2("Build a spreadsheet", "Crear una hoja de cálculo"), `<button class="pbtn" id="dbGo" type="button" disabled>${T2("Download CSV", "Descargar CSV")}</button>`) + `<div class="cmp-scroll" id="dbBody"><p class="meta">${T2("Loading the list of statistics…", "Cargando la lista de estadísticas…")}</p></div>`, 860);
+  const box = dlg("databuild", dtop(T2("Build a spreadsheet", "Crear una hoja de cálculo"), `<button class="pbtn" id="dbLink" type="button" disabled>${T2("Copy link", "Copiar enlace")}</button><button class="pbtn" id="dbGo" type="button" disabled>${T2("Download CSV", "Descargar CSV")}</button>`) + `<div class="cmp-scroll" id="dbBody"><p class="meta">${T2("Loading the list of statistics…", "Cargando la lista de estadísticas…")}</p></div>`, 860);
   let c; try { c = await statCatalog(); } catch (e) { $("dbBody").innerHTML = `<p class="meta">${T2("The list couldn't load. Close this and try again.", "No se pudo cargar la lista. Cierre e intente de nuevo.")}</p>`; return; }
   const B = S.dbuild || (S.dbuild = { lv: S.level, ids: new Set(["population_2020", "margin_gov26"]), pl: {} });
   const names = lv => lv === "city" ? S.data.cities.features.map(f => f.properties.name).sort() : lv === "co" ? S.data.co.features.map(f => f.properties.name).sort() : S.data[lv].features.map(f => String(f.properties.district)).sort((a, b) => a - b);
@@ -7973,15 +7989,15 @@ async function openBuilder() {
   const lists = () => {
     box.querySelectorAll("[data-dblv]").forEach(b => b.setAttribute("aria-pressed", b.dataset.dblv === B.lv));
     const q = $("dbQ").value.trim().toLowerCase();
-    $("dbS").innerHTML = c.topics.map(t => { const xs = c.indicators.filter(x => x.topic === t && statHas(x, B.lv) && (!q || (x.label + " " + t).toLowerCase().includes(q))); return xs.length ? `<div class="dbt">${esc(t)}</div>` + xs.map(x => `<label><input type="checkbox" data-dbs="${x.id}"${B.ids.has(x.id) ? " checked" : ""}> ${esc(x.label)}</label>`).join("") : ""; }).join("") || `<p class="meta">${T2("Nothing matches.", "Sin resultados.")}</p>`;
+    $("dbS").innerHTML = c.topics.map(t => { const xs = c.indicators.filter(x => x.topic === t && statHas(x, B.lv) && (!q || (SL(x) + " " + x.label + " " + STO(t)).toLowerCase().includes(q))); return xs.length ? `<div class="dbt">${esc(STO(t))}</div>` + xs.map(x => `<label><input type="checkbox" data-dbs="${x.id}"${B.ids.has(x.id) ? " checked" : ""}> ${esc(SL(x))}</label>`).join("") : ""; }).join("") || `<p class="meta">${T2("Nothing matches.", "Sin resultados.")}</p>`;
     const pq = $("dbP").value.trim().toLowerCase();
     $("dbL").innerHTML = names(B.lv).filter(k => !pq || nm(B.lv, k).toLowerCase().includes(pq)).map(k => `<label><input type="checkbox" data-dbp="${esc(k)}"${places().has(k) ? " checked" : ""}> ${esc(nm(B.lv, k))}</label>`).join("") || `<p class="meta">${T2("Nothing matches.", "Sin resultados.")}</p>`; };
   let seqn = 0;
   const table = async () => { const xs = picked(), ks = names(B.lv).filter(k => places().has(k)), my = ++seqn;
-    $("dbN").textContent = T2(`${xs.length} chosen`, `${xs.length} elegidas`); $("dbM").textContent = T2(`${ks.length} chosen`, `${ks.length} elegidos`); $("dbGo").disabled = !xs.length || !ks.length;
+    $("dbN").textContent = T2(`${xs.length} chosen`, `${xs.length} elegidas`); $("dbM").textContent = T2(`${ks.length} chosen`, `${ks.length} elegidos`); $("dbGo").disabled = $("dbLink").disabled = !xs.length || !ks.length;
     if (!xs.length || !ks.length) { $("dbT").innerHTML = `<p class="meta">${T2("Choose at least one statistic and one place.", "Elija al menos una estadística y un lugar.")}</p>`; return; }
     const show = xs.slice(0, 5); try { await Promise.all(show.map(x => statLoad(x.id))); } catch (e) { if (my === seqn) $("dbT").innerHTML = `<p class="meta">${T2("Couldn't load the figures. Try again.", "No se pudieron cargar los datos.")}</p>`; return; } if (my !== seqn || !$("dbT")) return;
-    $("dbT").innerHTML = `<table class="cmp-t"><thead><tr><th>${T2("Place", "Lugar")}</th>${show.map(x => `<th>${esc(x.label)}</th>`).join("")}${xs.length > 5 ? `<th>+${xs.length - 5}</th>` : ""}</tr></thead><tbody>${ks.slice(0, 6).map(k => `<tr><td>${esc(nm(B.lv, k))}</td>${show.map(x => `<td>${esc(statFmt(x.unit, S.stat[x.id][STLV[B.lv]][k]))}</td>`).join("")}${xs.length > 5 ? "<td>…</td>" : ""}</tr>`).join("")}</tbody></table>${ks.length > 6 ? `<p class="meta">${T2(`and ${ks.length - 6} more rows`, `y ${ks.length - 6} filas más`)}</p>` : ""}`; };
+    $("dbT").innerHTML = `<table class="cmp-t"><thead><tr><th>${T2("Place", "Lugar")}</th>${show.map(x => `<th>${esc(SL(x))}</th>`).join("")}${xs.length > 5 ? `<th>+${xs.length - 5}</th>` : ""}</tr></thead><tbody>${ks.slice(0, 6).map(k => `<tr><td>${esc(nm(B.lv, k))}</td>${show.map(x => `<td>${esc(statFmt(x.unit, S.stat[x.id][STLV[B.lv]][k]))}</td>`).join("")}${xs.length > 5 ? "<td>…</td>" : ""}</tr>`).join("")}</tbody></table>${ks.length > 6 ? `<p class="meta">${T2(`and ${ks.length - 6} more rows`, `y ${ks.length - 6} filas más`)}</p>` : ""}`; };
   const all = () => { lists(); table(); };
   $("dbBody").addEventListener("change", e => { const t = e.target; if (t.dataset.dbs) { t.checked ? B.ids.add(t.dataset.dbs) : B.ids.delete(t.dataset.dbs); table(); } if (t.dataset.dbp) { t.checked ? places().add(t.dataset.dbp) : places().delete(t.dataset.dbp); table(); } });
   $("dbBody").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
@@ -7989,6 +8005,7 @@ async function openBuilder() {
     if (b.dataset.dball) { box.querySelectorAll("[data-dbs]").forEach(i => b.dataset.dball === "1" ? B.ids.add(i.dataset.dbs) : B.ids.delete(i.dataset.dbs)); all(); }   // only what the search box shows
     if (b.dataset.dbpl) { box.querySelectorAll("[data-dbp]").forEach(i => b.dataset.dbpl === "1" ? places().add(i.dataset.dbp) : places().delete(i.dataset.dbp)); all(); } });
   $("dbQ").oninput = lists; $("dbP").oninput = lists;
+  $("dbLink").onclick = () => { const xs = picked(), ks = names(B.lv).filter(k => places().has(k)); copyTxt(`${location.origin}${location.pathname}#data-${B.lv}~${xs.map(x => x.id).join(",")}~${ks.length === names(B.lv).length ? "all" : ks.map(statSlug).join(",")}`, T2("Link copied: it opens this spreadsheet setup", "Enlace copiado: abre esta hoja")); };
   $("dbGo").onclick = async () => { const xs = picked(), ks = names(B.lv).filter(k => places().has(k)), btn = $("dbGo"); btn.disabled = true;
     try { await Promise.all(xs.map(x => statLoad(x.id)));
       const V = (x, k) => S.stat[x.id][STLV[B.lv]][k] ?? "", per = (x, k) => ((S.stat[x.id].other_periods || {})[STLV[B.lv]] || {})[k];
@@ -8014,9 +8031,9 @@ function layerKeyInit() {
   let open = store("azmap-lkey") ? store("azmap-lkey") === "1" : innerWidth > 860;
   const place = () => { const lg = $("legend"), h = lg.offsetHeight, mh = $("map").clientHeight; box.style.bottom = h + parseInt(getComputedStyle(lg).bottom || 22) + 8 + "px"; box.style.maxHeight = Math.max(38, mh - h - 280) + "px"; };
   const draw = () => {
-    const rows = [...document.querySelectorAll("#layers input[data-l]:checked")].filter(i => !LSKEEP.has(i.dataset.l) && i.dataset.l !== "tiles" && i.closest("label").style.display !== "none").map(i => { const lab = i.closest("label"), sw = lab.querySelector(".sw"), mut = lab.querySelector(".mut"); let n = lab.nextElementSibling, leg = "";
-      while (n && n.tagName !== "LABEL") { if (n.classList.contains("mleg") && !n.hidden) leg += [...n.children].filter(x => x.tagName === "SPAN" && !x.classList.contains("mut")).map(x => x.outerHTML).join(""); n = n.nextElementSibling; }
-      const name = [...lab.childNodes].filter(x => x.nodeType === 3).map(x => x.textContent).join(" ").trim();
+    const rows = [...document.querySelectorAll("#layers input[data-l]:checked")].filter(i => (!LSKEEP.has(i.dataset.l) || (i.dataset.l === "cities" && S.cstat)) && i.dataset.l !== "tiles" && i.closest("label").style.display !== "none").map(i => { const lab = i.closest("label"), sw = lab.querySelector(".sw"), mut = lab.querySelector(".mut"); let n = lab.nextElementSibling, leg = "";
+      while (n && n.tagName !== "LABEL") { if (n.classList.contains("mleg") && !n.hidden) leg += [...n.children].filter(x => x.tagName === "SPAN" && !x.classList.contains("mut") && !x.classList.contains("ctl2")).map(x => x.outerHTML).join(""); n = n.nextElementSibling; }
+      const name = [...lab.childNodes].filter(x => x.nodeType === 3).map(x => x.textContent).join(" ").trim() + (i.dataset.l === "cities" ? ": " + SL(S.cstat.x) : "");
       return `<div class="lkr"><div class="lkn">${sw ? sw.outerHTML : ""}<b>${esc(name)}</b><button type="button" class="lnk" data-lkoff="${i.dataset.l}" aria-label="${esc(T2("Turn off ", "Apagar ") + name)}">✕</button></div>${mut && mut.textContent.trim() ? `<div class="lks">${esc(mut.textContent.trim())}</div>` : ""}${leg ? `<div class="mleg">${leg}</div>` : ""}</div>`; });
     box.hidden = !rows.length; if (!rows.length) return;
     const html = `<button type="button" class="lkh" aria-expanded="${open}">${T2("Layers on the map", "Capas en el mapa")} <span>${rows.length}</span><i aria-hidden="true">${open ? "▾" : "▸"}</i></button>${open ? rows.join("") : ""}`;
@@ -8038,6 +8055,166 @@ async function resChart(trip, cap, el) {
 }
 map.on("popupopen", e => { const el = e.popup.getElement() && e.popup.getElement().querySelector("[data-rschart]"); if (el && !el.dataset.done) { el.dataset.done = 1; resChart(el.dataset.rschart, +el.dataset.cap, el); } });
 
+// ====================== Round 33: how places rank, similar places, trends, two-statistic comparison, cities by statistic ======================
+
+const SL = x => LANG() === "es" && x.label_es ? x.label_es : x.label, STO = t => LANG() === "es" && S.statCat && S.statCat.topics_es ? S.statCat.topics_es[t] || t : t;   // statistic and topic names in the reader's language
+const vizCol = i => (isDark() ? ["#338ced", "#e76624", "#00a888"] : ["#257de0", "#f47230", "#00b894"])[i];
+const statName = (lv, k) => lv === "ld" ? "LD " + k : lv === "cd" ? "CD " + k : lv === "co" ? T2(k + " County", "Condado " + k) : k;
+const statGo = (lv, k) => { if (lv === "city") openCity(k, true); else select(lv, lv === "co" ? coNumOf(k) : +k, true); };
+const LVSEG = (cur, ok = () => true) => `<div class="seg" role="group" aria-label="${T2("Kind of place", "Tipo de lugar")}">${[["ld", T2("Legislative", "Legislativos")], ["cd", T2("Congressional", "Congreso")], ["co", T2("Counties", "Condados")], ["city", T2("Cities", "Ciudades")]].map(([k, l]) => `<button type="button" data-lvb="${k}" aria-pressed="${k === cur}"${ok(k) ? "" : " disabled"}>${l}</button>`).join("")}</div>`;
+const statOpts = (xs, cur) => S.statCat.topics.map(t => { const m = xs.filter(x => x.topic === t); return m.length ? `<optgroup label="${esc(STO(t))}">${m.map(x => `<option value="${x.id}"${x.id === cur ? " selected" : ""}>${esc(SL(x))}</option>`).join("")}</optgroup>` : ""; }).join("");
+const loadFail = el => { if (el) el.innerHTML = `<p class="meta">${T2("The figures couldn't load. Check the connection and try again.", "No se pudieron cargar los datos. Revise la conexión e intente de nuevo.")}</p>`; };
+
+// ---------- one table per kind of place: every statistic for every place ----------
+const statTabP = {};
+function statTable(lv) {   // {statistic id: {place: value}}
+  return statTabP[lv] || (statTabP[lv] = fetch(`api/v1/statistics/csv/${STLV[lv]}.csv`).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(t => { const [h, ...rows] = t.trim().split("\n").map(l => l.split(",")), T = {};
+    h.slice(2).forEach((id, j) => { const o = T[id] = {}; rows.forEach(r => { if (r[j + 2] !== "") o[r[0]] = +r[j + 2]; }); }); T._keys = rows.map(r => r[0]); return T; }).catch(e => { delete statTabP[lv]; throw e; }));
+}
+
+// ---------- on each profile: how it ranks, and the places most like it ----------
+const RKSHOW = ["people_per_sq_mi", "population_growth_pct", "home_value", "rent", "income_per_tax_return", "eitc_pct", "unemployment_rate", "average_weekly_wage", "turnout_2026", "registered_other_pct", "commute_minutes", "transit_pct", "work_from_home_pct", "broadband_served_pct", "fiber_pct", "traffic_deaths_per_100k", "health_uninsured_pct", "health_diabetes_pct", "health_smoking_pct", "health_food_insecurity_pct", "energy_burden_pct", "household_electricity_cost", "charter_students_pct", "sales_tax_rate", "drought_pct"];
+const LIKE = ["people_per_sq_mi", "income_per_tax_return", "eitc_pct", "returns_200k_pct", "pct_latino", "pct_native", "health_uninsured_pct", "health_disability_pct", "commute_minutes", "drive_alone_pct", "work_from_home_pct", "broadband_served_pct", "energy_burden_pct"];
+function placeRanks(T, c, key, lv) {   // the statistics where this place sits nearest the top or bottom come first
+  const out = [];
+  for (const id of RKSHOW) { const o = T[id], x = c.indicators.find(i => i.id === id); if (!o || !x || o[key] == null || ((x.caution || {})[STLV[lv]] || []).includes(key)) continue; const vs = Object.values(o), n = vs.length, v = o[key]; if (n < 5) continue;
+    const hi = vs.filter(a => a > v).length + 1, lo = vs.filter(a => a < v).length + 1, tie = vs.filter(a => a === v).length; if (tie > n / 4) continue;   // many places share this value, so a rank would mislead
+    const top = hi <= lo; out.push({ x, v, n, top, r: top ? hi : lo, tie: tie > 1 }); }
+  return out.sort((a, b) => a.r / a.n - b.r / b.n);
+}
+const ordn = n => n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+const rankWords = q => q.r === 1 ? (q.top ? T2("highest", "más alto") : T2("lowest", "más bajo")) : T2(`${ordn(q.r)} ${q.top ? "highest" : "lowest"}`, `${q.r}.º más ${q.top ? "alto" : "bajo"}`);
+function placesLike(T, key, lv) {   // distance over standardized statistics that both places have
+  const F = (lv === "ld" || lv === "cd" ? LIKE : ["population_2020", ...LIKE]).filter(id => T[id] && Object.keys(T[id]).length >= T._keys.length * .6).map(id => { const f = /^p(eople_per|opulation)/.test(id) ? v => Math.log10(v + 1) : v => v, vs = Object.values(T[id]).map(f), m = vs.reduce((a, b) => a + b, 0) / vs.length, sd = Math.sqrt(vs.reduce((a, b) => a + (b - m) ** 2, 0) / vs.length) || 1; return { id, z: k => T[id][k] == null ? null : (f(T[id][k]) - m) / sd }; });
+  const mine = F.filter(f => f.z(key) != null); if (mine.length < 6) return { F: mine, L: [] };
+  return { F: mine, L: T._keys.filter(k => k !== key).map(k => { const d = mine.map(f => [f.z(key), f.z(k)]).filter(p => p[1] != null); return { k, n: d.length, d: Math.sqrt(d.reduce((a, p) => a + (p[0] - p[1]) ** 2, 0) / (d.length || 1)) }; }).filter(x => x.n >= mine.length * .75).sort((a, b) => a.d - b.d).slice(0, 4) };
+}
+async function fillPlaceRank(lv, key) {
+  const el = $("pRank"); if (!el) return; el.dataset.k = lv + key; let T, c; try { [c, T] = await Promise.all([statCatalog(), statTable(lv)]); } catch (e) { return; }
+  if (!document.contains(el) || el.dataset.k !== lv + key) return;
+  const R = placeRanks(T, c, String(key), lv), { F, L } = placesLike(T, String(key), lv), kind = { ld: T2("legislative districts", "distritos legislativos"), cd: T2("congressional districts", "distritos congresionales"), co: T2("counties", "condados"), city: T2("cities and towns", "ciudades y pueblos") }[lv];
+  if (!R.length) return; const row = q => `<tr><td>${esc(SL(q.x))}</td><td>${esc(statFmt(q.x.unit, q.v) + (q.x.unit === "minutes" ? " min" : ""))}</td><td><b>${esc(rankWords(q))}</b> <span class="mut">${T2("of", "de")} ${q.n}${q.tie ? T2(" (tied)", " (empatado)") : ""}</span></td></tr>`;
+  el.innerHTML = `<h3>${T2("How it ranks", "Cómo se compara")}</h3><p class="meta" style="margin:0 0 4px">${T2(`Where it stands out most among Arizona's ${kind}.`, `Donde más se distingue entre los ${kind} de Arizona.`)}</p><table class="cmp-t prank"><tbody>${R.slice(0, 5).map(row).join("")}</tbody></table>${R.length > 5 ? `<details><summary>${T2(`${R.length - 5} more`, `${R.length - 5} más`)}</summary><table class="cmp-t prank"><tbody>${R.slice(5).map(row).join("")}</tbody></table></details>` : ""}
+    <p style="margin:6px 0 0"><button type="button" class="lnk" data-ptrend>${T2("See changes over time", "Ver cambios con el tiempo")}</button> · <button type="button" class="lnk" data-pscat>${T2("Compare two statistics", "Comparar dos estadísticas")}</button></p>
+    ${L.length ? `<h3>${T2("Most similar places", "Lugares más parecidos")}</h3><ul class="l">${L.map(x => `<li><button type="button" class="lnk" data-plike="${esc(x.k)}">${esc(statName(lv, x.k))}</button><span><button type="button" class="lnk" data-pcmp="${esc(x.k)}">${T2("Compare", "Comparar")}</button></span></li>`).join("")}</ul><p class="note" style="margin:4px 0 0">${T2(`Closest match across ${F.length} statistics on size, income, health, commuting, internet and energy costs. Votes and party registration aren't used.`, `Mayor parecido en ${F.length} estadísticas de tamaño, ingresos, salud, viajes al trabajo, internet y energía. No se usan votos ni partidos.`)}</p>` : ""}`;
+  const num = k => lv === "city" ? k : lv === "co" ? coNumOf(k) : +k;
+  el.querySelectorAll("[data-plike]").forEach(b => b.onclick = () => statGo(lv, b.dataset.plike)); el.querySelectorAll("[data-pcmp]").forEach(b => b.onclick = () => openCompare(lv, num(key), num(b.dataset.pcmp)));
+  el.querySelector("[data-ptrend]").onclick = () => openTrend(null, lv, [String(key)]); el.querySelector("[data-pscat]").onclick = () => openScatter(lv, null, null, String(key));
+}
+
+// ---------- two statistics against each other, one dot per place ----------
+const dlgHash = (box, h) => { if (hashPath().slice(1) !== h) history.replaceState(null, "", "#" + h); box._onclose = () => { history.replaceState(null, "", location.pathname); setHash(); }; };
+const niceTicks = (lo, hi, n = 5) => { const s0 = (hi - lo) / n || 1, p = 10 ** Math.floor(Math.log10(s0)), s = [1, 2, 2.5, 5, 10].map(m => m * p).find(v => v >= s0), out = []; for (let v = Math.ceil(lo / s) * s; v <= hi + s * 1e-6; v += s) out.push(+v.toPrecision(12)); return out; };
+const axFmt = (unit, v) => unit.startsWith("dollars") && Math.abs(v) >= 1e4 ? (v < 0 ? "−" : "") + "$" + (Math.abs(v) >= 1e6 ? +(Math.abs(v) / 1e6).toFixed(1) + "M" : +(Math.abs(v) / 1e3).toFixed(1) + "K") : Math.abs(v) >= 1e6 && !/percent/.test(unit) ? +(v / 1e6).toFixed(1) + "M" : statFmt(unit, v).replace(/ pts$/, "");
+async function openScatter(lv, xi, yi, hl) {
+  const box = dlg("scatter", dtop(T2("Compare two statistics", "Comparar dos estadísticas"), `<button class="pbtn" id="scLink" type="button">${T2("Copy link", "Copiar enlace")}</button>`) + `<div class="cmp-scroll" id="scBody"><p class="meta">${T2("Loading…", "Cargando…")}</p></div>`, 860);
+  let c; try { c = await statCatalog(); } catch (e) { return loadFail($("scBody")); }
+  const Q = S.scat = { lv: STLV[lv] && lv !== "cities" ? lv : S.city ? "city" : S.level, x: xi || (S.scat || {}).x || "income_per_tax_return", y: yi || (S.scat || {}).y || "health_diabetes_pct", hl: hl || null };
+  const find = id => c.indicators.find(i => i.id === id), has = id => find(id) && statHas(find(id), Q.lv);
+  const draw = async () => {
+    if (!has(Q.x)) Q.x = "income_per_tax_return"; if (!has(Q.y)) Q.y = "health_diabetes_pct"; const L = c.indicators.filter(i => statHas(i, Q.lv)); let T; try { T = await statTable(Q.lv); } catch (e) { return loadFail($("scBody")); } if (!$("scBody") || box.hidden) return;
+    const X = find(Q.x), Y = find(Q.y), P = T._keys.filter(k => T[Q.x][k] != null && T[Q.y][k] != null).map(k => ({ k, x: T[Q.x][k], y: T[Q.y][k] })), n = P.length;
+    const small = innerWidth <= 600, W = small ? 360 : 780, H = small ? 330 : 430, m = { l: 62, r: 16, t: 14, b: 46 }, ext = a => { const lo = Math.min(...a), hi = Math.max(...a), p = (hi - lo) * .05 || 1; return [lo - p, hi + p]; };
+    const [x0, x1] = ext(P.map(p => p.x)), [y0, y1] = ext(P.map(p => p.y)), sx = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r), sy = v => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
+    const mx = P.reduce((a, p) => a + p.x, 0) / n, my = P.reduce((a, p) => a + p.y, 0) / n, sxy = P.reduce((a, p) => a + (p.x - mx) * (p.y - my), 0), sxx = P.reduce((a, p) => a + (p.x - mx) ** 2, 0), syy = P.reduce((a, p) => a + (p.y - my) ** 2, 0), r = sxx && syy ? sxy / Math.sqrt(sxx * syy) : null, ar = Math.abs(r || 0);
+    const rel = r == null || n < 5 ? T2("There isn't enough variety to compare.", "No hay suficiente variación para comparar.") : (ar < .2 ? T2("Little or no straight-line relationship", "Poca o ninguna relación lineal") : (ar < .5 ? T2("A weak relationship", "Relación débil") : ar < .75 ? T2("A moderate relationship", "Relación moderada") : T2("A strong relationship", "Relación fuerte")) + (r > 0 ? T2(": they tend to rise together", ": tienden a subir juntas") : T2(": as one rises, the other tends to fall", ": cuando una sube, la otra tiende a bajar"))) + ` (r = ${r.toFixed(2).replace("-", "−")}, ${n} ${T2("places", "lugares")}). ${T2("This doesn't show that one causes the other.", "Esto no demuestra que una cause la otra.")}`;
+    const order = P.slice().sort((a, b) => (a.k === Q.hl) - (b.k === Q.hl));
+    $("scBody").innerHTML = `<div class="stctl">${LVSEG(Q.lv)}<label>${T2("Across", "Horizontal")} <select id="scX">${statOpts(L, Q.x)}</select></label><button type="button" class="pbtn" id="scSwap" aria-label="${T2("Swap the two statistics", "Intercambiar")}">⇄</button><label>${T2("Up", "Vertical")} <select id="scY">${statOpts(L, Q.y)}</select></label><label>${T2("Highlight", "Resaltar")} <select id="scH"><option value="">${T2("None", "Ninguno")}</option>${T._keys.map(k => `<option value="${esc(k)}"${k === Q.hl ? " selected" : ""}>${esc(statName(Q.lv, k))}</option>`).join("")}</select></label></div>
+      <p style="margin:8px 0">${esc(rel)}</p><div class="stplot"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`${SL(Y)} / ${SL(X)}. ${rel}`)}">
+      ${niceTicks(y0, y1).map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${sy(v)}" y2="${sy(v)}" class="grd"/><text x="${m.l - 7}" y="${sy(v) + 4}" text-anchor="end">${esc(axFmt(Y.unit, v))}</text>`).join("")}${niceTicks(x0, x1, small ? 4 : 6).map(v => `<text x="${sx(v)}" y="${H - m.b + 18}" text-anchor="middle">${esc(axFmt(X.unit, v))}</text>`).join("")}<line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}" class="axl"/>
+      ${order.map(p => `<circle cx="${sx(p.x).toFixed(1)}" cy="${sy(p.y).toFixed(1)}" r="${p.k === Q.hl ? 7 : 5}" fill="${p.k === Q.hl ? vizCol(1) : vizCol(0)}" class="sdot" data-k="${esc(p.k)}"/>`).join("")}
+      ${(n <= 15 ? order : order.filter(p => p.k === Q.hl)).map(p => { const end = sx(p.x) > W - 110; return `<text x="${(sx(p.x) + (end ? -10 : 10)).toFixed(1)}" y="${(sy(p.y) + 4).toFixed(1)}" text-anchor="${end ? "end" : "start"}" class="slb">${esc(Q.lv === "co" ? p.k : statName(Q.lv, p.k))}</text>`; }).join("")}
+      <text x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle" class="axt">${esc(small && SL(X).length > 48 ? SL(X).slice(0, 46) + "…" : SL(X))} →</text></svg><div class="stip" hidden></div></div><p class="meta" style="margin:2px 0">↑ ${esc(SL(Y))}. ${T2("Hover over or tap a dot to see its place; click it, or tap it twice, to open the profile.", "Pase el cursor o toque un punto para ver el lugar; haga clic, o tóquelo dos veces, para abrir el perfil.")}</p>
+      <details><summary>${T2("Show the numbers", "Ver los números")}</summary><div class="scroll"><table class="cmp-t"><thead><tr><th>${T2("Place", "Lugar")}</th><th>${esc(SL(X))}</th><th>${esc(SL(Y))}</th></tr></thead><tbody>${P.map(p => `<tr><td><button type="button" class="lnk" data-go="${esc(p.k)}">${esc(statName(Q.lv, p.k))}</button></td><td>${esc(statFmt(X.unit, p.x))}</td><td>${esc(statFmt(Y.unit, p.y))}</td></tr>`).join("")}</tbody></table></div></details>
+      <p class="note">${[X, Y].map(i => esc(`${SL(i)}: ${i.source}, ${i.period}.${i.note ? " " + statNote(i) : ""}`)).join(" ")}</p>`;
+    dlgHash(box, `scatter-${Q.lv}~${Q.x}~${Q.y}${Q.hl ? "~" + statSlug(Q.hl) : ""}`);
+    const B = $("scBody"), svg = B.querySelector("svg"), tip = B.querySelector(".stip"); let cur = null;
+    const near = e => { const bb = svg.getBoundingClientRect(), f = W / bb.width, px = (e.clientX - bb.left) * f, py = (e.clientY - bb.top) * f; let b = null, bd = 26 ** 2; P.forEach(p => { const d = (sx(p.x) - px) ** 2 + (sy(p.y) - py) ** 2; if (d < bd) { bd = d; b = p; } }); return b; };
+    const show = p => { svg.querySelectorAll(".sdot.on").forEach(d => d.classList.remove("on")); cur = p; tip.hidden = !p; if (!p) return; const bb = svg.getBoundingClientRect(), f = bb.width / W, d = [...svg.querySelectorAll(".sdot")].find(d => d.dataset.k === p.k); d.classList.add("on");
+      tip.innerHTML = `<b>${esc(statName(Q.lv, p.k))}</b><br>${esc(SL(X))}: ${esc(statFmt(X.unit, p.x))}<br>${esc(SL(Y))}: ${esc(statFmt(Y.unit, p.y))}`; const tw = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(bb.width - tw, sx(p.x) * f - tw / 2)) + "px"; tip.style.top = Math.max(0, sy(p.y) * f - tip.offsetHeight - 12) + "px"; };
+    const go = k => { box._onclose = null; box.hidden = true; statGo(Q.lv, k); };
+    svg.onpointermove = e => { if (e.pointerType === "mouse") show(near(e)); }; svg.onpointerleave = e => { if (e.pointerType === "mouse") show(null); };
+    svg.onclick = e => { const p = near(e), was = cur; if (p && ((was && was.k === p.k && e.detail && svg._tap === p.k) || matchMedia("(hover:hover)").matches)) return go(p.k); svg._tap = p && p.k; show(p); };
+    B.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go)); B.querySelectorAll("[data-lvb]").forEach(b => b.onclick = () => { Q.lv = b.dataset.lvb; Q.hl = null; draw(); });
+    $("scX").onchange = e => { Q.x = e.target.value; draw(); }; $("scY").onchange = e => { Q.y = e.target.value; draw(); }; $("scH").onchange = e => { Q.hl = e.target.value || null; draw(); }; $("scSwap").onclick = () => { [Q.x, Q.y] = [Q.y, Q.x]; draw(); };
+  };
+  $("scLink").onclick = () => copyTxt(location.href, T2("Link copied", "Enlace copiado")); await draw();
+}
+
+// ---------- one statistic over time, for up to three places and the state ----------
+const histP = {};
+const histLoad = id => histP[id] || (histP[id] = fetch(`api/v1/statistics/history/${id}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { delete histP[id]; throw e; }));
+const histT = t => { const [y, mo] = String(t).split("-"); return +y + (mo ? (+mo - .5) / 12 : .5); };
+async function openTrend(id, lv, keys) {
+  const box = dlg("trend", dtop(T2("Change over time", "Cambios con el tiempo"), `<button class="pbtn" id="trCsv" type="button">${T2("Download CSV", "Descargar CSV")}</button><button class="pbtn" id="trLink" type="button">${T2("Copy link", "Copiar enlace")}</button>`) + `<div class="cmp-scroll" id="trBody"><p class="meta">${T2("Loading…", "Cargando…")}</p></div>`, 860);
+  let c; try { c = await statCatalog(); } catch (e) { return loadFail($("trBody")); }
+  const L = c.indicators.filter(x => x.history_url), can = (x, l) => x && (x.history_places || []).includes(STLV[l]), lv0 = lv || (S.city ? "city" : S.level);
+  const Q = { lv: lv0, id: id || (S.trend || {}).id || (lv0 === "city" || lv0 === "co" ? "home_value" : "registration_edge"), keys: keys || [] }; S.trend = Q;
+  if (!can(L.find(x => x.id === Q.id), Q.lv)) { const o = L.find(x => can(x, Q.lv)); Q.id = o.id; }
+  let rows = [];
+  const draw = async () => { const x = L.find(i => i.id === Q.id); let D; try { D = await histLoad(Q.id); } catch (e) { return loadFail($("trBody")); } if (!$("trBody") || box.hidden) return;
+    const all = D[STLV[Q.lv]] || {}, names = Object.keys(all).sort(Q.lv === "ld" || Q.lv === "cd" ? (a, b) => a - b : undefined), lost = Q.keys.filter(k => !all[k]); Q.keys = Q.keys.filter(k => all[k]).slice(0, 3);
+    if (!Q.keys.length && !(D.arizona && !lost.length)) Q.keys = [names.includes("Maricopa") ? "Maricopa" : names.includes("Phoenix") ? "Phoenix" : names[0]];
+    const count = /^(people|homes|applications|visits)$/.test(D.unit), sers = Q.keys.map((k, i) => ({ n: statName(Q.lv, k), k, col: vizCol(i), d: all[k] })); if (D.arizona && !count) sers.push({ n: "Arizona", az: 1, col: "currentColor", d: D.arizona });   // the state's total would dwarf a place's count
+    const small = innerWidth <= 600, W = small ? 360 : 780, H = small ? 280 : 360, m = { l: 62, r: small ? 84 : 130, t: 14, b: 28 }, ts = [...new Set(sers.flatMap(s => s.d.map(p => p[0])))].sort(), vs = sers.flatMap(s => s.d.map(p => p[1]));
+    const x0 = histT(ts[0]), x1 = histT(ts[ts.length - 1]), lo0 = Math.min(...vs), hi0 = Math.max(...vs), zero = count && lo0 < hi0 * .5, pad = (hi0 - lo0) * .08 || 1, y0 = zero ? 0 : lo0 - pad, y1 = hi0 + pad, sx = t => m.l + (histT(t) - x0) / (x1 - x0 || 1) * (W - m.l - m.r), sy = v => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
+    const yrs = [...new Set(ts.map(t => +String(t).slice(0, 4)))], step = Math.ceil(yrs.length / (small ? 4 : 8)), mon = String(ts[0]).length > 4, xt = yrs.filter((y, i) => (yrs.length - 1 - i) % step === 0).map(y => [y, mon ? m.l + (y - x0) / (x1 - x0 || 1) * (W - m.l - m.r) : sx(String(y))]).filter(p => p[1] >= m.l - 1);
+    const ends = sers.map(s => ({ s, y: sy(s.d[s.d.length - 1][1]) })).sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+    const day = t => String(t).length > 4 ? new Date(t + "-15T12:00:00Z").toLocaleDateString(LANG() === "es" ? "es-US" : "en-US", { month: "short", year: "numeric", timeZone: "UTC" }) : t, chg = s => { const a = s.d[0], b = s.d[s.d.length - 1], pt = /percent/.test(D.unit), d = b[1] - a[1]; return `${s.n}: ${statFmt(D.unit, a[1])} (${day(a[0])}) → ${statFmt(D.unit, b[1])} (${day(b[0])})${pt ? `, ${d >= 0 ? "+" : "−"}${Math.abs(d).toFixed(1)} ${T2("points", "puntos")}` : a[1] ? `, ${d >= 0 ? "+" : "−"}${Math.abs(100 * d / a[1]).toFixed(0)}%` : ""}`; };
+    rows = [["Date", ...sers.map(s => s.n)], ...ts.map(t => [t, ...sers.map(s => { const p = s.d.find(q => q[0] === t); return p ? p[1] : ""; })])];
+    $("trBody").innerHTML = `<div class="stctl">${LVSEG(Q.lv, l => L.some(i => can(i, l)))}<label>${T2("Statistic", "Estadística")} <select id="trS">${statOpts(L.filter(i => can(i, Q.lv)), Q.id)}</select></label><label>${T2("Add a place", "Agregar un lugar")} <select id="trP"${Q.keys.length >= 3 ? " disabled" : ""}><option value="">${Q.keys.length >= 3 ? T2("Three at most", "Tres como máximo") : T2("Choose…", "Elegir…")}</option>${names.filter(k => !Q.keys.includes(k)).map(k => `<option value="${esc(k)}">${esc(statName(Q.lv, k))}</option>`).join("")}</select></label></div>
+      ${lost.length ? `<p class="meta" style="margin:8px 0 0">${T2(`No history for ${esc(lost.map(k => statName(Q.lv, k)).join(", "))} in this statistic.`, `Sin historial para ${esc(lost.map(k => statName(Q.lv, k)).join(", "))} en esta estadística.`)}</p>` : ""}
+      <h3 style="margin-bottom:2px">${esc(SL(D))}</h3><div class="trk">${sers.map(s => `<span><i style="background:${s.col}"></i>${esc(s.n)}${s.az ? "" : `<button type="button" class="lnk" data-trx="${esc(s.k)}" aria-label="${esc(T2("Remove ", "Quitar ") + s.n)}">✕</button>`}</span>`).join("")}</div>
+      <div class="stplot"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(sers.map(chg).join(". "))}">${niceTicks(y0, y1, 4).map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${sy(v)}" y2="${sy(v)}" class="grd"/><text x="${m.l - 7}" y="${sy(v) + 4}" text-anchor="end">${esc(axFmt(D.unit, v))}</text>`).join("")}${xt.map(([y, px]) => `<text x="${px.toFixed(1)}" y="${H - 8}" text-anchor="middle">${y}</text>`).join("")}
+      ${sers.map(s => `<polyline points="${s.d.map(p => `${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join(" ")}" fill="none" stroke="${s.col}" stroke-width="2" stroke-linejoin="round"${s.az ? ' stroke-dasharray="5 4" opacity=".6"' : ""}/>${s.d.length <= 12 ? s.d.map(p => `<circle cx="${sx(p[0]).toFixed(1)}" cy="${sy(p[1]).toFixed(1)}" r="4" fill="${s.col}" class="sdot"/>`).join("") : ""}`).join("")}${ends.map(e => `<text x="${W - m.r + 9}" y="${(e.y + 4).toFixed(1)}" class="slb">${esc(e.s.n.length > (small ? 11 : 18) ? e.s.n.slice(0, small ? 10 : 17) + "…" : e.s.n)}</text>`).join("")}<line class="xh" y1="${m.t}" y2="${H - m.b}" hidden/></svg><div class="stip" hidden></div></div>
+      <ul class="l" style="margin-top:6px">${sers.map(s => `<li><span>${esc(chg(s))}</span></li>`).join("")}</ul><details><summary>${T2("Show the numbers", "Ver los números")}</summary><div class="scroll"><table class="cmp-t"><thead><tr><th>${T2("Date", "Fecha")}</th>${sers.map(s => `<th>${esc(s.n)}</th>`).join("")}</tr></thead><tbody>${rows.slice(1).reverse().map(r => `<tr><td>${esc(day(r[0]))}</td>${r.slice(1).map(v => `<td>${v === "" ? "–" : esc(statFmt(D.unit, v))}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>
+      <p class="note">${T2("Source", "Fuente")}: ${esc(D.source)}. ${zero ? "" : T2("The vertical axis doesn't start at zero.", "El eje vertical no empieza en cero.")} ${/^margin_/.test(Q.id) ? T2("Above zero, the Democrat led; below, the Republican. Districts start in 2022, when today's lines took effect.", "Arriba de cero ganó el demócrata; abajo, el republicano. Los distritos empiezan en 2022, con los límites actuales.") : ""}</p>`;
+    dlgHash(box, `trend-${Q.lv}~${Q.id}${Q.keys.length ? "~" + Q.keys.map(statSlug).join(",") : ""}`);
+    const B = $("trBody"), svg = B.querySelector("svg"), tip = B.querySelector(".stip"), xh = svg.querySelector(".xh");
+    svg.onpointermove = svg.onpointerdown = e => { const bb = svg.getBoundingClientRect(), f = W / bb.width, px = (e.clientX - bb.left) * f, t = ts.reduce((a, b) => Math.abs(sx(b) - px) < Math.abs(sx(a) - px) ? b : a); xh.removeAttribute("hidden"); xh.setAttribute("x1", sx(t)); xh.setAttribute("x2", sx(t)); tip.hidden = false;
+      tip.innerHTML = `<b>${esc(day(t))}</b>` + sers.map(s => { const p = s.d.find(q => q[0] === t); return p ? `<br><i style="background:${s.col}"></i>${esc(s.n)}: ${esc(statFmt(D.unit, p[1]))}` : ""; }).join(""); const tw = tip.offsetWidth, l = sx(t) / f; tip.style.left = (l + tw + 12 > bb.width ? l - tw - 12 : l + 12) + "px"; tip.style.top = "8px"; };
+    svg.onpointerleave = () => { tip.hidden = true; xh.setAttribute("hidden", ""); };
+    B.querySelectorAll("[data-lvb]").forEach(b => b.onclick = () => { Q.lv = b.dataset.lvb; Q.keys = []; if (!can(L.find(i => i.id === Q.id), Q.lv)) Q.id = L.find(i => can(i, Q.lv)).id; draw(); }); B.querySelectorAll("[data-trx]").forEach(b => b.onclick = () => { Q.keys = Q.keys.filter(k => k !== b.dataset.trx); draw(); });
+    $("trS").onchange = e => { Q.id = e.target.value; draw(); }; $("trP").onchange = e => { Q.keys.push(e.target.value); draw(); }; };
+  $("trLink").onclick = () => copyTxt(location.href, T2("Link copied", "Enlace copiado")); $("trCsv").onclick = () => rows.length && csvDownload(rows, `arizona-${Q.id}-trend.csv`); await draw();
+}
+
+// ---------- links that open these tools ----------
+function statRoute(h) {
+  let m = h.match(/^#scatter-(ld|cd|co|city)~(\w+)~(\w+)(?:~([a-z0-9-]+))?$/); const key = (lv, s) => (lv === "city" ? S.data.cities.features.map(f => f.properties.name) : lv === "co" ? S.data.co.features.map(f => f.properties.name) : S.data[lv].features.map(f => String(f.properties.district))).find(k => statSlug(k) === s);
+  if (m) { openScatter(m[1], m[2], m[3], m[4] && key(m[1], m[4])); return true; }
+  m = h.match(/^#trend-(ld|cd|co|city)~(\w+)(?:~([a-z0-9,-]+))?$/); if (m) { openTrend(m[2], m[1], m[3] ? m[3].split(",").map(s => key(m[1], s)).filter(Boolean) : []); return true; }
+  m = h.match(/^#data-(ld|cd|co|city)~([\w,]+)~([a-z0-9,-]+)$/); if (m) { S.dbuild = { lv: m[1], ids: new Set(m[2].split(",")), pl: m[3] === "all" ? {} : { [m[1]]: new Set(m[3].split(",").map(s => key(m[1], s)).filter(Boolean)) } }; openBuilder(); return true; }
+  return false;
+}
+
+// ---------- cities coloured by a statistic ----------
+const cityFill = f => { const c = S.cstat, v = c && c.T && c.T[c.id][f.properties.name]; if (!c || !c.T) return null; if (v == null) return "#d9d9d9"; const t = clamp((v - c.lo) / (c.hi - c.lo || 1)); return c.signed ? div(t, ...c.ends) : seq(t); };
+const cityStyle = f => { const c = cityFill(f); return c ? { color: TC().line, weight: .8, fillColor: c, fillOpacity: .88 } : { color: TC().line, weight: .8, fillColor: TC().line, fillOpacity: .14 }; };
+async function cityStat(id) {
+  const lg = $("ctLeg"); if (!id) { S.cstat = null; lg.innerHTML = ""; S.layers.cities.setStyle(cityStyle); layerCount(); return; }
+  try { const [c, T] = await Promise.all([statCatalog(), statTable("city")]), x = c.indicators.find(i => i.id === id), vs = Object.values(T[id]).sort((a, b) => a - b), q = f => vs[Math.round(f * (vs.length - 1))], signed = x.unit === "percentage points" || (vs[0] < 0 && vs[vs.length - 1] > 0), mm = Math.max(Math.abs(q(.05)), Math.abs(q(.95))) || 1;
+    S.cstat = { id, x, T, signed, lo: signed ? -mm : vs[0], hi: signed ? mm : q(.95) > vs[0] ? q(.95) : vs[vs.length - 1], ends: /^margin_/.test(id) ? ["#e58a80", "#7fa9d6"] : ["#a99bd0", "#efb47a"] };
+    const C = S.cstat, i = document.querySelector("#layers input[data-l=cities]"); if (!i.checked) i.checked = true; S.layers.cities.setStyle(cityStyle); applyLayers();
+    lg.innerHTML = [0, .5, 1].map(t => `<span><i style="background:${signed ? div(t, ...C.ends) : seq(t)}"></i>${esc(statFmt(x.unit, +(C.lo + t * (C.hi - C.lo)).toPrecision(3)))}${t === 1 && vs[vs.length - 1] > C.hi ? "+" : ""}</span>`).join("") + `<span><i style="background:#d9d9d9"></i>${T2("no data", "sin dato")}</span>`; layerCount(); saveLayers();
+  } catch (e) { toast(T2("That statistic couldn't load.", "No se pudo cargar esa estadística.")); $("cityStat").value = ""; }
+}
+function cityStatInit() { const s = $("cityStat"); s.onchange = () => cityStat(s.value); const fill = () => statCatalog().then(c => { if (s.options.length < 2) s.insertAdjacentHTML("beforeend", statOpts(c.indicators.filter(x => statHas(x, "city")), "")); }).catch(() => {}); fill(); s.addEventListener("focus", fill);
+  S.layers.cities.eachLayer(l => { const t = l.getTooltip && l.getTooltip(); if (!t) return; const base = t.getContent(); l.setTooltipContent(() => (typeof base === "function" ? base(l) : base) + (S.cstat ? `<br>${esc(SL(S.cstat.x))}: <b>${esc(statFmt(S.cstat.x.unit, S.cstat.T[S.cstat.id][l.feature.properties.name]))}</b>` : "")); }); }
+
+// ---------- which districts have smoke overhead, above the district table ----------
+async function smokeLine() { const el = $("smokeLn"); if (!el) return; const lv = S.level, J = await smokeFetch(); if (!J || !J.plumes.length || !document.contains(el)) return;
+  const hit = []; for (const f of S.data[lv].features) { const d = await smokeAt(f.properties.lbl[0], f.properties.lbl[1]); if (d) hit.push([f.properties, d]); } if (!hit.length || !document.contains(el)) return;
+  el.innerHTML = `<b>🌫 ${T2("Smoke overhead", "Humo en el cielo")}${J.date ? ` (${esc(J.date)})` : ""}:</b> ${hit.map(([p, d]) => `<button type="button" class="lnk" data-sm="${p.district}">${esc(sname(lv, p))}</button>${d === "Light" ? "" : ` (${esc(T2(d.toLowerCase(), d === "Heavy" ? "denso" : "moderado"))})`}`).join(", ")}. ${T2("Seen from satellites at the middle of each district; it may not be at ground level.", "Visto por satélite en el centro de cada distrito; puede no estar a nivel del suelo.")}`;
+  el.querySelectorAll("[data-sm]").forEach(b => b.onclick = () => select(lv, +b.dataset.sm, true)); }
+
+// ---------- river gauges near flood stage inside a district ----------
+async function floodListHTML(o) {
+  const G = await floodGaugesLayer(); if (!G) return ""; const f = envFeat(o); if (!f) return "";
+  const L = (S.fgList || []).filter(g => featHas(f, g.latitude, g.longitude)); if (!L.length) return `<p class="meta" style="margin:10px 0 0">🌊 ${T2(`No river gauge in ${esc(o.label)} is near flood stage.`, `Ningún medidor de río en ${esc(o.label)} está cerca de inundación.`)}</p>`;
+  return `<div style="font-weight:600;font-size:14px;margin-top:14px">🌊 ${T2("Rivers near flood stage", "Ríos cerca de inundación")}</div><ul class="eql">${L.map(g => { const s = g.status.observed, now = FLOODCAT[s.floodCategory], k = now || FLOODCAT[(g.status.forecast || {}).floodCategory]; return `<li><a href="https://water.noaa.gov/gauges/${esc(g.lid)}" target="_blank" rel="noopener">${esc(g.name)}</a>: ${esc(T2(k[1], k[2]))}${now ? "" : ` (${T2("forecast", "pronóstico")})`}, ${s.primary} ${esc(s.primaryUnit || "ft")}</li>`; }).join("")}</ul><p class="meta" style="margin:0">${T2("From the National Weather Service. Never drive through a flooded wash.", "Del Servicio Meteorológico Nacional. Nunca cruce un arroyo inundado.")}</p>`;
+}
+
 // ---------- the Tools menu ----------
 function closeTools() { const d = $("toolsMenu"); if (d) d.open = false; }
 // ---------- the Tools menu, in sections: a filter box, then collapsible groups (open ones are remembered) ----------
@@ -8045,9 +8222,10 @@ const TGROUPS = () => [
   ["vote", T2("Elections & voting", "Elecciones y votación"), ["ballot", "where", "cal", "cands", "timeline", "pcmp", "pcttable", "draw"]],
   ["follow", T2("Follow & stay informed", "Seguir y mantenerse informado"), ["digest", "follow", "watch", "zalerts", "comment"]],
   ["places", T2("My places & notes", "Mis lugares y notas"), ["placescheck", "pcompare", "notes", "notesmap", "collection", "transit"]],
+  ["stats", T2("Statistics", "Estadísticas"), ["trend", "scatter", "databuild"]],
   ["envg", T2("Weather & water", "Clima y agua"), ["watersum"]],
   ["land", T2("Zoning & land", "Zonificación y terreno"), ["zcompare", "historic", "permtrend"]],
-  ["share", T2("Maps & sharing", "Mapas y compartir"), ["databuild", "swipe", "annotate", "story", "qr", "embed", "table"]],
+  ["share", T2("Maps & sharing", "Mapas y compartir"), ["swipe", "annotate", "story", "qr", "embed", "table"]],
   ["help", T2("Help, data & settings", "Ayuda, datos y ajustes"), ["palette", "tours", "whatsnew", "gloss", "display", "a11y", "offline", "fresh", "changes"]]];
 function toolsGroupInit() {
   const box = $("toolsMenu").querySelector("div"), all = [...box.querySelectorAll(":scope > [data-tool]")], by = new Map(all.map(b => [b.dataset.tool, b]));
@@ -8093,7 +8271,7 @@ function runTool(t) { closeTools(); try { recentToolsPush(t); } catch (e) {} if 
   if (t === "follow") openFollowing();
   if (t === "zalerts") openZAlerts();
   if (t === "historic") openHistoric();
-  if (t === "placescheck") openPlacesCheck(); if (t === "watersum") return openWaterSummary(); if (t === "databuild") return openBuilder();
+  if (t === "placescheck") openPlacesCheck(); if (t === "watersum") return openWaterSummary(); if (t === "databuild") return openBuilder(); if (t === "trend") return openTrend(null, S.city ? "city" : S.sel ? S.sel[0] : null, S.city ? [S.city] : S.sel ? [S.sel[0] === "co" ? feat("co", S.sel[1]).properties.name : String(S.sel[1])] : []); if (t === "scatter") return openScatter(null, null, null, S.city || (S.sel ? S.sel[0] === "co" ? feat("co", S.sel[1]).properties.name : String(S.sel[1]) : null));
   if (t === "permtrend") openPermitTrends();
   if (t === "zcompare") openZoningCompare(S.city ? [S.city] : ["Tempe", "Mesa"]);
   if (t === "zbreak") { const c = S.city || (savedPlaces()[0] && whereIs(savedPlaces()[0].lat, savedPlaces()[0].lon).city?.properties.name); if (c) openZoningBreakdown(c); else toast(T2("Open a city first", "Abra primero una ciudad")); }

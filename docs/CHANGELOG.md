@@ -4,6 +4,19 @@
 
 Newest first. Each entry describes the app as it was when that round shipped, so later rounds may have moved or renamed something (map layer groups were reorganized in Round 29).
 
+## Round 33: Rankings on profiles, similar places, trends and comparisons
+
+- **How it ranks:** each district, county and city profile lists the statistics where the place stands out most.
+- **Most similar places:** the closest matches on size, income, health, commuting, internet and energy costs, with a Compare button. Votes and party registration aren't used.
+- **Change over time** (Tools > Statistics): chart 16 statistics, some back to 2010, for up to three places beside Arizona.
+- **Compare two statistics** (Tools > Statistics): one dot per place, with the strength of the relationship in words.
+- **Color cities by a statistic**, from the Cities & towns layer.
+- **Links** now save trend, comparison and spreadsheet setups.
+- **Smoke and rivers:** the district table notes smoke overhead, Environment tabs list rivers near flood stage, and alerts for saved places cover heavier smoke and flooding rivers.
+- **Spanish** names for every statistic, in the map and the API.
+- **API:** `statistics/history/{id}.json` holds earlier values. Turnout now carries a caution where a county's registered voter count doesn't match the Secretary of State's.
+- **Fixed:** the drought share and trend were missing from the Environment tab of county and city profiles.
+
 ## Round 32: Every statistic on the map, spreadsheet builder, layer key and memory
 
 - **Color the map and rank places** by any statistic in the catalog. The extra choices sit under "More:" headings in the color menu and the ranking tool, and load from the statistics API when chosen.
