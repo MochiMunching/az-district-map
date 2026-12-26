@@ -21,6 +21,7 @@
     <label class="col"><span>Color by</span> <select id="col"></select></label>
     <div class="menu"><button class="pbtn" data-menu="layers" aria-expanded="false">Layers<b id="layN"></b></button><div class="drop" id="layers" hidden></div></div>
     <div class="menu"><button class="pbtn" data-menu="tools" aria-expanded="false">Tools</button><div class="drop" id="tools" hidden></div></div>
+    <button class="pbtn" id="lang" lang="es">Español</button>
     <button class="pbtn" id="theme" aria-label="Switch between light and dark">Theme</button>
   </div>
 </header>
@@ -30,6 +31,7 @@
 </main>
 <dialog id="dlg" aria-labelledby="dlgT"><div class="dh"><h2 id="dlgT"></h2><button class="pbtn" id="dlgX">Close</button></div><div id="dlgB"></div></dialog>
 <script src="../leaflet.js"></script>
+<script>try { if (localStorage.getItem("azmap-lang") === "es") { document.getElementById("lang").textContent = "English"; document.getElementById("lang").lang = "en"; document.write('<script src="es.js"><\/script>'); } } catch (e) { }</script>
 <script src="app.js"></script>
 </body>
 </html>
