@@ -42,7 +42,7 @@ An interactive map of Arizona's 30 legislative districts, 9 congressional distri
 | Internet | Broadband coverage |
 | Heat | Cooling centers, heat illness, HeatRisk forecast |
 
-**Other states.** [California](https://mochimunching.github.io/az-district-map/states/?s=ca), [Oregon](https://mochimunching.github.io/az-district-map/states/?s=or) and [Washington](https://mochimunching.github.io/az-district-map/states/?s=wa) have their own maps with districts, members, results and statistics.
+**Other Western states.** [Alaska](https://mochimunching.github.io/az-district-map/states/?s=ak), [California](https://mochimunching.github.io/az-district-map/states/?s=ca), [Colorado](https://mochimunching.github.io/az-district-map/states/?s=co), [Hawaii](https://mochimunching.github.io/az-district-map/states/?s=hi), [Idaho](https://mochimunching.github.io/az-district-map/states/?s=id), [Montana](https://mochimunching.github.io/az-district-map/states/?s=mt), [Nevada](https://mochimunching.github.io/az-district-map/states/?s=nv), [New Mexico](https://mochimunching.github.io/az-district-map/states/?s=nm), [Oregon](https://mochimunching.github.io/az-district-map/states/?s=or), [Utah](https://mochimunching.github.io/az-district-map/states/?s=ut), [Washington](https://mochimunching.github.io/az-district-map/states/?s=wa) and [Wyoming](https://mochimunching.github.io/az-district-map/states/?s=wy) have their own maps with districts, members, results and statistics. [See them all](https://mochimunching.github.io/az-district-map/states/).
 
 **Statistics.** Color the map, rank places or build a spreadsheet with more than 100 statistics, each with its date and source.
 

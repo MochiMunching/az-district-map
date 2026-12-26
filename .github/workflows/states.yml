@@ -6,6 +6,11 @@ permissions: { contents: write }
 concurrency: { group: states }
 jobs:
   build:
+    # one machine per state: the Bureau of Labor Statistics limits how much each address can ask for in a day
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: { state: [ca, or, wa, nv, ut, id, mt, wy, co, nm, ak, hi] }
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -14,10 +19,23 @@ jobs:
         with: { python-version: "3.12" }
       - run: sudo apt-get update -q; sudo apt-get install -y -q poppler-utils
       - run: pip install requests shapely openpyxl pyyaml
-      - run: python scripts/states/build.py $(ls states | grep -E '^(ca|or|wa)$')
-      - run: python scripts/states/check.py
+      - run: python scripts/states/build.py ${{ matrix.state }}
+      - run: python scripts/states/check.py ${{ matrix.state }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.state }}", path: "states/${{ matrix.state }}/data" }
+  save:
+    # a state that fails keeps its last good files
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: new }
       - run: |
+          for d in new/*/; do s=$(basename "$d"); rm -rf "states/$s/data"; mkdir -p "states/$s"; mv "$d" "states/$s/data"; done
+          python3 scripts/states/index.py
           git config user.name MochiMunching
           git config user.email 96800094+MochiMunching@users.noreply.github.com
-          git add states; git diff --cached --quiet || git commit -m "Update state data"
+          git add states ':!new'; git diff --cached --quiet || git commit -m "Update state data"
           git pull -q --rebase origin "$GITHUB_REF_NAME"; git push origin "HEAD:$GITHUB_REF_NAME"

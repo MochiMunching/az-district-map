@@ -4,6 +4,15 @@
 
 Newest first. Each entry describes the app as it was when that round shipped, so later rounds may have moved or renamed something (map layer groups were reorganized in Round 29).
 
+## Round 36: The rest of the West
+
+- **Nine more states:** Alaska, Colorado, Hawaii, Idaho, Montana, Nevada, New Mexico, Utah and Wyoming. With Arizona, California, Oregon and Washington, that covers all 13 states in the Census Bureau's West region.
+- **An opening page** at `states/` lists every state with its population, income, 2024 margin and legislature.
+- **Alaska:** lettered Senate districts, boroughs and census areas, results by House district, and ranked-choice outcomes with the final round.
+- **Colorado:** constitutional amendments show the 55% they needed.
+- **Vacant seats** are marked, and races with one candidate say so.
+- **Updates** now run one state at a time, so a problem in one doesn't hold up the others.
+
 ## Round 35: Oregon and Washington
 
 - **Oregon** (`states/?s=or`): 60 House, 30 Senate and 6 congressional districts, 36 counties and 241 cities, with the November 2026 results for governor, U.S. Senate, Congress and the Legislature.

@@ -1,6 +1,6 @@
 """Statistics for every district, county and city from public files that need no key: Census ACS and population estimates, BLS,
 Zillow and CDC PLACES. Returns the catalog, the values and a few series over time."""
-import csv, io, re
+import csv, io, re, unicodedata
 from collections import defaultdict
 from util import cached, get, S, num
 
@@ -117,21 +117,20 @@ def bls(series, y0, y1):
 quarterly = lambda s: [r for i, r in enumerate(s) if i == len(s) - 1 or r[0][5:7] in ("03", "06", "09", "12")]
 
 
-def county_names(f):
-    ab = {"06": "ca", "41": "or", "53": "wa"}[f]; R = csv.DictReader(io.StringIO(get(f"https://www2.census.gov/geo/docs/reference/codes2020/cou/st{f}_{ab}_cou2020.txt").text), delimiter="|")
-    return {r["COUNTYFP"]: re.sub(r" County$", "", r["COUNTYNAME"]) for r in R}
+key = lambda c: re.sub(r"^0+", "", c) or "At-large"
+def plainname(s): return re.sub(r" (County|Municipality|City and Borough|Borough|Census Area)$", "", "".join(c for c in unicodedata.normalize("NFD", s) if not unicodedata.combining(c)))
 
 
 def build(st, cfg, geo, Y, T):
     f = cfg["fips"]; lvls = [l["id"] for l in cfg["levels"]]; V = {i: {x["properties"]["k"]: {} for x in geo["layers"][i]} for i in geo["layers"]}; state = {}; trends = {"co": defaultdict(dict), "city": defaultdict(dict), "state": {}}; period = {}; src = {}; check = {}
     co = {x[2]: None for x in T["b01003"] if x[0] == "050" and x[1] == f}
-    fips_co = county_names(f)
+    fips_co = geo["fips_co"]
     assert set(fips_co) == set(co) and set(fips_co.values()) == set(V["co"]), "county names differ"
     code = {i: "500" if i == "cd" else next(l for l in cfg["levels"] if l["id"] == i)["tiger"] == "sldl" and "620" or "610" for i in lvls if i != "co"}
     geoid = {}
     for i in code:
         for g in T["b01003"]:
-            if g[0] == code[i] and g[1] == f and g[2].isdigit(): geoid[i, str(int(g[2]))] = g
+            if g[0] == code[i] and g[1] == f and not re.match("Z+$", g[2]): geoid[i, key(g[2])] = g
     tractsum = {}
     def from_tracts(i, k):
         """Add up a district's tracts, weighted by the share of each tract's people living in the district."""
@@ -204,14 +203,14 @@ def build(st, cfg, geo, Y, T):
         for i in ("jobs", "average_weekly_wage", "job_growth_pct"): period[i] = f"{q[0]} Q{q[1]}"; src[i] = "Bureau of Labor Statistics, QCEW"
 
     # Zillow
-    abbr = st.upper()
+    abbr = st.upper(); plain = {lv: {plainname(k): k for k in V[lv]} for lv in ("co", "city")}
     for i, kind, file in (("home_value", "zhvi", "zhvi_uc_sfrcondo_tier_0.33_0.67_sm_sa_month"), ("rent", "zori", "zori_uc_sfrcondomfr_sm_month")):
         for lv, area in (("co", "County"), ("city", "City"), ("state", "State")):
             try: p = cached(f"https://files.zillowstatic.com/research/public_csvs/{kind}/{area}_{file}.csv")
             except RuntimeError as e: print("  !", e); continue
             for r in csv.DictReader(open(p, encoding="utf-8")):
                 if lv == "state": n = r["RegionName"] if r["RegionName"] == cfg["name"] else None
-                else: n = re.sub(r" County$", "", r["RegionName"]) if r.get("State") == abbr else None
+                else: n = plain[lv].get(plainname(r["RegionName"])) if r.get("State") == abbr else None
                 if not n or (lv != "state" and n not in V[lv]) or (lv == "city" and i in V[lv][n]): continue
                 s = [[c[:7], round(float(v))] for c, v in r.items() if re.match(r"\d{4}-\d\d-\d\d$", c) and v and c >= "2015"]
                 if not s: continue

@@ -15,7 +15,7 @@ dump = lambda p, d: json.dump(d, open(p, "w", encoding="utf-8"), separators=(","
 def one(st, Y, T):
     cfg = STATES[st]; out = ROOT / "states" / st / "data"; out.mkdir(parents=True, exist_ok=True); print("==", cfg["name"], flush=True)
     G = geo.build(st, cfg, out); G["names"] = {i: {x["properties"]["k"] for x in L} for i, L in G["layers"].items()}
-    cat, V, state, trends, period, src, check = stats.build(st, cfg, G, Y, T); G["fips_co"] = stats.county_names(cfg["fips"])
+    cat, V, state, trends, period, src, check = stats.build(st, cfg, G, Y, T); 
     print("  tract method against published figures (median, worst):", check, flush=True)
     con, races, reg, esrc = elections.build(st, cfg, G); elections.history(st, cfg, G, V, trends, con)
     def add(id_, label, unit, per, s, vals, dec=1):
@@ -26,12 +26,15 @@ def one(st, Y, T):
                 else: V[i][k][id_] = v
     tot = lambda d: [sum(x) for x in zip(*d.values())]
     for c in con:
-        w = {**c["v"]}; both = {**w, "state": {"": tot(c["v"]["co"])}}; s = esrc[0][0] if c["year"] == 2026 or st == "wa" else esrc[1][0]; per = f"November {c['year']}"
+        w = {**c["v"]}; both = {**w, "state": {"": c.get("total") or tot(c["v"]["co"])}}; s = esrc[0][0] if c["year"] == 2026 or st == "wa" else esrc[1][0] if st in ("ca", "or") else esrc[-1][0]; per = f"November {c['year']}"
         c["total"] = both["state"][""]
         if c.get("yes"): add(f"yes_{c['id'].replace('-', '_')}", f"Yes on {c['name']}, {c['year']}", "percent of votes", per, s, {i: {k: 100 * v[0] / sum(v) for k, v in d.items() if sum(v)} for i, d in both.items()})
+        elif c.get("share"): add(f"share_{c['id']}", f"{c['share']}'s share, {c['name']} {c['year']}", "percent of votes", per, s, {i: {k: 100 * v[0] / sum(v) for k, v in d.items() if sum(v)} for i, d in both.items()})
         else: add(f"margin_{c['id']}", f"{c['name']} {c['year']}, margin", "margin", per, s, {i: {k: 100 * (v[0] - v[1]) / sum(v) for k, v in d.items() if sum(v)} for i, d in both.items()})
         if c["id"] == "pres24":
-            t = {i: {k: 100 * sum(v) / V[i][k]["citizens_18_plus"] for k, v in d.items() if V[i][k].get("citizens_18_plus")} for i, d in w.items()}; t["state"] = {"": 100 * sum(c["total"]) / state["citizens_18_plus"]}
+            # tiny places can come out over 100%, because the Census count of citizens there is a rough survey estimate
+            share = lambda i, k, v: (V[i][k].get("citizens_18_plus") or 0) > 200 and 100 * sum(v) / V[i][k]["citizens_18_plus"]
+            t = {i: {k: x for k, v in d.items() if (x := share(i, k, v)) and x < 110} for i, d in w.items()}; t["state"] = {"": 100 * sum(c["total"]) / state["citizens_18_plus"]}
             add("turnout_2024_pct", "Votes for president in 2024, as a share of adult citizens", "percent", per, s + "; adult citizens from the Census", t)
     if reg:
         reg["state"] = {"": tot(reg["co"])}; per, s = "October 2026", esrc[2][0]
@@ -42,7 +45,7 @@ def one(st, Y, T):
     ids = [c[0] for c in cat]
     S = {"generated": datetime.date.today().isoformat(), "catalog": [{"id": i, "label": l, "topic": t, "unit": u, "dec": d, "period": period[i], "source": src[i]} for i, l, t, u, d in cat], "state": {i: r(i, state.get(i)) for i in ids}, "values": {lv: {k: [r(i, d.get(i)) for i in ids] for k, d in V[lv].items()} for lv in V}, "tract_check": check}
     dump(out / "stats.json", S); dump(out / "trends.json", trends); dump(out / "elections.json", {"contests": con, "races": races, "sources": esrc}); dump(out / "members.json", M)
-    dump(out / "config.json", {"id": st, **{k: v for k, v in cfg.items() if k != "tiger"}})
+    dump(out / "config.json", {"id": st, **cfg, "full": G["full"]})
     c = out / "csv"; shutil.rmtree(c, ignore_errors=True); c.mkdir(); nm = {"lower": "legislative" if len(cfg["levels"]) == 3 else "lower_house", "upper": "senate", "cd": "congressional", "co": "counties", "city": "cities"}
     for lv in V:
         with open(c / f"{nm[lv]}.csv", "w", newline="", encoding="utf-8") as f:

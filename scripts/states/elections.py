@@ -288,6 +288,7 @@ def washington(cfg, geo):
 
 def history(st, cfg, geo, V, trends, contests):
     """Presidential margin by county, 2008 on. The 2024 point comes from the state's own results."""
+    if "co" not in next(c for c in contests if c["id"] == "pres24")["v"]: return   # Alaska reports no votes by borough
     f = cfg["fips"]; H = defaultdict(dict); tot = defaultdict(lambda: [0, 0, 0]); nm = geo["fips_co"]
     for r in csv.DictReader(io.StringIO(get(RAW + "US_County_Level_Presidential_Results_08-16.csv").content.decode("latin-1"))):
         c = r["fips_code"].zfill(5)
@@ -304,4 +305,7 @@ def history(st, cfg, geo, V, trends, contests):
     trends["state"]["margin_pres24"] = [[str(y), m(tot[y])] for y in sorted(H)]; print("  counties per year:", {y: len(H[y]) for y in H})
 
 
-def build(st, cfg, geo): return {"ca": california, "or": oregon, "wa": washington}[st](cfg, geo)
+def build(st, cfg, geo):
+    if st in ("ca", "or", "wa"): return {"ca": california, "or": oregon, "wa": washington}[st](cfg, geo)
+    import west
+    return west.build(st, cfg, geo)
