@@ -6,7 +6,7 @@ from config import STATES
 ROOT = Path(__file__).resolve().parents[2]; bad = 0
 OFFICIAL = {   # certified statewide totals, typed in from the states' own summaries. Precinct files hide a few votes in tiny precincts, so some get a wider margin
     "ca": {"pres24": [9276179, 6081697]}, "or": {"pres24": [1240600, 919480], "gov26": [1062797, 869594], "sen26": [1151954, 762718]},
-    "nv": {"pres24": [705197, 751205]}, "ut": {"pres24": [562566, 883818], "amend_a": [617899, 395129], "amend_b": [394112, 628133]}, "id": {"pres24": [274972, 605246], "hjr6": [449061, 262276]}, "mt": {"pres24": [231906, 352079]},
+    "az": {"pres24": [1582860, 1770242]}, "nv": {"pres24": [705197, 751205]}, "ut": {"pres24": [562566, 883818], "amend_a": [617899, 395129], "amend_b": [394112, 628133]}, "id": {"pres24": [274972, 605246], "hjr6": [449061, 262276]}, "mt": {"pres24": [231906, 352079]},
     "wy": {"pres24": [69527, 192633], "prop1": [80047, 105209]}, "co": {"pres24": [1728159, 1377441], "prop133": [1641894, 1000750]}, "nm": {"pres24": [478802, 423391]}, "ak": {"pres24": [140026, 184458], "bm2": [127090, 148104], "bm3": [188132, 87599]}, "hi": {"pres24": [313044, 193661], "gov26": [279445, 105258]},
     "wa": {"pres24": [2245849, 1530923], "gov24": [2143368, 1709818], "il26-638": [1784160, 1407284]}}
 
@@ -29,10 +29,10 @@ for st in sys.argv[1:] or [s for s in STATES if (ROOT / "states" / s / "data/sta
         ok(abs(tot / S["state"]["population"] - 1) < .0005, i, "population adds up", round(tot), S["state"]["population"])
         if i != "co":
             gone = keys - set(M["districts"][i]); ok(set(M["districts"][i]) <= keys and len(gone) <= 1, i, "members, vacant:", gone or "none"); a = [val(i, k, "population") for k in keys]; lim = 2.2 if st == "hi" else 1.6; ok(max(a) / min(a) < lim, i, "district sizes", round(min(a)), round(max(a)))   # Hawaii leaves nonresident military and students out when it draws districts
-            miss = [k for k in keys if k not in E["races"].get(i, {})]; ok(not miss or i == "upper" or st == "hi", i, "2026 races", len(keys) - len(miss), "without:", miss[:8])
+            miss = [k for k in keys if k not in E["races"].get(i, {})]; ok(not miss or i == "upper" or st in ("hi", "az"), i, "2026 races", len(keys) - len(miss), "without:", miss[:8])
     for c in E["contests"]:
         co = [sum(v[j] for v in c["v"]["co"].values()) for j in range(2)] if "co" in c["v"] else c["total"][:2]; o = OFFICIAL[st].get(c["id"])
-        if o: ok(all(abs(a - b) <= max(3, b * (.0006 if st in ("nv", "ut", "mt", "nm") else .0001)) for a, b in zip(co, o)), c["id"], "county total against the certified total", co, o)
+        if o: ok(all(abs(a - b) <= max(3, b * (.0006 if st in ("nv", "ut", "mt", "nm", "az") else .0001)) for a, b in zip(co, o)), c["id"], "county total against the certified total", co, o)
         for lv, v in c["v"].items():
             ok(set(v) <= set(S["values"][lv]), c["id"], lv, "known places", set(v) - set(S["values"][lv]))
             if lv == "co" or len(v) < next(l["n"] for l in cfg["levels"] if l["id"] == lv): continue
@@ -53,4 +53,11 @@ for st in sys.argv[1:] or [s for s in STATES if (ROOT / "states" / s / "data/sta
                 if S["catalog"][i]["unit"].startswith("percent") and "growth" not in ids[i] and v[i] is not None and not 0 <= v[i] <= 100: ok(ids[i] == "turnout_2024_pct" and v[i] < 110, lv, k, ids[i], v[i])
     for lv in ("lower", "cd"):
         w = [L for L in O[lv].items() if abs(sum(s for _, s in L[1]["co"]) - 1) > .02]; ok(not w, lv, "county shares add to 100%", w[:2])
+w = ROOT / "states/west/data"
+if (w / "stats.json").exists() and not sys.argv[1:]:   # the whole West against the states it's made of
+    J = lambda n: json.load(open(w / f"{n}.json", encoding="utf-8")); S = J("stats"); ix = {c["id"]: i for i, c in enumerate(S["catalog"])}; p = ix["population_latest"]; tot = sum(v[p] for v in S["values"]["st"].values()); print("== The West", len(ix), "statistics", {l: len(v) for l, v in S["values"].items()})
+    ok(len(S["values"]["st"]) == 13 and tot == S["state"]["population_latest"], "13 states, population", tot); ok(abs(sum(v[p] or 0 for v in S["values"]["co"].values()) - tot) < 50, "counties add up to the states"); ok(len(S["values"]["cd"]) == sum(l["n"] for c in STATES.values() for l in c["levels"] if l["id"] == "cd"), "congressional districts", len(S["values"]["cd"]))
+    for l in S["values"]: ok({f["properties"]["k"] for f in J(f"geo_{l}")["features"]} == set(S["values"][l]), l, "outlines match")
+for f in sorted(ROOT.glob("states/*/data/env.json")):
+    e = json.load(open(f)); bad_ = [(l, k, v) for l, d in e["drought"]["places"].items() for k, v in d.items() if any(a < b - .2 for a, b in zip(v, v[1:])) or not 0 <= v[0] <= 100]; ok(not bad_, f.parts[-3], "drought shares", e["drought"]["date"], bad_[:2])
 print("problems:", bad); sys.exit(bool(bad))

@@ -379,7 +379,7 @@ def nevada(cfg, geo):
     return con, finish(R), [["Wikipedia, 2026 Nevada elections, citing the Nevada Secretary of State", "https://en.wikipedia.org/wiki/2026_Nevada_elections"]]
 
 
-STATES = {"mt": montana, "nm": newmexico, "co": colorado, "id": idaho, "ut": utah, "wy": wyoming, "ak": alaska, "hi": hawaii, "nv": nevada}
+STATES = {"mt": montana, "nm": newmexico, "co": colorado, "id": idaho, "ut": utah, "wy": wyoming, "ak": alaska, "hi": hawaii, "nv": nevada, "az": lambda cfg, geo: ([], {}, [])}
 
 
 def build(st, cfg, geo):

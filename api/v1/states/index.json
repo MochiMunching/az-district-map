@@ -1,0 +1,96 @@
+{
+ "description": "Statistics, elections, members and outlines for the other Western states, and for the whole West. Arizona's files are elsewhere in this API.",
+ "states": [
+  {
+   "id": "ak",
+   "name": "Alaska",
+   "url": "https://mochimunching.github.io/az-district-map/api/v1/states/ak.json",
+   "indicators": 62,
+   "places": 240
+  },
+  {
+   "id": "ca",
+   "name": "California",
+   "url": "https://mochimunching.github.io/az-district-map/api/v1/states/ca.json",
+   "indicators": 77,
+   "places": 713
+  },
+  {
+   "id": "co",
+   "name": "Colorado",
+   "url": "https://mochimunching.github.io/az-district-map/api/v1/states/co.json",
+   "indicators": 73,
+   "places": 445
+  },
+  {
+   "id": "hi",
+   "name": "Hawaii",
+   "url": "https://mochimunching.github.io/az-district-map/api/v1/states/hi.json",
+   "indicators": 59,
+   "places": 246
+  },
+  {
+   "id": "id",
+   "name": "Idaho",
+   "url": "https://mochimunching.github.io/az-district-map/api/v1/states/id.json",
+   "indicators": 63,
+   "places": 281
+  },
+  {
+   "id": "mt",
+   "name": "Montana",
+   "url": "https://mochimunching.github.io/az-district-map/api/v1/states/mt.json",
+   "indicators": 62,
+   "places": 335
+  },
+  {
+   "id": "nv",
+   "name": "Nevada",
+   "url": "https://mochimunching.github.io/az-district-map/api/v1/states/nv.json",
+   "indicators": 59,
+   "places": 103
+  },
+  {
+   "id": "nm",
+   "name": "New Mexico",
+   "url": "https://mochimunching.github.io/az-district-map/api/v1/states/nm.json",
+   "indicators": 60,
+   "places": 253
+  },
+  {
+   "id": "or",
+   "name": "Oregon",
+   "url": "https://mochimunching.github.io/az-district-map/api/v1/states/or.json",
+   "indicators": 59,
+   "places": 373
+  },
+  {
+   "id": "ut",
+   "name": "Utah",
+   "url": "https://mochimunching.github.io/az-district-map/api/v1/states/ut.json",
+   "indicators": 60,
+   "places": 392
+  },
+  {
+   "id": "wa",
+   "name": "Washington",
+   "url": "https://mochimunching.github.io/az-district-map/api/v1/states/wa.json",
+   "indicators": 61,
+   "places": 379
+  },
+  {
+   "id": "wy",
+   "name": "Wyoming",
+   "url": "https://mochimunching.github.io/az-district-map/api/v1/states/wy.json",
+   "indicators": 60,
+   "places": 216
+  },
+  {
+   "id": "west",
+   "name": "The West",
+   "url": "https://mochimunching.github.io/az-district-map/api/v1/states/west.json",
+   "indicators": 58,
+   "places": 1614
+  }
+ ]
+}

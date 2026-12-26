@@ -45,7 +45,8 @@ def one(st, Y, T):
     ids = [c[0] for c in cat]
     S = {"generated": datetime.date.today().isoformat(), "catalog": [{"id": i, "label": l, "topic": t, "unit": u, "dec": d, "period": period[i], "source": src[i]} for i, l, t, u, d in cat], "state": {i: r(i, state.get(i)) for i in ids}, "values": {lv: {k: [r(i, d.get(i)) for i in ids] for k, d in V[lv].items()} for lv in V}, "tract_check": check}
     dump(out / "stats.json", S); dump(out / "trends.json", trends); dump(out / "elections.json", {"contests": con, "races": races, "sources": esrc}); dump(out / "members.json", M)
-    dump(out / "config.json", {"id": st, **cfg, "full": G["full"]})
+    notes = [n for n in cfg["notes"] if datetime.date.today().isoformat() < "2027-01-25" or not ("January 2027" in n or "January 3, 2027" in n)]   # these are old news once the winners are seated
+    dump(out / "config.json", {"id": st, **cfg, "notes": notes, "full": G["full"]})
     c = out / "csv"; shutil.rmtree(c, ignore_errors=True); c.mkdir(); nm = {"lower": "legislative" if len(cfg["levels"]) == 3 else "lower_house", "upper": "senate", "cd": "congressional", "co": "counties", "city": "cities"}
     for lv in V:
         with open(c / f"{nm[lv]}.csv", "w", newline="", encoding="utf-8") as f:

@@ -8,10 +8,25 @@ fold = lambda s: "".join(c for c in unicodedata.normalize("NFD", s) if not unico
 P = lambda s: "D" if s.startswith("Democrat") else "R" if s.startswith("Republican") else "G" if s.startswith("Green") else "FWD" if s.startswith("Forward") else "L" if s.startswith("Libertarian") else "I"
 
 
+POST = {"governor": "Governor", "lt_governor": "Lieutenant governor", "attorney general": "Attorney general", "secretary of state": "Secretary of State"}
+FIX = {("nv", "Francisco V. Aguilar"): "D"}   # Open States has the wrong party (checked against Ballotpedia and the November 2026 results)
+
+
+def officials(st, d):
+    """Governor, lieutenant governor, attorney general and Secretary of State, as far as Open States lists them."""
+    out = []
+    for f in sorted((d / f"data/{st}/executive").glob("*.yml")):
+        y = yaml.safe_load(open(f)); r = next((r for r in y["roles"] if r["type"] in POST and str(r.get("start_date") or "0") <= TODAY and str(r.get("end_date") or "9") > TODAY), None)
+        if not r: continue
+        of = (y.get("offices") or [{}])[0]; ps = y.get("party") or []
+        out.append({"name": y["name"], "party": FIX.get((st, y["name"])) or (P(ps[-1]["name"]) if ps else ""), "post": POST[r["type"]], "until": str(r.get("end_date") or ""), "img": y.get("image") or "", "email": y.get("email") or "", "phone": of.get("voice") or "", "office": "", "url": next((l["url"] for l in y.get("links") or []), "")})
+    return sorted(out, key=lambda m: list(POST.values()).index(m["post"]))
+
+
 def build(st, cfg, races):
     d = CACHE / "people"
     if not d.exists(): subprocess.run(["git", "clone", "-q", "--depth", "1", "--filter=blob:none", "--no-checkout", "https://github.com/openstates/people", str(d)], check=True)
-    subprocess.run(["git", "-C", str(d), "checkout", "-q", "HEAD", "--", f"data/{st}/legislature"], check=True)
+    subprocess.run(["git", "-C", str(d), "checkout", "-q", "HEAD", "--", f"data/{st}/legislature", f"data/{st}/executive"], check=True)
     out = {l["id"]: {} for l in cfg["levels"] if l["id"] != "co"}; both = any(l.get("both") for l in cfg["levels"])
     for f in sorted((d / f"data/{st}/legislature").glob("*.yml")):
         y = yaml.safe_load(open(f)); r = next((r for r in y["roles"] if r["type"] in ("upper", "lower") and str(r.get("start_date") or "0") <= TODAY and str(r.get("end_date") or "9") > TODAY), None)
@@ -38,6 +53,7 @@ def build(st, cfg, races):
         reps = new
     for m in [x for L in reps.values() for x in L]: m.pop("_last", None); m.pop("_first", None)
     out["cd"] = reps
+    print("  officials", [(m["post"], m["name"], m["party"]) for m in officials(st, d)])
     for l in cfg["levels"]:
         if l["id"] != "co": print("  members", l["id"], sum(len(v) for v in out[l["id"]].values()), "vacant or missing:", l["n"] - len(out[l["id"]]))
-    return {"districts": out, "senators": sen, "as_of": TODAY}
+    return {"districts": out, "senators": sen, "officials": officials(st, d), "as_of": TODAY}

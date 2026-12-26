@@ -67,3 +67,6 @@ STATES.update({
            "norace": "This seat wasn't on the November 2026 ballot. In Hawaii that can mean it was decided in the primary."},
 })
 for s in ("nv", "ut", "mt", "wy", "co", "nm", "ak"): STATES[s]["lsad"] = None
+# Arizona has its own app at the site root. It's built here only so the map of the whole West can include it.
+STATES["az"] = {"name": "Arizona", "fips": "04", "tz": "America/Phoenix", "hidden": True, "both": True,
+                "levels": [{"id": "lower", "name": "Legislative District", "plural": "Legislative districts", "short": "LD", "n": 30, "tiger": "sldu", "chamber": "Legislature", "title": "Legislator", "both": True}, congress(9), counties(15)], "notes": []}
