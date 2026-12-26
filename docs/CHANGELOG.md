@@ -4,6 +4,12 @@
 
 Newest first. Each entry describes the app as it was when that round shipped, so later rounds may have moved or renamed something (map layer groups were reorganized in Round 29).
 
+## Round 35: Oregon and Washington
+
+- **Oregon** (`states/?s=or`): 60 House, 30 Senate and 6 congressional districts, 36 counties and 241 cities, with the November 2026 results for governor, U.S. Senate, Congress and the Legislature.
+- **Washington** (`states/?s=wa`): 49 legislative districts, each with one senator and two representatives, 10 congressional districts, 39 counties and 281 cities, with the 2026 legislative and congressional races, three initiatives, and the 2024 races for president and governor.
+- **Changing in January** cards name November winners who aren't in the seat yet.
+
 ## Round 34: California
 
 - **A map for California** at `states/?s=ca`, reached from Tools > Other states: 80 Assembly, 40 Senate and 52 congressional districts (the Proposition 50 lines), 58 counties and 483 cities.

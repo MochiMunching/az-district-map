@@ -42,7 +42,7 @@ An interactive map of Arizona's 30 legislative districts, 9 congressional distri
 | Internet | Broadband coverage |
 | Heat | Cooling centers, heat illness, HeatRisk forecast |
 
-**Other states.** [California](https://mochimunching.github.io/az-district-map/states/?s=ca) has its own map with districts, members, results and statistics.
+**Other states.** [California](https://mochimunching.github.io/az-district-map/states/?s=ca), [Oregon](https://mochimunching.github.io/az-district-map/states/?s=or) and [Washington](https://mochimunching.github.io/az-district-map/states/?s=wa) have their own maps with districts, members, results and statistics.
 
 **Statistics.** Color the map, rank places or build a spreadsheet with more than 100 statistics, each with its date and source.
 
