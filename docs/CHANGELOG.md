@@ -4,6 +4,13 @@
 
 Newest first. Each entry describes the app as it was when that round shipped, so later rounds may have moved or renamed something (map layer groups were reorganized in Round 29).
 
+## Round 34: California
+
+- **A map for California** at `states/?s=ca`, reached from Tools > Other states: 80 Assembly, 40 Senate and 52 congressional districts (the Proposition 50 lines), 58 counties and 483 cities.
+- **Profiles** with members, 77 statistics and where each place ranks, November 2026 and 2024 results, all 14 ballot measures, overlapping districts, and live weather, air quality, wildfires and earthquakes.
+- **Tools:** address lookup, rankings, comparisons of up to four places, change over time, two-statistic charts, and CSV and GeoJSON downloads.
+- **Built to be reused:** one page serves every state, with data from `scripts/states/`. `check.py` compares the files with certified totals before anything is saved.
+
 ## Round 33: Rankings on profiles, similar places, trends and comparisons
 
 - **How it ranks:** each district, county and city profile lists the statistics where the place stands out most.

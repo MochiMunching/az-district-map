@@ -1,0 +1,23 @@
+name: Update state data
+on:
+  workflow_dispatch:
+  schedule: [{ cron: "23 11 6 * *" }]
+permissions: { contents: write }
+concurrency: { group: states }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -q; sudo apt-get install -y -q poppler-utils
+      - run: pip install requests shapely openpyxl pyyaml
+      - run: python scripts/states/build.py $(ls states | grep -E '^(ca|or|wa)$')
+      - run: python scripts/states/check.py
+      - run: |
+          git config user.name MochiMunching
+          git config user.email 96800094+MochiMunching@users.noreply.github.com
+          git add states; git diff --cached --quiet || git commit -m "Update state data"
+          git pull -q --rebase origin "$GITHUB_REF_NAME"; git push origin "HEAD:$GITHUB_REF_NAME"

@@ -191,3 +191,19 @@ Run any workflow by hand from the repository's **Actions** tab → the workflow 
   broadband map (ConnectAllAZ): every home and business classed as served (100/20 Mbps+), underserved or unserved,
   as hexagons for the map and added up by district, county and city; FCC technology mix by census tract; and BEAD
   grant project areas. Writes `data/broadband.json`.
+
+## Other states
+
+`.github/workflows/states.yml` runs `scripts/states/build.py` on the 6th of each month, then `scripts/states/check.py`. Nothing is saved if a check fails.
+Files go to `states/<state>/data/`. None of the sources needs a key.
+
+| What | Source |
+|---|---|
+| Boundaries | Census TIGER/Line 2026, clipped to the shoreline and simplified with mapshaper |
+| Statistics | Census ACS five-year table files, population estimates, BLS unemployment and jobs, Zillow, CDC PLACES |
+| Members | Open States people files; unitedstates/congress-legislators |
+| California elections | Secretary of State statement of vote (2026, 2024) and registration report; OpenElections precinct files for governor by district |
+
+- **New congressional lines.** The Census hasn't published figures for California's 2026 districts, so they are added up from census tracts, each weighted by the share of its people inside. Medians are interpolated from income, value and rent bands. The same method run on Assembly districts is within 2% on population and income; `stats.json` holds the result as `tract_check`.
+- **Governor by district** in California comes from 51 counties' precinct files, plus official totals for counties that sit in a single district. Assembly Districts 1, 8 and 9 are blank because a county without a precinct file is split between them.
+- **To add a state,** add it to `scripts/states/config.py` and `states/states.json`, write its reader in `elections.py`, and add its certified totals to `check.py`.

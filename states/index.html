@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State district maps</title>
+<meta name="description" content="Legislative and congressional districts, counties and cities, with who represents them, election results and statistics.">
+<meta name="theme-color" content="#13202b"><link rel="icon" href="../icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#panel">Skip to the details</a>
+<header>
+  <h1><span id="ttl">District map</span> <small id="sub"></small></h1>
+  <label class="vh" for="stateSel">State</label><select id="stateSel"></select>
+  <div class="find"><label class="vh" for="q">Search</label><input id="q" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits" placeholder="Address, place, district or name"><ul id="hits" role="listbox" hidden></ul></div>
+  <div class="ctl">
+    <div class="seg" id="lvl" role="group" aria-label="What to show"></div>
+    <label class="col"><span>Color by</span> <select id="col"></select></label>
+    <div class="menu"><button class="pbtn" data-menu="layers" aria-expanded="false">Layers<b id="layN"></b></button><div class="drop" id="layers" hidden></div></div>
+    <div class="menu"><button class="pbtn" data-menu="tools" aria-expanded="false">Tools</button><div class="drop" id="tools" hidden></div></div>
+    <button class="pbtn" id="theme" aria-label="Switch between light and dark">Theme</button>
+  </div>
+</header>
+<main>
+  <div class="mapwrap"><div id="map" role="application" aria-label="District map"></div><div id="legend" aria-live="polite"></div><div id="status" role="status">Loading the map…</div></div>
+  <aside id="panel" tabindex="-1" aria-label="Details"></aside>
+</main>
+<dialog id="dlg" aria-labelledby="dlgT"><div class="dh"><h2 id="dlgT"></h2><button class="pbtn" id="dlgX">Close</button></div><div id="dlgB"></div></dialog>
+<script src="../leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
