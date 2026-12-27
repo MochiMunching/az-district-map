@@ -13,7 +13,7 @@ self.addEventListener("activate", e => {
 });
 self.addEventListener("fetch", e => {
   const req = e.request, url = new URL(req.url);
-  if (req.method !== "GET" || url.origin !== location.origin || url.pathname.includes("/api/") || url.pathname.includes("/states/")) return;   // the other states' pages, and other sites (map tiles, fonts, geocoders) go straight to the network
+  if (req.method !== "GET" || url.origin !== location.origin || url.pathname.includes("/api/") || url.pathname.includes("/states/") || url.pathname.includes("/us/")) return;   // the other states' pages, and other sites (map tiles, fonts, geocoders) go straight to the network
   if (req.mode === "navigate" || url.pathname.endsWith("/index.html")) {
     e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(VERSION).then(x => x.put("index.html", c)); return r; })
       .catch(() => caches.match("index.html", { ignoreSearch: true })));

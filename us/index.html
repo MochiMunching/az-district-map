@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map of the United States</title>
+<meta name="description" content="Every state, congressional district, county, state legislative district and city on one map, with who represents them and what they're like.">
+<meta name="theme-color" content="#13202b"><link rel="icon" href="../icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="modulepreload" href="lib/maplibre-gl.mjs"><link rel="preload" href="data/catalog.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="lib/maplibre-gl.css"><link rel="stylesheet" href="../states/app.css"><link rel="stylesheet" href="us.css">
+</head>
+<body>
+<a class="skip" href="#panel">Skip to the details</a>
+<header>
+  <h1><span id="ttl">Map of the United States</span> <small id="sub"></small></h1>
+  <label class="vh" for="stateSel">State</label><select id="stateSel"></select>
+  <div class="find"><label class="vh" for="q">Search</label><input id="q" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits" placeholder="Address, place or district"><ul id="hits" role="listbox" hidden></ul></div>
+  <div class="ctl">
+    <div class="seg" id="lvl" role="group" aria-label="What to show"></div>
+    <label class="col"><span>Color by</span> <select id="col"></select></label>
+    <div class="menu"><button class="pbtn" data-menu="tools" aria-expanded="false">Tools</button><div class="drop" id="tools" hidden></div></div>
+    <button class="pbtn" id="lang" lang="es">Español</button>
+    <button class="pbtn" id="theme" aria-label="Switch between light and dark">Theme</button>
+  </div>
+</header>
+<main>
+  <div class="mapwrap"><div id="map" role="application" aria-label="District map"></div><div id="tip" hidden></div><div id="jump" role="group" aria-label="Go to"><button data-jump="us">Lower 48</button><button data-jump="ak">Alaska</button><button data-jump="hi">Hawaii</button></div><div id="legend" aria-live="polite"></div><div id="status" role="status">Loading the map…</div></div>
+  <aside id="panel" tabindex="-1" aria-label="Details"></aside>
+</main>
+<dialog id="dlg" aria-labelledby="dlgT"><div class="dh"><h2 id="dlgT"></h2><button class="pbtn" id="dlgX">Close</button></div><div id="dlgB"></div></dialog>
+<script>try { if (localStorage.getItem("azmap-lang") === "es") { document.getElementById("lang").textContent = "English"; document.getElementById("lang").lang = "en"; document.write('<script src="../states/es.js"><\/script>'); } } catch (e) { }</script>
+<script src="lib/pmtiles.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

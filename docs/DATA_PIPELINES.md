@@ -192,6 +192,27 @@ Run any workflow by hand from the repository's **Actions** tab → the workflow 
   as hexagons for the map and added up by district, county and city; FCC technology mix by census tract; and BEAD
   grant project areas. Writes `data/broadband.json`.
 
+## The national map
+
+`.github/workflows/us.yml` runs `scripts/us/build.py` on the 9th of each month (weekly in January), then `scripts/us/check.py`. Nothing is saved if a check fails. No source needs a key.
+
+How it stays fast with more than 20,000 shapes:
+
+| Part | File | When it's read |
+|---|---|---|
+| Outlines | `us/tiles/<level>.pmtiles` | A few kilobytes at a time, for the part of the map in view. Largest single tile: 66 KB |
+| Names, centers, extents | `us/data/<level>/index.json` | When a level is opened |
+| One statistic, every place | `us/data/<level>/<statistic>.bin` (32-bit floats in row order) | When it colors the map or is ranked |
+| One state's places, every statistic | `us/data/<level>/rows/<ST>.json` | When a place is opened |
+| Seat holders | `us/data/members/<ST>.json` | When a place is opened |
+
+- **Tiles hold no data,** only a row number. New statistics never touch the outlines, and the large tile files are rewritten only when a line moves (`tiles/made-from.json` keeps their fingerprints).
+- **The page** has three parts: `store.js` reads files once each, `view.js` draws the map with MapLibre GL, `app.js` runs the panels. `view.js` keeps at most three levels in memory.
+- **To add a statistic,** add it to `CATALOG` in `scripts/states/stats.py` or fill it in `scripts/us/build.py`. **To add a level,** add a line to `LEVELS` in `scripts/us/common.py` and its outlines in `shapes.py`.
+- **New lines.** Block-group centers are placed in today's districts and in the ones the Census survey uses. Where a state's lines have moved, its districts are added up from census tracts: usually within 0.4% on income, 1.1% at worst, on districts that didn't move. Sitting members aren't shown on new lines until the new terms begin.
+- **2024 vote** by county comes from a public compilation of county results, checked against the certified totals of the 13 Western states. Alaska reports none by borough, and there's no national figure by district.
+- **Not covered:** monthly unemployment by county (the source blocks automated downloads, so counties show the five-year figure), New Hampshire's floterial districts, Puerto Rico and the other territories.
+
 ## Other states
 
 `.github/workflows/states.yml` runs `scripts/states/build.py` on the 6th of each month (and four more times in January, as new terms begin), then `scripts/states/check.py`. Nothing is saved if a check fails.

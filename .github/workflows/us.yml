@@ -1,0 +1,25 @@
+name: Update the national map
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 12 9 * *"
+    - cron: "37 12 5,16,23,30 1 *"   # January, while new terms begin
+permissions: { contents: write }
+concurrency: { group: us }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -q; sudo apt-get install -y -q tippecanoe
+      - run: pip install requests shapely pyyaml pmtiles
+      - run: python scripts/us/build.py
+      - run: python scripts/us/check.py
+      - run: |
+          git config user.name MochiMunching
+          git config user.email 96800094+MochiMunching@users.noreply.github.com
+          git add us/data us/tiles; git diff --cached --quiet || git commit -m "Update the national map"
+          git pull -q --rebase origin "$GITHUB_REF_NAME"; git push origin "HEAD:$GITHUB_REF_NAME"

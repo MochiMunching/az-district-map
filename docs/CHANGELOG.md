@@ -4,6 +4,13 @@
 
 Newest first. Each entry describes the app as it was when that round shipped, so later rounds may have moved or renamed something (map layer groups were reorganized in Round 29).
 
+## Round 38: The whole country
+
+- **A map of the United States** (`us/`): 50 states and D.C., 436 congressional districts, 3,144 counties, 1,950 state senate and 4,833 state house districts, and 10,203 cities and towns.
+- **Color by** 58 statistics, the 2024 presidential margin, or the party holding each seat.
+- **Profiles** with members of Congress, governors and state legislators, national and in-state ranks, and overlapping districts. Rankings, comparisons, address lookup, CSV downloads and Spanish work as they do on the state maps.
+- **Built for speed:** outlines are vector tiles drawn by the graphics card, and each statistic is a small file read when it's chosen. `scripts/us/check.py` fails the update if any file grows past its limit.
+
 ## Round 37: The West on one map
 
 - **The whole West** (`states/?s=west`): 13 states, 104 congressional districts, 449 counties and 1,048 cities of 5,000 people or more on one map. Color, rank, compare and chart any of them together, and move between a place's own state map and the West.
