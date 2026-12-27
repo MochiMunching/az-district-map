@@ -1,0 +1,51 @@
+name: Update state data
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 11 6 * *"
+    - cron: "23 11 12,19,27 1 *"   # January, while new legislators, governors and members of Congress take their seats
+permissions: { contents: write }
+concurrency: { group: states }
+jobs:
+  build:
+    # one machine per state: the Bureau of Labor Statistics limits how much each address can ask for in a day
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      # Arizona has its own map; its files here feed the map of the whole West
+      matrix: { state: [ca, or, wa, nv, ut, id, mt, wy, co, nm, ak, hi, az] }
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -q; sudo apt-get install -y -q poppler-utils
+      - run: pip install requests shapely openpyxl pyyaml
+      - run: python scripts/states/build.py ${{ matrix.state }}
+      - run: python scripts/states/check.py ${{ matrix.state }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.state }}", path: "states/${{ matrix.state }}/data" }
+  save:
+    # a state that fails keeps its last good files
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: new }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests shapely openpyxl pyyaml
+      - run: |
+          for d in new/*/; do s=$(basename "$d"); cp "states/$s/data/env.json" "$d" 2>/dev/null || true; rm -rf "states/$s/data"; mkdir -p "states/$s"; mv "$d" "states/$s/data"; done
+          rm -rf new
+          python scripts/states/region.py
+          python scripts/states/env.py || echo "::warning::Drought, snow and reservoirs keep last week's figures"
+          python scripts/states/index.py
+          python scripts/states/check.py
+          git config user.name MochiMunching
+          git config user.email 96800094+MochiMunching@users.noreply.github.com
+          git add states api/v1/states; git diff --cached --quiet || git commit -m "Update state data"
+          git pull -q --rebase origin "$GITHUB_REF_NAME"; git push origin "HEAD:$GITHUB_REF_NAME"
