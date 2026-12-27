@@ -1,7 +1,7 @@
 {
  "id": "nm",
  "name": "New Mexico",
- "generated": "2026-12-26",
+ "generated": "2026-12-27",
  "map": "https://mochimunching.github.io/az-district-map/states/?s=nm",
  "values": {
   "population": 2120246,
@@ -62,8 +62,8 @@
   "health_dental_pct": 60.1,
   "margin_gov26": 14.7,
   "margin_sen26": 26.5,
-  "margin_pres24": 6.1,
-  "turnout_2024_pct": 58.7
+  "margin_pres24": 6.0,
+  "turnout_2024_pct": 59.5
  },
  "indicators": [
   {
