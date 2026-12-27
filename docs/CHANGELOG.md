@@ -4,39 +4,6 @@
 
 Newest first. Each entry describes the app as it was when that round shipped, so later rounds may have moved or renamed something (map layer groups were reorganized in Round 29).
 
-## Round 37: The West on one map
-
-- **The whole West** (`states/?s=west`): 13 states, 104 congressional districts, 449 counties and 1,048 cities of 5,000 people or more on one map. Color, rank, compare and chart any of them together, and move between a place's own state map and the West.
-- **Governors and other statewide officials** on every state map, with a card for governors elected in November who haven't taken office.
-- **Drought, mountain snow and reservoirs** for each state, updated twice a week: map layers, a summary, the share of each place in drought, and drought as a statistic to rank and color by.
-- **Tribal lands** as a map layer, and listed on each place's Inside tab.
-- **Spanish** on all the state maps. It shares its setting with the Arizona map. Ballot titles and source names stay in English.
-- **API:** `states/index.json` and a file for each state list its statistics, spreadsheets, results, members and outlines.
-- **January:** member lists update five times that month while new terms begin, and notes about the change remove themselves.
-- **Phones:** language and theme moved into Tools, so the header is one row shorter.
-
-## Round 36: The rest of the West
-
-- **Nine more states:** Alaska, Colorado, Hawaii, Idaho, Montana, Nevada, New Mexico, Utah and Wyoming. With Arizona, California, Oregon and Washington, that covers all 13 states in the Census Bureau's West region.
-- **An opening page** at `states/` lists every state with its population, income, 2024 margin and legislature.
-- **Alaska:** lettered Senate districts, boroughs and census areas, results by House district, and ranked-choice outcomes with the final round.
-- **Colorado:** constitutional amendments show the 55% they needed.
-- **Vacant seats** are marked, and races with one candidate say so.
-- **Updates** now run one state at a time, so a problem in one doesn't hold up the others.
-
-## Round 35: Oregon and Washington
-
-- **Oregon** (`states/?s=or`): 60 House, 30 Senate and 6 congressional districts, 36 counties and 241 cities, with the November 2026 results for governor, U.S. Senate, Congress and the Legislature.
-- **Washington** (`states/?s=wa`): 49 legislative districts, each with one senator and two representatives, 10 congressional districts, 39 counties and 281 cities, with the 2026 legislative and congressional races, three initiatives, and the 2024 races for president and governor.
-- **Changing in January** cards name November winners who aren't in the seat yet.
-
-## Round 34: California
-
-- **A map for California** at `states/?s=ca`, reached from Tools > Other states: 80 Assembly, 40 Senate and 52 congressional districts (the Proposition 50 lines), 58 counties and 483 cities.
-- **Profiles** with members, 77 statistics and where each place ranks, November 2026 and 2024 results, all 14 ballot measures, overlapping districts, and live weather, air quality, wildfires and earthquakes.
-- **Tools:** address lookup, rankings, comparisons of up to four places, change over time, two-statistic charts, and CSV and GeoJSON downloads.
-- **Built to be reused:** one page serves every state, with data from `scripts/states/`. `check.py` compares the files with certified totals before anything is saved.
-
 ## Round 33: Rankings on profiles, similar places, trends and comparisons
 
 - **How it ranks:** each district, county and city profile lists the statistics where the place stands out most.
