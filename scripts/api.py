@@ -153,7 +153,8 @@ def county_record(f):
     rec["statistics_url"] = stats_url(rec)
     return rec
 
-if OUT.exists(): shutil.rmtree(OUT)
+for p in (OUT.iterdir() if OUT.exists() else ()):   # states/ is written by scripts/states/region.py, so it stays
+    if p.name != "states": shutil.rmtree(p) if p.is_dir() else p.unlink()
 summary = lambda r, extra: {k: r[k] for k in ("id", "name", "population_2020", "area_sq_mi")} | extra | {"url": f"{BASE}/{r['level']}/{r.get('slug', r.get('district'))}.json"}
 gov = lambda r: ({"governor_2026": {"democrat_pct": r["elections"]["gov26"]["democrat"]["pct"], "republican_pct": r["elections"]["gov26"]["republican"]["pct"]}} if "gov26" in r["elections"] else {})
 

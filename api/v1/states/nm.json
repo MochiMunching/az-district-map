@@ -1,0 +1,651 @@
+{
+ "id": "nm",
+ "name": "New Mexico",
+ "generated": "2026-12-26",
+ "map": "https://mochimunching.github.io/az-district-map/states/?s=nm",
+ "values": {
+  "population": 2120246,
+  "population_latest": 2125498,
+  "population_growth_pct": 0.4,
+  "people_per_sq_mi": 17.5,
+  "median_age": 39.4,
+  "under_18_pct": 21.7,
+  "over_65_pct": 19.3,
+  "pct_latino": 48.4,
+  "pct_white": 36.0,
+  "pct_black": 1.8,
+  "pct_asian": 1.7,
+  "pct_native": 8.5,
+  "pct_multiracial": 3.1,
+  "foreign_born_pct": 9.4,
+  "other_language_pct": 31.3,
+  "citizens_18_plus": 1553240,
+  "veterans_pct": 7.9,
+  "bachelors_pct": 31.0,
+  "median_household_income": 64059,
+  "poverty_pct": 17.8,
+  "snap_pct": 19.2,
+  "unemployment_5yr": 6.0,
+  "unemployment_rate": 4.7,
+  "jobs": 879875,
+  "job_growth_pct": 0.1,
+  "average_weekly_wage": 1237,
+  "home_value": 312007,
+  "rent": null,
+  "median_home_value": 248100,
+  "median_rent": 1067,
+  "homeowners_pct": 70.0,
+  "rent_burden_pct": 50.2,
+  "vacant_pct": 12.5,
+  "commute_minutes": 25.2,
+  "commute_45_plus_pct": 12.8,
+  "drive_alone_pct": 73.6,
+  "carpool_pct": 9.9,
+  "transit_pct": 0.6,
+  "walk_bike_pct": 2.4,
+  "work_from_home_pct": 12.2,
+  "no_vehicle_pct": 5.6,
+  "home_broadband_pct": 86.5,
+  "no_internet_pct": 10.1,
+  "uninsured_pct": 9.6,
+  "health_obesity_pct": 34.5,
+  "health_diabetes_pct": 13.3,
+  "health_smoking_pct": 14.0,
+  "health_depression_pct": 23.5,
+  "health_asthma_pct": 10.1,
+  "health_heart_disease_pct": 7.1,
+  "health_high_blood_pressure_pct": 34.2,
+  "health_disability_pct": 34.4,
+  "health_mental_distress_pct": 16.6,
+  "health_food_insecurity_pct": 22.5,
+  "health_checkup_pct": 68.7,
+  "health_dental_pct": 60.1,
+  "margin_gov26": 14.7,
+  "margin_sen26": 26.5,
+  "margin_pres24": 6.1,
+  "turnout_2024_pct": 58.7
+ },
+ "indicators": [
+  {
+   "id": "population",
+   "label": "Population",
+   "topic": "People",
+   "unit": "people",
+   "dec": 0,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "population_latest",
+   "label": "Population, newest estimate",
+   "topic": "People",
+   "unit": "people",
+   "dec": 0,
+   "period": "July 2025",
+   "source": "U.S. Census Bureau, Population Estimates"
+  },
+  {
+   "id": "population_growth_pct",
+   "label": "Population growth since 2020",
+   "topic": "People",
+   "unit": "percent",
+   "dec": 1,
+   "period": "April 2020 to July 2025",
+   "source": "U.S. Census Bureau, Population Estimates"
+  },
+  {
+   "id": "people_per_sq_mi",
+   "label": "People per square mile",
+   "topic": "People",
+   "unit": "people per square mile",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "median_age",
+   "label": "Median age",
+   "topic": "People",
+   "unit": "years",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "under_18_pct",
+   "label": "Under 18",
+   "topic": "People",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "over_65_pct",
+   "label": "65 and over",
+   "topic": "People",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "pct_latino",
+   "label": "Latino",
+   "topic": "People",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "pct_white",
+   "label": "Non-Hispanic white",
+   "topic": "People",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "pct_black",
+   "label": "Black",
+   "topic": "People",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "pct_asian",
+   "label": "Asian and Pacific Islander",
+   "topic": "People",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "pct_native",
+   "label": "Native American",
+   "topic": "People",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "pct_multiracial",
+   "label": "Two or more races",
+   "topic": "People",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "foreign_born_pct",
+   "label": "Born outside the U.S.",
+   "topic": "People",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "other_language_pct",
+   "label": "Speak a language other than English at home (age 5+)",
+   "topic": "People",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "citizens_18_plus",
+   "label": "Citizens 18 and over",
+   "topic": "People",
+   "unit": "people",
+   "dec": 0,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "veterans_pct",
+   "label": "Veterans (adults)",
+   "topic": "People",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "bachelors_pct",
+   "label": "Bachelor's degree or higher (age 25+)",
+   "topic": "People",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "median_household_income",
+   "label": "Median household income",
+   "topic": "Economy",
+   "unit": "dollars",
+   "dec": 0,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "poverty_pct",
+   "label": "People below the poverty line",
+   "topic": "Economy",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "snap_pct",
+   "label": "Households using food assistance (SNAP)",
+   "topic": "Economy",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "unemployment_5yr",
+   "label": "Unemployment, five-year average",
+   "topic": "Economy",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "unemployment_rate",
+   "label": "Unemployment rate, newest month",
+   "topic": "Economy",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2026-10",
+   "source": "Bureau of Labor Statistics, Local Area Unemployment Statistics"
+  },
+  {
+   "id": "jobs",
+   "label": "Jobs located in the county",
+   "topic": "Economy",
+   "unit": "jobs",
+   "dec": 0,
+   "period": "2026 Q2",
+   "source": "Bureau of Labor Statistics, QCEW"
+  },
+  {
+   "id": "job_growth_pct",
+   "label": "Jobs, change from a year earlier",
+   "topic": "Economy",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2026 Q2",
+   "source": "Bureau of Labor Statistics, QCEW"
+  },
+  {
+   "id": "average_weekly_wage",
+   "label": "Average weekly wage",
+   "topic": "Economy",
+   "unit": "dollars",
+   "dec": 0,
+   "period": "2026 Q2",
+   "source": "Bureau of Labor Statistics, QCEW"
+  },
+  {
+   "id": "home_value",
+   "label": "Typical home value, newest month",
+   "topic": "Housing",
+   "unit": "dollars",
+   "dec": 0,
+   "period": "2026-11",
+   "source": "Zillow Research"
+  },
+  {
+   "id": "rent",
+   "label": "Typical asking rent, newest month",
+   "topic": "Housing",
+   "unit": "dollars",
+   "dec": 0,
+   "period": "2026-11",
+   "source": "Zillow Research"
+  },
+  {
+   "id": "median_home_value",
+   "label": "Median home value (owner estimate)",
+   "topic": "Housing",
+   "unit": "dollars",
+   "dec": 0,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "median_rent",
+   "label": "Median rent paid, with utilities",
+   "topic": "Housing",
+   "unit": "dollars",
+   "dec": 0,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "homeowners_pct",
+   "label": "Homes occupied by their owner",
+   "topic": "Housing",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "rent_burden_pct",
+   "label": "Renters paying 30% or more of income",
+   "topic": "Housing",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "vacant_pct",
+   "label": "Homes vacant",
+   "topic": "Housing",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "commute_minutes",
+   "label": "Average commute (estimated from time bands)",
+   "topic": "Commuting",
+   "unit": "minutes",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "commute_45_plus_pct",
+   "label": "Commutes of 45 minutes or more",
+   "topic": "Commuting",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "drive_alone_pct",
+   "label": "Workers who drive alone",
+   "topic": "Commuting",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "carpool_pct",
+   "label": "Workers who carpool",
+   "topic": "Commuting",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "transit_pct",
+   "label": "Workers who take public transit",
+   "topic": "Commuting",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "walk_bike_pct",
+   "label": "Workers who walk or bike",
+   "topic": "Commuting",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "work_from_home_pct",
+   "label": "Workers who work from home",
+   "topic": "Commuting",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "no_vehicle_pct",
+   "label": "Households without a car",
+   "topic": "Commuting",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "home_broadband_pct",
+   "label": "Households with broadband",
+   "topic": "Internet",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "no_internet_pct",
+   "label": "Households without internet",
+   "topic": "Internet",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "uninsured_pct",
+   "label": "People without health insurance",
+   "topic": "Health",
+   "unit": "percent",
+   "dec": 1,
+   "period": "2020-2024",
+   "source": "U.S. Census Bureau, American Community Survey"
+  },
+  {
+   "id": "health_obesity_pct",
+   "label": "Obesity",
+   "topic": "Health",
+   "unit": "percent of adults",
+   "dec": 1,
+   "period": "2025 release",
+   "source": "CDC PLACES, modeled estimates"
+  },
+  {
+   "id": "health_diabetes_pct",
+   "label": "Diabetes",
+   "topic": "Health",
+   "unit": "percent of adults",
+   "dec": 1,
+   "period": "2025 release",
+   "source": "CDC PLACES, modeled estimates"
+  },
+  {
+   "id": "health_smoking_pct",
+   "label": "Current smoking",
+   "topic": "Health",
+   "unit": "percent of adults",
+   "dec": 1,
+   "period": "2025 release",
+   "source": "CDC PLACES, modeled estimates"
+  },
+  {
+   "id": "health_depression_pct",
+   "label": "Depression",
+   "topic": "Health",
+   "unit": "percent of adults",
+   "dec": 1,
+   "period": "2025 release",
+   "source": "CDC PLACES, modeled estimates"
+  },
+  {
+   "id": "health_asthma_pct",
+   "label": "Asthma",
+   "topic": "Health",
+   "unit": "percent of adults",
+   "dec": 1,
+   "period": "2025 release",
+   "source": "CDC PLACES, modeled estimates"
+  },
+  {
+   "id": "health_heart_disease_pct",
+   "label": "Coronary heart disease",
+   "topic": "Health",
+   "unit": "percent of adults",
+   "dec": 1,
+   "period": "2025 release",
+   "source": "CDC PLACES, modeled estimates"
+  },
+  {
+   "id": "health_high_blood_pressure_pct",
+   "label": "High blood pressure",
+   "topic": "Health",
+   "unit": "percent of adults",
+   "dec": 1,
+   "period": "2025 release",
+   "source": "CDC PLACES, modeled estimates"
+  },
+  {
+   "id": "health_disability_pct",
+   "label": "Any disability",
+   "topic": "Health",
+   "unit": "percent of adults",
+   "dec": 1,
+   "period": "2025 release",
+   "source": "CDC PLACES, modeled estimates"
+  },
+  {
+   "id": "health_mental_distress_pct",
+   "label": "Frequent mental distress",
+   "topic": "Health",
+   "unit": "percent of adults",
+   "dec": 1,
+   "period": "2025 release",
+   "source": "CDC PLACES, modeled estimates"
+  },
+  {
+   "id": "health_food_insecurity_pct",
+   "label": "Food insecurity",
+   "topic": "Health",
+   "unit": "percent of adults",
+   "dec": 1,
+   "period": "2025 release",
+   "source": "CDC PLACES, modeled estimates"
+  },
+  {
+   "id": "health_checkup_pct",
+   "label": "Routine checkup in the past year",
+   "topic": "Health",
+   "unit": "percent of adults",
+   "dec": 1,
+   "period": "2025 release",
+   "source": "CDC PLACES, modeled estimates"
+  },
+  {
+   "id": "health_dental_pct",
+   "label": "Dental visit in the past year",
+   "topic": "Health",
+   "unit": "percent of adults",
+   "dec": 1,
+   "period": "2025 release",
+   "source": "CDC PLACES, modeled estimates"
+  },
+  {
+   "id": "margin_gov26",
+   "label": "Governor 2026, margin",
+   "topic": "Voting",
+   "unit": "margin",
+   "dec": 1,
+   "period": "November 2026",
+   "source": "New Mexico Secretary of State, November 2026 results"
+  },
+  {
+   "id": "margin_sen26",
+   "label": "U.S. Senate 2026, margin",
+   "topic": "Voting",
+   "unit": "margin",
+   "dec": 1,
+   "period": "November 2026",
+   "source": "New Mexico Secretary of State, November 2026 results"
+  },
+  {
+   "id": "margin_pres24",
+   "label": "President 2024, margin",
+   "topic": "Voting",
+   "unit": "margin",
+   "dec": 1,
+   "period": "November 2024",
+   "source": "OpenElections precinct file, November 2024"
+  },
+  {
+   "id": "turnout_2024_pct",
+   "label": "Votes for president in 2024, as a share of adult citizens",
+   "topic": "Voting",
+   "unit": "percent",
+   "dec": 1,
+   "period": "November 2024",
+   "source": "OpenElections precinct file, November 2024; adult citizens from the Census"
+  }
+ ],
+ "tables": [
+  {
+   "level": "cities",
+   "csv": "https://mochimunching.github.io/az-district-map/states/nm/data/csv/cities.csv",
+   "places": 105
+  },
+  {
+   "level": "congressional",
+   "csv": "https://mochimunching.github.io/az-district-map/states/nm/data/csv/congressional.csv",
+   "places": 3
+  },
+  {
+   "level": "counties",
+   "csv": "https://mochimunching.github.io/az-district-map/states/nm/data/csv/counties.csv",
+   "places": 33
+  },
+  {
+   "level": "lower_house",
+   "csv": "https://mochimunching.github.io/az-district-map/states/nm/data/csv/lower_house.csv",
+   "places": 70
+  },
+  {
+   "level": "senate",
+   "csv": "https://mochimunching.github.io/az-district-map/states/nm/data/csv/senate.csv",
+   "places": 42
+  }
+ ],
+ "files": {
+  "elections": "https://mochimunching.github.io/az-district-map/states/nm/data/elections.json",
+  "members": "https://mochimunching.github.io/az-district-map/states/nm/data/members.json",
+  "changes_over_time": "https://mochimunching.github.io/az-district-map/states/nm/data/trends.json",
+  "drought_snow_reservoirs_tribal_lands": "https://mochimunching.github.io/az-district-map/states/nm/data/env.json",
+  "district_overlap": "https://mochimunching.github.io/az-district-map/states/nm/data/overlap.json",
+  "outlines": [
+   "https://mochimunching.github.io/az-district-map/states/nm/data/geo_lower.json",
+   "https://mochimunching.github.io/az-district-map/states/nm/data/geo_upper.json",
+   "https://mochimunching.github.io/az-district-map/states/nm/data/geo_cd.json",
+   "https://mochimunching.github.io/az-district-map/states/nm/data/geo_co.json",
+   "https://mochimunching.github.io/az-district-map/states/nm/data/geo_city.json"
+  ]
+ }
+}
