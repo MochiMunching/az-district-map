@@ -129,6 +129,10 @@ def president(st, cfg, geo):
     print("  president 2024", T, {i: len(V[i]) for i in V}, "nested" if nest else "", "not placed (%):", {k: round(100 * v / sum(T), 2) for k, v in lost.items()})
     note = "Precinct results added up to districts, so district figures are unofficial."; miss = [l["plural"] for l in cfg["levels"] if l["id"] in L and len(V.get(l["id"], {})) < l["n"]]
     if miss: note += f" {' and '.join(miss)} without a figure weren't on the 2024 ballot, have new lines or don't match precinct lines."
+    if st == "nm":   # New Mexico hides small precinct counts, mostly for minor parties, so counties come from a compilation that matches the certified total
+        for r in csv.DictReader(io.StringIO(get("https://raw.githubusercontent.com/tonmcg/US_County_Level_Election_Results_08-24/master/2024_US_County_Level_Presidential_Results.csv").text)):
+            if r["county_fips"].zfill(5)[:2] == cfg["fips"]: d, g, t = (round(float(r[c])) for c in ("votes_dem", "votes_gop", "total_votes")); assert nm[r["county_fips"][-3:]] in V["co"]; V["co"][nm[r["county_fips"][-3:]]] = [d, g, t - d - g]
+        T = [sum(v[j] for v in V["co"].values()) for j in range(3)]; note += " Counties use official totals. New Mexico hides small precinct counts, so other candidates are undercounted in districts."
     if st == "ak": note = "Alaska counts votes by House district, not by borough. Votes from overseas aren't tied to a district."
     if st == "hi": note += " Kalawao votes with Maui County."
     return {"id": "pres24", "name": "President", "year": 2024, "cands": PRES24, "v": V, "total": T, "note": note}
