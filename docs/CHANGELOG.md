@@ -4,6 +4,13 @@
 
 Newest first. Each entry describes the app as it was when that round shipped, so later rounds may have moved or renamed something (map layer groups were reorganized in Round 29).
 
+## Round 39: What's in each place, for 12 more states
+
+- **A Local tab** on every Western state map, modeled on the Arizona map: public schools and districts, road deaths over five years, new homes permitted, average reported income, airports, Amtrak stations and power plants.
+- **Six new layers:** public schools, airports, train stations, power plants, fatal crashes and wildfire smoke.
+- **Six new statistics** to color, rank and compare by, on the state maps and the map of the West.
+- Arizona's school update now waits for a school year's map positions before switching to it.
+
 ## Round 38: The whole country
 
 - **A map of the United States** (`us/`): 50 states and D.C., 436 congressional districts, 3,144 counties, 1,950 state senate and 4,833 state house districts, and 10,203 cities and towns.

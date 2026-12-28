@@ -86,8 +86,9 @@ def nces():
     sc = None
     for y in range(TODAY.year - 1, TODAY.year - 5, -1):
         sc = urban(f"schools/ccd/directory/{y}")
-        if sc:
+        if sc and sum(bool(r.get("latitude")) for r in sc) > .5 * len(sc):   # a new year is posted before its map positions are
             sy = y; break
+        sc = None
     fin, fy = None, None
     for y in range(TODAY.year - 2, TODAY.year - 9, -1):
         fin = urban(f"school-districts/ccd/finance/{y}")
