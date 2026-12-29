@@ -4,32 +4,15 @@
   "standing": "https://www.azleg.gov/standing-committees/",
   "interim": "https://www.azleg.gov/interim-committee-agendas/"
  },
- "updated": "2026-12-28T16:26-07:00",
- "checked": "2026-12-28T16:26-07:00",
+ "updated": "2026-12-29T13:52-07:00",
+ "checked": "2026-12-29T13:52-07:00",
  "window": {
-  "from": "2026-12-14",
-  "to": "2027-02-11"
+  "from": "2026-12-15",
+  "to": "2027-02-12"
  },
  "note": "Hearings are tied to a district when one of its legislators is listed as a member on the agenda. The 58th Legislature convenes January 11, 2027; agendas are usually posted a few days before each hearing.",
  "errors": [],
  "hearings": [
-  {
-   "date": "2026-12-14",
-   "committee": "Public Property Towing and Impound Practices Study Committee",
-   "committee_id": null,
-   "kind": "interim",
-   "time": "1:00 P.M.",
-   "room": "SHR 1",
-   "revised": false,
-   "cancelled": false,
-   "agenda_url": "https://www.azleg.gov/iagenda/Senate/12142026publicpropertytowingimpoundpracticesstudycommittee.1.2r.pdf",
-   "chamber": "S",
-   "members": [],
-   "matched_by": null,
-   "livestream": "https://www.azleg.gov/videoplayer/?clientID=6361162879&eventID=2026121001",
-   "bills": [],
-   "districts": []
-  },
   {
    "date": "2026-12-16",
    "committee": "Substance Use Disorder Treatment Standards and Oversight Study Committee",
