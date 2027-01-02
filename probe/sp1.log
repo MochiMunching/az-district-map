@@ -1,0 +1,188 @@
+## https://www.sos.state.co.us/pubs/elections/VoterRegNumbers/VoterRegNumbers.html 200 29863
+   ('https://www.sos.state.co.us/pubs/elections/VoterRegNumbers/2026/MonthlyTransSourceCounts2026.xlsx', 'Monthly voter registration by source (XLSX)')
+   ('https://www.sos.state.co.us/pubs/elections/VoterRegNumbers/2026/AVRCounts2026.xlsx', 'Monthly automatic voter registration numbers (XLSX)')
+   ('https://www.sos.state.co.us/pubs/elections/VoterRegNumbers/2026/CDORvoterRegNumbers2026.xlsx', 'Monthly CDOR voter registration numbers (XLSX)')
+   ('https://www.sos.state.co.us/pubs/elections/VoterRegNumbers/2026/NovemberStatistics2026.xlsx', 'November statistics (XLSX)')
+   ('https://www.sos.state.co.us/pubs/elections/VoterRegNumbers/2026/OctoberStatistics2026.xlsx', 'October statistics (XLSX)')
+   ('https://www.sos.state.co.us/pubs/elections/VoterRegNumbers/2026/SeptemberStatistics2026.xlsx', 'September statistics (XLSX)')
+   ('https://www.sos.state.co.us/pubs/elections/VoterRegNumbers/2026/AugustStatistics2026.xlsx', 'August statistics (XLSX)')
+   ('https://www.sos.state.co.us/pubs/elections/VoterRegNumbers/2026/JulyStatistics2026.xlsx', 'July statistics (XLSX)')
+   ('https://www.sos.state.co.us/pubs/elections/VoterRegNumbers/2026/JuneStatistics2026.xlsx', 'June statistics (XLSX)')
+   ('https://www.sos.state.co.us/pubs/elections/VoterRegNumbers/2026/MayStatistics2026.xlsx', 'May statistics (XLSX)')
+   ('https://www.sos.state.co.us/pubs/elections/VoterRegNumbers/2026/AprilStatistics2026.xlsx', 'April statistics (XLSX)')
+   ('https://www.sos.state.co.us/pubs/elections/VoterRegNumbers/2026/MarchStatistics2026.xlsx', 'March statistics (XLSX)')
+   ('https://www.sos.state.co.us/pubs/elections/VoterRegNumbers/2026/FebruaryStatistics2026.xlsx', 'February statistics (XLSX)')
+   ('https://www.sos.state.co.us/pubs/elections/VoterRegNumbers/2026/JanuaryStatistics2026.xlsx', 'January statistics (XLSX)')
+== https://www.sos.state.co.us/pubs/elections/VoterRegNumbers/2026/MonthlyTransSourceCounts2026.xlsx 200 255540
+  [ January_2026 323 13 ]
+     ['County/Transaction Type', 'Armed Forces Recruiting Office', 'CDOR', 'Email/Fax', 'FPCA', 'High School Registrar', 'In Person', 'Mail', 'NVRA Agencies', 'Online', 'Voter Registration Drive', 'VSPC', 'Grand Total']
+     ['Adams', 0, 6130, 8, 2, 0, 8, 202, 20, 1028, 7, 0, 7405]
+     ['PREREG NEW', 0, 530, 0, 0, 0, 0, 0, 0, 6, 0, 0, 536]
+     ['PREREG UPDATE', 0, 43, 0, 0, 0, 0, 9, 0, 0, 0, 0, 52]
+     ['VOTER ELIGIBLE NEW', 0, 979, 0, 0, 0, 3, 4, 5, 109, 7, 0, 1107]
+     ['VOTER ELIGIBLE UPDATE', 0, 4578, 8, 2, 0, 5, 189, 15, 913, 0, 0, 5710]
+  [ February_2026 323 13 ]
+     ['County/Transaction Type', 'Armed Forces Recruiting Office', 'CDOR', 'Email/Fax', 'FPCA', 'High School Registrar', 'In Person', 'Mail', 'NVRA Agencies', 'Online', 'Voter Registration Drive', 'VSPC', 'Grand Total']
+     ['Adams', 0, 5045, 9, 14, 4, 14, 111, 29, 862, 3, 0, 6091]
+     ['PREREG NEW', 0, 448, 0, 0, 3, 0, 0, 0, 9, 0, 0, 460]
+     ['PREREG UPDATE', 0, 28, 0, 0, 1, 0, 9, 0, 0, 0, 0, 38]
+     ['VOTER ELIGIBLE NEW', 0, 834, 1, 0, 0, 6, 3, 4, 83, 2, 0, 933]
+     ['VOTER ELIGIBLE UPDATE', 0, 3735, 8, 14, 0, 8, 99, 25, 770, 1, 0, 4660]
+  [ March_2026 323 13 ]
+     ['County/Transaction Type', 'Armed Forces Recruiting Office', 'CDOR', 'Email/Fax', 'FPCA', 'High School Registrar', 'In Person', 'Mail', 'NVRA Agencies', 'Online', 'Voter Registration Drive', 'VSPC', 'Grand Total']
+     ['Adams', 0, 6442, 6, 7, 0, 2, 156, 25, 1089, 10, 0, 7737]
+     ['PREREG NEW', 0, 552, 0, 0, 0, 0, 0, 0, 7, 0, 0, 559]
+     ['PREREG UPDATE', 0, 49, 0, 0, 0, 0, 12, 0, 0, 0, 0, 61]
+     ['VOTER ELIGIBLE NEW', 0, 940, 0, 0, 0, 0, 8, 6, 152, 2, 0, 1108]
+     ['VOTER ELIGIBLE UPDATE', 0, 4901, 6, 7, 0, 2, 136, 19, 930, 8, 0, 6009]
+  [ April_2026 323 13 ]
+     ['County/Transaction Type', 'Armed Forces Recruiting Office', 'CDOR', 'Email/Fax', 'FPCA', 'High School Registrar', 'In Person', 'Mail', 'NVRA Agencies', 'Online', 'Voter Registration Drive', 'VSPC', 'Grand Total']
+     ['Adams', 0, 6038, 6, 5, 0, 27, 79, 27, 678, 18, 0, 6878]
+     ['PREREG NEW', 0, 611, 0, 0, 0, 3, 1, 0, 3, 3, 0, 621]
+     ['PREREG UPDATE', 0, 63, 0, 0, 0, 1, 6, 0, 0, 0, 0, 70]
+     ['VOTER ELIGIBLE NEW', 0, 906, 0, 1, 0, 9, 3, 7, 72, 10, 0, 1008]
+     ['VOTER ELIGIBLE UPDATE', 0, 4458, 6, 4, 0, 14, 69, 20, 603, 5, 0, 5179]
+  [ May_2026 323 13 ]
+     ['County/Transaction Type', 'Armed Forces Recruiting Office', 'CDOR', 'Email/Fax', 'FPCA', 'High School Registrar', 'In Person', 'Mail', 'NVRA Agencies', 'Online', 'Voter Registration Drive', 'VSPC', 'Grand Total']
+     ['Adams', 0, 5379, 6, 17, 0, 18, 182, 18, 803, 15, 0, 6438]
+     ['PREREG NEW', 0, 478, 0, 0, 0, 0, 7, 0, 5, 0, 0, 490]
+     ['PREREG UPDATE', 0, 43, 0, 0, 0, 0, 14, 0, 0, 0, 0, 57]
+     ['VOTER ELIGIBLE NEW', 0, 814, 1, 0, 0, 8, 31, 2, 110, 5, 0, 971]
+     ['VOTER ELIGIBLE UPDATE', 0, 4044, 5, 17, 0, 10, 130, 16, 688, 10, 0, 4920]
+  [ June_2026 323 13 ]
+     ['County/Transaction Type', 'Armed Forces Recruiting Office', 'CDOR', 'Email/Fax', 'FPCA', 'High School Registrar', 'In Person', 'Mail', 'NVRA Agencies', 'Online', 'Voter Registration Drive', 'VSPC', 'Grand Total']
+     ['Adams', 0, 5875, 7, 19, 0, 71, 116, 29, 2638, 7, 202, 8964]
+     ['PREREG NEW', 0, 584, 0, 0, 0, 1, 1, 3, 18, 1, 0, 608]
+     ['PREREG UPDATE', 0, 68, 1, 0, 0, 0, 10, 1, 0, 0, 0, 80]
+     ['VOTER ELIGIBLE NEW', 0, 863, 0, 1, 0, 16, 15, 7, 324, 3, 13, 1242]
+     ['VOTER ELIGIBLE UPDATE', 0, 4360, 6, 18, 0, 54, 90, 18, 2296, 3, 189, 7034]
+  [ July_2026 323 13 ]
+     ['County/Transaction Type', 'Armed Forces Recruiting Office', 'CDOR', 'Email/Fax', 'FPCA', 'High School Registrar', 'In Person', 'Mail', 'NVRA Agencies', 'Online', 'Voter Registration Drive', 'VSPC', 'Grand Total']
+     ['Adams', 0, 6397, 0, 2, 0, 6, 55, 5, 722, 0, 58, 7245]
+     ['PREREG NEW', 0, 634, 0, 0, 0, 0, 0, 0, 5, 0, 0, 639]
+     ['PREREG UPDATE', 0, 62, 0, 0, 0, 0, 7, 0, 0, 0, 0, 69]
+     ['VOTER ELIGIBLE NEW', 0, 1033, 0, 0, 0, 0, 0, 0, 124, 0, 2, 1159]
+     ['VOTER ELIGIBLE UPDATE', 0, 4668, 0, 2, 0, 6, 48, 5, 593, 0, 56, 5378]
+  [ August_2026 323 13 ]
+     ['County/Transaction Type', 'Armed Forces Recruiting Office', 'CDOR', 'Email/Fax', 'FPCA', 'High School Registrar', 'In Person', 'Mail', 'NVRA Agencies', 'Online', 'Voter Registration Drive', 'VSPC', 'Grand Total']
+     ['Adams', 0, 5901, 7, 34, 0, 17, 222, 33, 790, 9, 13, 7026]
+     ['PREREG NEW', 0, 604, 0, 0, 0, 0, 1, 0, 7, 0, 0, 612]
+     ['PREREG UPDATE', 0, 66, 1, 0, 0, 0, 30, 0, 0, 0, 0, 97]
+     ['VOTER ELIGIBLE NEW', 0, 866, 0, 1, 0, 2, 19, 9, 119, 5, 0, 1021]
+     ['VOTER ELIGIBLE UPDATE', 0, 4365, 6, 33, 0, 15, 172, 24, 664, 4, 13, 5296]
+  [ September_2026 323 13 ]
+     ['County/Transaction Type', 'Armed Forces Recruiting Office', 'CDOR', 'Email/Fax', 'FPCA', 'High School Registrar', 'In Person', 'Mail', 'NVRA Agencies', 'Online', 'Voter Registration Drive', 'VSPC', 'Grand Total']
+     ['Adams', 0, 5929, 13, 55, 9, 41, 363, 36, 3278, 12, 0, 9736]
+     ['PREREG NEW', 0, 471, 0, 0, 6, 7, 1, 0, 18, 0, 0, 503]
+     ['PREREG UPDATE', 0, 83, 0, 0, 3, 3, 13, 0, 0, 0, 0, 102]
+     ['VOTER ELIGIBLE NEW', 0, 948, 1, 4, 0, 7, 36, 5, 490, 3, 0, 1494]
+     ['VOTER ELIGIBLE UPDATE', 0, 4427, 12, 51, 0, 24, 313, 31, 2770, 9, 0, 7637]
+  [ October_2026 323 13 ]
+     ['County/Transaction Type', 'Armed Forces Recruiting Office', 'CDOR', 'Email/Fax', 'FPCA', 'High School Registrar', 'In Person', 'Mail', 'NVRA Agencies', 'Online', 'Voter Registration Drive', 'VSPC', 'Grand Total']
+     ['Adams', 0, 5624, 14, 48, 41, 81, 284, 20, 5775, 33, 438, 12358]
+     ['PREREG NEW', 0, 425, 0, 0, 24, 4, 2, 0, 24, 2, 0, 481]
+     ['PREREG UPDATE', 0, 60, 0, 0, 13, 5, 17, 0, 0, 1, 0, 96]
+     ['VOTER ELIGIBLE NEW', 0, 935, 0, 6, 1, 18, 33, 7, 1281, 9, 64, 2354]
+     ['VOTER ELIGIBLE UPDATE', 0, 4204, 14, 42, 3, 54, 232, 13, 4470, 21, 374, 9427]
+  [ November_2026 323 13 ]
+     ['County/Transaction Type', 'Armed Forces Recruiting Office', 'CDOR', 'Email/Fax', 'FPCA', 'High School Registrar', 'In Person', 'Mail', 'NVRA Agencies', 'Online', 'Voter Registration Drive', 'VSPC', 'Grand Total']
+     ['Adams', 0, 4825, 4, 12, 0, 9, 92, 0, 2119, 0, 1704, 8765]
+     ['PREREG NEW', 0, 444, 0, 0, 0, 0, 5, 0, 3, 0, 0, 452]
+     ['PREREG UPDATE', 0, 40, 0, 0, 0, 0, 5, 0, 0, 0, 0, 45]
+     ['VOTER ELIGIBLE NEW', 0, 832, 2, 3, 0, 0, 23, 0, 490, 0, 315, 1665]
+     ['VOTER ELIGIBLE UPDATE', 0, 3509, 2, 9, 0, 9, 59, 0, 1626, 0, 1389, 6603]
+## https://www.sos.state.co.us/pubs/elections/Results/Archives.html 200 11871
+   ('https://www.sos.state.co.us/pubs/elections/Results/2026/2026GeneralStateAbstractofResultsCast.pdf', '2026 State General Election statewide abstract of votes cast (PDF)')
+   ('https://www.sos.state.co.us/pubs/elections/Results/2026/2026GeneralCandidateResults.xlsx', '2026 State General Election candidate results (XLSX)')
+   ('https://www.sos.state.co.us/pubs/elections/Results/2026/2026GeneralRetentionResults.xlsx', '2026 State General Election judicial retention results (XLSX)')
+   ('https://www.sos.state.co.us/pubs/elections/Results/2026/2026GeneralBallotIssueResults.xlsx', '2026 State General Election ballot issue results (XLSX)')
+   ('https://www.sos.state.co.us/pubs/elections/Results/2026/2026GeneralElectionWriteInResults.xlsx', '2026 State General Election cerified write-in results (XLSX)')
+   ('https://www.sos.state.co.us/pubs/elections/Results/2026/2026GeneralElectionBallotIssue7AResults.xlsx', '2026 State General Election Front Range Passenger Rail Ballot Issue 7A official results (X')
+   ('https://www.sos.state.co.us/pubs/elections/Results/2026/2026PrimaryElectionStateResults.xlsx', '2026 State Primary Election results (XLSX)')
+   ('https://www.sos.state.co.us/pubs/elections/Results/2026/2026PrimaryStateAbstractofResultsCast.pdf', '2026 State Primary Election statewide abstract of votes cast (PDF)')
+   ('https://www.sos.state.co.us/pubs/elections/Results/2026/2026PrimaryWriteInResults.xlsx', '2026 State Primary Election certified write-in results (XLSX)')
+   ('https://www.sos.state.co.us/pubs/elections/Results/2024/2024BiennialAbstract.pdf', '2023 - 2024 Biennial abstract of votes (PDF)')
+   ('https://www.sos.state.co.us/pubs/elections/Results/2024/2024GeneralPrecinctVoterTurnout.xlsx', '2024 General Election turnout by precinct (XLSX)')
+== https://www.sos.state.co.us/pubs/elections/Results/2026/2026GeneralCandidateResults.xlsx 200 108203
+  [ 2026GeneralCandidateResults 3106 6 ]
+     ['Office', 'Candidate', 'Party', 'County', 'Votes Received', 'Percent of Total Vote']
+     ['United States Senator', 'Mark Baisley', 'Republican Party', 'Adams', 62394]
+     ['United States Senator', 'Mark Baisley', 'Republican Party', 'Alamosa', 2648]
+     ['United States Senator', 'Mark Baisley', 'Republican Party', 'Arapahoe', 78969]
+== https://www.sos.state.co.us/pubs/elections/Results/2026/2026GeneralRetentionResults.xlsx 200 41441
+  [ 2026GeneralRetentionResults 761 7 ]
+     ['Court', 'Judge', 'County', 'YES Votes', 'Percent YES', 'NO Votes', 'Percent NO']
+     ['Colorado Supreme Court Justice', 'William W. Hood, III', 'Adams', 106070, 56557]
+     ['Colorado Supreme Court Justice', 'William W. Hood, III', 'Alamosa', 3120, 1810]
+     ['Colorado Supreme Court Justice', 'William W. Hood, III', 'Arapahoe', 155172, 65507]
+== https://www.sos.state.co.us/pubs/elections/Results/2026/2026GeneralBallotIssueResults.xlsx 200 46617
+  [ 2026GeneralBallotIssueResults 926 7 ]
+     ['Issue Letter/Number', 'Issue Title', 'County', 'YES Votes', 'YES Percentage', 'NO Votes', 'NO Percentage']
+     ['Amendment 81', 'Law Enforcement Reporting Requirements to Federal Authorities', 'Adams', 86986, 106989]
+     ['Amendment 81', 'Law Enforcement Reporting Requirements to Federal Authorities', 'Alamosa', 3111, 2947]
+     ['Amendment 81', 'Law Enforcement Reporting Requirements to Federal Authorities', 'Arapahoe', 111101, 155270]
+== https://www.sos.state.co.us/pubs/elections/Results/2026/2026GeneralElectionWriteInResults.xlsx 200 17401
+  [ 2026GeneralWriteInResults 237 5 ]
+     ['Office', 'Candidate', 'Party', 'County', 'Votes']
+     ['United States Senator', 'Donald Willoughby', 'Unaffiliated', 'Adams', 2]
+     ['United States Senator', 'Donald Willoughby', 'Unaffiliated', 'Alamosa', 0]
+     ['United States Senator', 'Donald Willoughby', 'Unaffiliated', 'Arapahoe', 2]
+== https://www.sos.state.co.us/pubs/elections/Results/2026/2026GeneralElectionBallotIssue7AResults.xlsx 200 11074
+  [ 7AResults 16 5 ]
+     ['Issue Letter/Number', 'Issue Title', 'County', 'YES Votes', 'NO Votes']
+     ['7A', 'Front Range Passenger Rail District', 'Adams', 17128, 17439]
+     ['7A', 'Front Range Passenger Rail District', 'Arapahoe', 48654, 56477]
+     ['7A', 'Front Range Passenger Rail District', 'Boulder', 80657, 47469]
+== https://www.sos.state.co.us/pubs/elections/Results/2024/2024GeneralPrecinctVoterTurnout.xlsx 200 9504284
+  [ 2024GEPrecinctVoterTurnout 1047093 16383 ]
+     ['County', 'Precinct', 'Active Voters', 'Inactive Voters', 'Total Voters', 'Ballots Cast', 'Total Voter Turnout']
+     ['Adams', 4215601243, 1035, 80, 1115, 859, 77.04035874439462]
+     ['Adams', 4215601244, 1252, 105, 1357, 1066, 78.55563743551953]
+     ['Adams', 4215601245, 457, 50, 507, 347, 68.44181459566074]
+## https://dpt.colorado.gov/annual-reports 200 59149
+   ('https://dpt.colorado.gov/annual-reports', 'Annual Reports')
+   ('https://drive.google.com/file/d/1TYLvrNOpUYxvgVjTOX5VH-gnWQwTcX9k/view?usp=sharing', 'Annual Report 2024')
+   ('https://drive.google.com/file/d/1o7SdDlCCAR98_LLksjL0tOga84z6QWNJ/view?usp=drive_link', 'Annual Report 2025')
+## https://leg.colorado.gov/session-schedule 200 67397
+   ('https://leg.colorado.gov/committees/2026a/year-round/ColoradoCommissiononUniformStateLaws', 'Uniform State Laws')
+   ('https://leg.colorado.gov/session-schedule', 'Committees')
+   ('https://leg.colorado.gov/committees', 'Committees')
+   ('https://content.leg.colorado.gov/committee-information', 'Committee Information')
+   ('https://content.leg.colorado.gov/publications/committee-room-policy', 'Committee Room Policy')
+   ('https://content.leg.colorado.gov/committee-archives', 'Committee Archives')
+   ('https://content.leg.colorado.gov/agencies/joint-budget-committee', 'Joint Budget Committee Staff')
+   ('https://leg.colorado.gov/committees/2026a/year-round/JointTechnologyCommittee', 'Joint Technology Committee (JTC)')
+   ('https://leg.colorado.gov/committees/2026a/year-round/CapitalDevelopmentCommittee', 'Capital Development Committee (CDC)')
+   ('https://content.leg.colorado.gov/agencies/joint-budget-committee', 'Joint Budget Committee Staff')
+   ('https://leg.colorado.gov/committees/2026A/year-round/JointBudgetCommittee', 'Joint Budget Committee')
+   ('https://leg.colorado.gov/agenda/committee/2026121015345721', 'Agenda')
+   ('https://leg.colorado.gov/committees/2026A/year-round/BlackColoradanRacialEquityStudyCommission', 'Black Coloradan Racial Equity Study Commission')
+   ('https://leg.colorado.gov/agenda/committee/202612416083609', 'Agenda')
+   ('https://leg.colorado.gov/agenda/committee/202612416083609/download', 'PDF')
+       Joint Technology Committee (JTC)           Capital Development Committee (CDC)              Audits             Audits           Search Audits              Publications             Publications           Search Publications              Agencies             Agencies           House of Representatives           Senate           Joint Budget Committee Staff           Legislative Council Staff           Office of Legislative Legal Services           Office of the State Auditor                              Schedule            Visit & Learn            Find My Legislator            Watch & Listen                                     Interim Schedule     A number of committees meet during the interim months – May through December. These committees include the ongoing statutory year-round committees as well as the one-time interim committees created by the legislature to study issues and recommend legislation of timely and important issues. All committees are joint committees consisting of House and Senate members. Committees during the interim typically meet all day, covering a number of agenda items. The official calendar may be accessed below.                       Mon Jan 4, 2027           Time   Activity   Location   Agenda   Audio            10:00 AM          Joint Budget Committee        JBC      Agenda            Listen           2:00 PM          Black Coloradan Racial Equity Study Commission        Old Supreme Court      Agenda  |  PDF            Listen                 
+## https://leg.colorado.gov/content/committees 200 39931
+   ('https://leg.colorado.gov/committees/2025a/year-round/ColoradoCommissiononUniformStateLaws', 'Uniform State Laws')
+   ('https://leg.colorado.gov/committees/2025A/year-round/JointTechnologyCommittee', 'Joint Technology Committee (JTC)')
+   ('https://leg.colorado.gov/committees/2025A/year-round/CapitalDevelopmentCommittee', 'Capital Development Committee (CDC)')
+## https://leg.colorado.gov/api 404
+       Colorado General Assembly                                          window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); // *** MODIFIED CONFIG FOR CROSS-DOMAIN TRACKING *** gtag('config', 'G-V0L3NG2C4C', { 'linker': { 'domains': ['leg.colorado.gov', 'content.leg.colorado.gov'] } });          Skip to main content                 Hide            &nbsp;We are currently migrating legacy session data to a new location. Links to said data may not be functional at this time.  Read More                                      Schedule      
+## https://leg.colorado.gov/open-data 404
+       Colorado General Assembly                                          window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); // *** MODIFIED CONFIG FOR CROSS-DOMAIN TRACKING *** gtag('config', 'G-V0L3NG2C4C', { 'linker': { 'domains': ['leg.colorado.gov', 'content.leg.colorado.gov'] } });          Skip to main content                 Hide            &nbsp;We are currently migrating legacy session data to a new location. Links to said data may not be functional at this time.  Read More                                      Schedule      
+## https://data.colorado.gov/api/catalog/v1?q=precinct&domains=data.colorado.gov&limit=8 200
+    2016 General Turnout Precinct Level n4a2-r2qr {'id': 'kywn-nb8a', 'user_type': 'interactive', 'display_name': 'CDOS Ballot Access'}
+    2016 General Election Precinct-Level Results r6b4-mi9v {'id': 'kywn-nb8a', 'user_type': 'interactive', 'display_name': 'CDOS Ballot Access'}
+    2010 General Election Precinct-Level Turnout ec75-frs6 {'id': 'kywn-nb8a', 'user_type': 'interactive', 'display_name': 'CDOS Ballot Access'}
+    2012 General Election Precinct-Level Turnout wk4u-qc7k {'id': 'kywn-nb8a', 'user_type': 'interactive', 'display_name': 'CDOS Ballot Access'}
+    2014 General Election Turnout Percentage By Precinct 59gy-5aef {'id': 'kywn-nb8a', 'user_type': 'interactive', 'display_name': 'CDOS Ballot Access'}
+    2008 General Election Precinct-Level Results vfek-h6mm {'id': 'kywn-nb8a', 'user_type': 'interactive', 'display_name': 'CDOS Ballot Access'}
+    2012 General Election Precinct-Level Results hacs-xn85 {'id': 'kywn-nb8a', 'user_type': 'interactive', 'display_name': 'CDOS Ballot Access'}
+    2010 General Election Precinct-Level Results vz5p-qqw4 {'id': 'kywn-nb8a', 'user_type': 'interactive', 'display_name': 'CDOS Ballot Access'}
+## https://www.arcgis.com/sharing/rest/search?f=json&num=20&q=colorado%20voting%20precincts%202024%20type:%22Feature%20Service%22 200
+    ElectionGeography_public https://services5.arcgis.com/b1fZk1fY2MHCTEXz/arcgis/rest/services/ElectionGeography_public/FeatureServer sammontoia
+## https://www.arcgis.com/sharing/rest/search?f=json&num=20&q=colorado%20statewide%20precincts%20type:%22Feature%20Service%22 200
+    Infrastructure_Planning_Viewer_WFL1 https://services3.arcgis.com/wdTkTU0MdZbNBEZy/arcgis/rest/services/Infrastructure_Planning_Viewer_WFL1/FeatureServer Julie_Sommerfeld
+    DELETE_InfrastructurePlanningViewer_WFL1 https://services3.arcgis.com/wdTkTU0MdZbNBEZy/arcgis/rest/services/InfrastructurePlanningViewer_WFL1/FeatureServer Julie_Sommerfeld
+    Fruita Municipality Addresses https://services.arcgis.com/WyC9ojqxKuw9YecQ/arcgis/rest/services/Fruita_Municipality_Addresses_tsHm0l/FeatureServer PalisadeTown
+    2026 Election Address Library https://services.arcgis.com/WyC9ojqxKuw9YecQ/arcgis/rest/services/Sheet1_A1_DD920_TMC2zK/FeatureServer PalisadeTown
+    2026_Fruita_City_Limits_Addresses_v2H7XN https://services.arcgis.com/WyC9ojqxKuw9YecQ/arcgis/rest/services/2026_Fruita_City_Limits_Addresses_v2H7XN/FeatureServer PalisadeTown
+    '2026 Fruita'!A1:DD6941 https://services.arcgis.com/WyC9ojqxKuw9YecQ/arcgis/rest/services/_2026_Fruita__A1_DD6941_ONyiqV/FeatureServer PalisadeTown
