@@ -32,7 +32,8 @@ def voters():
             a, b = str(r[0]).strip(), str(r[1]).strip()
             if lv == "co" and a and not re.search(r"total|worksheet", a, re.I): d[a] = parties(h, r)
             elif lv == "co" and "total" in a.lower(): out["state"] = parties(h, r)
-            elif lv != "co" and re.match(r"[CSH]D \d+$", a) and b.lower() == "total": d[a.split()[1]] = parties(h, r)
+            elif lv != "co" and re.match(r"[CSH]D \d+$", a) and b.lower() != "total": q = a.split()[1]; d[q] = [x + y for x, y in zip(d.get(q, [0] * 4), parties(h, r))]   # districts inside one county have no total row
+    for lv in LV.values(): assert abs(sum(map(sum, out[lv].values())) - sum(out["state"])) < 50, lv
     return out, f"{asof.group(3)}-{asof.group(1)}-{asof.group(2)}"
 
 
@@ -106,7 +107,7 @@ def hearings(base):
             lk = re.search(r'href="(/committees/[^"]+)"', g["Activity"]); ag = re.search(r'href="(/agenda/committee/\d+)"', g.get("Agenda", "")); au = re.search(r'href="(https://[^"]+)"', g.get("Audio", "")); x = {"d": d.isoformat(), "t": txt(g.get("Time", "")), "c": txt(re.sub(r"<!--.*?-->", "", g["Activity"], flags=re.S)), "room": txt(g.get("Location", "")), "url": urljoin(LEG, (ag or lk).group(1)) if ag or lk else LEG + "/session-schedule", "listen": au.group(1) if au else "", "items": [], "who": []}
             if lk: p = lk.group(1).split("/"); x["who"] = who.get((p[-1].lower(), p[3].lower()), []); x["c"] = f"{p[3].title()} {x['c']}" if p[3] in ("house", "senate") and not x["c"].startswith(p[3].title()) else x["c"]
             if ag and len(out) < 60:
-                try: a = re.sub(r"<(script|style|nav|header|footer).*?</\1>", "", page(ag.group(1)), flags=re.S); a = a[a.find("Scheduled Items"):]; T = [t for c in re.findall(r"<t[dr][^>]*>(.*?)</t[dr]>|<p[^>]*>(.*?)</p>", a, re.S) for t in [txt(" ".join(c))] if len(t) > 12 and not re.match(r"(Hearing Item|Staff|Email|Phone|Share)\b", t)]; x["items"] = [t[:220] for n, t in enumerate(dict.fromkeys(T))][:8]; time.sleep(.3)
+                try: a = page(ag.group(1)); a = a[a.find("Scheduled Items"):].split("<footer")[0]; T = [(txt(i), txt(j)) for i, j in re.findall(r'<th scope="row">(.*?)</th>\s*<td>(.*?)</td>', a, re.S)]; T = [(j if i in ("Hearing Item", "") else f"{i}: {j}")[:220] for i, j in T if j]; x["items"] = list(dict.fromkeys(T))[:8]; x["more"] = max(0, len(set(T)) - 8); time.sleep(.3)
                 except RuntimeError as e: print("  !", ag.group(1), e)
             out.append(x)
     return {"list": out, "committees": {lv: dict(d) for lv, d in C.items()}, "session": str(year), "about": {"name": "Colorado General Assembly", "url": LEG + "/session-schedule"}}
