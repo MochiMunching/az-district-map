@@ -30,7 +30,7 @@ def voters():
         R = [[c if c is not None else "" for c in r] for r in wb[s].iter_rows(values_only=True)]; hi = next(i for i, r in enumerate(R) if "ACN" in r); h = R[hi]; d = out.setdefault(lv, {}); asof = asof or re.search(r"(\d\d)/(\d\d)/(\d{4})", str(R[0][0]))
         for r in R[hi + 1:]:
             a, b = str(r[0]).strip(), str(r[1]).strip()
-            if lv == "co" and a and "total" not in a.lower(): d[a] = parties(h, r)
+            if lv == "co" and a and not re.search(r"total|worksheet", a, re.I): d[a] = parties(h, r)
             elif lv == "co" and "total" in a.lower(): out["state"] = parties(h, r)
             elif lv != "co" and re.match(r"[CSH]D \d+$", a) and b.lower() == "total": d[a.split()[1]] = parties(h, r)
     return out, f"{asof.group(3)}-{asof.group(1)}-{asof.group(2)}"
