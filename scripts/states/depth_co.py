@@ -32,7 +32,7 @@ def voters():
             a, b = str(r[0]).strip(), str(r[1]).strip()
             if lv == "co" and a and not re.search(r"total|worksheet", a, re.I): d[a] = parties(h, r)
             elif lv == "co" and "total" in a.lower(): out["state"] = parties(h, r)
-            elif lv != "co" and (m := re.match(r"[CSH]D\s*(\d+)$", a)) and b.lower() != "total": q = m.group(1); d[q] = [x + y for x, y in zip(d.get(q, [0] * 4), parties(h, r))]   # districts inside one county have no total row
+            elif lv != "co" and (m := re.match(r"[CSH]D\s*(\d+)$", a)) and b in out["co"]: q = m.group(1); d[q] = [x + y for x, y in zip(d.get(q, [0] * 4), parties(h, r))]   # county rows; the total rows are labeled unevenly
     for lv in LV.values(): assert abs(sum(map(sum, out[lv].values())) - sum(out["state"])) < 50, (lv, sum(map(sum, out[lv].values())), sum(out["state"]), sorted(out[lv]))
     return out, f"{asof.group(3)}-{asof.group(1)}-{asof.group(2)}"
 
@@ -105,7 +105,9 @@ def hearings(base):
             g = {a: b for a, b in re.findall(r'data-label="(\w+)">(.*?)</td>', row, re.S)}
             if "Activity" not in g: continue
             lk = re.search(r'href="(/committees/[^"]+)"', g["Activity"]); ag = re.search(r'href="(/agenda/committee/\d+)"', g.get("Agenda", "")); au = re.search(r'href="(https://[^"]+)"', g.get("Audio", "")); x = {"d": d.isoformat(), "t": txt(g.get("Time", "")), "c": txt(re.sub(r"<!--.*?-->", "", g["Activity"], flags=re.S)), "room": txt(g.get("Location", "")), "url": urljoin(LEG, (ag or lk).group(1)) if ag or lk else LEG + "/session-schedule", "listen": au.group(1) if au else "", "items": [], "who": []}
-            if lk: p = lk.group(1).split("/"); x["who"] = who.get((p[-1].lower(), p[3].lower()), []); x["c"] = f"{p[3].title()} {x['c']}" if p[3] in ("house", "senate") and not x["c"].startswith(p[3].title()) else x["c"]
+            if lk:
+                p = lk.group(1).split("/"); x["who"] = [w for q in dict.fromkeys(re.findall(r'href="(/committees/[^"]+)"', g["Activity"])) for w in who.get((q.split("/")[-1].lower(), q.split("/")[3].lower()), [])]
+                if p[3] in ("house", "senate") and not re.search(r"\b(House|Senate)\b", x["c"]): x["c"] = f"{p[3].title()} {x['c']}"
             if ag and len(out) < 60:
                 try: a = page(ag.group(1)); a = a[a.find("Scheduled Items"):].split("<footer")[0]; T = [(txt(i), txt(j)) for i, j in re.findall(r'<th scope="row">(.*?)</th>\s*<td>(.*?)</td>', a, re.S)]; T = [(j if i in ("Hearing Item", "") else f"{i}: {j}")[:220] for i, j in T if j]; x["items"] = list(dict.fromkeys(T))[:8]; x["more"] = max(0, len(set(T)) - 8); time.sleep(.3)
                 except RuntimeError as e: print("  !", ag.group(1), e)
