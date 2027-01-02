@@ -13,18 +13,12 @@ def book(u,rows=6):
     except Exception as e: P("!!",u,str(e)[:200])
 
 
-import subprocess,time
-B="https://www.sos.state.co.us/pubs/elections/"
-book(B+"VoterRegNumbers/2026/NovemberStatistics2026.xlsx",6); time.sleep(5)
-r=S.get(B+"Results/2026/2026GeneralStateAbstractofResultsCast.pdf",timeout=200); P("abstract",r.status_code,len(r.content))
-if r.ok:
-    open("/tmp/b.pdf","wb").write(r.content); pg=subprocess.run(["pdftotext","-layout","/tmp/b.pdf","-"],capture_output=True,text=True).stdout.split("\f"); P(len(pg))
-    k=[i for i,x in enumerate(pg) if re.search(r"ballots cast|turnout|active voters",x,re.I)]; P("turnout pages",k[:20]); [P("-----",i,"\n"+"\n".join(pg[i].split("\n")[:22])) for i in k[:3]]
-r=S.get("https://drive.google.com/uc?export=download&id=1o7SdDlCCAR98_LLksjL0tOga84z6QWNJ",timeout=300); open("/tmp/a.pdf","wb").write(r.content); pg=subprocess.run(["pdftotext","-layout","-f","1052","-l","1053","/tmp/a.pdf","-"],capture_output=True,text=True).stdout; P(pg)
+
 def main(u):
-    r=S.get(u,timeout=60); t=re.sub(r"<(script|style|nav|header|footer).*?</\1>","",r.text,flags=re.S); i=t.find("<main"); P("##",u,r.status_code); return t[i:]
-t=main("https://leg.colorado.gov/committees/2026A/year-round/JointBudgetCommittee"); P(re.sub(r"\n\s*\n+","\n",t)[:5000])
-t=main("https://leg.colorado.gov/committees"); P(sorted(set(re.findall(r'href="(/committees/[^"]+)"',t)))[:60])
-t=main("https://leg.colorado.gov/agenda/committee/2026121015345721"); P(re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",t))[:2500])
-t=main("https://leg.colorado.gov/legislators"); P(re.sub(r"\n\s*\n+","\n",t)[1500:4000])
+    r=S.get(u,timeout=60); t=re.sub(r"<(script|style|select).*?</\1>","",r.text,flags=re.S); i=t.find("<main"); P("##",u,r.status_code); return t[i:]
+t=main("https://leg.colorado.gov/committees/2026A/house/Education"); P(re.sub(r"\n\s*\n+","\n",t)[2000:9000])
+t=main("https://leg.colorado.gov/committees"); P(sorted(set(re.findall(r'(?:href|value|url)="(/committees[^"]+)"',t))))
+for u in ("https://leg.colorado.gov/committees?sess=2027a","https://leg.colorado.gov/committees/2027A/house/Education","https://leg.colorado.gov/legislators?sess=2027a"): r=S.get(u); P(u,r.status_code,r.url,len(r.text),"2027" in r.text, re.findall(r'href="(/legislators/[^"]+)"',r.text)[:5])
+r=S.get("https://leg.colorado.gov/session-schedule"); t=r.text; P(re.findall(r'<h3 class="text-center">([^<]+)',t))
+wb=openpyxl.load_workbook(io.BytesIO(S.get("https://www.sos.state.co.us/pubs/elections/Results/2026/2026GeneralCandidateResults.xlsx").content),read_only=True); R=list(wb.worksheets[0].iter_rows(values_only=True)); P(sorted({x[0] for x in R if x[0]})[:400])
 L.close()
