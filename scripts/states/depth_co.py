@@ -90,7 +90,7 @@ def hearings(base):
         if int(u.split("/")[2][:4]) != year: continue
         try: h = page(u)
         except RuntimeError as e: print("  !", u, e); continue
-        kind = u.split("/")[3]; n = txt(re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S).group(1)); n = f"{kind.title()} {n}" if kind in ("house", "senate") and not n.startswith(kind.title()) else n; W = who[u.split("/")[-1].lower(), kind] = []
+        kind = u.split("/")[3]; n = txt(re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S).group(1)); n = f"{kind.title()} {n}" if kind in ("house", "senate") and not n.startswith(kind.title()) else n; W = who[u.split("/")[-1].lower(), kind] = who[fold(n)] = []
         for m in re.finditer(r'class="cm-link" aria-label="View profile of (Representative|Senator) ([^",]+?)(?:, ([^"]+))?"', h):
             s = find(m.group(1), unescape(m.group(2)))
             if not s: miss.add(unescape(m.group(2))); continue
@@ -107,6 +107,7 @@ def hearings(base):
             lk = re.search(r'href="(/committees/[^"]+)"', g["Activity"]); ag = re.search(r'href="(/agenda/committee/\d+)"', g.get("Agenda", "")); au = re.search(r'href="(https://[^"]+)"', g.get("Audio", "")); x = {"d": d.isoformat(), "t": txt(g.get("Time", "")), "c": txt(re.sub(r"<!--.*?-->", "", g["Activity"], flags=re.S)), "room": txt(g.get("Location", "")), "url": urljoin(LEG, (ag or lk).group(1)) if ag or lk else LEG + "/session-schedule", "listen": au.group(1) if au else "", "items": [], "who": []}
             if lk:
                 p = lk.group(1).split("/"); x["who"] = [w for q in dict.fromkeys(re.findall(r'href="(/committees/[^"]+)"', g["Activity"])) for w in who.get((q.split("/")[-1].lower(), q.split("/")[3].lower()), [])]
+                x["who"] += [w for q in x["c"].split(";") for w in who.get(fold(q.strip()), []) if w not in x["who"]]   # joint hearings link to one committee and name both
                 if p[3] in ("house", "senate") and not re.search(r"\b(House|Senate)\b", x["c"]): x["c"] = f"{p[3].title()} {x['c']}"
             if ag and len(out) < 60:
                 try: a = page(ag.group(1)); a = a[a.find("Scheduled Items"):].split("<footer")[0]; T = [(txt(i), txt(j)) for i, j in re.findall(r'<th scope="row">(.*?)</th>\s*<td>(.*?)</td>', a, re.S)]; T = [(j if i in ("Hearing Item", "") else f"{i}: {j}")[:220] for i, j in T if j]; x["items"] = list(dict.fromkeys(T))[:8]; x["more"] = max(0, len(set(T)) - 8); time.sleep(.3)
