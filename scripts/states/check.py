@@ -60,4 +60,10 @@ if (w / "stats.json").exists() and not sys.argv[1:]:   # the whole West against 
     for l in S["values"]: ok({f["properties"]["k"] for f in J(f"geo_{l}")["features"]} == set(S["values"][l]), l, "outlines match")
 for f in sorted(ROOT.glob("states/*/data/env.json")):
     e = json.load(open(f)); bad_ = [(l, k, v) for l, d in e["drought"]["places"].items() for k, v in d.items() if any(a < b - .2 for a, b in zip(v, v[1:])) or not 0 <= v[0] <= 100]; ok(not bad_, f.parts[-3], "drought shares", e["drought"]["date"], bad_[:2])
+for f in sorted(ROOT.glob("states/*/data/local.json")):
+    st = f.parts[-3]; e = json.load(open(f)); S = json.load(open(f.with_name("stats.json"))); g = e["ids"]; ok(len(g) == 6, st, "local figures", g)
+    ok(all(set(e["values"][lv]) == set(S["values"][lv]) for lv in e["values"]) if st != "west" else len(e["values"]["st"]) == 13, st, "local places match")
+    if st == "west": continue
+    i = g.index("students"); t = e["state"]["students"]; c = sum(v[i] or 0 for v in e["values"]["co"].values()); ok(t > 5e4 and .985 < c / t <= 1.002, st, "students by county add up", c, t); r = e["state"]; ok(9 < r["students_per_teacher"] < 26 and 4 < r["road_death_rate"] < 30 and 4e4 < r["reported_income"] < 2.5e5, st, "state figures", r)
+    ok(f.with_name("schools.json").stat().st_size < 1.6e6 and f.with_name("spots.json").stat().st_size < 6e5, st, "file sizes")
 print("problems:", bad); sys.exit(bool(bad))

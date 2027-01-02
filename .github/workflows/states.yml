@@ -39,7 +39,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install requests shapely openpyxl pyyaml
       - run: |
-          for d in new/*/; do s=$(basename "$d"); cp "states/$s/data/env.json" "$d" 2>/dev/null || true; rm -rf "states/$s/data"; mkdir -p "states/$s"; mv "$d" "states/$s/data"; done
+          for d in new/*/; do s=$(basename "$d"); for f in env local schools spots; do cp "states/$s/data/$f.json" "$d" 2>/dev/null || true; done; rm -rf "states/$s/data"; mkdir -p "states/$s"; mv "$d" "states/$s/data"; done
           rm -rf new
           python scripts/states/region.py
           python scripts/states/env.py || echo "::warning::Drought, snow and reservoirs keep last week's figures"
