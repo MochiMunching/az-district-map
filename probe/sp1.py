@@ -11,18 +11,25 @@ def book(u,rows=6):
         for w in wb.worksheets[:25]:
             R=list(w.iter_rows(max_row=rows,values_only=True)); P("  [",w.title,w.max_row,w.max_column,"]"); [P("    ",[c for c in x if c is not None][:16]) for x in R]
     except Exception as e: P("!!",u,str(e)[:200])
+
 B="https://www.sos.state.co.us/pubs/elections/"
-K,_=links(B+"VoterRegNumbers/VoterRegNumbers.html",r"xlsx|xls\b",30)
-if K: book(K[0][0]); 
-K,_=links(B+"Results/Archives.html",r"2026|2024",40)
-for q in [k for k in K if re.search("precinct|turnout|general.*xlsx",k[0]+k[1],re.I)][:6]:
-    if ".xls" in q[0]: book(q[0],4)
-links("https://dpt.colorado.gov/annual-reports",r"annual report|drive|pdf|xls")
-K,t=links("https://leg.colorado.gov/session-schedule",r"hearing|committee|calendar",15); P(re.sub(r"<[^>]+>|\s+"," ",t)[2000:3500])
-links("https://leg.colorado.gov/content/committees",r"committees/",60)
-for u in ("https://leg.colorado.gov/api","https://leg.colorado.gov/open-data","https://data.colorado.gov/api/catalog/v1?q=precinct&domains=data.colorado.gov&limit=8","https://www.arcgis.com/sharing/rest/search?f=json&num=20&q=colorado%20voting%20precincts%202024%20type:%22Feature%20Service%22","https://www.arcgis.com/sharing/rest/search?f=json&num=20&q=colorado%20statewide%20precincts%20type:%22Feature%20Service%22"):
-    try:
-        r=S.get(u,timeout=60); P("##",u,r.status_code)
-        try: j=r.json(); [P("   ",x.get("title") or x["resource"]["name"],x.get("url") or x["resource"]["id"],x.get("owner")) for x in j.get("results",[])]
-        except ValueError: P(re.sub(r"<[^>]+>|\s+"," ",r.text)[:600])
-    except Exception as e: P("!!",u,e)
+book(B+"VoterRegNumbers/2026/NovemberStatistics2026.xlsx",5)
+K,_=links(B+"VoterRegNumbers/VoterRegNumbers.html",r"Statistics",3)
+j=S.get("https://services5.arcgis.com/b1fZk1fY2MHCTEXz/arcgis/rest/services/ElectionGeography_public/FeatureServer?f=json").json(); P([(l["id"],l["name"]) for l in j.get("layers",[])],j.get("description","")[:300])
+for l in j.get("layers",[])[:3]:
+    q=S.get(f"https://services5.arcgis.com/b1fZk1fY2MHCTEXz/arcgis/rest/services/ElectionGeography_public/FeatureServer/{l['id']}/query?where=1=1&outFields=*&resultRecordCount=2&returnGeometry=false&f=json").json(); P(l["name"],[f["attributes"] for f in q.get("features",[])])
+for q in ("colorado precincts","CO precincts 2024","Colorado voter precincts","Colorado election precinct boundaries","statewide voting precincts Colorado SOS"):
+    r=S.get("https://www.arcgis.com/sharing/rest/search",params={"f":"json","num":25,"q":q+' (type:"Feature Service" OR type:"Shapefile" OR type:"File Geodatabase")',"sortField":"modified","sortOrder":"desc"}).json(); P("##",q,[(x["title"],x["type"],x["url"],x["owner"]) for x in r["results"]][:25])
+r=S.get("https://raw.githubusercontent.com/nvkelso/election-geodata/master/README.md"); P(r.status_code)
+for u in ("https://gis.dola.colorado.gov/arcgis/rest/services?f=json","https://services3.arcgis.com/66aUo8zsujfVXRIT/arcgis/rest/services?f=json","https://demography.dola.colorado.gov/assets/html/gis.html"):
+    try: r=S.get(u,timeout=40); P("##",u,r.status_code,re.findall(r"[^\"<>]*[Pp]recinct[^\"<>]*",r.text)[:12])
+    except Exception as e: P("!!",u,str(e)[:100])
+r=S.get("https://drive.google.com/uc?export=download&id=1o7SdDlCCAR98_LLksjL0tOga84z6QWNJ",timeout=300); P("drive",r.status_code,r.headers.get("content-type"),len(r.content))
+if r.content[:4]==b"%PDF":
+    open("/tmp/a.pdf","wb").write(r.content); import subprocess; t=subprocess.run(["pdftotext","-layout","/tmp/a.pdf","-"],capture_output=True,text=True).stdout; pg=t.split("\f"); P("pages",len(pg)); [P(i,re.sub(r"\s+"," ",x)[:150]) for i,x in enumerate(pg)][:0]
+    for i,x in enumerate(pg):
+        if re.search(r"Alamosa",x) and re.search(r"Yuma|Boulder",x): P("---- page",i); P("\n".join(x.split("\n")[:16]))
+else: P(r.text[:500])
+r=S.get("https://leg.colorado.gov/session-schedule"); t=r.text; i=t.find("/agenda/committee/"); P(t[max(0,i-5000):i+1500])
+r=S.get("https://leg.colorado.gov/agenda/committee/2026121015345721"); P(re.sub(r"<script.*?</script>","",r.text,flags=re.S)[9000:15000])
+L.close()
