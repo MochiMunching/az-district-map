@@ -1,130 +1,57 @@
-Traceback (most recent call last):
-  File "/home/runner/work/az-district-map/az-district-map/scripts/states/depth.py", line 43, in <module>
-    if __name__ == "__main__": main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "all")
-                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/az-district-map/az-district-map/scripts/states/depth.py", line 33, in main
-    D, old = m.depth(base), J("depth"); C = {c[0]: c for c in D["catalog"]}; was = {c["id"]: (n, c) for n, c in enumerate(old.get("catalog", []))}
-             ^^^^^^^^^^^^^
-  File "/home/runner/work/az-district-map/az-district-map/scripts/states/depth_co.py", line 65, in depth
-    for lv, d in L.items(): assert set(d) == set(S["values"][lv]), (lv, set(d) ^ set(S["values"][lv]))
-                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: ('upper', {'22', '21'})
--hidden="true"></i> Listen
-</a>
-  </div>
-</div>
-  <section class='site-max-width hearing-items-block'>
-    <div class="tab-content standard-table">
-      <h2 class='text-center heading-with-bg mb-0'>Scheduled Items</h2>
-  <table class="table table-bordered vertical-table">
-    <tbody>
-        <tr class="even-group">
-          <th scope="row">Hearing Item</th>
-          <td>
-              <span>
-                10:00 – 11:00 Hearing for the Department of Higher Education
-              </span>
-          </td>
-        </tr>
-        <tr class="odd-group">
-          <th scope="row">Hearing Item</th>
-          <td>
-              <span>
-                Panel 1: History Colorado Center, and Cumbres &amp; Toltec Rail Road
-              </span>
-          </td>
-        </tr>
-        <tr class="even-group">
-          <th scope="row">Hearing Item</th>
-          <td>
-              <span>
-                11:00 – 11:30 Hearing for the Parole Board
-              </span>
-          </td>
-        </tr>
-        <tr class="odd-group">
-          <th scope="row">Hearing Item</th>
-          <td>
-              <span>
-                1:30 – 5:30 Hearing for the Department of Corrections
-              </span>
-          </td>
-        </tr>
-    </tbody>
-  </table>
-    </div>
-  </section>
-      </div>
-    </main>
-    <footer>
-      <div class="row pb-0">
-  <div class="col-12 px-0">
-    <section>
-  <div class="col-12 px-0 pb-0 bg-color-secondary-dark-blue footer-border-top">
-  <div class='container-fluid mobile-view-padding'>
-    <div class='d-flex justify-content-end align-items-center height-90'>
-      <a class="back-to-top text-decoration-underline" href="#page-top">
-        Back to top<i class="fa-solid ml-2 fa-arrow-up" aria-hidden="true"></i>
-</a>    </div>
-  </div>
-</div>
-</section>
-<section>
-  <div class="col-12 px-0 py-md-4 py-2 bg-color-accent-darker-blue color-secondary-gray-md">
-    <div class='container-fluid'>
-      <div class="row p-0">
-        <div class="col-md-9 px-0">
-          <div class="row pb-0">
-<div class="col-md-4 col-12 px-0 pr-md-4 padding-bottom-2">
-  <div class="panel-group" id="accordion" role="group">
-    <div class="panel panel-default">
-      <div class="footer-panel-heading pb-md-3 active mobile-view-padding" id="heading-0">
-        <div class="footer-panel-title d-md-block d-none pb-md-3">
-          <h2 class='mb-0 text-upcase'>
-              Resources &amp; Information
-          </h2>
-        </div>
-        <div class="footer-panel-title d-md-none d-block">
-          <a role="button" data-toggle="collapse" data-parent="#accordion" class="d-inline-block footer-links-accordion" aria-expanded="false" aria-controls="footer-panel-collapse-0" aria-label="Toggle   Resources &amp;amp; Information
-" href="#footer-panel-collapse-0">
-            <h2 class="mb-0 text-upcase">
-              Resources &amp; Information
-            </h2>
-</a>        </div>
-      </div>
-      <div id="footer-panel-collapse-0" class="footer-panel-collapse collapse show">
-        <div class="panel-body">
-          <nav class="pt-md-0 pt-4" aria-labelledby="heading-0">
-            <ul class="list-unstyled">
-                <li>
-                  <div class="row pb-4">
-                    <div class="col-12 p-0 mobile-view-padding">
-                        <a class="d-inline-block footer-link light-on-dark-link text-decoration-underline" href="https://content.leg.colorado.gov/accessibility">Accessibility</a>
-                    </div>
-                  </div>
-                </li>
-                <li>
-                  <div class="row pb-4">
-                    <div class="col-12 p-0 mobile-view-padding">
-                        <a class="d-inline-block footer-link light-on-dark-link text-decoration-underline" href="https://content.leg.colorado.gov/node/580141/">Capitol Security Protocol</a>
-                    </div>
-                  </div>
-                </li>
-                <li>
-                  <div class="row pb-4">
-                    <div class="col-12 p-0 mobile-view-padding">
-                        <a class="d-inline-block footer-link light-on-dark-link text-decoration-underline" href="https://content.leg.colorado.gov/node/1669596/">Colorado Open Records Act Maximum Hourly Research and Retrieval Fee</a>
-                    </div>
-                  </div>
-                </li>
-                <li>
-                  <div class="row pb-4">
-                    <div class="col-12 p-0 mobile-view-padding">
-                        <a class="d-inline-block footer-link light-on-dark-link text-decoration-underline" href="https://content.leg.colorado.gov/publications/inflation-adjusted-fees-county-public-trustees-and-treasurers">Inflation-Adjusted Fees for County Public Trustees and Treasurers</a>
-                    </div>
-                  </div>
-                </li>
-                <li>
-                  <div class="row pb-4">
-                    <div class="col-12 p-0 mobile-view-padding">
-                        <a class="d-inline-block footer-link light-on-dark-link text-decoration-underline" href="https://content.leg.colorado.gov/legislative-resources-requirements">Legislative Res
+## depth.py co exit 0
+  committee members no longer in office, or not matched: ['Dafna Michaelson Jenet', 'Jeff Bridges', 'Manny Rutinel']
+hearings 12 committees {'lower': 64, 'upper': 34}
+  ! voters: AssertionError upper
+depth co ['turnout_2024_active_pct', 'property_tax_mills', 'property_tax_per_person'] kept from before []
+
+## check.py exit 0
+== California 77 statistics
+ok   co 58
+ok   co population adds up 39287377 39287377
+== Oregon 59 statistics
+ok   co 36
+ok   co population adds up 4254293 4254293
+== Washington 61 statistics
+ok   co 39
+ok   co population adds up 7816116 7816116
+== Nevada 59 statistics
+ok   co 17
+ok   co population adds up 3184612 3184612
+== Utah 60 statistics
+ok   co 29
+ok   co population adds up 3392331 3392331
+== Idaho 63 statistics
+ok   co 44
+ok   co population adds up 1934262 1934262
+== Montana 62 statistics
+ok   co 56
+ok   co population adds up 1116875 1116875
+== Wyoming 60 statistics
+ok   co 23
+ok   co population adds up 582397 582397
+== Colorado 76 statistics
+ok   co 64
+ok   co population adds up 5862189 5862189
+ok   co San Juan turnout_2024_pct 101.6
+== New Mexico 60 statistics
+ok   co 33
+ok   co population adds up 2120246 2120246
+== Alaska 62 statistics
+ok   co 30
+ok   co population adds up 735706 735706
+== Hawaii 59 statistics
+ok   co 5
+ok   co population adds up 1445235 1445235
+== Arizona 58 statistics
+ok   co 15
+ok   co population adds up 7378838 7378838
+== The West 58 statistics {'st': 13, 'co': 449, 'cd': 104, 'city': 1048}
+ok   co outlines match
+ok   co drought shares 2026-12-29 []
+ok   co local figures ['students', 'students_per_teacher', 'charter_pct', 'road_death_rate', 'permits_per_1000', 'reported_income']
+ok   co local places match
+ok   co students by county add up 865055 865055
+ok   co state figures {'students': 865055, 'students_per_teacher': 16.7, 'charter_pct': 15.2, 'road_death_rate': 11.9, 'permits_per_1000': 5.8, 'reported_income': 101524}
+ok   co file sizes
+problems: 0
+
