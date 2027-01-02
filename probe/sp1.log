@@ -1,9 +1,3 @@
-## build.py co exit 0
- 0, 'margin_pres24': 18, 'turnout_2024_pct': 18, 'yes_amend81': 0, 'yes_amend82': 0, 'yes_amend83': 0, 'yes_amend84': 0, 'yes_amend85': 0, 'yes_amend86': 0, 'yes_amend87': 0, 'yes_propnn': 0, 'yes_prop132': 0, 'yes_prop133': 0, 'yes_prop134': 0, 'yes_prop135': 0, 'yes_prop136': 0, 'yes_prop137': 0}, 'cd': {'population_latest': 0, 'population_growth_pct': 0, 'unemployment_rate': 0, 'jobs': 0, 'job_growth_pct': 0, 'average_weekly_wage': 0, 'home_value': 0, 'rent': 0, 'margin_gov26': 0, 'margin_sen26': 0, 'margin_ag26': 0, 'margin_sos26': 0, 'margin_treas26': 0, 'yes_amend81': 0, 'yes_amend82': 0, 'yes_amend83': 0, 'yes_amend84': 0, 'yes_amend85': 0, 'yes_amend86': 0, 'yes_amend87': 0, 'yes_propnn': 0, 'yes_prop132': 0, 'yes_prop133': 0, 'yes_prop134': 0, 'yes_prop135': 0, 'yes_prop136': 0, 'yes_prop137': 0}, 'co': {'rent': 32, 'turnout_2024_pct': 63}, 'city': {'population_latest': 272, 'population_growth_pct': 271, 'people_per_sq_mi': 272, 'median_age': 271, 'under_18_pct': 272, 'over_65_pct': 272, 'pct_latino': 272, 'pct_white': 272, 'pct_black': 272, 'pct_asian': 272, 'pct_native': 272, 'pct_multiracial': 272, 'foreign_born_pct': 272, 'other_language_pct': 272, 'veterans_pct': 272, 'bachelors_pct': 272, 'median_household_income': 258, 'poverty_pct': 272, 'snap_pct': 272, 'unemployment_5yr': 272, 'unemployment_rate': 0, 'jobs': 0, 'job_growth_pct': 0, 'average_weekly_wage': 0, 'home_value': 241, 'rent': 70, 'median_home_value': 260, 'median_rent': 238, 'homeowners_pct': 272, 'rent_burden_pct': 268, 'vacant_pct': 272, 'commute_minutes': 271, 'commute_45_plus_pct': 271, 'drive_alone_pct': 271, 'carpool_pct': 271, 'transit_pct': 271, 'walk_bike_pct': 271, 'work_from_home_pct': 271, 'no_vehicle_pct': 272, 'home_broadband_pct': 272, 'no_internet_pct': 272, 'uninsured_pct': 272, 'health_obesity_pct': 0, 'health_diabetes_pct': 0, 'health_smoking_pct': 0, 'health_depression_pct': 0, 'health_asthma_pct': 0, 'health_heart_disease_pct': 0, 'health_high_blood_pressure_pct': 0, 'health_disability_pct': 0, 'health_mental_distress_pct': 0, 'health_checkup_pct': 0, 'health_dental_pct': 0, 'margin_gov26': 0, 'margin_sen26': 0, 'margin_ag26': 0, 'margin_sos26': 0, 'margin_treas26': 0, 'margin_pres24': 0, 'turnout_2024_pct': 0, 'yes_amend81': 0, 'yes_amend82': 0, 'yes_amend83': 0, 'yes_amend84': 0, 'yes_amend85': 0, 'yes_amend86': 0, 'yes_amend87': 0, 'yes_propnn': 0, 'yes_prop132': 0, 'yes_prop133': 0, 'yes_prop134': 0, 'yes_prop135': 0, 'yes_prop136': 0, 'yes_prop137': 0}}
-
-## depth.py co exit 1
-  committee members no longer in office, or not matched: ['Dafna Michaelson Jenet', 'Jeff Bridges', 'Manny Rutinel']
-hearings 12 committees {'lower': 64, 'upper': 34}
 Traceback (most recent call last):
   File "/home/runner/work/az-district-map/az-district-map/scripts/states/depth.py", line 43, in <module>
     if __name__ == "__main__": main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "all")
@@ -14,28 +8,123 @@ Traceback (most recent call last):
   File "/home/runner/work/az-district-map/az-district-map/scripts/states/depth_co.py", line 65, in depth
     for lv, d in L.items(): assert set(d) == set(S["values"][lv]), (lv, set(d) ^ set(S["values"][lv]))
                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: ('co', {'end of worksheet'})
-
-## region.py exit 0
-west {'st': 13, 'co': 449, 'cd': 104, 'city': 1048} statistics 58 {'st': 204, 'co': 1006, 'cd': 82, 'city': 2604} KB
-
-## index.py exit 0
-['ak', 'ca', 'co', 'hi', 'id', 'mt', 'nv', 'nm', 'or', 'ut', 'wa', 'wy', 'west']
-
-## check.py exit 0
-== California 77 statistics
-== Oregon 59 statistics
-== Washington 61 statistics
-== Nevada 59 statistics
-== Utah 60 statistics
-== Idaho 63 statistics
-== Montana 62 statistics
-== Wyoming 60 statistics
-== Colorado 76 statistics
-== New Mexico 60 statistics
-== Alaska 62 statistics
-== Hawaii 59 statistics
-== Arizona 58 statistics
-== The West 58 statistics {'st': 13, 'co': 449, 'cd': 104, 'city': 1048}
-problems: 0
-
+AssertionError: ('upper', {'22', '21'})
+-hidden="true"></i> Listen
+</a>
+  </div>
+</div>
+  <section class='site-max-width hearing-items-block'>
+    <div class="tab-content standard-table">
+      <h2 class='text-center heading-with-bg mb-0'>Scheduled Items</h2>
+  <table class="table table-bordered vertical-table">
+    <tbody>
+        <tr class="even-group">
+          <th scope="row">Hearing Item</th>
+          <td>
+              <span>
+                10:00 – 11:00 Hearing for the Department of Higher Education
+              </span>
+          </td>
+        </tr>
+        <tr class="odd-group">
+          <th scope="row">Hearing Item</th>
+          <td>
+              <span>
+                Panel 1: History Colorado Center, and Cumbres &amp; Toltec Rail Road
+              </span>
+          </td>
+        </tr>
+        <tr class="even-group">
+          <th scope="row">Hearing Item</th>
+          <td>
+              <span>
+                11:00 – 11:30 Hearing for the Parole Board
+              </span>
+          </td>
+        </tr>
+        <tr class="odd-group">
+          <th scope="row">Hearing Item</th>
+          <td>
+              <span>
+                1:30 – 5:30 Hearing for the Department of Corrections
+              </span>
+          </td>
+        </tr>
+    </tbody>
+  </table>
+    </div>
+  </section>
+      </div>
+    </main>
+    <footer>
+      <div class="row pb-0">
+  <div class="col-12 px-0">
+    <section>
+  <div class="col-12 px-0 pb-0 bg-color-secondary-dark-blue footer-border-top">
+  <div class='container-fluid mobile-view-padding'>
+    <div class='d-flex justify-content-end align-items-center height-90'>
+      <a class="back-to-top text-decoration-underline" href="#page-top">
+        Back to top<i class="fa-solid ml-2 fa-arrow-up" aria-hidden="true"></i>
+</a>    </div>
+  </div>
+</div>
+</section>
+<section>
+  <div class="col-12 px-0 py-md-4 py-2 bg-color-accent-darker-blue color-secondary-gray-md">
+    <div class='container-fluid'>
+      <div class="row p-0">
+        <div class="col-md-9 px-0">
+          <div class="row pb-0">
+<div class="col-md-4 col-12 px-0 pr-md-4 padding-bottom-2">
+  <div class="panel-group" id="accordion" role="group">
+    <div class="panel panel-default">
+      <div class="footer-panel-heading pb-md-3 active mobile-view-padding" id="heading-0">
+        <div class="footer-panel-title d-md-block d-none pb-md-3">
+          <h2 class='mb-0 text-upcase'>
+              Resources &amp; Information
+          </h2>
+        </div>
+        <div class="footer-panel-title d-md-none d-block">
+          <a role="button" data-toggle="collapse" data-parent="#accordion" class="d-inline-block footer-links-accordion" aria-expanded="false" aria-controls="footer-panel-collapse-0" aria-label="Toggle   Resources &amp;amp; Information
+" href="#footer-panel-collapse-0">
+            <h2 class="mb-0 text-upcase">
+              Resources &amp; Information
+            </h2>
+</a>        </div>
+      </div>
+      <div id="footer-panel-collapse-0" class="footer-panel-collapse collapse show">
+        <div class="panel-body">
+          <nav class="pt-md-0 pt-4" aria-labelledby="heading-0">
+            <ul class="list-unstyled">
+                <li>
+                  <div class="row pb-4">
+                    <div class="col-12 p-0 mobile-view-padding">
+                        <a class="d-inline-block footer-link light-on-dark-link text-decoration-underline" href="https://content.leg.colorado.gov/accessibility">Accessibility</a>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="row pb-4">
+                    <div class="col-12 p-0 mobile-view-padding">
+                        <a class="d-inline-block footer-link light-on-dark-link text-decoration-underline" href="https://content.leg.colorado.gov/node/580141/">Capitol Security Protocol</a>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="row pb-4">
+                    <div class="col-12 p-0 mobile-view-padding">
+                        <a class="d-inline-block footer-link light-on-dark-link text-decoration-underline" href="https://content.leg.colorado.gov/node/1669596/">Colorado Open Records Act Maximum Hourly Research and Retrieval Fee</a>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="row pb-4">
+                    <div class="col-12 p-0 mobile-view-padding">
+                        <a class="d-inline-block footer-link light-on-dark-link text-decoration-underline" href="https://content.leg.colorado.gov/publications/inflation-adjusted-fees-county-public-trustees-and-treasurers">Inflation-Adjusted Fees for County Public Trustees and Treasurers</a>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="row pb-4">
+                    <div class="col-12 p-0 mobile-view-padding">
+                        <a class="d-inline-block footer-link light-on-dark-link text-decoration-underline" href="https://content.leg.colorado.gov/legislative-resources-requirements">Legislative Res
