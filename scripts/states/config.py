@@ -53,7 +53,7 @@ STATES.update({
     "wy": {"nested": True, "nest_skip": ("21", "22"),   # these two split House Districts 29 and 30
            "name": "Wyoming", "fips": "56", "tz": "America/Denver", "levels": [house(62), senate(31), congress(1), counties(23)],
            "notes": ["Wyoming has one U.S. representative for the whole state.", "Almost every Senate district is made of two House districts. Districts 21 and 22, around Sheridan, split two House districts, so statewide results aren't shown for them. Senators serve four years, so about half were on the 2026 ballot.", JAN]},
-    "co": {"name": "Colorado", "fips": "08", "tz": "America/Denver", "levels": [house(65), senate(35), congress(8), counties(64)],
+    "co": {"name": "Colorado", "fips": "08", "tz": "America/Denver", "depth": True, "levels": [house(65), senate(35), congress(8), counties(64)],
            "notes": ["Senators serve four years, so about half were on the 2026 ballot.", JAN]},
     "nm": {"name": "New Mexico", "fips": "35", "tz": "America/Denver", "levels": [house(70), senate(42), congress(3), counties(33)],
            "notes": ["State senators are next elected in 2028, apart from seats filled early.", JAN]},

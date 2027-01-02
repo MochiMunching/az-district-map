@@ -208,10 +208,10 @@ def colorado(cfg, geo):
             continue
         K = (re.sub(r" / .*", "", c), party(p)); tot[off, c, "sum"] += v
         if m: R["lower" if "State Rep" in off else "upper" if off.startswith("State Sen") else "cd"][m.group(2)][""][K] += v
-        elif off in ("United States Senator", "Governor/Lieutenant Governor"): sw[off][co(k)][K] += v
+        elif off in ("United States Senator", "Governor/Lieutenant Governor", "Attorney General", "Secretary of State", "State Treasurer"): sw[off][co(k)][K] += v
     for k, v in tot.items():
         if len(k) == 2: assert tot[(*k, "sum")] == v, (k, v, tot[(*k, "sum")])
-    con = [contest("gov26", "Governor", 2026, {"co": dict(sw["Governor/Lieutenant Governor"])}, "Certified results. By county only."), contest("sen26", "U.S. Senate", 2026, {"co": dict(sw["United States Senator"])}, "Certified results. By county only.")]; M = defaultdict(lambda: [None, {}])
+    con = [contest("gov26", "Governor", 2026, {"co": dict(sw["Governor/Lieutenant Governor"])}, "Certified results. By county only."), contest("sen26", "U.S. Senate", 2026, {"co": dict(sw["United States Senator"])}, "Certified results. By county only."), *(contest(i, t, 2026, {"co": dict(sw[o])}, "Certified results. By county only.") for i, t, o in (("ag26", "Attorney General", "Attorney General"), ("sos26", "Secretary of State", "Secretary of State"), ("treas26", "State Treasurer", "State Treasurer")))]; M = defaultdict(lambda: [None, {}])
     for r in list(book("co26m.xlsx", B + "2026GeneralBallotIssueResults.xlsx").worksheets[0].iter_rows(values_only=True))[1:]:
         if r[2] and "total" not in str(r[2]).lower() and not r[0].startswith("Ballot Issue"): M[r[0]][0] = r[1]; M[r[0]][1][co(r[2])] = [n(r[3]), n(r[5])]
     # 81 to 86 add to the constitution, which takes 55%; 87 only needed a majority because it removes language
