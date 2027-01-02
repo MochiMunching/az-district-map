@@ -1,0 +1,17 @@
+name: zoning probe
+on: { push: { branches: [zoning-probe] } }
+permissions: { contents: write }
+jobs:
+  go:
+    if: ${{ github.event.head_commit.message != 'sp1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get install -y -q poppler-utils; pip install requests shapely openpyxl pyyaml beautifulsoup4 xlrd
+      - run: python probe/sp1.py
+      - run: |
+          git config user.name MochiMunching; git config user.email 96800094+MochiMunching@users.noreply.github.com
+          git add probe/sp1* states; git commit -m "sp1"; git push
