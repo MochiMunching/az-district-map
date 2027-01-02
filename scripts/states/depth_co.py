@@ -32,8 +32,8 @@ def voters():
             a, b = str(r[0]).strip(), str(r[1]).strip()
             if lv == "co" and a and not re.search(r"total|worksheet", a, re.I): d[a] = parties(h, r)
             elif lv == "co" and "total" in a.lower(): out["state"] = parties(h, r)
-            elif lv != "co" and re.match(r"[CSH]D \d+$", a) and b.lower() != "total": q = a.split()[1]; d[q] = [x + y for x, y in zip(d.get(q, [0] * 4), parties(h, r))]   # districts inside one county have no total row
-    for lv in LV.values(): assert abs(sum(map(sum, out[lv].values())) - sum(out["state"])) < 50, lv
+            elif lv != "co" and (m := re.match(r"[CSH]D\s*(\d+)$", a)) and b.lower() != "total": q = m.group(1); d[q] = [x + y for x, y in zip(d.get(q, [0] * 4), parties(h, r))]   # districts inside one county have no total row
+    for lv in LV.values(): assert abs(sum(map(sum, out[lv].values())) - sum(out["state"])) < 50, (lv, sum(map(sum, out[lv].values())), sum(out["state"]), sorted(out[lv]))
     return out, f"{asof.group(3)}-{asof.group(1)}-{asof.group(2)}"
 
 

@@ -66,4 +66,8 @@ for f in sorted(ROOT.glob("states/*/data/local.json")):
     if st == "west": continue
     i = g.index("students"); t = e["state"]["students"]; c = sum(v[i] or 0 for v in e["values"]["co"].values()); ok(t > 5e4 and .985 < c / t <= 1.002, st, "students by county add up", c, t); r = e["state"]; ok(9 < r["students_per_teacher"] < 26 and 4 < r["road_death_rate"] < 30 and 4e4 < r["reported_income"] < 2.5e5, st, "state figures", r)
     ok(f.with_name("schools.json").stat().st_size < 1.6e6 and f.with_name("spots.json").stat().st_size < 6e5, st, "file sizes")
+for f in sorted(ROOT.glob("states/*/data/depth.json")):
+    st = f.parts[-3]; e = json.load(open(f)); S = json.load(open(f.with_name("stats.json"))); ok(all(set(e["values"][lv]) == set(S["values"][lv]) for lv in e["values"]), st, "in-depth places match"); t = sum(e["voters"]["state"]); c = sum(map(sum, e["voters"]["co"].values()))
+    ok(abs(c - t) < 50 and .6 < t / S["state"]["citizens_18_plus"] < 1.15, st, "registered voters", t, c, e["voters_as_of"]); ok(all(0 < a <= 1.05 * b for lv, L in e["turnout"].items() if lv != "state" for a, b in L.values()), st, "turnout", e["turnout"]["state"])
+    h = json.load(open(f.with_name("hearings.json"))); ok(len(h["committees"]["lower"]) > 40 and all(len(x["d"]) == 10 and x["url"].startswith("https://") for x in h["list"]), st, "hearings", len(h["list"]), "committees", h["session"])
 print("problems:", bad); sys.exit(bool(bad))
