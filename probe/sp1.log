@@ -1,11 +1,7 @@
-## depth.py co exit 0
-  committee members no longer in office, or not matched: ['Dafna Michaelson Jenet', 'Jeff Bridges', 'Manny Rutinel']
-hearings 12 committees {'lower': 64, 'upper': 34}
-  ! voters: RuntimeError https://www.sos.state.co.us/pubs/elections/VoterRegNumbers/VoterRegNumbers.html: HTTP 403
-  ! turnout: RuntimeError https://www.sos.state.co.us/pubs/elections/Results/2024/2024GeneralPrecinctVoterTurnout.xlsx: HTTP 403
-depth co ['turnout_2024_active_pct', 'property_tax_mills', 'property_tax_per_person'] kept from before ['turnout_2024_active_pct']
+## depth.py co depth exit 0
+depth co ['registered_voters', 'registered_dem_pct', 'registered_rep_pct', 'registered_npp_pct', 'turnout_2024_active_pct', 'property_tax_mills', 'property_tax_per_person'] kept from before []
 
-## check.py exit 1
+## check.py exit 0
 == California 77 statistics
 ok   co 58
 ok   co population adds up 39287377 39287377
@@ -55,9 +51,8 @@ ok   co students by county add up 865055 865055
 ok   co state figures {'students': 865055, 'students_per_teacher': 16.7, 'charter_pct': 15.2, 'road_death_rate': 11.9, 'permits_per_1000': 5.8, 'reported_income': 101524}
 ok   co file sizes
 ok   co in-depth places match
-Traceback (most recent call last):
-  File "/home/runner/work/az-district-map/az-district-map/scripts/states/check.py", line 70, in <module>
-    st = f.parts[-3]; e = json.load(open(f)); S = json.load(open(f.with_name("stats.json"))); ok(all(set(e["values"][lv]) == set(S["values"][lv]) for lv in e["values"]), st, "in-depth places match"); t = sum(e["voters"]["state"]); c = sum(map(sum, e["voters"]["co"].values()))
-                                                                                                                                                                                                                ~^^^^^^^^^^
-KeyError: 'voters'
+ok   co registered voters 4036540 4036540 2026-12-01
+ok   co turnout [3241155, 4074612]
+ok   co hearings 12 committees 2026
+problems: 0
 
