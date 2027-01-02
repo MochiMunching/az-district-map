@@ -1,222 +1,7 @@
-== https://www.sos.state.co.us/pubs/elections/VoterRegNumbers/2026/NovemberStatistics2026.xlsx 200 707209
-  [ Status 68 9 ]
-     ['Total Registered Voters by Status \nas of 08:32 on 12/01/2026']
-     ['County', 'Active', 'Inactive', 'Prereg', 'Total']
-     ['Adams', 327352, 39074, 9878, 376304]
-     ['Alamosa', 10262, 1666, 358, 12286]
-     ['Arapahoe', 423807, 56636, 13430, 493873]
-     ['Archuleta', 11603, 2038, 302, 13943]
-  [ Party & Status 69 41 ]
-     ['Total Registered Voters by Party & Status \nas of 08:32 on 12/01/2026']
-     ['Active registered voters', 'Inactive registered voters', 'Pre-registered voters', 'Total']
-     ['County', 'ACN', 'APV', 'CTR', 'DEM', 'FWD', 'GRN', 'LBR', 'NOL', 'REP', 'UAF', 'UNI', 'Active Total', 'County', 'ACN', 'APV']
-     ['Adams', 1260, 805, 335, 90167, 29, 600, 2524, 3970, 57408, 169865, 389, 327352, 'Adams', 224, 121]
-     ['Alamosa', 46, 25, 5, 2589, 0, 15, 63, 89, 2606, 4818, 6, 10262, 'Alamosa', 12, 5]
-     ['Arapahoe', 1203, 720, 453, 120232, 54, 756, 3245, 3950, 77815, 214998, 381, 423807, 'Arapahoe', 270, 140]
-  [ Gender & Status 69 30 ]
-     ['Total Registered Voters by Gender & Status\nas of 08:32 on 12/01/2026']
-     ['Active Registered Voters ', 'Inactive Registered Voters ', 'Pre-registered Voters', 'Total']
-     ['County', 'Female', 'Male', 'Not Disclosed', 'X', 'Active Total', 'County', 'Female', 'Male', 'Not Disclosed', 'X', 'Inactive Total', 'County', 'Female', 'Male', 'Not Disclosed']
-     ['Adams', 165253, 159459, 1542, 1098, 327352, 'Adams', 18378, 20220, 168, 308, 39074, 'Adams', 4642, 5199, 24]
-     ['Alamosa', 5237, 4955, 34, 36, 10262, 'Alamosa', 784, 855, 8, 19, 1666, 'Alamosa', 179, 179, 0]
-     ['Arapahoe', 216013, 204634, 2133, 1027, 423807, 'Arapahoe', 27224, 28850, 251, 311, 56636, 'Arapahoe', 6414, 6972, 20]
-  [ Gender Party, Age & Status 329 223 ]
-     ['Total Registered Voters by Gender, Age and Party\nas of 08:32 on 12/01/2026']
-     ['American Constitution', 'Age / Status', 'Approval Voting', 'Age / Status', 'Center', 'AGE / STATUS', 'Democratic', 'AGE / STATUS', 'Forward', 'AGE / STATUS', 'Green', 'AGE / STATUS', 'Libertarian', 'AGE / STATUS', 'No Labels', 'AGE / STATUS']
-     []
-     []
-     []
-     ['COUNTY', 'GENDER', '<18\nPrereg', '18-24 Active', '25-34 Active', '35-44 Active', '45-54 Active', '55-64 Active', '65-74 Active', '75+ Active', 'Active\n total', '18-24 Inactive', '25-34 Inactive', '35-44 Inactive', '45-54 Inactive', '55-64 Inactive']
-  [ UOCAVA Counts 68 4 ]
-     ['ACTIVE UOCAVA COUNTS\nas of 08:32 on 12/01/2026']
-     ['COUNTY', 'Military', 'Overseas', 'Grand Total']
-     ['Adams', 623, 1343, 1966]
-     ['Alamosa', 30, 48, 78]
-     ['Arapahoe', 1314, 3301, 4615]
-     ['Archuleta', 20, 104, 124]
-  [ Congressional Districts 95 45 ]
-     ['Total Registered Voters by Congressional District, Party, and Status\nas of 08:32 on 12/01/2026']
-     ['Active', 'Inactive', 'PreRegistered', 'Total']
-     ['District', 'County', 'ACN', 'APV', 'CTR', 'DEM', 'FWD', 'GRN', 'LBR', 'NOL', 'REP', 'UAF', 'UNI', 'Active Total', 'District', 'County']
-     ['CD 1', 'Arapahoe', 9, 3, 7, 1497, 1, 18, 43, 32, 431, 2194, 2, 4237, 'CD 1', 'Arapahoe']
-     ['CD 1', 'Denver', 1071, 789, 664, 185775, 86, 1100, 3082, 4621, 38650, 230451, 389, 466678, 'CD 1', 'Denver']
-     ['CD 1', 'Jefferson', 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 'CD 1', 'Jefferson']
-  [ State Senate Districts 148 63 ]
-     ['Total Registered Voters by State Senate District, Party, and Status\nas of 08:32 on 12/01/2026']
-     ['Active', 'Inactive', 'PreRegistered', 'Total']
-     ['District', 'County', 'ACN', 'APV', 'CTR', 'DEM', 'FWD', 'GRN', 'LBR', 'NOL', 'REP', 'UAF', 'UNI', 'Active Total', 'District', 'County']
-     ['SD 1', 'Logan', 30, 12, 9, 1144, 1, 10, 67, 102, 5752, 5011, 4, 12142, 'SD 1', 'Logan']
-     ['SD 1', 'Morgan', 103, 52, 11, 2528, 0, 19, 126, 177, 6728, 8771, 19, 18534, 'SD 1', 'Morgan']
-     ['SD 1', 'Phillips', 6, 1, 2, 264, 0, 3, 20, 11, 1445, 1073, 1, 2826, 'SD 1', 'Phillips']
-  [ State House Districts 206 64 ]
-     ['Total Registered Voters by State House District, Party, and Status\nas of 08:32 on 12/01/2026']
-     ['Active', 'Inactive', 'PreRegistered', 'Total']
-     ['District', 'County', 'ACN', 'APV', 'CTR', 'DEM', 'FWD', 'GRN', 'LBR', 'NOL', 'REP', 'UAF', 'UNI', 'Active Total', 'District', 'County']
-     ['HD 1', 'Denver', 176, 124, 43, 17425, 6, 129, 415, 554, 6877, 26084, 50, 51883, 'HD 1', 'Denver']
-     ['HD 1', 'Jefferson', 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 'HD 1', 'Jefferson']
-     ['HD 1', 'Total', 176, 124, 43, 17425, 6, 129, 415, 554, 6877, 26085, 50, 51884, 'HD 1', 'Total']
-  [ Voter Counts by Precinct 3191 5 ]
-     ['Total Registered Voters by County and Precinct\nas of 08:32 on 12/01/2026']
-     ['COUNTY', 'PRECINCT', 'Active', 'Inactive', 'Grand Total']
-     ['Adams', 4215601243, 1067, 79, 1146]
-     ['Adams', 4215601244, 1272, 105, 1377]
-     ['Adams', 4215601245, 467, 55, 522]
-     ['Adams', 4215601246, 1540, 167, 1707]
-abstract 200 889975
-49
-turnout pages []
-                 Assessed Valuation, Revenue And Average Levies by County
-                    2025           Total Revenue      Average Average Municipal   Average School Average Special    Total Average
-                                                    County Mill        Levy(2)              Levy         Levy(3)   County Levy 
-              Assessed Valuation
-                                                         Levy
-Adams*          $14,115,210,400    $1,749,668,354      27.479             6.652          61.461           5.204          123.956
-Alamosa            $234,186,523      $17,364,856       25.238             6.726          32.476           2.733           74.150
-Arapahoe*       $16,756,648,217    $1,844,513,683      16.959             6.664          58.134           3.852          110.077
-Archuleta          $609,310,586      $38,983,959       14.809             1.564          28.754           3.172           63.980
-Baca               $120,605,894      $10,688,857       33.812            19.564          32.471           6.604           88.626
-Bent               $104,072,780       $7,981,863       30.850            39.000          30.396           2.683           76.695
-Boulder*        $11,763,645,058    $1,163,832,665      24.046            11.988          50.549           2.436           98.935
-Broomfield*      $2,426,780,120     $369,002,061       28.968                            57.054           6.406          152.054
-Chaffee            $911,879,410       $49,263,675       7.100             4.155           32.908           1.582           54.024
-Cheyenne           $142,933,345        $8,498,099      15.160            34.792           24.773           2.771           59.455
-Clear Creek        $379,051,820       $29,268,334      33.265             8.445           25.785           5.433           77.215
-Conejos            $107,842,465        $7,530,321      20.629            11.049           33.299           2.672           69.827
-Costilla           $174,398,793       $12,576,985      18.757            18.110           35.792           4.458           72.116
-Crowley             $64,266,000        $4,813,876      42.081            22.093           27.765           0.784           74.905
-Custer             $177,560,485       $11,848,921      18.245             3.937           29.601           3.956           66.732
-Delta*             $508,452,947       $33,001,382      14.096             2.273           30.176           2.098           64.905
-Denver*         $26,045,588,170    $2,314,333,258      26.328                             52.274           3.205           88.857
-Dolores             $99,324,611        $6,959,700      28.013            24.779           14.408           1.749           70.070
-Douglas*        $10,511,456,490    $1,159,432,787      19.774             2.716           45.528           5.161          110.302
-Eagle*           $5,535,070,690     $351,306,157        8.305             5.757           23.312           3.226           63.469
-Elbert             $708,350,720       $65,451,530      28.310            13.589           31.261           7.665           92.400
-El Paso*        $14,061,019,920    $1,005,648,386       7.187             3.800           42.446           3.880           71.520
-Fremont*           $728,095,918       $53,353,840      11.443             5.567           34.538           5.412           73.279
-Garfield*        $2,670,974,620     $201,335,264       13.655             6.829           32.457           4.339           75.379
-Gilpin*            $553,377,200       $21,911,512      10.173             0.911           16.105           7.112           39.596
-Grand*           $1,532,719,056       $99,405,036      16.876             5.964           19.745           3.672           64.855
-Gunnison*        $1,201,578,640       $78,395,836      13.759             9.045           26.846           2.539           65.244
-Hinsdale            $73,391,300        $3,809,035      14.849             3.285           23.810           2.178           51.900
-Huerfano*          $183,950,841       $14,344,757      20.746             8.246           34.742           3.748           77.981
-Jackson             $99,007,417       $4,807,816       16.150             9.439          23.109           3.936           48.560
-Jefferson*      $14,499,190,898    $1,480,638,284      26.978             5.359          44.349           4.136          102.119
-Kiowa               $42,768,801       $4,395,423       46.553            31.982          26.019           5.147          102.772
-Kit Carson         $261,155,715      $22,236,240       37.967            12.454          36.542           2.119           85.146
-Lake*              $362,428,659      $33,739,629       39.496            18.900          36.920           5.865           93.093
-La Plata*        $2,231,967,010     $128,947,797        8.500             8.314          30.153           3.582           57.773
-Larimer*         $9,748,625,391     $969,873,174       22.496             9.935          49.157           3.315           99.488
-Las Animas*        $440,950,360      $18,758,423        9.372            17.091          22.252           1.840           42.541
-
-
-
-
-                                                          1042
-                         Assessed Valuation, Revenue And Average Levies by County
-                            2025                Total Revenue         Average Average Municipal         Average School Average Special   Total Average
-                                                                    County Mill        Levy(2)                    Levy         Levy(3) County Levy 
-                     Assessed Valuation
-                                                                         Levy
-Lincoln                    $186,948,968            $15,156,878           44.000                19.438           28.462                1.386    81.075
-Logan*                     $422,040,946            $31,770,670           28.888                14.323           35.615                1.722    75.279
-Mesa*                    $3,028,349,870           $213,942,797           10.520                 8.463           41.475                2.005    70.647
-Mineral                     $67,826,608             $4,589,151           23.166                13.031           34.036                2.849    67.660
-Moffat                     $429,266,702            $31,391,184           24.108                19.044           36.965                1.764    73.127
-Montezuma                  $702,243,750            $43,519,663           14.254                 2.330           31.961                1.915    61.972
-Montrose*                  $978,974,410            $70,012,033           19.955                10.126           29.142                3.798    71.516
-Morgan                     $768,599,180            $64,446,171           29.236                14.757           40.524                1.835    83.849
-Otero*                     $197,905,151            $13,124,959           22.161                10.358           33.128                1.848    66.319
-Ouray                      $324,186,540            $20,034,605           13.165                12.224           29.294                2.256    61.800
-Park                       $855,946,449            $53,425,071           14.839                12.507           21.164                5.763    62.416
-Phillips                   $106,444,640             $9,303,225           28.280                20.619           35.057                2.910    87.400
-Pitkin                   $5,544,208,430           $238,169,053            8.292                 5.109           11.098                1.916    42.958
-Prowers*                   $165,128,545            $11,205,344           26.773                14.682           28.957                1.864    67.858
-Pueblo*                  $2,674,852,240           $253,736,530           30.098                15.617           38.881                3.579    94.860
-Rio Blanco                 $722,138,230            $39,997,774            9.050                 9.869           18.839                3.385    55.388
-Rio Grande                 $272,966,692            $18,304,854           15.252                 9.324           37.426                1.469    67.059
-Routt*                   $2,354,965,340           $114,025,091           13.206                 3.455           16.867                1.918    48.419
-Saguache                   $140,311,423            $11,838,530           22.570                16.166           35.470                6.239    84.373
-San Juan                    $86,600,215             $3,835,739           19.001                 9.777           16.628                1.797    44.292
-San Miguel               $1,553,350,990            $79,322,279           10.657                 8.538           12.956                3.000    51.065
-Sedgwick                    $68,930,220             $5,623,798           30.025                28.913           41.122                0.844    81.587
-Summit*                  $3,628,812,710           $215,558,987           19.274                 2.895           15.385                3.701    59.402
-Teller*                    $925,473,810            $48,943,609           14.653                 9.652           21.349                4.514    52.885
-Washington                 $189,946,890            $13,366,757           30.251                55.721           31.738                1.688    70.371
-Weld*                   $20,177,869,660         $1,586,429,459           15.956                14.160           31.148                4.552    78.622
-Yuma                       $332,356,940            $25,798,301           21.714                26.500           40.523                1.661    77.622
-Total                 $187,094,482,819         $17,003,796,349           19.926                 7.510           42.702                3.845    90.883
-
-
-
-(1) Average will not add to the Total Average County Levy because denominators (Assessed Valuation) are not common to all.
-
-(2) Municipal Revenues are divided by the sum of Municipal Assessed Valuation.
-
-(3) Special District Revenues are divided by the sum of Special District Assessed Valuation.
-
-*   These figures include tax increment valuation and all tax revenues attributable to the increment are allocated to the increment
-
-
-
-
-                                                                             1043
-
-## https://leg.colorado.gov/committees/2026A/year-round/JointBudgetCommittee 200
-<main>
-      <div id='main-content'>
-<section class='site-max-width' data-controller='committee-detail'>
-  <div class='d-flex flex-lg-row flex-column committee-detail-body-wrapper'>
-    <div class='d-flex flex-column flex-lg-grow-1 committee-detail-committee-info'>
-      <div class='committee-detail-committee-title'>
-  <div class='committee-type pr-2 pb-2'>
-    <span class='committee-detail-committee-type-tag'>
-      Joint Committee Year Round Committee
-    </span>
-  </div>
-  <div class='committee-detail-committee-name pr-2'>
-    <h1>
-      Joint Budget Committee
-    </h1>
-  </div>
-</div>
-<div class='d-flex flex-column committee-detail-view-by-session-dropdown-wrapper'>
-<span id="view-by-session-label" class="view-by-session-label">View by session</span>
-<div class="committee-detail-view-by-session-dropdown">
-  <select name="view-by-session" id="view-by-session" data-controller="tomselect-custom-dropdown committee-detail" data-action="change-&gt;committee-detail#navigate" aria-labelledby="view-by-session-label" aria-hidden="true"><option data-index="0" selected="selected" value="/committees/2026A/year-round/JointBudgetCommittee">2026 Regular Session</option>
-<option data-index="1" value="/committees/2025B/year-round/JointBudgetCommittee">2025 Extraordinary Session</option>
-<option data-index="2" value="/committees/2025A/year-round/JointBudgetCommittee">2025 Regular Session</option>
-<option data-index="3" value="/committees/2024B/year-round/JointBudgetCommittee">2024 Extraordinary Session</option>
-<option data-index="4" value="/committees/2024A/year-round/JointBudgetCommittee">2024 Regular Session</option>
-<option data-index="5" value="/committees/2023B/year-round/JointBudgetCommittee">2023 Extraordinary Session</option>
-<option data-index="6" value="/committees/2023A/year-round/JointBudgetCommittee">2023 Regular Session</option>
-<option data-index="7" value="/committees/2022A/year-round/JointBudgetCommittee">2022 Regular Session</option>
-<option data-index="8" value="/committees/2021A/year-round/JointBudgetCommittee">2021 Regular Session</option>
-<option data-index="9" value="/committees/2020A/year-round/JointBudgetCommittee">2020 Regular Session</option>
-<option data-index="10" value="/committees/2020B/year-round/JointBudgetCommittee">2020 Extraordinary Session</option>
-<option data-index="11" value="/committees/2019A/year-round/JointBudgetCommittee">2019 Regular Session</option>
-<option data-index="12" value="/committees/2018A/year-round/JointBudgetCommittee">2018 Regular Session</option>
-<option data-index="13" value="/committees/2017A/year-round/JointBudgetCommittee">2017 Regular Session</option>
-<option data-index="14" value="/committees/2017B/year-round/JointBudgetCommittee">2017 Extraordinary Session</option>
-<option data-index="15" value="/committees/2016A/year-round/JointBudgetCommittee">2016 Regular Session</option></select>
-</div>
-</div>
-  <table class="committee-subjects-table">
-    <tr>
-      <th>Subjects</th>
-      <td>
-        <div class="subject-tags">
-            <span class="subject-tag"> State Revenue &amp; Budget </span>
-        </div>
-      </td>
-    </tr>
-  </table>
-<div class='committee-detail-committee-description'>
-  <p>
-    The Joint Budget Committee (JBC) is charged with studying the management, operations, programs, and fiscal needs of the agencies and institutions of Colorado state government. Throughout the year, the JBC holds a number of meetings and considers a range of documents to help prepare budget recommendations for the General Assembly. 
-  </p>
-</div>
-  <div class='committee-documents-btn-wrapper d-flex flex-wrap flex-md-row flex-column pr-md-2'>
-<button name="button" type="button" class="btn-primary-default d-flex align-items-center justify-content-center" data-action="click-&gt;committee-detail#openLink" data-url="https://content.leg.colorado.gov/content/budget">
+## https://leg.colorado.gov/committees/2026A/house/Education 200
+lass="fa-solid pl-2 fa-arrow-right" aria-hidden="true"></i>
+</button>
+<button name="button" type="button" class="btn-primary-default d-flex align-items-center justify-content-center" data-action="click-&gt;committee-detail#openLink" data-url="https://content.leg.colorado.gov/content/hed2026acommdocs">
   <div class='standard-btn-text'>
     Committee Documents
   </div>
@@ -230,60 +15,154 @@ Total                 $187,094,482,819         $17,003,796,349           19.926 
     Listen Live
   </h2>
   <div class='listen-live-btn d-flex'>
-    <a class="button-primary" role="button" aria-label="Committee Audio" target="_blank" title="Committee Audio" href="https://sg001-harmony.sliq.net/00327/Harmony/en/View/UpcomingEvents/20270102/54">
+    <a class="button-primary" role="button" aria-label="Committee Audio" target="_blank" title="Committee Audio" href="https://sg001-harmony.sliq.net/00327/Harmony/en/View/UpcomingEvents/20270102/13">
       <span class="pr-2"><i alt="headphones icon" class="fa-regular fa-headphones" aria-hidden="true"></i></span>Committee Audio
 </a>  </div>
+</div>
+      <div class='meeting-days-wrapper d-flex flex-column'>
+  <h2 class='mb-0'>
+    Meeting Days
+  </h2>
+  <div class='d-flex flex-wrap meeting-days-container'>
+      <div class='committee-detail-meeting-day'>
+  <p class="meeting-day-title text-center">
+    Thu
+  </p>
+  <p class='meeting-time-title text-center'>
+    1:30 PM
+  </p>
+  <hr class="meeting-day-hr">
+  <p class='meeting-chamber-title text-center'>
+    HCR 0107
+  </p>
+</div>
+      <div class='committee-detail-meeting-day'>
+  <p class="meeting-day-title text-center">
+    Wed
+  </p>
+  <p class='meeting-time-title text-center'>
+    Upon Adjournment
+  </p>
+  <hr class="meeting-day-hr">
+  <p class='meeting-chamber-title text-center'>
+    HCR 0107
+  </p>
+</div>
+  </div>
 </div>
       <div class='staff-contact-wrapper d-flex flex-column'>
   <h2 class='mb-0'>
     Staff Contacts
   </h2>
     <div class='d-flex flex-column staff-contact-container'>
-      <p class='staff-contact-name'>Craig Harper</p>
+      <p class='staff-contact-name'>Matthu Beck</p>
       <div class='staff-contact-email'>
         <p class='staff-contact-email-heading'>Email:</p>
-        <a rel="nofollow" class="staff-email-link" hre
+        <a rel="nofollow" class="staff-email-link" href="mailto:Matthu.Beck@coleg.gov">Matthu.Beck@coleg.gov</a>
+      </div>
+      <div class='staff-contact-phone'>
+        <p class='staff-contact-phone-heading'>Phone:</p>
+        <a rel="nofollow" class="staff-phone-link" href="tel:3038662408">
+          303-866-2408
+</a>      </div>
+    </div>
+</div>
+<aside aria-label="Share" class="d-flex flex-row flex-wrap align-items-center social-media-share-icons">
+  <h2 class="mb-0 font-size-16 social-media-share-heading">Share:</h2>
+  <ul class="d-flex flex-row flex-wrap align-items-center social-media-share-icons mb-0 list-unstyled">
+    <li><a rel="nofollow" id="email-link" class="social-share-link" aria-label="Email" href="mailto:?body=https%3A%2F%2Fleg.colorado.gov%2Fcommittees%2F2026A%2Fhouse%2FEducation">
+        <span class='social-share-icon'>
+          <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+        </span>
+</a></li>
+    <li><a aria-label="Twitter" target="_blank" class="social-share-link" id="tweet-link" href="https://twitter.com/intent/tweet?url=https://leg.colorado.gov/committees/2026A/house/Education">
+        <span class='social-share-icon'>
+                <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+        </span>
+</a></li>
+    <li><a target="_blank" aria-label="Facebook" class="social-share-link" id="facebook-link" href="https://www.facebook.com/sharer/sharer.php?u=https://leg.colorado.gov/committees/2026A/house/Education">
+        <span class='social-share-icon'>
+                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+        </span>
+</a></li>
+  </ul>
+</aside>
+    </div>
+  </div>
+</section>
+<section class='committee-members-wrapper'>
+  <div class='d-flex flex-column container-fluid mobile-view-padding'>
+    <h2 class='text-center mb-0'>
+      Committee Members
+    </h2>
+    <div class="committee-members-block d-flex flex-wrap">
+          <a class="cm-link" aria-label="View profile of Representative Meghan Lukens, Chair" href="/legislators/meghan-lukens">
+    <div class='comm-member-tile d-flex flex-row'>
+    <img class="comm-mem-picture" alt="Representative Meghan Lukens" src="https://leg.colorado.gov/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NjEwMDU2LCJwdXIiOiJibG9iX2lkIn19--1783cb533170e21be021fb7685ab0098baeea9e1/Lukens,%20Meghan.jpg" />
+  <div class='d-flex align-items-center justify-content-between comm-member-text'>
+      <div class='comm-mem-role'>
+        Chair
+      </div>
+    <div class='d-flex flex-column comm-member-tile-content'>
+      <p>
+        Representative
+      </p>
+      <p class='comm-member-name'>
+        Meghan Lukens
+      </p>
+    </div>
+      <p class='arrow-icon'>
+        <i class="fa-light fa-arrow-right" aria-hidden="true"></i>
+      </p>
+  </div>
+</div>
+</a>
+          <a class="cm-link" aria-label="View profile of Representative Matthew Martinez, Vice Chair" href="/legislators/matthew-martinez">
+    <div class='comm-member-tile d-flex flex-row'>
+    <img class="comm-mem-picture" alt="Representative Matthew Martinez" src="https://leg.colorado.gov/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NjEwMjU5LCJwdXIiOiJibG9iX2lkIn19--9f7f97842f20aeed33d7c694122cb79d996692fb/Martinez,%20Matthew.jpg" />
+  <div class='d-flex align-items-center justify-content-between comm-member-text'>
+      <div class='comm-mem-role'>
+        Vice Chair
+      </div>
+    <div class='d-flex flex-column comm-member-tile-content'>
+      <p>
+        Representative
+      </p>
+      <p class='comm-member-name'>
+        Matthew Martinez
+      </p>
+    </div>
+      <p class='arrow-icon'>
+        <i class="fa-light fa-arrow-right" aria-hidden="true"></i>
+      </p>
+  </div>
+</div>
+</a>
+          <a class="cm-link" aria-label="View profile of Representative Jennifer Bacon" href="/legislators/jennifer-bacon">
+    <div class='comm-member-tile d-flex flex-row'>
+    <img class="comm-mem-picture" alt="Representative Jennifer Bacon" src="https://leg.colorado.gov/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NjEwMDMwLCJwdXIiOiJibG9iX2lkIn19--0c7dd9f611423d633283d6e7b697802835594d6d/Bacon,%20Jennifer.jpg" />
+  <div class='d-flex align-items-center justify-content-between comm-member-text'>
+    <div class='d-flex flex-column comm-member-tile-content'>
+      <p>
+        Representative
+      </p>
+      <p class='comm-member-name'>
+        Jennifer Bacon
+      </p>
+    </div>
+      <p class='arrow-icon'>
+        <i class="fa-light fa-arrow-right" aria-hidden="true"></i>
+      </p>
+  </div>
+</div>
+</a>
+          <a class="cm-link" aria-label="View profile of Representative Mary Bradfield" href="/legislators/mary-bradfield">
+    <div class='comm-member-tile d-flex flex-row'>
+    <img class="comm-mem-picture" alt="Representative Mary Bradfield" src="https://leg.colorado.gov/rails/active_storage/blobs/redirect/eyJf
 ## https://leg.colorado.gov/committees 200
 ['/committees/2026A/house/AgricultureWaterNaturalResources', '/committees/2026A/house/Appropriations', '/committees/2026A/house/BusinessAffairsLabor', '/committees/2026A/house/Education', '/committees/2026A/house/EnergyEnvironment', '/committees/2026A/house/Finance', '/committees/2026A/house/HealthHumanServices', '/committees/2026A/house/Judiciary', '/committees/2026A/house/StateCivicMilitaryVeteransAffairs', '/committees/2026A/house/TransportationHousingLocalGovernment', '/committees/2026A/interim/ArtificialIntelligenceImpactTaskForce', '/committees/2026A/interim/ColoradoYouthAdvisoryCouncilCommittee', '/committees/2026A/interim/CommissiononMedicaid', '/committees/2026A/interim/LegislativeOversightCommitteeConcerningColoradoJailStandards', '/committees/2026A/interim/LegislativeOversightCommitteeConcerningTaxPolicyTaskForce', '/committees/2026A/interim/PensionReviewCommission', '/committees/2026A/interim/PensionReviewSubcommittee', '/committees/2026A/interim/TransportationLegislationReviewCommittee', '/committees/2026A/interim/TreatmentofPersonswithBehavioralHealthDisordersintheCriminalandJuvenileJusticeSystems', '/committees/2026A/other/HouseCommitteeonEthics', '/committees/2026A/other/HouseDemocratsLeadershipElection', '/committees/2026A/other/HouseMajorityCaucus', '/committees/2026A/other/HouseRepublicanLeadershipElections', '/committees/2026A/other/HouseWorkplaceHarassment', '/committees/2026A/other/SenateCommitteeonEthics', '/committees/2026A/other/SenateDemocratsLeadershipElection', '/committees/2026A/other/SenateMajorityCaucus', '/committees/2026A/other/SenateMinorityCaucus', '/committees/2026A/other/SenateRepublicansLeadershipElections', '/committees/2026A/other/SenateWorkplaceHarassmentCommittee', '/committees/2026A/senate/AgricultureNaturalResources', '/committees/2026A/senate/Appropriations', '/committees/2026A/senate/BusinessLaborTechnology', '/committees/2026A/senate/Education', '/committees/2026A/senate/Finance', '/committees/2026A/senate/HealthHumanServices', '/committees/2026A/senate/Judiciary', '/committees/2026A/senate/LocalGovernmentHousing', '/committees/2026A/senate/StateVeteransMilitaryAffairs', '/committees/2026A/senate/TransportationEnergy', '/committees/2026A/year-round/BlackColoradanRacialEquityStudyCommission', '/committees/2026A/year-round/CapitalDevelopmentCommittee', '/committees/2026A/year-round/CapitolBuildingAdvisoryCommittee', '/committees/2026A/year-round/ColoradoCommissiononUniformStateLaws', '/committees/2026A/year-round/ColoradoHealthInsuranceExchangeOversightCommittee', '/committees/2026A/year-round/CommitteeonLegalServices', '/committees/2026A/year-round/ExecutiveCommitteeoftheLegislativeCouncil', '/committees/2026A/year-round/JointBudgetCommittee', '/committees/2026A/year-round/JointTechnologyCommittee', '/committees/2026A/year-round/LegislativeAuditCommittee', '/committees/2026A/year-round/LegislativeCouncil', '/committees/2026A/year-round/StatutoryRevisionCommittee', '/committees/2026A/year-round/WaterResourcesandAgricultureReviewCommittee']
-## https://leg.colorado.gov/agenda/committee/2026121015345721 200
- Joint Budget Committee Agenda Mon Jan 4th, 2027 10:00 AM | JBC Listen Scheduled Items Hearing Item 10:00 – 11:00 Hearing for the Department of Higher Education Hearing Item Panel 1: History Colorado Center, and Cumbres &amp; Toltec Rail Road Hearing Item 11:00 – 11:30 Hearing for the Parole Board Hearing Item 1:30 – 5:30 Hearing for the Department of Corrections 
-## https://leg.colorado.gov/legislators 200
-t;legislators#submit keydown.enter-&gt;legislators#handleEnter" data-legislators-target="searchLegInput" data-search-target="inputField" />
-              <span class="input-icon pr-1">
-                <i class="fa-regular fa-search" aria-hidden="true"></i>
-              </span>
-              <button type="button"
-        class="clear-icon"
-        data-search-target="clearButton"
-        aria-hidden="true"
-        aria-label="Clear search input"
-        disabled="true"
-        data-action="click->search#clearInput">
-  <i class="fa-regular fa-xmark" aria-hidden="true"></i>
-</button>
-            </div>
-            <div id="leg-results-wrapper">
-            </div>
-          </div>
-        </div>
-</form>    </div>
-</turbo-frame></div>
-</section>
-<section class='browse-leg-block' data-controller="legislators">
-  <div class="container-fluid">
-  <h2 class='mb-0 text-center browse-leg-heading'>Browse Legislators</h2>
-  <div class="all-mem-and-leadership-block d-flex flex-lg-row flex-column">
-  <div class="view-by-session-dropdown-block flex-lg-shrink-0">
-    <div class='view-by-session-dropdown-wrapper d-flex flex-column'>
-<span id="view-by-session-description" class="sr-only">Selecting an option from this drop down will cause the page to refresh with updated information. Any filter options previously selected will be reset.</span>
-<span id="view-by-session-label" class="view-by-session-label">View by session</span>
-<div class="legislators-view-by-session-dropdown">
-  <select name="view-by-session" id="view-by-session" data-controller="tomselect-custom-dropdown" data-action="change-&gt;legislators#navigate" aria-describedby="view-by-session-description" aria-labelledby="view-by-session-label" aria-hidden="true"><option data-index="0" selected="selected" value="/legislators?sess=2026a">2026 Regular Session</option>
-<option data-index="1" value="/legislators?sess=2025b">2025 Extraordinary Session</option>
-<option data-index="2" value="/legislators?sess=2025a">2025 Regular Session</option>
-<option data-index="3" value="/legislators?sess=2024b">2024 Extraordinary Session</option>
-<option data-index="4" value="/legislators?sess=2024a">2024 Regular Session</option>
-<option data-index="5" value="/legislators?sess=2023b">2023 Extraordinary Session</option>
-<option data-index="6" value="/legislators?sess=2023a">2023 Regular Session</option>
-<option data-index="7" value="/legislators?sess=2022a">2022 Regular Session</option>
-<option data-index="8" value="/legislators?sess=2
+https://leg.colorado.gov/committees?sess=2027a 200 https://leg.colorado.gov/committees?sess=2027a 83328 False []
+https://leg.colorado.gov/committees/2027A/house/Education 404 https://leg.colorado.gov/committees/2027A/house/Education 38561 True []
+https://leg.colorado.gov/legislators?sess=2027a 200 https://leg.colorado.gov/legislators?sess=2027a 169780 True ['/legislators/judy-amabile', '/legislators/jennifer-bacon', '/legislators/mark-baisley', '/legislators/matt-ball', '/legislators/carlos-barron']
+['Mon Jan  4, 2027', 'Tue Jan  5, 2027', 'Wed Jan  6, 2027', 'Thu Jan  7, 2027', 'Wed Jan 13, 2027', 'Thu Jan 14, 2027', 'Wed Jan 20, 2027', 'Thu Jan 21, 2027', 'Wed Jan 27, 2027', 'Wed Feb 10, 2027', 'Wed Feb 24, 2027', 'Wed Mar 10, 2027', 'Wed Mar 24, 2027']
+['Attorney General', 'Governor/Lieutenant Governor', 'Office', 'Regent of the University of Colorado - District 2', 'Regent of the University of Colorado - District 6', 'Regent of the University of Colorado - District 7', 'Regional Transportation District - District B', 'Regional Transportation District - District C', 'Regional Transportation District - District J', 'Regional Transportation District - District K', 'Regional Transportation District - District L', 'Regional Transportation District - District N', 'Regional Transportation District - District O', 'Secretary of State', 'State Board of Education Member - District 1', 'State Board of Education Member - District 3', 'State Board of Education Member - District 7', 'State Representative - District 1', 'State Representative - District 10', 'State Representative - District 11', 'State Representative - District 12', 'State Representative - District 13', 'State Representative - District 14', 'State Representative - District 15', 'State Representative - District 16', 'State Representative - District 17', 'State Representative - District 18', 'State Representative - District 19', 'State Representative - District 2', 'State Representative - District 20', 'State Representative - District 21', 'State Representative - District 22', 'State Representative - District 23', 'State Representative - District 24', 'State Representative - District 25', 'State Representative - District 26', 'State Representative - District 27', 'State Representative - District 28', 'State Representative - District 29', 'State Representative - District 3', 'State Representative - District 30', 'State Representative - District 31', 'State Representative - District 32', 'State Representative - District 33', 'State Representative - District 34', 'State Representative - District 35', 'State Representative - District 36', 'State Representative - District 37', 'State Representative - District 38', 'State Representative - District 39', 'State Representative - District 4', 'State Representative - District 40', 'State Representative - District 41', 'State Representative - District 42', 'State Representative - District 43', 'State Representative - District 44', 'State Representative - District 45', 'State Representative - District 46', 'State Representative - District 47', 'State Representative - District 48', 'State Representative - District 49', 'State Representative - District 5', 'State Representative - District 50', 'State Representative - District 51', 'State Representative - District 52', 'State Representative - District 53', 'State Representative - District 54', 'State Representative - District 55', 'State Representative - District 56', 'State Representative - District 57', 'State Representative - District 58', 'State Representative - District 59', 'State Representative - District 6', 'State Representative - District 60', 'State Representative - District 61', 'State Representative - District 62', 'State Representative - District 63', 'State Representative - District 64', 'State Representative - District 65', 'State Representative - District 7', 'State Representative - District 8', 'State Representative - District 9', 'State Senate - District 1', 'State Senate - District 11', 'State Senate - District 15', 'State Senate - District 17', 'State Senate - District 20', 'State Senate - District 21', 'State Senate - District 22', 'State Senate - District 24', 'State Senate - District 25', 'State Senate - District 27', 'State Senate - District 29', 'State Senate - District 3', 'State Senate - District 30', 'State Senate - District 31', 'State Senate - District 32', 'State Senate - District 34', 'State Senate - District 35', 'State Senate - District 4', 'State Senate - District 7', 'State Senate - District 8', 'State Senate - District 9', 'State Treasurer', 'United States Representative - District 1', 'United States Representative - District 2', 'United States Representative - District 3', 'United States Representative - District 4', 'United States Representative - District 5', 'United States Representative - District 6', 'United States Representative - District 7', 'United States Representative - District 8', 'United States Senator']
