@@ -1,0 +1,29 @@
+name: Update in-depth state data
+
+# Committees and hearings every weekday morning and evening; voters, turnout and property taxes on the 8th.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "27 13 * * 1-5"
+    - cron: "27 1 * * 2-6"
+    - cron: "47 14 8 * *"
+permissions: { contents: write }
+concurrency: { group: states }
+jobs:
+  depth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -q; sudo apt-get install -y -q poppler-utils
+      - run: pip install requests shapely openpyxl pyyaml
+      # one line per state with a depth_<state>.py
+      - run: python scripts/states/depth.py co ${{ github.event.schedule == '47 14 8 * *' && 'all' || github.event_name == 'workflow_dispatch' && 'all' || 'hearings' }}
+      - run: python scripts/states/check.py
+      - run: |
+          git config user.name MochiMunching
+          git config user.email 96800094+MochiMunching@users.noreply.github.com
+          git add states; git diff --cached --quiet || git commit -m "Update in-depth state data"
+          git pull -q --rebase origin "$GITHUB_REF_NAME"; git push origin "HEAD:$GITHUB_REF_NAME"

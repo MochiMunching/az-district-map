@@ -1,7 +1,7 @@
 {
  "id": "co",
  "name": "Colorado",
- "generated": "2026-12-26",
+ "generated": "2027-01-02",
  "map": "https://mochimunching.github.io/az-district-map/states/?s=co",
  "values": {
   "population": 5862189,
@@ -61,6 +61,9 @@
   "health_dental_pct": 64.8,
   "margin_gov26": 27.9,
   "margin_sen26": 25.5,
+  "margin_ag26": 18.1,
+  "margin_sos26": 23.5,
+  "margin_treas26": 20.3,
   "margin_pres24": 11.0,
   "turnout_2024_pct": 73.3,
   "yes_amend81": 44.7,
@@ -283,7 +286,7 @@
    "topic": "Economy",
    "unit": "percent",
    "dec": 1,
-   "period": "2026-10",
+   "period": "2026-11",
    "source": "Bureau of Labor Statistics, Local Area Unemployment Statistics"
   },
   {
@@ -593,6 +596,33 @@
    "source": "Colorado Secretary of State, certified results, November 3, 2026"
   },
   {
+   "id": "margin_ag26",
+   "label": "Attorney General 2026, margin",
+   "topic": "Voting",
+   "unit": "margin",
+   "dec": 1,
+   "period": "November 2026",
+   "source": "Colorado Secretary of State, certified results, November 3, 2026"
+  },
+  {
+   "id": "margin_sos26",
+   "label": "Secretary of State 2026, margin",
+   "topic": "Voting",
+   "unit": "margin",
+   "dec": 1,
+   "period": "November 2026",
+   "source": "Colorado Secretary of State, certified results, November 3, 2026"
+  },
+  {
+   "id": "margin_treas26",
+   "label": "State Treasurer 2026, margin",
+   "topic": "Voting",
+   "unit": "margin",
+   "dec": 1,
+   "period": "November 2026",
+   "source": "Colorado Secretary of State, certified results, November 3, 2026"
+  },
+  {
    "id": "margin_pres24",
    "label": "President 2024, margin",
    "topic": "Voting",
@@ -770,6 +800,8 @@
   "changes_over_time": "https://mochimunching.github.io/az-district-map/states/co/data/trends.json",
   "drought_snow_reservoirs_tribal_lands": "https://mochimunching.github.io/az-district-map/states/co/data/env.json",
   "district_overlap": "https://mochimunching.github.io/az-district-map/states/co/data/overlap.json",
+  "voters_turnout_property_taxes": "https://mochimunching.github.io/az-district-map/states/co/data/depth.json",
+  "hearings_committees": "https://mochimunching.github.io/az-district-map/states/co/data/hearings.json",
   "outlines": [
    "https://mochimunching.github.io/az-district-map/states/co/data/geo_lower.json",
    "https://mochimunching.github.io/az-district-map/states/co/data/geo_upper.json",

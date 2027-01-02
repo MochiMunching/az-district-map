@@ -41,3 +41,4 @@ dialog{border:1px solid var(--line);border-radius:14px;background:var(--bg);colo
 @media print{header .ctl,.find,#stateSel,.mapwrap,.act,.tabs{display:none!important}main{display:block}#panel{border:0;overflow:visible}body{height:auto}}
 @media(prefers-reduced-motion:no-preference){.tabs button,.pbtn{transition:background .12s}}
 @media(min-width:901px){.tabs button{padding-left:9px;padding-right:9px}}
+.hear{list-style:none;margin:0;padding:0}.hear>li{padding:9px 0;border-bottom:1px solid var(--line)}.hear details{margin-top:4px}.hear summary{cursor:pointer;font-size:13px;color:var(--mut);padding:4px 0}

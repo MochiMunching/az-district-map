@@ -4,6 +4,13 @@
 
 Newest first. Each entry describes the app as it was when that round shipped, so later rounds may have moved or renamed something (map layer groups were reorganized in Round 29).
 
+## Round 40: Colorado in depth
+
+- **Colorado is the first state after Arizona with an in-depth map.** Its districts, counties and state page now show upcoming legislative hearings with agendas, each legislator's committees, registered voters by party, 2024 turnout, and property tax rates by county.
+- **Seven new statistics** for Colorado to color, rank and compare by: registered voters, the share in each major party or unaffiliated, 2024 turnout of active voters, the average property tax rate, and property tax per person.
+- **Three more statewide results by county** from November 2026: attorney general, secretary of state and treasurer.
+- **Fixed:** on every state map, a link straight to a small district could open on the whole state, or with part of the map blank.
+
 ## Round 39: What's in each place, for 12 more states
 
 - **A Local tab** on every Western state map, modeled on the Arizona map: public schools and districts, road deaths over five years, new homes permitted, average reported income, airports, Amtrak stations and power plants.

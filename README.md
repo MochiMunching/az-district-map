@@ -46,6 +46,8 @@ An interactive map of Arizona's 30 legislative districts, 9 congressional distri
 
 **What's nearby, in every Western state.** Each place's Local tab lists its public schools, school districts, road deaths, new homes, reported income, airports, train stations and power plants, and the same things can be switched on as map layers.
 
+**Colorado in depth.** [Colorado's map](https://mochimunching.github.io/az-district-map/states/?s=co) goes further, with upcoming legislative hearings and agendas, committee seats, registered voters by party, turnout and property tax rates. Other states will follow the same pattern.
+
 **The whole country.** [One map of the United States](https://mochimunching.github.io/az-district-map/us/) colors, ranks and compares every state, congressional district, county, state legislative district and city of 2,500 people or more, and shows who holds each seat. It reads only the outlines in view, so it stays quick on a phone.
 
 **The whole West.** [One map of 13 states](https://mochimunching.github.io/az-district-map/states/?s=west) ranks and compares states, congressional districts, counties and cities across state lines, with drought, mountain snow, reservoirs and tribal lands. The state maps also work in Spanish.
@@ -110,6 +112,7 @@ GitHub Actions refreshes the data and commits any changes. Times are Arizona tim
 | Zoning services check | Mondays | Status of the zoning map services |
 | Drought map | Thursdays | Drought areas and the 12-week trend |
 | Water | Fridays | Groundwater areas, Lake Mead and Lake Powell, county drought |
+| In-depth states | Weekdays, 6:27 AM and 6:27 PM, and the 8th of the month | Colorado hearings and committees; voters, turnout and property taxes monthly |
 | Population and economy | 1st of the month | Population estimates, city trends and jobs |
 | Taxes | 3rd of the month | Income tax statistics, sales and property tax rates |
 | ZIP census figures | 3rd of the month | Income, rent and other figures by ZIP code |
@@ -189,6 +192,7 @@ The scheduled workflows commit as the repository owner. Change `user.name` and `
 | Legislators and hearings | Arizona State Legislature (azleg.gov) |
 | Election results | OpenElections precinct results from county canvasses; MIT Election Data and Science Lab (2016 by county) |
 | Voter registration, election calendar, campaign money | Arizona Secretary of State |
+| Colorado voters, turnout, property taxes, hearings | Colorado Secretary of State; Division of Property Taxation; Colorado General Assembly |
 | City boundaries; tribal lands | Arizona State Land Department (2017; 2015) |
 | County and state outlines | Natural Earth |
 | Population, income, commuting | U.S. Census Bureau |
