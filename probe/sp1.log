@@ -1,168 +1,41 @@
-## https://leg.colorado.gov/committees/2026A/house/Education 200
-lass="fa-solid pl-2 fa-arrow-right" aria-hidden="true"></i>
-</button>
-<button name="button" type="button" class="btn-primary-default d-flex align-items-center justify-content-center" data-action="click-&gt;committee-detail#openLink" data-url="https://content.leg.colorado.gov/content/hed2026acommdocs">
-  <div class='standard-btn-text'>
-    Committee Documents
-  </div>
-  <i class="fa-solid pl-2 fa-arrow-right" aria-hidden="true"></i>
-</button>
-  </div>
-    </div>
-    <div class='d-flex flex-column flex-lg-shrink-0 committee-detail-staff-and-schedule-block'>
-      <div class='listen-live-wrapper d-flex flex-column'>
-  <h2 class='mb-0'>
-    Listen Live
-  </h2>
-  <div class='listen-live-btn d-flex'>
-    <a class="button-primary" role="button" aria-label="Committee Audio" target="_blank" title="Committee Audio" href="https://sg001-harmony.sliq.net/00327/Harmony/en/View/UpcomingEvents/20270102/13">
-      <span class="pr-2"><i alt="headphones icon" class="fa-regular fa-headphones" aria-hidden="true"></i></span>Committee Audio
-</a>  </div>
-</div>
-      <div class='meeting-days-wrapper d-flex flex-column'>
-  <h2 class='mb-0'>
-    Meeting Days
-  </h2>
-  <div class='d-flex flex-wrap meeting-days-container'>
-      <div class='committee-detail-meeting-day'>
-  <p class="meeting-day-title text-center">
-    Thu
-  </p>
-  <p class='meeting-time-title text-center'>
-    1:30 PM
-  </p>
-  <hr class="meeting-day-hr">
-  <p class='meeting-chamber-title text-center'>
-    HCR 0107
-  </p>
-</div>
-      <div class='committee-detail-meeting-day'>
-  <p class="meeting-day-title text-center">
-    Wed
-  </p>
-  <p class='meeting-time-title text-center'>
-    Upon Adjournment
-  </p>
-  <hr class="meeting-day-hr">
-  <p class='meeting-chamber-title text-center'>
-    HCR 0107
-  </p>
-</div>
-  </div>
-</div>
-      <div class='staff-contact-wrapper d-flex flex-column'>
-  <h2 class='mb-0'>
-    Staff Contacts
-  </h2>
-    <div class='d-flex flex-column staff-contact-container'>
-      <p class='staff-contact-name'>Matthu Beck</p>
-      <div class='staff-contact-email'>
-        <p class='staff-contact-email-heading'>Email:</p>
-        <a rel="nofollow" class="staff-email-link" href="mailto:Matthu.Beck@coleg.gov">Matthu.Beck@coleg.gov</a>
-      </div>
-      <div class='staff-contact-phone'>
-        <p class='staff-contact-phone-heading'>Phone:</p>
-        <a rel="nofollow" class="staff-phone-link" href="tel:3038662408">
-          303-866-2408
-</a>      </div>
-    </div>
-</div>
-<aside aria-label="Share" class="d-flex flex-row flex-wrap align-items-center social-media-share-icons">
-  <h2 class="mb-0 font-size-16 social-media-share-heading">Share:</h2>
-  <ul class="d-flex flex-row flex-wrap align-items-center social-media-share-icons mb-0 list-unstyled">
-    <li><a rel="nofollow" id="email-link" class="social-share-link" aria-label="Email" href="mailto:?body=https%3A%2F%2Fleg.colorado.gov%2Fcommittees%2F2026A%2Fhouse%2FEducation">
-        <span class='social-share-icon'>
-          <i class="fa-regular fa-envelope" aria-hidden="true"></i>
-        </span>
-</a></li>
-    <li><a aria-label="Twitter" target="_blank" class="social-share-link" id="tweet-link" href="https://twitter.com/intent/tweet?url=https://leg.colorado.gov/committees/2026A/house/Education">
-        <span class='social-share-icon'>
-                <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
-        </span>
-</a></li>
-    <li><a target="_blank" aria-label="Facebook" class="social-share-link" id="facebook-link" href="https://www.facebook.com/sharer/sharer.php?u=https://leg.colorado.gov/committees/2026A/house/Education">
-        <span class='social-share-icon'>
-                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
-        </span>
-</a></li>
-  </ul>
-</aside>
-    </div>
-  </div>
-</section>
-<section class='committee-members-wrapper'>
-  <div class='d-flex flex-column container-fluid mobile-view-padding'>
-    <h2 class='text-center mb-0'>
-      Committee Members
-    </h2>
-    <div class="committee-members-block d-flex flex-wrap">
-          <a class="cm-link" aria-label="View profile of Representative Meghan Lukens, Chair" href="/legislators/meghan-lukens">
-    <div class='comm-member-tile d-flex flex-row'>
-    <img class="comm-mem-picture" alt="Representative Meghan Lukens" src="https://leg.colorado.gov/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NjEwMDU2LCJwdXIiOiJibG9iX2lkIn19--1783cb533170e21be021fb7685ab0098baeea9e1/Lukens,%20Meghan.jpg" />
-  <div class='d-flex align-items-center justify-content-between comm-member-text'>
-      <div class='comm-mem-role'>
-        Chair
-      </div>
-    <div class='d-flex flex-column comm-member-tile-content'>
-      <p>
-        Representative
-      </p>
-      <p class='comm-member-name'>
-        Meghan Lukens
-      </p>
-    </div>
-      <p class='arrow-icon'>
-        <i class="fa-light fa-arrow-right" aria-hidden="true"></i>
-      </p>
-  </div>
-</div>
-</a>
-          <a class="cm-link" aria-label="View profile of Representative Matthew Martinez, Vice Chair" href="/legislators/matthew-martinez">
-    <div class='comm-member-tile d-flex flex-row'>
-    <img class="comm-mem-picture" alt="Representative Matthew Martinez" src="https://leg.colorado.gov/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NjEwMjU5LCJwdXIiOiJibG9iX2lkIn19--9f7f97842f20aeed33d7c694122cb79d996692fb/Martinez,%20Matthew.jpg" />
-  <div class='d-flex align-items-center justify-content-between comm-member-text'>
-      <div class='comm-mem-role'>
-        Vice Chair
-      </div>
-    <div class='d-flex flex-column comm-member-tile-content'>
-      <p>
-        Representative
-      </p>
-      <p class='comm-member-name'>
-        Matthew Martinez
-      </p>
-    </div>
-      <p class='arrow-icon'>
-        <i class="fa-light fa-arrow-right" aria-hidden="true"></i>
-      </p>
-  </div>
-</div>
-</a>
-          <a class="cm-link" aria-label="View profile of Representative Jennifer Bacon" href="/legislators/jennifer-bacon">
-    <div class='comm-member-tile d-flex flex-row'>
-    <img class="comm-mem-picture" alt="Representative Jennifer Bacon" src="https://leg.colorado.gov/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NjEwMDMwLCJwdXIiOiJibG9iX2lkIn19--0c7dd9f611423d633283d6e7b697802835594d6d/Bacon,%20Jennifer.jpg" />
-  <div class='d-flex align-items-center justify-content-between comm-member-text'>
-    <div class='d-flex flex-column comm-member-tile-content'>
-      <p>
-        Representative
-      </p>
-      <p class='comm-member-name'>
-        Jennifer Bacon
-      </p>
-    </div>
-      <p class='arrow-icon'>
-        <i class="fa-light fa-arrow-right" aria-hidden="true"></i>
-      </p>
-  </div>
-</div>
-</a>
-          <a class="cm-link" aria-label="View profile of Representative Mary Bradfield" href="/legislators/mary-bradfield">
-    <div class='comm-member-tile d-flex flex-row'>
-    <img class="comm-mem-picture" alt="Representative Mary Bradfield" src="https://leg.colorado.gov/rails/active_storage/blobs/redirect/eyJf
-## https://leg.colorado.gov/committees 200
-['/committees/2026A/house/AgricultureWaterNaturalResources', '/committees/2026A/house/Appropriations', '/committees/2026A/house/BusinessAffairsLabor', '/committees/2026A/house/Education', '/committees/2026A/house/EnergyEnvironment', '/committees/2026A/house/Finance', '/committees/2026A/house/HealthHumanServices', '/committees/2026A/house/Judiciary', '/committees/2026A/house/StateCivicMilitaryVeteransAffairs', '/committees/2026A/house/TransportationHousingLocalGovernment', '/committees/2026A/interim/ArtificialIntelligenceImpactTaskForce', '/committees/2026A/interim/ColoradoYouthAdvisoryCouncilCommittee', '/committees/2026A/interim/CommissiononMedicaid', '/committees/2026A/interim/LegislativeOversightCommitteeConcerningColoradoJailStandards', '/committees/2026A/interim/LegislativeOversightCommitteeConcerningTaxPolicyTaskForce', '/committees/2026A/interim/PensionReviewCommission', '/committees/2026A/interim/PensionReviewSubcommittee', '/committees/2026A/interim/TransportationLegislationReviewCommittee', '/committees/2026A/interim/TreatmentofPersonswithBehavioralHealthDisordersintheCriminalandJuvenileJusticeSystems', '/committees/2026A/other/HouseCommitteeonEthics', '/committees/2026A/other/HouseDemocratsLeadershipElection', '/committees/2026A/other/HouseMajorityCaucus', '/committees/2026A/other/HouseRepublicanLeadershipElections', '/committees/2026A/other/HouseWorkplaceHarassment', '/committees/2026A/other/SenateCommitteeonEthics', '/committees/2026A/other/SenateDemocratsLeadershipElection', '/committees/2026A/other/SenateMajorityCaucus', '/committees/2026A/other/SenateMinorityCaucus', '/committees/2026A/other/SenateRepublicansLeadershipElections', '/committees/2026A/other/SenateWorkplaceHarassmentCommittee', '/committees/2026A/senate/AgricultureNaturalResources', '/committees/2026A/senate/Appropriations', '/committees/2026A/senate/BusinessLaborTechnology', '/committees/2026A/senate/Education', '/committees/2026A/senate/Finance', '/committees/2026A/senate/HealthHumanServices', '/committees/2026A/senate/Judiciary', '/committees/2026A/senate/LocalGovernmentHousing', '/committees/2026A/senate/StateVeteransMilitaryAffairs', '/committees/2026A/senate/TransportationEnergy', '/committees/2026A/year-round/BlackColoradanRacialEquityStudyCommission', '/committees/2026A/year-round/CapitalDevelopmentCommittee', '/committees/2026A/year-round/CapitolBuildingAdvisoryCommittee', '/committees/2026A/year-round/ColoradoCommissiononUniformStateLaws', '/committees/2026A/year-round/ColoradoHealthInsuranceExchangeOversightCommittee', '/committees/2026A/year-round/CommitteeonLegalServices', '/committees/2026A/year-round/ExecutiveCommitteeoftheLegislativeCouncil', '/committees/2026A/year-round/JointBudgetCommittee', '/committees/2026A/year-round/JointTechnologyCommittee', '/committees/2026A/year-round/LegislativeAuditCommittee', '/committees/2026A/year-round/LegislativeCouncil', '/committees/2026A/year-round/StatutoryRevisionCommittee', '/committees/2026A/year-round/WaterResourcesandAgricultureReviewCommittee']
-https://leg.colorado.gov/committees?sess=2027a 200 https://leg.colorado.gov/committees?sess=2027a 83328 False []
-https://leg.colorado.gov/committees/2027A/house/Education 404 https://leg.colorado.gov/committees/2027A/house/Education 38561 True []
-https://leg.colorado.gov/legislators?sess=2027a 200 https://leg.colorado.gov/legislators?sess=2027a 169780 True ['/legislators/judy-amabile', '/legislators/jennifer-bacon', '/legislators/mark-baisley', '/legislators/matt-ball', '/legislators/carlos-barron']
-['Mon Jan  4, 2027', 'Tue Jan  5, 2027', 'Wed Jan  6, 2027', 'Thu Jan  7, 2027', 'Wed Jan 13, 2027', 'Thu Jan 14, 2027', 'Wed Jan 20, 2027', 'Thu Jan 21, 2027', 'Wed Jan 27, 2027', 'Wed Feb 10, 2027', 'Wed Feb 24, 2027', 'Wed Mar 10, 2027', 'Wed Mar 24, 2027']
-['Attorney General', 'Governor/Lieutenant Governor', 'Office', 'Regent of the University of Colorado - District 2', 'Regent of the University of Colorado - District 6', 'Regent of the University of Colorado - District 7', 'Regional Transportation District - District B', 'Regional Transportation District - District C', 'Regional Transportation District - District J', 'Regional Transportation District - District K', 'Regional Transportation District - District L', 'Regional Transportation District - District N', 'Regional Transportation District - District O', 'Secretary of State', 'State Board of Education Member - District 1', 'State Board of Education Member - District 3', 'State Board of Education Member - District 7', 'State Representative - District 1', 'State Representative - District 10', 'State Representative - District 11', 'State Representative - District 12', 'State Representative - District 13', 'State Representative - District 14', 'State Representative - District 15', 'State Representative - District 16', 'State Representative - District 17', 'State Representative - District 18', 'State Representative - District 19', 'State Representative - District 2', 'State Representative - District 20', 'State Representative - District 21', 'State Representative - District 22', 'State Representative - District 23', 'State Representative - District 24', 'State Representative - District 25', 'State Representative - District 26', 'State Representative - District 27', 'State Representative - District 28', 'State Representative - District 29', 'State Representative - District 3', 'State Representative - District 30', 'State Representative - District 31', 'State Representative - District 32', 'State Representative - District 33', 'State Representative - District 34', 'State Representative - District 35', 'State Representative - District 36', 'State Representative - District 37', 'State Representative - District 38', 'State Representative - District 39', 'State Representative - District 4', 'State Representative - District 40', 'State Representative - District 41', 'State Representative - District 42', 'State Representative - District 43', 'State Representative - District 44', 'State Representative - District 45', 'State Representative - District 46', 'State Representative - District 47', 'State Representative - District 48', 'State Representative - District 49', 'State Representative - District 5', 'State Representative - District 50', 'State Representative - District 51', 'State Representative - District 52', 'State Representative - District 53', 'State Representative - District 54', 'State Representative - District 55', 'State Representative - District 56', 'State Representative - District 57', 'State Representative - District 58', 'State Representative - District 59', 'State Representative - District 6', 'State Representative - District 60', 'State Representative - District 61', 'State Representative - District 62', 'State Representative - District 63', 'State Representative - District 64', 'State Representative - District 65', 'State Representative - District 7', 'State Representative - District 8', 'State Representative - District 9', 'State Senate - District 1', 'State Senate - District 11', 'State Senate - District 15', 'State Senate - District 17', 'State Senate - District 20', 'State Senate - District 21', 'State Senate - District 22', 'State Senate - District 24', 'State Senate - District 25', 'State Senate - District 27', 'State Senate - District 29', 'State Senate - District 3', 'State Senate - District 30', 'State Senate - District 31', 'State Senate - District 32', 'State Senate - District 34', 'State Senate - District 35', 'State Senate - District 4', 'State Senate - District 7', 'State Senate - District 8', 'State Senate - District 9', 'State Treasurer', 'United States Representative - District 1', 'United States Representative - District 2', 'United States Representative - District 3', 'United States Representative - District 4', 'United States Representative - District 5', 'United States Representative - District 6', 'United States Representative - District 7', 'United States Representative - District 8', 'United States Senator']
+## build.py co exit 0
+ 0, 'margin_pres24': 18, 'turnout_2024_pct': 18, 'yes_amend81': 0, 'yes_amend82': 0, 'yes_amend83': 0, 'yes_amend84': 0, 'yes_amend85': 0, 'yes_amend86': 0, 'yes_amend87': 0, 'yes_propnn': 0, 'yes_prop132': 0, 'yes_prop133': 0, 'yes_prop134': 0, 'yes_prop135': 0, 'yes_prop136': 0, 'yes_prop137': 0}, 'cd': {'population_latest': 0, 'population_growth_pct': 0, 'unemployment_rate': 0, 'jobs': 0, 'job_growth_pct': 0, 'average_weekly_wage': 0, 'home_value': 0, 'rent': 0, 'margin_gov26': 0, 'margin_sen26': 0, 'margin_ag26': 0, 'margin_sos26': 0, 'margin_treas26': 0, 'yes_amend81': 0, 'yes_amend82': 0, 'yes_amend83': 0, 'yes_amend84': 0, 'yes_amend85': 0, 'yes_amend86': 0, 'yes_amend87': 0, 'yes_propnn': 0, 'yes_prop132': 0, 'yes_prop133': 0, 'yes_prop134': 0, 'yes_prop135': 0, 'yes_prop136': 0, 'yes_prop137': 0}, 'co': {'rent': 32, 'turnout_2024_pct': 63}, 'city': {'population_latest': 272, 'population_growth_pct': 271, 'people_per_sq_mi': 272, 'median_age': 271, 'under_18_pct': 272, 'over_65_pct': 272, 'pct_latino': 272, 'pct_white': 272, 'pct_black': 272, 'pct_asian': 272, 'pct_native': 272, 'pct_multiracial': 272, 'foreign_born_pct': 272, 'other_language_pct': 272, 'veterans_pct': 272, 'bachelors_pct': 272, 'median_household_income': 258, 'poverty_pct': 272, 'snap_pct': 272, 'unemployment_5yr': 272, 'unemployment_rate': 0, 'jobs': 0, 'job_growth_pct': 0, 'average_weekly_wage': 0, 'home_value': 241, 'rent': 70, 'median_home_value': 260, 'median_rent': 238, 'homeowners_pct': 272, 'rent_burden_pct': 268, 'vacant_pct': 272, 'commute_minutes': 271, 'commute_45_plus_pct': 271, 'drive_alone_pct': 271, 'carpool_pct': 271, 'transit_pct': 271, 'walk_bike_pct': 271, 'work_from_home_pct': 271, 'no_vehicle_pct': 272, 'home_broadband_pct': 272, 'no_internet_pct': 272, 'uninsured_pct': 272, 'health_obesity_pct': 0, 'health_diabetes_pct': 0, 'health_smoking_pct': 0, 'health_depression_pct': 0, 'health_asthma_pct': 0, 'health_heart_disease_pct': 0, 'health_high_blood_pressure_pct': 0, 'health_disability_pct': 0, 'health_mental_distress_pct': 0, 'health_checkup_pct': 0, 'health_dental_pct': 0, 'margin_gov26': 0, 'margin_sen26': 0, 'margin_ag26': 0, 'margin_sos26': 0, 'margin_treas26': 0, 'margin_pres24': 0, 'turnout_2024_pct': 0, 'yes_amend81': 0, 'yes_amend82': 0, 'yes_amend83': 0, 'yes_amend84': 0, 'yes_amend85': 0, 'yes_amend86': 0, 'yes_amend87': 0, 'yes_propnn': 0, 'yes_prop132': 0, 'yes_prop133': 0, 'yes_prop134': 0, 'yes_prop135': 0, 'yes_prop136': 0, 'yes_prop137': 0}}
+
+## depth.py co exit 1
+  committee members no longer in office, or not matched: ['Dafna Michaelson Jenet', 'Jeff Bridges', 'Manny Rutinel']
+hearings 12 committees {'lower': 64, 'upper': 34}
+Traceback (most recent call last):
+  File "/home/runner/work/az-district-map/az-district-map/scripts/states/depth.py", line 43, in <module>
+    if __name__ == "__main__": main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "all")
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/az-district-map/az-district-map/scripts/states/depth.py", line 33, in main
+    D, old = m.depth(base), J("depth"); C = {c[0]: c for c in D["catalog"]}; was = {c["id"]: (n, c) for n, c in enumerate(old.get("catalog", []))}
+             ^^^^^^^^^^^^^
+  File "/home/runner/work/az-district-map/az-district-map/scripts/states/depth_co.py", line 65, in depth
+    for lv, d in L.items(): assert set(d) == set(S["values"][lv]), (lv, set(d) ^ set(S["values"][lv]))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('co', {'end of worksheet'})
+
+## region.py exit 0
+west {'st': 13, 'co': 449, 'cd': 104, 'city': 1048} statistics 58 {'st': 204, 'co': 1006, 'cd': 82, 'city': 2604} KB
+
+## index.py exit 0
+['ak', 'ca', 'co', 'hi', 'id', 'mt', 'nv', 'nm', 'or', 'ut', 'wa', 'wy', 'west']
+
+## check.py exit 0
+== California 77 statistics
+== Oregon 59 statistics
+== Washington 61 statistics
+== Nevada 59 statistics
+== Utah 60 statistics
+== Idaho 63 statistics
+== Montana 62 statistics
+== Wyoming 60 statistics
+== Colorado 76 statistics
+== New Mexico 60 statistics
+== Alaska 62 statistics
+== Hawaii 59 statistics
+== Arizona 58 statistics
+== The West 58 statistics {'st': 13, 'co': 449, 'cd': 104, 'city': 1048}
+problems: 0
+
