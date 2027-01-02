@@ -12,24 +12,19 @@ def book(u,rows=6):
             R=list(w.iter_rows(max_row=rows,values_only=True)); P("  [",w.title,w.max_row,w.max_column,"]"); [P("    ",[c for c in x if c is not None][:16]) for x in R]
     except Exception as e: P("!!",u,str(e)[:200])
 
+
+import subprocess,time
 B="https://www.sos.state.co.us/pubs/elections/"
-book(B+"VoterRegNumbers/2026/NovemberStatistics2026.xlsx",5)
-K,_=links(B+"VoterRegNumbers/VoterRegNumbers.html",r"Statistics",3)
-j=S.get("https://services5.arcgis.com/b1fZk1fY2MHCTEXz/arcgis/rest/services/ElectionGeography_public/FeatureServer?f=json").json(); P([(l["id"],l["name"]) for l in j.get("layers",[])],j.get("description","")[:300])
-for l in j.get("layers",[])[:3]:
-    q=S.get(f"https://services5.arcgis.com/b1fZk1fY2MHCTEXz/arcgis/rest/services/ElectionGeography_public/FeatureServer/{l['id']}/query?where=1=1&outFields=*&resultRecordCount=2&returnGeometry=false&f=json").json(); P(l["name"],[f["attributes"] for f in q.get("features",[])])
-for q in ("colorado precincts","CO precincts 2024","Colorado voter precincts","Colorado election precinct boundaries","statewide voting precincts Colorado SOS"):
-    r=S.get("https://www.arcgis.com/sharing/rest/search",params={"f":"json","num":25,"q":q+' (type:"Feature Service" OR type:"Shapefile" OR type:"File Geodatabase")',"sortField":"modified","sortOrder":"desc"}).json(); P("##",q,[(x["title"],x["type"],x["url"],x["owner"]) for x in r["results"]][:25])
-r=S.get("https://raw.githubusercontent.com/nvkelso/election-geodata/master/README.md"); P(r.status_code)
-for u in ("https://gis.dola.colorado.gov/arcgis/rest/services?f=json","https://services3.arcgis.com/66aUo8zsujfVXRIT/arcgis/rest/services?f=json","https://demography.dola.colorado.gov/assets/html/gis.html"):
-    try: r=S.get(u,timeout=40); P("##",u,r.status_code,re.findall(r"[^\"<>]*[Pp]recinct[^\"<>]*",r.text)[:12])
-    except Exception as e: P("!!",u,str(e)[:100])
-r=S.get("https://drive.google.com/uc?export=download&id=1o7SdDlCCAR98_LLksjL0tOga84z6QWNJ",timeout=300); P("drive",r.status_code,r.headers.get("content-type"),len(r.content))
-if r.content[:4]==b"%PDF":
-    open("/tmp/a.pdf","wb").write(r.content); import subprocess; t=subprocess.run(["pdftotext","-layout","/tmp/a.pdf","-"],capture_output=True,text=True).stdout; pg=t.split("\f"); P("pages",len(pg)); [P(i,re.sub(r"\s+"," ",x)[:150]) for i,x in enumerate(pg)][:0]
-    for i,x in enumerate(pg):
-        if re.search(r"Alamosa",x) and re.search(r"Yuma|Boulder",x): P("---- page",i); P("\n".join(x.split("\n")[:16]))
-else: P(r.text[:500])
-r=S.get("https://leg.colorado.gov/session-schedule"); t=r.text; i=t.find("/agenda/committee/"); P(t[max(0,i-5000):i+1500])
-r=S.get("https://leg.colorado.gov/agenda/committee/2026121015345721"); P(re.sub(r"<script.*?</script>","",r.text,flags=re.S)[9000:15000])
+book(B+"VoterRegNumbers/2026/NovemberStatistics2026.xlsx",6); time.sleep(5)
+r=S.get(B+"Results/2026/2026GeneralStateAbstractofResultsCast.pdf",timeout=200); P("abstract",r.status_code,len(r.content))
+if r.ok:
+    open("/tmp/b.pdf","wb").write(r.content); pg=subprocess.run(["pdftotext","-layout","/tmp/b.pdf","-"],capture_output=True,text=True).stdout.split("\f"); P(len(pg))
+    k=[i for i,x in enumerate(pg) if re.search(r"ballots cast|turnout|active voters",x,re.I)]; P("turnout pages",k[:20]); [P("-----",i,"\n"+"\n".join(pg[i].split("\n")[:22])) for i in k[:3]]
+r=S.get("https://drive.google.com/uc?export=download&id=1o7SdDlCCAR98_LLksjL0tOga84z6QWNJ",timeout=300); open("/tmp/a.pdf","wb").write(r.content); pg=subprocess.run(["pdftotext","-layout","-f","1052","-l","1053","/tmp/a.pdf","-"],capture_output=True,text=True).stdout; P(pg)
+def main(u):
+    r=S.get(u,timeout=60); t=re.sub(r"<(script|style|nav|header|footer).*?</\1>","",r.text,flags=re.S); i=t.find("<main"); P("##",u,r.status_code); return t[i:]
+t=main("https://leg.colorado.gov/committees/2026A/year-round/JointBudgetCommittee"); P(re.sub(r"\n\s*\n+","\n",t)[:5000])
+t=main("https://leg.colorado.gov/committees"); P(sorted(set(re.findall(r'href="(/committees/[^"]+)"',t)))[:60])
+t=main("https://leg.colorado.gov/agenda/committee/2026121015345721"); P(re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",t))[:2500])
+t=main("https://leg.colorado.gov/legislators"); P(re.sub(r"\n\s*\n+","\n",t)[1500:4000])
 L.close()
